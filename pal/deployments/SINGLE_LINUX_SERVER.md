@@ -29,7 +29,7 @@ One Linux host runs Docker Engine with the Compose plugin. A reverse proxy on th
 | Reverse proxy (host) | nginx / Apache / HAProxy (operator's choice) | TLS termination on 443, forwards to `127.0.0.1:8080`, sets `X-Forwarded-*` |
 | `web` container | `pal` image, role `web`, uid 10001 | supervisord runs nginx (port 8080) + PHP-FPM (127.0.0.1:9000). Serves the SPA, `/api`, `/auth`, `/health` |
 | `worker` container | `pal` image, role `worker`, uid 10001 | `messenger:consume async scheduler_default`. Runs the scheduler: directory sync every 15 minutes, audit-chain verification daily 02:15 UTC |
-| `migrate` container | `pal` image, role `migrate`, one-shot | `doctrine:migrations:migrate`, then `pal:users:bootstrap-admin`, then revokes `UPDATE, DELETE, TRUNCATE ON audit_event` from `PAL_APP_DB_ROLE` |
+| `migrate` container | `pal` image, role `migrate`, one-shot | `doctrine:migrations:migrate`, then `pal:users:bootstrap-admin`, then revokes `UPDATE, DELETE, TRUNCATE` on `audit_event` and the write-once tables (`document_template_version`, `template_version_image` and `document_review`) from `PAL_APP_DB_ROLE` |
 | `clamd` container | `clamav/clamav:1.5.4`, volume `pal-clamav` at `/var/lib/clamav` | Malware scanning over INSTREAM on TCP 3310 (Compose network only, not published). Healthcheck `clamdcheck.sh`, start period 300 s. About 1.5 GB of RAM. Downloads signatures with `freshclam` |
 | `pal-blobs` volume | Named volume mounted at `/srv/pal/data` on `web` only | Document files under `PAL_BLOB_DIR=/srv/pal/data/blobs`. On first use the volume takes the image's ownership (uid 10001). For NAS storage, bind-mount the share here instead (§8.7) |
 | `db` container (optional) | `postgres:17-alpine`, profile `bundled-db` | Bundled PostgreSQL. Use an external, DBA-managed PostgreSQL 16+ (17 recommended) where one exists |
@@ -196,7 +196,7 @@ psql "postgresql://<dba>@db.example.internal:5432/pal" -c '\password pal_app'
 
 `roles.sql` runs `ALTER DATABASE ... OWNER` and `ALTER SCHEMA public OWNER`. A true superuser can do this. On a managed or non-superuser admin account the admin must be able to `SET ROLE pal_owner`; if the script fails with a permission error, run `GRANT pal_owner TO <dba>;` first (verify against your PostgreSQL version and policy).
 
-Re-run `roles.sql` **after every migration** (see §8.1). The `migrate` role already re-applies the `audit_event` revokes when `PAL_APP_DB_ROLE` is set, but only `roles.sql` revokes app-role writes on `doctrine_migration_versions` and fixes ownership of objects created outside the owner role.
+Re-run `roles.sql` **after every migration** (see §8.1). The `migrate` role already re-applies the revokes on `audit_event`, the write-once tables and `doctrine_migration_versions` when `PAL_APP_DB_ROLE` is set, but only `roles.sql` grants the app role on new tables and fixes ownership of objects created outside the owner role.
 
 Contrast with the Render reference deployment (`pal/render.yaml`): it uses a **single** database role and leaves `PAL_APP_DB_ROLE` unset, so the runtime role owns `audit_event`. There the audit trail is tamper-**evident** (hash chain plus anchor) but not tamper-**resistant**: the running app's role could disable the triggers. That is acceptable only for demos; production must use the two-role model above.
 

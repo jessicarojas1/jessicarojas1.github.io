@@ -44,7 +44,11 @@ One document can now go through its whole life, thinly: create, upload, submit, 
 - **Who's editing**: when someone else is typing in the same draft, you see their name and since when (advisory; saves are still conflict-checked, so nothing is overwritten silently).
 - **What changed**: authors, approvers and publishers can compare a new revision with the published one it replaces — changed fields, a replaced file, and the content section by section with the exact words added and removed.
 - **Images**: insert PNG, JPEG, WebP or GIF images with a description. PAL virus-scans them and removes hidden photo data such as location before storing them; readers see an image only if they can read the document.
+- **Past versions and what was in force**: every released version opens read-only from the document's history, marked current or superseded with its effective dates. Holders of `document.read_all` (e.g. quality or audit staff) can ask the library what was in force on any past date and time.
+- **Periodic review**: document types can carry a review interval; each published document then has a next-review date. Owners and authors confirm "still correct" in one step (kept as a write-once record), and the dashboard lists what is due within 30 days or overdue.
+- **Session warning**: two minutes before a session would end, a dialog counts down and offers "Stay signed in" (or, at the hard limit, asks you to save).
 - **Not yet**: PDF export. See [OPEN_ITEMS.md](OPEN_ITEMS.md).
+
 
 ## Supported deployment models
 

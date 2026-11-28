@@ -141,11 +141,13 @@ Allowed dependencies (`deptrac.yaml`): Platform → Audit, Identity (only so the
 | POST | `/api/admin/users/{id}/reset-password` | `admin.users` + CSRF | New temporary password, returned once. 403 `role_escalation_forbidden` when the account holds a document-authority role and the caller does not hold `PAL_ADMINISTRATOR` |
 | GET | `/api/users?q=` | Authenticated | People picker: active users' names and emails (min 2 characters, max 20 results) |
 | GET | `/api/reference` | Authenticated | Active document types and departments, plus `maxUploadBytes` (the configured `PAL_MAX_UPLOAD_BYTES`) |
-| GET | `/api/library` | Authenticated | Published documents the user may see (`q`, `type`, `department`, `page`; page size 25; authorization in SQL) |
+| GET | `/api/library` | Authenticated | Published documents the user may see (`q`, `type`, `department`, `page`, `asOf`; page size 25; authorization in SQL). `asOf` (ISO 8601 instant, not in the future, else 422) needs `document.read_all` (else 403) and returns what was effective then, with `revisionId` and the effective period |
 | GET | `/api/workspace` | Authenticated | My documents, my open tasks; documents awaiting release for holders of `publication.release` |
 | POST | `/api/uploads` | Authenticated + CSRF, 30/hour per user + daily quota | Multipart field `file`; runs the upload pipeline (§3.4). With `purpose=image`: image allow-list (PNG, JPEG, WebP, GIF), `PAL_MAX_IMAGE_BYTES`, then re-encoded without metadata before storing. The only endpoint accepting large bodies |
 | POST | `/api/documents` | `document.create` + CSRF | Creates a document and its first draft; optional `templateId` (an active template of the chosen type) seeds the draft body |
 | GET | `/api/documents/{id}` | Visibility check, else 404 | Document, revisions, available actions |
+| POST | `/api/documents/{id}/reviews` | Owner or author + CSRF, `ACTIVE` with a current publication, else 404/409 | Confirms the current version is still correct (`note` ≤ 1,000 chars); write-once `document_review` row, audited `DOCUMENT_REVIEWED` (decision #32) |
+| GET | `/api/reviews/due` | Authenticated | Documents due for periodic review within 30 days or overdue: own/authored, or all with `document.read_all` (max 200) |
 | GET | `/api/documents/{id}/approvers` | Owner or author, else 404 | Eligible approvers (excludes the owner and anyone who contributed to the draft) |
 | POST | `/api/documents/{id}/revisions` | Owner or author + CSRF, else 404 | Starts the next revision of a published document |
 | POST / DELETE | `/api/documents/{id}/grants`, `…/grants/{grantId}` | Owner or `document.manage_access` + CSRF | Adds or revokes a grant to a person or directory group |
@@ -161,7 +163,8 @@ Allowed dependencies (`deptrac.yaml`): Platform → Audit, Identity (only so the
 | POST | `/api/revisions/{id}/submit`, `/reopen`, `/withdraw` | Owner or author + CSRF | Submit to one eligible approver (freezes the manifest hash); reopen a returned revision; withdraw with a reason |
 | POST | `/api/tasks/{id}/decision` | Assignee + CSRF, else 404 | `APPROVE`, `REJECT` or `REQUEST_CHANGES`; re-checks SoD, eligibility and the manifest hash |
 | POST | `/api/revisions/{id}/release` | `publication.release` + CSRF | Idempotent immediate release; re-verifies hashes of metadata and stored bytes |
-| GET | `/api/revisions/{id}/file` | Read access to that revision, else 404 | Streams the file as an attachment (`nosniff`, sandbox CSP); logged on `pal_audit` as `document_downloaded` |
+| GET | `/api/revisions/{id}` | Released revisions only. Current: published-read access; superseded: work-in-progress access; else 404 | One released revision read-only (metadata, body, file, effective period, `isCurrent`, manifest hash); non-current views logged on `pal_audit` as `revision_viewed` |
+ Streams the file as an attachment (`nosniff`, sandbox CSP); logged on `pal_audit` as `document_downloaded` |
 | GET | `/api/admin/reference` | `admin.types` | All types and departments, including inactive |
 | POST / PATCH | `/api/admin/departments[/{id}]` | `admin.departments` + CSRF | Departments |
 | POST / PATCH | `/api/admin/document-types[/{id}]` | `admin.types` + CSRF | Document types |

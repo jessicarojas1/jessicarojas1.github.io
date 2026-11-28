@@ -482,6 +482,140 @@ final class NativeEditorTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testWhatWasInForceOnAPastDateIsAvailableToThoseWhoMayReadEverything(): void
+    {
+        [$documentId, $first] = $this->createDocument();
+        $this->writeBody($first, self::body('Purpose', 'Calibrate yearly.'));
+        $this->approve($first);
+        $this->call($this->as('publisher'), 'POST', '/api/revisions/'.$first.'/release');
+        self::assertResponseIsSuccessful();
+        $next = $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/revisions');
+        $second = (string) ($next['revisionId'] ?? $next['id'] ?? '');
+        $this->writeBody($second, self::body('Purpose', 'Calibrate quarterly.'));
+        $this->users['approver2'] = self::createUser($this->db, 'b0000000-0000-4000-8000-000000000008', 'Second Approver');
+        $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/grants', ['role' => 'APPROVER', 'userId' => $this->users['approver2']]);
+        $this->call($this->as('author'), 'POST', '/api/revisions/'.$second.'/submit', ['approverId' => $this->users['approver2']]);
+        $csrf = $this->as('approver2');
+        $this->client->request('GET', '/api/workspace');
+        $this->call($csrf, 'POST', '/api/tasks/'.$this->json()['tasks'][0]['taskId'].'/decision', ['decision' => 'APPROVE']);
+        $this->call($this->as('publisher'), 'POST', '/api/revisions/'.$second.'/release');
+        self::assertResponseIsSuccessful();
+        // Put the history on known dates: 1.0 from January to June, 2.0 from June on.
+        $this->db->executeStatement("UPDATE publication SET effective_period = tstzrange('2026-01-01T00:00:00Z', '2026-06-01T00:00:00Z'), visible_period = tstzrange('2026-01-01T00:00:00Z', '2026-06-01T00:00:00Z') WHERE revision_id = ?", [$first]);
+        $this->db->executeStatement("UPDATE publication SET effective_period = tstzrange('2026-06-01T00:00:00Z', NULL), visible_period = tstzrange('2026-06-01T00:00:00Z', NULL) WHERE revision_id = ?", [$second]);
+
+        // Ordinary readers cannot ask the question.
+        $this->as('reader');
+        $this->client->request('GET', '/api/library?asOf=2026-03-01T09:00:00Z');
+        self::assertResponseStatusCodeSame(403);
+
+        // A PAL Administrator (document.read_all) sees 1.0 in March and 2.0 in July.
+        $admin = self::createUser($this->db, 'b0000000-0000-4000-8000-000000000009', 'Ada Admin');
+        self::grantRole($this->db, $admin, 'PAL_ADMINISTRATOR');
+        $this->users['paladmin'] = $admin;
+        $this->as('paladmin');
+        $this->client->request('GET', '/api/library?asOf=2026-03-01T09:00:00Z');
+        self::assertResponseIsSuccessful();
+        self::assertSame(['1.0'], array_column($this->json()['items'], 'revision'));
+        self::assertSame($first, $this->json()['items'][0]['revisionId']);
+        $this->client->request('GET', '/api/library?asOf=2026-07-01T09:00:00.000Z');
+        self::assertSame(['2.0'], array_column($this->json()['items'], 'revision'));
+        $this->client->request('GET', '/api/library?asOf=2025-12-01T09:00:00Z');
+        self::assertSame(0, $this->json()['total'], 'Nothing was in force before the first release.');
+        $this->client->request('GET', '/api/library?asOf=2999-01-01T00:00:00Z');
+        self::assertResponseStatusCodeSame(422);
+        $this->client->request('GET', '/api/library?asOf=yesterday');
+        self::assertResponseStatusCodeSame(422);
+        // Impossible values are refused, not rolled over to another instant (month 13 → next year).
+        $this->client->request('GET', '/api/library?asOf=2026-13-45T25:61:00Z');
+        self::assertResponseStatusCodeSame(422);
+
+        // The superseded revision can be read by them, not by ordinary readers.
+        $this->client->request('GET', '/api/revisions/'.$first);
+        self::assertResponseIsSuccessful();
+        self::assertFalse($this->json()['isCurrent']);
+        self::assertSame('Calibrate yearly.', $this->json()['body']['content'][1]['content'][0]['text']);
+        self::assertSame(strtotime('2026-06-01T00:00:00Z'), strtotime((string) $this->json()['effectiveTo']));
+        $this->as('reader');
+        $this->client->request('GET', '/api/revisions/'.$first);
+        self::assertResponseStatusCodeSame(404);
+        $this->client->request('GET', '/api/revisions/'.$second);
+        self::assertResponseIsSuccessful();
+        self::assertTrue($this->json()['isCurrent']);
+        // Drafts are not served by this endpoint.
+        $draft = $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/revisions');
+        $this->as('author');
+        $this->client->request('GET', '/api/revisions/'.($draft['revisionId'] ?? $draft['id'] ?? ''));
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testPeriodicReviewIsDueAfterTheTypeIntervalAndCanBeConfirmed(): void
+    {
+        [$documentId, $revisionId] = $this->createDocument();
+        $this->writeBody($revisionId, self::body('Purpose', 'Text.'));
+        $this->approve($revisionId);
+        $this->call($this->as('publisher'), 'POST', '/api/revisions/'.$revisionId.'/release');
+        self::assertResponseIsSuccessful();
+        // SOP reviews are due every 24 months; pretend it took effect 25 months ago.
+        $this->db->executeStatement("UPDATE publication SET effective_period = tstzrange(now() - interval '25 months', NULL), visible_period = tstzrange(now() - interval '25 months', NULL) WHERE revision_id = ?", [$revisionId]);
+
+        $this->as('author');
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        $review = $this->json()['review'];
+        self::assertSame(24, $review['intervalMonths']);
+        self::assertTrue($review['overdue']);
+        self::assertContains('confirmReview', $this->json()['actions']);
+        $this->client->request('GET', '/api/reviews/due');
+        self::assertSame([$documentId], array_column($this->json()['documents'], 'id'));
+        self::assertTrue($this->json()['documents'][0]['overdue']);
+
+        // A reader sees the status but cannot confirm, and has nothing in their list.
+        $this->as('reader');
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        self::assertTrue($this->json()['review']['overdue']);
+        self::assertNotContains('confirmReview', $this->json()['actions']);
+        $this->call($this->as('reader'), 'POST', '/api/documents/'.$documentId.'/reviews', ['note' => 'x']);
+        self::assertResponseStatusCodeSame(404);
+        $this->client->request('GET', '/api/reviews/due');
+        self::assertSame([], $this->json()['documents']);
+
+        // Someone who may read every document sees every overdue review.
+        $this->users['reviewadmin'] = self::createUser($this->db, 'b0000000-0000-4000-8000-00000000000a', 'Review Admin');
+        self::grantRole($this->db, $this->users['reviewadmin'], 'PAL_ADMINISTRATOR');
+        $this->as('reviewadmin');
+        $this->client->request('GET', '/api/reviews/due');
+        self::assertResponseIsSuccessful();
+        self::assertSame([$documentId], array_column($this->json()['documents'], 'id'));
+
+        // Without the CSRF header the confirmation is refused; an over-long note is refused.
+        $this->as('author');
+        $this->client->request('POST', '/api/documents/'.$documentId.'/reviews', [], [], ['CONTENT_TYPE' => 'application/json'], '{}');
+        self::assertResponseStatusCodeSame(403);
+        $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/reviews', ['note' => str_repeat('a', 1001)]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSame(0, (int) $this->db->fetchOne('SELECT count(*) FROM document_review'));
+
+        // The author confirms it is still correct: the next review is 24 months away.
+        $confirmed = $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/reviews', ['note' => 'Checked against the 2026 standard.']);
+        self::assertResponseStatusCodeSame(201);
+        self::assertFalse($confirmed['review']['overdue']);
+        self::assertGreaterThan(strtotime('+23 months'), strtotime((string) $confirmed['review']['dueAt']));
+        $this->client->request('GET', '/api/reviews/due');
+        self::assertSame([], $this->json()['documents']);
+        self::assertSame('Checked against the 2026 standard.', $this->db->fetchOne("SELECT reason FROM audit_event WHERE event_type = 'DOCUMENT_REVIEWED'"));
+
+        // Review records are evidence: write-once (UPDATE, DELETE and TRUNCATE refused).
+        foreach (["UPDATE document_review SET note = 'x'", 'DELETE FROM document_review', 'TRUNCATE document_review'] as $sql) {
+            try {
+                $this->db->executeStatement($sql);
+                self::fail('Review records must be immutable: '.$sql);
+            } catch (\Doctrine\DBAL\Exception $e) {
+                self::assertStringContainsString('immutable', $e->getMessage());
+            }
+        }
+        self::assertSame(1, (int) $this->db->fetchOne('SELECT count(*) FROM document_review'));
+    }
+
     public function testReadersCannotSeeTheTemplateAdministration(): void
     {
         $this->as('reader');

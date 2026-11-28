@@ -11,7 +11,7 @@
 --
 -- Idempotent: safe to run repeatedly against a fresh or existing database.
 -- Requires PostgreSQL 16+ (17 in production). Covers migrations up to
--- Version20261127000001.
+-- Version20261128000001.
 -- =============================================================================
 
 
@@ -676,3 +676,32 @@ CREATE TABLE IF NOT EXISTS role_change_request (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_role_change_request_open ON role_change_request (target_user_id) WHERE status = 'PENDING';
+
+
+-- -----------------------------------------------------------------------------
+-- Periodic review records (Version20261128000001, decision #32)
+-- An owner or author confirms the version in force is still correct; with the
+-- document type review interval this gives each document its next-review date.
+-- -----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS document_review (
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    document_id uuid NOT NULL REFERENCES document (id),
+    revision_id uuid NOT NULL REFERENCES revision (id),
+    reviewed_by uuid NOT NULL REFERENCES app_user (id),
+    reviewed_at timestamptz NOT NULL DEFAULT now(),
+    note        text NULL,
+    CONSTRAINT ck_document_review_note CHECK (note IS NULL OR char_length(note) <= 1000)
+);
+
+CREATE INDEX IF NOT EXISTS ix_document_review_document ON document_review (document_id, reviewed_at DESC);
+
+CREATE OR REPLACE FUNCTION pal_document_review_immutable() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'review records are immutable' USING ERRCODE = 'insufficient_privilege';
+END
+$$;
+
+CREATE OR REPLACE TRIGGER trg_document_review_immutable BEFORE UPDATE OR DELETE ON document_review FOR EACH ROW EXECUTE FUNCTION pal_document_review_immutable();
+CREATE OR REPLACE TRIGGER trg_document_review_no_truncate BEFORE TRUNCATE ON document_review FOR EACH STATEMENT EXECUTE FUNCTION pal_document_review_immutable();

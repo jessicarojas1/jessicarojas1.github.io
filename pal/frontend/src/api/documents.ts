@@ -90,7 +90,28 @@ export interface DocumentDetail {
   awaitingRelease: RevisionView | null
   history: HistoryEntry[]
   grants: Grant[] | null
+  /** Periodic review of the current version (decision #32), or null when not applicable. */
+  review: ReviewStatus | null
   actions: string[]
+}
+
+export interface ReviewStatus {
+  intervalMonths: number
+  lastReviewedAt: string | null
+  dueAt: string
+  overdue: boolean
+  dueSoon: boolean
+}
+
+export interface ReviewDue {
+  id: string
+  documentNumber: string
+  title: string
+  revision: string
+  type: string
+  owner: string
+  dueAt: string
+  overdue: boolean
 }
 
 export interface LibraryItem {
@@ -103,6 +124,9 @@ export interface LibraryItem {
   revision: string
   releasedAt: string
   restricted: boolean
+  revisionId: string
+  effectiveFrom: string
+  effectiveTo: string | null
 }
 
 export interface ReferenceItem {

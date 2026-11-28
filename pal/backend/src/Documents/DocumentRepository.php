@@ -165,6 +165,20 @@ final class DocumentRepository
     }
 
     /**
+     * The release of a revision (if it was ever released) with its effective period.
+     *
+     * @return array<string, mixed>|false
+     */
+    public function releaseOf(string $revisionId): array|false
+    {
+        return $this->connection->fetchAssociative(<<<'SQL'
+            SELECT p.released_at, lower(p.effective_period) AS effective_from, upper(p.effective_period) AS effective_to,
+                   (p.visible_period @> now()) AS is_current
+            FROM publication p WHERE p.revision_id = ? AND p.status = 'RELEASED'
+            SQL, [$revisionId]);
+    }
+
+    /**
      * @return array<string, mixed>|null
      */
     public function primaryFile(string $revisionId): ?array

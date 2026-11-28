@@ -11,11 +11,14 @@ use App\Documents\GrantService;
 use App\Documents\LibraryQuery;
 use App\Documents\LifecycleService;
 use App\Documents\ReferenceRepository;
+use App\Documents\ReviewService;
 use App\Identity\Authorization\Permission;
 use App\Identity\User\PalUser;
 use App\Platform\Http\ApiProblem;
 use App\Platform\Http\JsonBody;
 use App\Storage\UploadService;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,6 +35,9 @@ final class DocumentController
         private readonly ReferenceRepository $reference,
         private readonly GrantService $grants,
         private readonly UploadService $uploads,
+        private readonly ReviewService $reviews,
+        #[Autowire(service: 'monolog.logger.pal_audit')]
+        private readonly LoggerInterface $auditLog,
     ) {
     }
 
@@ -49,13 +55,22 @@ final class DocumentController
     #[Route('/api/library', name: 'api_library', methods: ['GET'])]
     public function library(#[CurrentUser] PalUser $user, Request $request): JsonResponse
     {
-        return new JsonResponse($this->library->search(
+        $asOf = \is_string($request->query->get('asOf')) ? (string) $request->query->get('asOf') : null;
+        $result = $this->library->search(
             $user,
             (string) $request->query->get('q', ''),
             $request->query->get('type'),
             $request->query->get('department'),
             max(1, $request->query->getInt('page', 1)),
-        ));
+            $asOf,
+        );
+        if (null !== $asOf && '' !== trim($asOf)) {
+            // Superseded titles and descriptions are disclosed, as with viewing an old revision.
+            // The search terms are not logged (they can be sensitive); the validated instant is.
+            $this->auditLog->info('library_as_of_searched', ['user_id' => $user->id, 'as_of' => trim($asOf), 'results' => $result['total']]);
+        }
+
+        return new JsonResponse($result);
     }
 
     #[Route('/api/workspace', name: 'api_workspace', methods: ['GET'])]
@@ -100,6 +115,22 @@ final class DocumentController
     public function newRevision(#[CurrentUser] PalUser $user, string $id): JsonResponse
     {
         return new JsonResponse(['revisionId' => $this->lifecycle->newRevision($user, $id)], 201);
+    }
+
+    /** Confirms the version in force is still correct (periodic review, decision #32). */
+    #[Route('/api/documents/{id}/reviews', name: 'api_document_review', methods: ['POST'])]
+    public function confirmReview(#[CurrentUser] PalUser $user, string $id, Request $request): JsonResponse
+    {
+        $body = JsonBody::decode($request);
+
+        return new JsonResponse(['ok' => true, 'review' => $this->reviews->confirm($user, $id, \is_string($body['note'] ?? null) ? $body['note'] : null)], 201);
+    }
+
+    /** Documents due for review soon or overdue: mine, or all with document.read_all. */
+    #[Route('/api/reviews/due', name: 'api_reviews_due', methods: ['GET'])]
+    public function reviewsDue(#[CurrentUser] PalUser $user): JsonResponse
+    {
+        return new JsonResponse(['documents' => $this->reviews->dueList($user), 'soonDays' => ReviewService::SOON_DAYS]);
     }
 
     #[Route('/api/documents/{id}/grants', name: 'api_document_grant_add', methods: ['POST'])]

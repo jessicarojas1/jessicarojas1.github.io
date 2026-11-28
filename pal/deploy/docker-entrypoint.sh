@@ -68,14 +68,18 @@ migrate() {
     php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
     # Create the first local administrator from PAL_BOOTSTRAP_LOCAL_ADMIN_* (only if none exists).
     php bin/console pal:users:bootstrap-admin
-    # Keep the audit trail append-only for the runtime role even when a migration has just
-    # created it (default privileges would otherwise grant UPDATE/DELETE until roles.sql re-runs).
+    # Keep the audit trail and the other write-once tables append-only for the runtime role even
+    # when a migration has just created them (default privileges would otherwise grant
+    # UPDATE/DELETE until roles.sql re-runs; the triggers remain a second layer).
     if [ -n "${PAL_APP_DB_ROLE:-}" ]; then
         case "$PAL_APP_DB_ROLE" in
             *[!a-z0-9_]*|[!a-z_]*) echo "pal: PAL_APP_DB_ROLE must be a lowercase PostgreSQL identifier" >&2; exit 64 ;;
         esac
         php bin/console dbal:run-sql --quiet "REVOKE UPDATE, DELETE, TRUNCATE ON audit_event FROM \"$PAL_APP_DB_ROLE\""
         php bin/console dbal:run-sql --quiet "REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON doctrine_migration_versions FROM \"$PAL_APP_DB_ROLE\""
+        for table in document_template_version template_version_image document_review; do
+            php bin/console dbal:run-sql --quiet "REVOKE UPDATE, DELETE, TRUNCATE ON $table FROM \"$PAL_APP_DB_ROLE\""
+        done
         echo "pal: audit trail revokes applied to role $PAL_APP_DB_ROLE"
     fi
 }

@@ -113,6 +113,59 @@ final class RevisionController
         ];
     }
 
+    /**
+     * One released revision, read-only: what a document said while that revision was in force.
+     * Same access rule as downloading the revision's file: the current version for its readers;
+     * superseded versions need work-in-progress access (owner, authors, document.read_all). Only
+     * released revisions are served here; drafts are on the document page. Views of superseded
+     * revisions are logged like downloads.
+     */
+    #[Route('/api/revisions/{id}', name: 'api_revision_view', methods: ['GET'])]
+    public function view(#[CurrentUser] PalUser $user, string $id): JsonResponse
+    {
+        $revision = $this->documents->findRevision($id);
+        $document = null === $revision ? null : $this->documents->findDocument(Row::string($revision, 'document_id'));
+        $release = null === $revision ? false : $this->documents->releaseOf($id);
+        if (null === $revision || null === $document || false === $release) {
+            throw new ApiProblem(404, 'not_found', 'Revision not found.');
+        }
+        $isCurrent = true === $release['is_current'];
+        $allowed = $isCurrent
+            ? $this->access->canReadPublished($user, $document)
+            : $this->access->canReadWorkInProgress($user, $document, $id);
+        if (!$allowed) {
+            throw new ApiProblem(404, 'not_found', 'Revision not found.');
+        }
+        if (!$isCurrent) {
+            $this->auditLog->info('revision_viewed', [
+                'user_id' => $user->id, 'document_id' => Row::string($document, 'id'), 'document_number' => Row::string($document, 'document_number'),
+                'revision_id' => $id, 'current' => false,
+            ]);
+        }
+        $file = $this->documents->primaryFile($id);
+
+        return new JsonResponse([
+            'id' => $id,
+            'document' => ['id' => Row::string($document, 'id'), 'documentNumber' => Row::string($document, 'document_number')],
+            'label' => Row::int($revision, 'major').'.'.Row::int($revision, 'minor'),
+            'title' => Row::string($revision, 'title'),
+            'description' => Row::nullableString($revision, 'description'),
+            'keywords' => DocumentRepository::keywords($revision['keywords']),
+            'changeSummary' => Row::nullableString($revision, 'change_summary'),
+            'body' => RichTextDocument::decodeStored(Row::nullableString($revision, 'body_json')),
+            'file' => null === $file ? null : [
+                'filename' => Row::string($file, 'original_filename'),
+                'sizeBytes' => Row::int($file, 'size_bytes'),
+                'available' => $this->blobs->exists(Row::string($file, 'sha256')),
+            ],
+            'releasedAt' => Row::string($release, 'released_at'),
+            'effectiveFrom' => Row::string($release, 'effective_from'),
+            'effectiveTo' => Row::nullableString($release, 'effective_to'),
+            'isCurrent' => $isCurrent,
+            'manifestHash' => Row::nullableString($revision, 'content_manifest_hash'),
+        ]);
+    }
+
     /** Editor heartbeat: claims or renews "who is editing" (soft checkout). */
     #[Route('/api/revisions/{id}/editing', name: 'api_revision_editing', methods: ['POST'])]
     public function editing(#[CurrentUser] PalUser $user, string $id): JsonResponse

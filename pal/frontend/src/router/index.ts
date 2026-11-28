@@ -31,6 +31,7 @@ export const router = createRouter({
         { path: 'workspace', name: 'workspace', component: () => import('@/pages/WorkspacePage.vue'), meta: { title: 'My workspace' } },
         { path: 'documents/new', name: 'new-document', component: () => import('@/pages/NewDocumentPage.vue'), meta: { permission: 'document.create', title: 'New document', parent: LIBRARY } },
         { path: 'documents/:id', name: 'document', component: () => import('@/pages/DocumentPage.vue'), meta: { title: 'Document', parent: LIBRARY } },
+        { path: 'documents/:id/revisions/:revisionId', name: 'revision', component: () => import('@/pages/RevisionPage.vue'), meta: { title: 'Revision', parent: LIBRARY } },
         { path: 'admin/users', name: 'users-admin', component: () => import('@/pages/UsersAdminPage.vue'), meta: { permission: 'admin.users', title: 'Users', parent: ADMIN } },
         { path: 'settings/sign-in', name: 'sign-in-methods', component: () => import('@/pages/SignInMethodsPage.vue'), meta: { permission: 'system.config', title: 'Sign-in methods', parent: SETTINGS } },
         { path: 'admin/templates', name: 'templates-admin', component: () => import('@/pages/TemplatesAdminPage.vue'), meta: { permission: 'admin.templates', title: 'Document templates', parent: ADMIN } },

@@ -1,10 +1,28 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useSessionStore } from '@/stores/session'
-import { formatDateTime, roleLabel } from '@/format'
+import { formatDateTime, plural, roleLabel } from '@/format'
+import { api, ApiError } from '@/api/client'
+import type { ReviewDue } from '@/api/documents'
 
 const session = useSessionStore()
 const health = ref<'checking' | 'ready' | 'degraded'>('checking')
+// Periodic review (decision #32): my documents (or all, with document.read_all) due soon or overdue.
+const reviews = ref<ReviewDue[] | null>(null)
+const reviewsError = ref<string | null>(null)
+const soonDays = ref(30)
+const overdueCount = computed(() => (reviews.value ?? []).filter((r) => r.overdue).length)
+
+async function loadReviews(): Promise<void> {
+  reviewsError.value = null
+  try {
+    const data = await api<{ documents: ReviewDue[]; soonDays: number }>('/api/reviews/due')
+    reviews.value = data.documents
+    soonDays.value = data.soonDays
+  } catch (e) {
+    reviewsError.value = e instanceof ApiError ? e.message : 'Reviews due could not be loaded.'
+  }
+}
 
 const roles = computed(() => (session.me?.roles ?? []).map(roleLabel))
 
@@ -15,6 +33,7 @@ const sessionEnds = computed(() => {
 })
 
 onMounted(async () => {
+  void loadReviews()
   try {
     const response = await fetch('/health/ready', { headers: { Accept: 'application/json' } })
     health.value = response.ok ? 'ready' : 'degraded'
@@ -110,6 +129,85 @@ onMounted(async () => {
               to="/workspace"
             />
           </div>
+        </div>
+      </section>
+
+      <section
+        class="col-12"
+        aria-labelledby="reviews-heading"
+      >
+        <div class="pal-card">
+          <div class="row items-center q-gutter-sm">
+            <h2
+              id="reviews-heading"
+              class="text-subtitle1 text-weight-medium q-my-none"
+            >
+              Reviews due
+            </h2>
+            <q-chip
+              v-if="overdueCount > 0"
+              dense
+              icon="warning"
+              class="pal-text-danger"
+            >
+              {{ overdueCount }} overdue
+            </q-chip>
+          </div>
+          <p class="pal-muted">
+            Published documents due for their periodic review in the next {{ plural(soonDays, 'day') }}, or already overdue{{ session.can('document.read_all') ? '' : ', among the documents you own or author' }}.
+          </p>
+          <q-banner
+            v-if="reviewsError"
+            class="bg-negative text-white"
+            rounded
+            role="alert"
+          >
+            {{ reviewsError }}
+            <template #action>
+              <q-btn
+                flat
+                no-caps
+                color="white"
+                label="Try again"
+                @click="loadReviews"
+              />
+            </template>
+          </q-banner>
+          <div
+            v-else-if="reviews === null"
+            role="status"
+          >
+            <q-spinner size="20px" /> Loading…
+          </div>
+          <p
+            v-else-if="reviews.length === 0"
+            class="empty-state-sm"
+          >
+            Nothing is due for review.
+          </p>
+          <ul
+            v-else
+            class="pal-plain-list"
+          >
+            <li
+              v-for="r in reviews"
+              :key="r.id"
+            >
+              <router-link
+                :to="`/documents/${r.id}`"
+                class="pal-list-item"
+              >
+                <span class="pal-doc-number">{{ r.documentNumber }}</span>
+                <span class="text-weight-medium"> {{ r.title }}</span>
+                <span
+                  class="block text-body2"
+                  :class="r.overdue ? 'pal-text-danger' : 'pal-muted'"
+                >
+                  {{ r.overdue ? 'Overdue since' : 'Due' }} {{ formatDateTime(r.dueAt, session.effectiveTimezone) }} · {{ r.type }} · Revision {{ r.revision }} · Owner {{ r.owner }}
+                </span>
+              </router-link>
+            </li>
+          </ul>
         </div>
       </section>
     </div>

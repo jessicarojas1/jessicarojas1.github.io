@@ -20,6 +20,7 @@ final class DocumentPresenter
         private readonly DocumentAccess $access,
         private readonly GrantService $grants,
         private readonly BlobStore $blobs,
+        private readonly ReviewService $reviews,
     ) {
     }
 
@@ -46,6 +47,12 @@ final class DocumentPresenter
         }
         if ($canManage) {
             $actions[] = 'manageAccess';
+        }
+        // Periodic review (decision #32): shown to anyone who sees the current version; owners
+        // and authors may confirm it is still correct.
+        $review = null !== $visible && $canReadPublished ? $this->reviews->status($documentId) : null;
+        if (null !== $review && $active && $isEditor) {
+            $actions[] = 'confirmReview';
         }
 
         $openView = null;
@@ -87,6 +94,7 @@ final class DocumentPresenter
                 'isCurrent' => Row::bool($h, 'is_current'),
             ], $this->documents->releaseHistory($documentId)) : [],
             'grants' => $canManage ? $this->grants->list($documentId) : null,
+            'review' => $review,
             'actions' => $actions,
         ];
     }

@@ -11,7 +11,7 @@ import RevisionCompare from '@/components/RevisionCompare.vue'
 import RevisionStateChip from '@/components/RevisionStateChip.vue'
 import RichTextView from '@/components/RichTextView.vue'
 import { isEmptyDocument, type RichTextNode } from '@/richText'
-import { formatDateTime } from '@/format'
+import { formatDateTime, plural } from '@/format'
 import { useSessionStore } from '@/stores/session'
 
 // The editor is large; only people editing a draft download it.
@@ -375,6 +375,21 @@ function newRevision(): Promise<void> {
   return run('current', () => api(`/api/documents/${id.value}/revisions`, { method: 'POST' }), 'New draft started from the published version.')
 }
 
+/** Periodic review: confirm the version in force is still correct (decision #32). */
+function confirmReview(): void {
+  $q.dialog({
+    title: 'Confirm this version is still correct?',
+    message: 'Record that you reviewed the current version and it needs no change. The next review date moves forward by the review interval. If it does need changes, start a new revision instead.',
+    prompt: { model: '', type: 'textarea', label: 'Note for the record (optional)', counter: true, maxlength: 1000, isValid: (v: string) => v.length <= 1000 },
+    cancel: { flat: true, noCaps: true, label: 'Cancel' },
+    ok: { color: 'primary', unelevated: true, noCaps: true, label: 'Confirm review' },
+    focus: 'cancel',
+    persistent: true,
+  }).onOk((note: string) => {
+    void run('current', () => api(`/api/documents/${id.value}/reviews`, { method: 'POST', body: { note } }), 'Review recorded.')
+  })
+}
+
 function addGrant(): Promise<void> {
   const body = grantKind.value === 'user' ? { role: grantRole.value, userId: grantUserId.value } : { role: grantRole.value, groupObjectId: grantGroupId.value.trim() }
   return run('access', async () => {
@@ -549,17 +564,40 @@ watch(id, () => {
         >
           {{ sectionError.current }}
         </q-banner>
+        <p
+          v-if="doc.review"
+          class="q-mt-md q-mb-none"
+          :class="{ 'pal-text-danger': doc.review.overdue }"
+        >
+          <q-icon
+            :name="doc.review.overdue ? 'warning' : 'event'"
+            aria-hidden="true"
+          />
+          <strong>{{ doc.review.overdue ? 'Review overdue' : 'Next review due' }}:</strong>
+          {{ formatDateTime(doc.review.dueAt, tz) }}
+          <span class="pal-muted">(every {{ plural(doc.review.intervalMonths, 'month') }}<span v-if="doc.review.lastReviewedAt">; last confirmed {{ formatDateTime(doc.review.lastReviewedAt, tz) }}</span>)</span>
+        </p>
         <div
-          v-if="doc.actions.includes('createRevision')"
-          class="q-mt-md"
+          v-if="doc.actions.includes('createRevision') || doc.actions.includes('confirmReview')"
+          class="q-mt-md row q-gutter-sm"
         >
           <q-btn
+            v-if="doc.actions.includes('createRevision')"
             outline
             no-caps
             icon="edit_document"
             label="Start a new revision"
             :loading="busy"
             @click="newRevision"
+          />
+          <q-btn
+            v-if="doc.actions.includes('confirmReview')"
+            outline
+            no-caps
+            icon="fact_check"
+            label="Confirm still correct"
+            :disable="busy"
+            @click="confirmReview"
           />
         </div>
       </section>
@@ -1074,7 +1112,14 @@ watch(id, () => {
               v-for="h in doc.history"
               :key="h.revisionId"
             >
-              <td>{{ h.label }}<span v-if="h.isCurrent"> (current)</span></td>
+              <td>
+                <router-link
+                  :to="`/documents/${doc.id}/revisions/${h.revisionId}`"
+                  class="pal-text-primary"
+                >
+                  <span class="pal-visually-hidden">View revision </span>{{ h.label }}
+                </router-link><span v-if="h.isCurrent"> (current)</span>
+              </td>
               <td>{{ formatDateTime(h.effectiveFrom, tz) }} – {{ h.effectiveTo ? formatDateTime(h.effectiveTo, tz) : 'now' }}</td>
               <td>{{ h.changeSummary ?? '—' }}</td>
               <td>{{ h.releasedBy ?? '—' }}</td>

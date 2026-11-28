@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Identity\Authorization\Permission;
 use App\Identity\User\PalUser;
 use App\Platform\Database\Row;
+use App\Platform\Http\ApiProblem;
 use Doctrine\DBAL\Connection;
 
 /**
@@ -26,10 +28,22 @@ final class LibraryQuery
     /**
      * @return array{items: list<array<string, mixed>>, total: int, page: int, pageSize: int}
      */
-    public function search(PalUser $user, string $query, ?string $typeId, ?string $departmentId, int $page): array
+    public function search(PalUser $user, string $query, ?string $typeId, ?string $departmentId, int $page, ?string $asOf = null): array
     {
         [$visibility, $params] = $this->access->visibilitySql($user);
-        $where = ["p.status = 'RELEASED'", 'p.visible_period @> now()', "d.disposition = 'ACTIVE'", $visibility];
+        if (null === $asOf || '' === trim($asOf)) {
+            $where = ["p.status = 'RELEASED'", 'p.visible_period @> now()', "d.disposition = 'ACTIVE'", $visibility];
+        } else {
+            // "What was in force on this date?": superseded wording is work-in-progress
+            // reading, so only holders of document.read_all may ask. The document's current
+            // disposition does not matter: it may have been in force then.
+            if (!DocumentAccess::can($user, Permission::DOCUMENT_READ_ALL)) {
+                throw new ApiProblem(403, 'forbidden', 'Only people who may read every document can see what was in force on a past date.');
+            }
+            $instant = self::instant($asOf);
+            $where = ["p.status = 'RELEASED'", 'p.effective_period @> CAST(:asof AS timestamptz)', $visibility];
+            $params['asof'] = $instant;
+        }
         $query = trim(mb_substr($query, 0, 200));
         if ('' !== $query) {
             $where[] = "(r.search_vector @@ websearch_to_tsquery('english', :q) OR d.document_number ILIKE :like)";
@@ -60,7 +74,8 @@ final class LibraryQuery
             : 'ORDER BY d.document_number';
         $rows = $this->connection->fetchAllAssociative(
             'SELECT d.id, d.document_number, d.audience, dt.code AS type_code, dt.name AS type_name, ou.code AS dept_code, ou.name AS dept_name, '
-            .'r.title, r.description, r.major, r.minor, p.released_at '.$from.$whereSql.' '.$order
+            .'r.id AS revision_id, r.title, r.description, r.major, r.minor, p.released_at, '
+            .'lower(p.effective_period) AS effective_from, upper(p.effective_period) AS effective_to '.$from.$whereSql.' '.$order
             .' LIMIT '.self::PAGE_SIZE.' OFFSET '.(($page - 1) * self::PAGE_SIZE),
             $params,
         );
@@ -76,11 +91,37 @@ final class LibraryQuery
                 'revision' => Row::int($r, 'major').'.'.Row::int($r, 'minor'),
                 'releasedAt' => Row::string($r, 'released_at'),
                 'restricted' => 'RESTRICTED' === $r['audience'],
+                'revisionId' => Row::string($r, 'revision_id'),
+                'effectiveFrom' => Row::string($r, 'effective_from'),
+                'effectiveTo' => Row::nullableString($r, 'effective_to'),
             ], $rows),
             'total' => $total,
             'page' => $page,
             'pageSize' => self::PAGE_SIZE,
         ];
+    }
+
+    /**
+     * A point in time from the client (ISO 8601 with an offset or Z), as a PostgreSQL-safe
+     * UTC string. Future instants are refused: the as-of view is about the record.
+     */
+    private static function instant(string $value): string
+    {
+        $parsed = \DateTimeImmutable::createFromFormat(\DATE_ATOM, $value)
+            ?: \DateTimeImmutable::createFromFormat('Y-m-d\\TH:i:s.vP', $value)
+            ?: \DateTimeImmutable::createFromFormat('Y-m-d\\TH:i:s.v\\Z', $value, new \DateTimeZone('UTC'));
+        // createFromFormat() silently rolls impossible values over (month 13 → next year), which
+        // would answer for a different instant than the one asked about: refuse any warning.
+        $errors = \DateTimeImmutable::getLastErrors();
+        if (false === $parsed || (false !== $errors && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))) {
+            throw ApiProblem::validation(['asOf' => 'Give the date and time as ISO 8601, e.g. 2026-03-01T09:00:00Z.']);
+        }
+        $utc = $parsed->setTimezone(new \DateTimeZone('UTC'));
+        if ($utc > new \DateTimeImmutable('now', new \DateTimeZone('UTC'))) {
+            throw ApiProblem::validation(['asOf' => 'Choose a date and time in the past.']);
+        }
+
+        return $utc->format('Y-m-d H:i:s.uP');
     }
 
     /**

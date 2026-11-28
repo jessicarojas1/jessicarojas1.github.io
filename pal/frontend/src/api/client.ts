@@ -24,6 +24,12 @@ type UnauthorizedHandler = () => void
 
 let csrfToken: string | null = null
 let onUnauthorized: UnauthorizedHandler | null = null
+// Called after every successful API response: the server's idle timer restarted.
+let onActivity: (() => void) | null = null
+
+export function setActivityHandler(handler: (() => void) | null): void {
+  onActivity = handler
+}
 
 export function setCsrfToken(token: string | null): void {
   csrfToken = token
@@ -81,6 +87,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
     )
   }
 
+  onActivity?.()
   return data as T
 }
 

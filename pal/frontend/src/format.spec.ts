@@ -28,3 +28,24 @@ describe('roleLabel', () => {
     expect(roleLabel('SOMETHING_NEW')).toBe('SOMETHING_NEW')
   })
 })
+
+describe('time-zone wall clock conversion', () => {
+  it('reads a typed date and time in the PAL time zone', async () => {
+    const { zonedLocalToUtcIso, utcIsoToZonedLocal } = await import('./format')
+    expect(zonedLocalToUtcIso('2026-03-01T09:00', 'America/Denver')).toBe('2026-03-01T16:00:00.000Z')
+    expect(zonedLocalToUtcIso('2026-07-01T09:00', 'America/Denver')).toBe('2026-07-01T15:00:00.000Z')
+    expect(zonedLocalToUtcIso('2026-07-01T09:00', 'UTC')).toBe('2026-07-01T09:00:00.000Z')
+    expect(zonedLocalToUtcIso('not a date', 'UTC')).toBeNull()
+    expect(utcIsoToZonedLocal('2026-03-01T16:00:00.000Z', 'America/Denver')).toBe('2026-03-01T09:00')
+    expect(utcIsoToZonedLocal('2026-07-01T15:00:00Z', 'Europe/Berlin')).toBe('2026-07-01T17:00')
+  })
+})
+
+describe('plural', () => {
+  it('uses the singular only for one', async () => {
+    const { plural } = await import('@/format')
+    expect(plural(1, 'month')).toBe('1 month')
+    expect(plural(24, 'month')).toBe('24 months')
+    expect(plural(0, 'day')).toBe('0 days')
+  })
+})

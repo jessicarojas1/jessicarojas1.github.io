@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { useRoute, useRouter } from 'vue-router'
 import BrandMark from '@/components/BrandMark.vue'
+import SessionTimeoutWarning from '@/components/SessionTimeoutWarning.vue'
 import { useSessionStore } from '@/stores/session'
 import { storeThemePreference } from '@/theme'
 
@@ -238,5 +239,6 @@ async function signOut(): Promise<void> {
         <router-view />
       </main>
     </q-page-container>
+    <SessionTimeoutWarning />
   </q-layout>
 </template>

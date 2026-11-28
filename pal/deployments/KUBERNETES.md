@@ -12,7 +12,7 @@ The manifests below are minimal examples, checked for YAML syntax only; they hav
 
 | Object | Image role | Count | Notes |
 |---|---|---|---|
-| `Job/pal-migrate-<version>` | `migrate` | once per release, before rollout | Runs Doctrine migrations as the owner role, re-applies `audit_event` revokes to `PAL_APP_DB_ROLE` |
+| `Job/pal-migrate-<version>` | `migrate` | once per release, before rollout | Runs Doctrine migrations as the owner role, re-applies the `audit_event` and write-once-table revokes to `PAL_APP_DB_ROLE` |
 | `Deployment/pal-web` | `web` | 2+ | nginx + PHP-FPM under supervisord, port 8080. Sessions are in PostgreSQL; document files are on `PVC/pal-blobs` |
 | `PersistentVolumeClaim/pal-blobs` | — | 1 | Mounted at `/srv/pal/data` on `pal-web` only. ReadWriteMany (NFS, Azure Files, EFS) for 2+ replicas; ReadWriteOnce only with 1 replica |
 | `Deployment/pal-clamav` + `Service/pal-clamav` | `clamav/clamav:1.5.4` | 1 | clamd on TCP 3310, ClusterIP, reachable only from `pal-web`. About 1.5 GB of RAM; first start downloads signatures. Uploads fail closed while it is down |

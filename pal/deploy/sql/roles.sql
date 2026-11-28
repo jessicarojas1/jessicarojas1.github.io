@@ -63,6 +63,8 @@ SELECT format('REVOKE UPDATE, DELETE, TRUNCATE ON public.document_template_versi
 WHERE EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = 'document_template_version') \gexec
 SELECT format('REVOKE UPDATE, DELETE, TRUNCATE ON public.template_version_image FROM %I', :'app_role')
 WHERE EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = 'template_version_image') \gexec
+SELECT format('REVOKE UPDATE, DELETE, TRUNCATE ON public.document_review FROM %I', :'app_role')
+WHERE EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = 'public' AND tablename = 'document_review') \gexec
 
 -- Migration bookkeeping is the owner's business only.
 SELECT format('REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.doctrine_migration_versions FROM %I', :'app_role')
