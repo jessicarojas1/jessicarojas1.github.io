@@ -108,6 +108,19 @@ Status key: ✅ done · 🟡 partial · ⛔ not started / blocked
 
 ## Dependency advisories
 
+**2026-11-28:** CI failed at the audit step on 13 Symfony advisories published 2026-11-25 (7 packages). Resolved by upgrading Symfony to **7.4.24–7.4.25** (plus doctrine/dbal 4.6.0, monolog 3.13.0); `composer audit` clean, backend 305 tests, PHPStan, Deptrac clean. Exposure, checked against PAL's configuration:
+
+| Advisory | Was PAL exposed? |
+|---|---|
+| Trailing-slash and scheme redirects send `//…` paths to another host (CVE-2026-133745) | **Possibly**: Symfony's automatic trailing-slash redirects apply to PAL's GET routes. Fixed by the upgrade |
+| Unanimous access-decision strategy (CVE-2026-133753) | No: default (affirmative) strategy |
+| Login redirect to another host with a session cookie domain (CVE-2026-134790) | No: no `cookie_domain` set; post-sign-in redirects are also validated by PAL's own `ReturnToValidator` |
+| Remember-me tokens after logout (CVE-2026-133759) | No: remember-me is not used |
+| Scoped/caching HTTP clients leak credentials; `CachingHttpClient` sharing; `NoPrivateNetworkHttpClient` credential and option issues (CVE-2026-133747, -133750, -133757, -133758) | No: no scoped or caching clients and no `NoPrivateNetworkHttpClient` |
+| Exception dumps / proxy header in HTTP workers under the CLI SAPI (CVE-2026-133762, -134792) | No: PAL serves HTTP through PHP-FPM, not CLI workers |
+| Inline fragments and forwarded headers (CVE-2026-133743) | No: fragments/ESI are not enabled |
+| UrlGenerator host issues (CVE-2026-133746, -133754) | No: no route has a `host` requirement; `TRUSTED_HOSTS` required |
+
 **2026-11-10:** `composer audit` reported 15 Symfony advisories (published 2026-11-04) across 10 packages. Every PAL CI run from then on failed at the audit step, which also skipped PHPStan, Deptrac and PHPUnit in CI. Fixed by `composer update 'symfony/*' --with-dependencies` within the existing `7.4.*` constraints (7.4.21 → **7.4.23**; contracts 3.7 → 3.8; `symfony/flex` 2.11 → 2.12 with its constraint bumped to `^2.12` by `bump-after-update`). `composer audit` is now clean. Exposure before the upgrade, assessed against PAL's code and config:
 
 | Advisory | Package | Was PAL exposed? |
