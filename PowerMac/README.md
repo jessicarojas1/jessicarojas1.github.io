@@ -11,7 +11,7 @@ Microsoft PowerToys only runs on Windows. Mac users who move between platforms (
 
 | Utility | Default shortcut | Needs |
 |---|---|---|
-| **FancyZones** — built-in layouts (columns, rows, grids, priority grid, focus) or your own via the grid / canvas editor; Shift-drag to snap; per-monitor layouts | Shift while dragging · ⌃⌥⌘1–9 · ⌃⌥⌘←/→ | Accessibility |
+| **FancyZones** — built-in layouts (columns, rows, grids, priority grid, focus) or your own via the grid / canvas editor; Shift-drag to snap; per-monitor layouts | Shift while dragging · ⌃⌥⌘1–9 · ⌃⌥⌘←/→ (continues onto the next display) | Accessibility |
 | **Color Picker** — magnifier, 10 formats, history, shades | ⌃⌥C | — |
 | **Awake** — indefinite / timed / until a time; display on or off | menu bar | — |
 | **PowerMac Run** — apps, files, safe calculator, web search, URLs | ⌥Space | — |
@@ -84,8 +84,8 @@ open dist/PowerMac.app
 
 ## Build status
 - `swift build` (macOS, CLT + 26.5 SDK): **passes**, 0 errors.
-- `PowerMacSelfTest`: **680 passed, 0 failed**.
-- `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; zip launches and starts all default-on utilities with no errors.
+- `PowerMacSelfTest`: **693 passed, 0 failed**.
+- `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; the zip itself is unpacked and re-verified during the build, and version 1.0.1 launched from it starts all 14 default-on utilities with no errors or crash reports.
 - Interactive GUI behaviour of each utility has **not** yet been exercised by a person — see [OPEN_ITEMS.md](OPEN_ITEMS.md).
 - Docker image: not built locally (no Docker on the build Mac).
 

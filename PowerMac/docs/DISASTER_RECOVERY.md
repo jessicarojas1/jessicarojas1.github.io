@@ -40,7 +40,7 @@ Hosts File Editor keeps the 20 most recent backups automatically.
    defaults import com.powermac.app ~/Backups/powermac-settings.plist
    ```
 3. Relaunch PowerMac: `open -a PowerMac`.
-4. If typing behaves oddly after a crash with Keyboard Manager enabled, clear key remaps:
+4. If typing behaves oddly after a crash with Keyboard Manager enabled: relaunching PowerMac re-applies (if Keyboard Manager is on) or automatically clears (if it is off) the remaps it left behind. To clear them manually:
    ```bash
    hidutil property --set '{"UserKeyMapping":[]}'
    ```

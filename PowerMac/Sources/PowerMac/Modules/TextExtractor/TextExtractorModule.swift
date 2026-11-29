@@ -183,25 +183,57 @@ final class TextExtractorModule: ObservableObject, PowerModule {
 
     enum OCRError: Error {
         case unreadableImage
+        case tooLarge
         case vision(String)
 
         var userMessage: String {
             switch self {
             case .unreadableImage: return "That image couldn’t be read"
+            case .tooLarge: return "That file is larger than 200 MB"
             case .vision: return "Text recognition failed"
             }
         }
         var logMessage: String {
             switch self {
             case .unreadableImage: return "unreadable image"
+            case .tooLarge: return "image file too large"
             case .vision(let s): return s
             }
         }
     }
 
+    /// Largest file and image accepted for OCR. Bigger images are downscaled (longest
+    /// side ≤ `maxOCRDimension`) through ImageIO's thumbnail path, which decodes at the
+    /// reduced size, so a huge image can't exhaust memory.
+    nonisolated static let maxOCRFileBytes = 200 * 1024 * 1024
+    nonisolated static let maxOCRPixels = 64_000_000
+    nonisolated static let maxOCRDimension = 8192
+
+    nonisolated static func loadBoundedImage(_ file: URL) throws -> CGImage {
+        if let size = (try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, size > maxOCRFileBytes {
+            throw OCRError.tooLarge
+        }
+        guard let src = CGImageSourceCreateWithURL(file as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else {
+            throw OCRError.unreadableImage
+        }
+        let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any]
+        let w = (props?[kCGImagePropertyPixelWidth] as? Int) ?? 0
+        let h = (props?[kCGImagePropertyPixelHeight] as? Int) ?? 0
+        if w > 0, h > 0, w * h <= maxOCRPixels, max(w, h) <= maxOCRDimension {
+            guard let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { throw OCRError.unreadableImage }
+            return image
+        }
+        let opts: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxOCRDimension,
+        ]
+        guard let thumb = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { throw OCRError.unreadableImage }
+        return thumb
+    }
+
     nonisolated static func ocr(_ file: URL, language: String, keepLineBreaks: Bool) throws -> String {
-        guard let src = CGImageSourceCreateWithURL(file as CFURL, nil),
-              let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { throw OCRError.unreadableImage }
+        let image = try loadBoundedImage(file)
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true

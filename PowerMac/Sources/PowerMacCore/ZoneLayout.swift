@@ -318,6 +318,35 @@ public struct ZoneLayout: Codable, Equatable, Hashable, Identifiable {
 
     /// Next/previous zone with wrap-around. With no current zone, forward goes
     /// to the first zone and backward to the last. Nil when there are no zones.
+    /// Next/previous zone, optionally continuing onto the next/previous screen when
+    /// stepping past the last/first zone. Screens are indexed in left-to-right order.
+    /// `zoneCounts[i]` is the zone count of screen i's layout. Returns nil when there
+    /// is nowhere to go (no zones anywhere).
+    public static func step(screen: Int, zone current: Int?, forward: Bool,
+                            zoneCounts: [Int], acrossScreens: Bool) -> (screen: Int, zone: Int)? {
+        guard zoneCounts.indices.contains(screen) else { return nil }
+        let count = zoneCounts[screen]
+        let canCross = acrossScreens && zoneCounts.count > 1
+        // An out-of-range index (layout changed since the snap) counts as "not in a zone".
+        let current = current.flatMap { (0..<count).contains($0) ? $0 : nil }
+        if count > 0, let current {
+            let next = current + (forward ? 1 : -1)
+            if (0..<count).contains(next) { return (screen, next) }
+            if !canCross { return (screen, (next + count) % count) }
+        } else if count > 0 && current == nil {
+            return (screen, forward ? 0 : count - 1)
+        } else if !canCross {
+            return nil
+        }
+        // Cross to the nearest screen in that direction that has zones (wrapping).
+        let n = zoneCounts.count
+        for k in 1...n {
+            let s = ((screen + (forward ? k : -k)) % n + n) % n
+            if zoneCounts[s] > 0 { return (s, forward ? 0 : zoneCounts[s] - 1) }
+        }
+        return nil
+    }
+
     public func adjacentZoneIndex(from current: Int?, forward: Bool) -> Int? {
         guard !zones.isEmpty else { return nil }
         guard let current, zones.indices.contains(current) else { return forward ? 0 : zones.count - 1 }

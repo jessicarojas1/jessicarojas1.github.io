@@ -145,4 +145,22 @@ func runZoneChecks(_ t: inout Checker) {
     // ZRect
     t.near(ZRect(x: 0, y: 0, w: 2, h: 2).iou(ZRect(x: 1, y: 0, w: 2, h: 2)), 1.0 / 3, tol: 1e-9, "iou")
     t.expect(ZRect(x: 0, y: 0, w: 1, h: 1).intersection(ZRect(x: 2, y: 2, w: 1, h: 1)) == nil, "disjoint intersection")
+
+    // Cross-monitor stepping (ZoneLayout.step)
+    func st(_ s: Int, _ z: Int?, _ f: Bool, _ c: [Int], _ a: Bool) -> String {
+        ZoneLayout.step(screen: s, zone: z, forward: f, zoneCounts: c, acrossScreens: a).map { "\($0.screen):\($0.zone)" } ?? "nil"
+    }
+    t.equal(st(0, 0, true, [3, 2], true), "0:1", "step within screen")
+    t.equal(st(0, 2, true, [3, 2], true), "1:0", "past last zone -> next screen first zone")
+    t.equal(st(1, 0, false, [3, 2], true), "0:2", "before first zone -> previous screen last zone")
+    t.equal(st(1, 1, true, [3, 2], true), "0:0", "last screen wraps to first screen")
+    t.equal(st(0, 2, true, [3, 2], false), "0:0", "crossing off -> wrap within screen")
+    t.equal(st(0, 2, true, [3], true), "0:0", "single screen wraps")
+    t.equal(st(0, nil, true, [3, 2], true), "0:0", "unsnapped forward -> first zone")
+    t.equal(st(0, nil, false, [3, 2], true), "0:2", "unsnapped backward -> last zone")
+    t.equal(st(0, 2, true, [3, 0, 4], true), "2:0", "skips screens without zones")
+    t.equal(st(0, nil, true, [0, 0], true), "nil", "no zones anywhere")
+    t.equal(st(5, 0, true, [3], true), "nil", "bad screen index")
+    t.equal(st(0, 9, true, [3, 2], true), "0:0", "stale zone index treated as unsnapped")
+    t.equal(st(0, 9, true, [3], false), "0:0", "stale zone index, single screen")
 }

@@ -1,14 +1,15 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-11-29, version 1.0.0. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-11-29, version 1.0.1. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
 |---|---|
 | Full package builds (macOS, CLT + 26.5 SDK) | `swift build` — 0 errors |
-| Core logic (colors, branding rules, zones, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 680 passed, 0 failed |
+| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 693 passed, 0 failed |
 | Universal release bundle | `lipo`: x86_64 + arm64; `codesign --verify --strict` passes; ad-hoc + hardened runtime |
-| App starts from the downloaded zip | Launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
+| App starts from the downloaded zip | 1.0.1 unpacked from its zip, signature re-verified, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
+| Text Extractor image bounds | Headless test: 256×256 unchanged; 12000×9000 downscaled to 8192×6144; non-image rejected |
 | Hardened hosts install | Staging + SHA-256 check + atomic move simulated unprivileged: good hash installs, tampered file rejected and staging removed |
 | Security audit (static) | 17 findings; fixes listed below |
 | Download page + Projects card + sitemap | Links point to `PowerMac/dist/PowerMac-macOS.zip` (committed) |
@@ -30,6 +31,16 @@ Status as of 2026-11-29, version 1.0.0. "Verified" means actually executed; ever
 | 13 | All logs public | Private by default; only fixed operational text public |
 | 14 | Workspaces stores window titles | Disclosed in UI + SECURITY.md |
 | 16 | Portal broke when served from Docker | `site/theme.css` copy; absolute link to Projects |
+| 17 | Docker base images pinned by tag only | Pinned by multi-arch index digest |
+
+## Follow-ups completed in 1.0.1
+| Item | Change |
+|---|---|
+| hidutil ran on the main thread | Serial background queue, ordered, stale results dropped; synchronous only for the final clear at quit |
+| hidutil remaps survived a crash | Marker in settings; on next launch, remaps PowerMac left behind are cleared if Keyboard Manager is off |
+| Text Extractor had no image size limit | 200 MB file cap; images over 64 MP or 8192 px are decoded downscaled |
+| FancyZones ⌃⌥⌘←/→ wrapped within one screen | Continues onto the next/previous display (left-to-right order); toggle in settings |
+| Build broke in iCloud-synced folders | Assemble/sign/zip in `$TMPDIR`; unpacked zip re-verified |
 
 ## Outstanding
 | Theme | Item | Impact | Suggested action |
@@ -38,13 +49,11 @@ Status as of 2026-11-29, version 1.0.0. "Verified" means actually executed; ever
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
 | QA | No interactive GUI test pass | Window snapping, zone editor, overlays, panels, Services menu, hosts password flow, hidutil/event tap, Ollama call are compiled but not exercised by a person | Run the smoke test in `deployments/LOCAL_DEVELOPMENT.md` §7 on a clean account, on one and two monitors, Apple Silicon and Intel |
 | QA | Docker image not built locally | Linux compile of PowerMacCore unproven | `docker build` in CI (stage 1 runs the self-test) |
+| Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |
-| Supply chain | Docker base images pinned by tag, not digest (audit #17) | Tag could be repointed | Pin `@sha256:` digests in CI |
-| Keyboard | hidutil key remaps persist after a crash; replace other tools' remaps | Typing can stay remapped until logout | Documented recovery command; consider a launch-time “clean up after crash” check |
-| Keyboard | hidutil call (≤3 s) runs on main thread | Brief UI stall if hidutil hangs | Move to background like the hosts flow |
-| FancyZones | No cell merge in grid editor; ⌃⌥⌘→ wraps within a screen (no cross-monitor move); no temporary bypass in “always” mode | Feature gaps vs PowerToys | Add in a later release |
+| Keyboard | hidutil key remaps replace other tools' remaps; after a crash they persist until PowerMac is relaunched (or logout) | Typing can stay remapped briefly | Documented recovery command; auto-cleanup on next launch |
+| FancyZones | No cell merge in grid editor; no temporary bypass in “always” mode; cross-display move untested on real multi-monitor hardware | Feature gaps vs PowerToys | Add in a later release |
 | Screen Ruler | No pixel edge detection | Measures only what you drag | Needs ScreenCaptureKit + Screen Recording |
-| Text Extractor | No size limit on images opened from file | Very large images use memory | Cap by pixel count |
 | Toolchain | CLT ships no SwiftUI macro plugins for the macOS 27 SDK | Builds depend on a 26.x SDK being installed | Accept the Xcode license (`sudo xcodebuild -license`) to build with Xcode instead |
 | Not implemented | Always On Top (no public API), Crop And Lock, ZoomIt, New+, Quick Accent (native press-and-hold), Peek (Quick Look) | — | Documented on the download page |
 | Database | No database → no `database/schema.sql` | N/A | — |

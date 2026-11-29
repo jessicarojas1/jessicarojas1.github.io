@@ -56,6 +56,7 @@ Smoke test: menu-bar ⚡ appears; Settings opens on first launch; ⌃⌥C picks 
 | Symptom | Fix |
 |---|---|
 | `external macro implementation type 'SwiftUIMacros.StateMacro' could not be found` | CLT-only + macOS 27 SDK. Set `SDKROOT` to a 26.x SDK, or install Xcode and accept its license. |
+| `resource fork, Finder information, or similar detritus not allowed` | The repo is in an iCloud-synced folder (e.g. Desktop) that re-adds FinderInfo. `scripts/build-app.sh` already assembles and signs in `$TMPDIR`; for manual signing do the same. |
 | `SDK "macosx" cannot be located` | `sudo xcode-select -s /Library/Developer/CommandLineTools` (or Xcode's path) |
 | Hotkey does nothing | Another app owns it — choose another in the module settings; check logs for “rejected”. |
 | Window snapping does nothing | Accessibility not granted or stale grant after rebuild — remove and re-add PowerMac. |

@@ -73,6 +73,8 @@ final class FancyZonesModule: ObservableObject, PowerModule {
         var restoreSizeOnUnsnap = true
         var showSnapHUD = false
         var zoneHotkeysEnabled = true
+        /// ⌃⌥⌘← / → continue onto the neighbouring display past the first/last zone.
+        var moveAcrossMonitors = true
         var editorHotkey: Hotkey? = Hotkey(keyCode: kVK_ANSI_Grave, [.control, .option, .command])
         /// Layout for screens without an explicit choice.
         var defaultLayoutID: UUID = ZoneLayout.priorityGridID
@@ -92,6 +94,7 @@ final class FancyZonesModule: ObservableObject, PowerModule {
             restoreSizeOnUnsnap = (try? c.decodeIfPresent(Bool.self, forKey: .restoreSizeOnUnsnap)) ?? d.restoreSizeOnUnsnap
             showSnapHUD = (try? c.decodeIfPresent(Bool.self, forKey: .showSnapHUD)) ?? d.showSnapHUD
             zoneHotkeysEnabled = (try? c.decodeIfPresent(Bool.self, forKey: .zoneHotkeysEnabled)) ?? d.zoneHotkeysEnabled
+            moveAcrossMonitors = (try? c.decodeIfPresent(Bool.self, forKey: .moveAcrossMonitors)) ?? d.moveAcrossMonitors
             editorHotkey = c.contains(.editorHotkey) ? (try? c.decodeIfPresent(Hotkey.self, forKey: .editorHotkey)) ?? nil : d.editorHotkey
             defaultLayoutID = (try? c.decodeIfPresent(UUID.self, forKey: .defaultLayoutID)) ?? d.defaultLayoutID
             screenLayouts = (try? c.decodeIfPresent([String: UUID].self, forKey: .screenLayouts)) ?? [:]
@@ -374,14 +377,20 @@ final class FancyZonesModule: ObservableObject, PowerModule {
             HUD.show("Couldn't read the \(appName) window position", symbol: "exclamationmark.triangle.fill")
             return
         }
-        let l = layout(for: screen)
-        let vis = screen.axVisibleFrame.zRect
-        let current = l.bestZone(matching: frame.zRect, in: vis)
-        guard let next = l.adjacentZoneIndex(from: current, forward: forward), let target = l.zoneFrame(at: next, in: vis) else {
+        // Screens left-to-right (then top-to-bottom) so ← / → match the physical arrangement.
+        let screens = NSScreen.screens.sorted { ($0.axFrame.minX, $0.axFrame.minY) < ($1.axFrame.minX, $1.axFrame.minY) }
+        guard let screenIndex = screens.firstIndex(of: screen) else { return }
+        let layouts = screens.map { layout(for: $0) }
+        let l = layouts[screenIndex]
+        let current = l.bestZone(matching: frame.zRect, in: screen.axVisibleFrame.zRect)
+        guard let step = ZoneLayout.step(screen: screenIndex, zone: current, forward: forward,
+                                         zoneCounts: layouts.map(\.zones.count), acrossScreens: config.moveAcrossMonitors),
+              let target = layouts[step.screen].zoneFrame(at: step.zone, in: screens[step.screen].axVisibleFrame.zRect) else {
             HUD.show("“\(l.name)” has no zones", symbol: "square.grid.3x3")
             return
         }
-        apply(CGRect(target), to: window, appName: appName, zoneLabel: "zone \(next + 1)")
+        let label = step.screen == screenIndex ? "zone \(step.zone + 1)" : "zone \(step.zone + 1) on \(screens[step.screen].localizedName)"
+        apply(CGRect(target), to: window, appName: appName, zoneLabel: label)
     }
 
     /// Moves + resizes a window and reports anything the app refused.

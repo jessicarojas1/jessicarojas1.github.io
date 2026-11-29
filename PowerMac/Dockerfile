@@ -12,7 +12,9 @@
 #   docker run --rm -p 8080:8080 powermac-portal
 # =============================================================================
 
-FROM swift:6.1-jammy AS test
+# Pinned by multi-arch index digest (resolved 2026-11-29). To update: re-resolve the tag's
+# digest from the registry and change both the tag comment and the digest together.
+FROM swift:6.1-jammy@sha256:c40d5852e51d39aa4c167acabba2fdaf27a72a125ae2a8425ae9ed9c66b997ca AS test
 WORKDIR /src
 COPY Package.swift ./
 COPY Sources/PowerMacCore ./Sources/PowerMacCore
@@ -22,7 +24,7 @@ COPY Sources/PowerMacSelfTest ./Sources/PowerMacSelfTest
 RUN swift build --product PowerMacSelfTest -c release \
  && .build/release/PowerMacSelfTest
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS portal
+FROM nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0 AS portal
 # Fails the image build if the self-test stage did not succeed.
 COPY --from=test /src/Package.swift /tmp/selftest-passed
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf

@@ -41,8 +41,34 @@ final class KeyboardManagerModule: ObservableObject, PowerModule {
     private var activateObserver: NSObjectProtocol?
     private var retryTimer: Timer?
 
+    /// Serial queue so hidutil calls never block the main thread (which also runs
+    /// the event tap and every hotkey, incl. the emergency pause) and stay ordered.
+    private let hidQueue = DispatchQueue(label: "com.powermac.keyboardManager.hidutil")
+    private var hidGeneration = 0
+    private static let appliedMarkerKey = "keyboardManager.hidApplied"
+
     init() {
         config = SettingsStore.load(Config.self, key: "keyboardManager.config") ?? Config()
+        cleanUpAfterUncleanExit()
+    }
+
+    /// hidutil mappings outlive the process. If the last run set mappings and never
+    /// cleared them (crash / force quit) and the module is now disabled, clear them so
+    /// typing returns to normal. When the module is enabled, start() re-applies anyway.
+    private func cleanUpAfterUncleanExit() {
+        guard SettingsStore.load(Bool.self, key: Self.appliedMarkerKey) == true else { return }
+        let enabled = SettingsStore.load(Bool.self, key: "module.\(id).enabled") ?? defaultEnabled
+        guard !enabled else { return }
+        hidQueue.async {
+            let err = Self.runHIDUtil(HIDUtilPayload.clearJSON)
+            DispatchQueue.main.async {
+                if let err { Log.errorPublic("keyboardManager: crash cleanup failed: \(err)") }
+                else {
+                    SettingsStore.save(false, key: Self.appliedMarkerKey)
+                    Log.infoPublic("keyboardManager: cleared key remaps left by an unclean exit")
+                }
+            }
+        }
     }
 
     // MARK: Lifecycle
@@ -78,8 +104,12 @@ final class KeyboardManagerModule: ObservableObject, PowerModule {
         retryTimer = nil
         removeTap()
         // Only clear if we set something, so we don't wipe another tool's mappings needlessly.
+        hidGeneration += 1  // drop any in-flight apply result
         if lastAppliedHIDJSON != nil && lastAppliedHIDJSON != HIDUtilPayload.clearJSON {
-            _ = runHIDUtil(HIDUtilPayload.clearJSON)
+            // Synchronous on purpose: at quit this must finish before the process exits.
+            // Waits behind any queued apply so the clear is the last mapping written.
+            let err = hidQueue.sync { Self.runHIDUtil(HIDUtilPayload.clearJSON) }
+            if err == nil { SettingsStore.save(false, key: Self.appliedMarkerKey) }
         }
         lastAppliedHIDJSON = nil
         hidStatus = nil
@@ -176,24 +206,38 @@ final class KeyboardManagerModule: ObservableObject, PowerModule {
             }
         }
         guard json != lastAppliedHIDJSON else { return }
-        if let err = runHIDUtil(json) {
+        hidGeneration += 1
+        let generation = hidGeneration
+        let count = enabled.count
+        lastAppliedHIDJSON = json  // optimistic; reset below on failure so the next apply retries
+        hidQueue.async { [weak self] in
+            let err = Self.runHIDUtil(json)
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self, generation == self.hidGeneration, self.isRunning else { return }
+                    self.finishHIDApply(json: json, count: count, error: err)
+                }
+            }
+        }
+    }
+
+    private func finishHIDApply(json: String, count: Int, error err: String?) {
+        if let err {
             hidStatus = ("hidutil failed: \(err)", true)
             Log.error("keyboardManager: hidutil failed: \(err)")
             lastAppliedHIDJSON = nil
-        } else {
-            lastAppliedHIDJSON = json
-            if json == HIDUtilPayload.clearJSON {
-                hidStatus = config.allDisabled ? ("Paused.", false) : nil
-            } else {
-                hidStatus = ("\(enabled.count) key remap\(enabled.count == 1 ? "" : "s") active.", false)
-            }
+            return
         }
+        let isClear = json == HIDUtilPayload.clearJSON
+        SettingsStore.save(!isClear, key: Self.appliedMarkerKey)
+        hidStatus = isClear ? (config.allDisabled ? ("Paused.", false) : nil)
+                            : ("\(count) key remap\(count == 1 ? "" : "s") active.", false)
     }
 
     /// Runs `/usr/bin/hidutil property --set <json>`; returns an error string or nil.
     /// Synchronous with a short timeout: hidutil returns in milliseconds, and stop()
     /// must finish clearing before the app quits.
-    private func runHIDUtil(_ json: String) -> String? {
+    nonisolated private static func runHIDUtil(_ json: String) -> String? {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/hidutil")
         p.arguments = ["property", "--set", json]

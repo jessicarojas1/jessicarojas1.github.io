@@ -17,7 +17,12 @@ VERSION="${VERSION:-1.0.0}"
 BUILD="${BUILD:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"   # "-" = ad-hoc
 DIST="$ROOT/dist"
-APP="$DIST/PowerMac.app"
+# Assemble + sign in a temp folder OUTSIDE the repo: when the repo lives in an
+# iCloud-synced folder (e.g. Desktop), File Provider keeps re-attaching
+# com.apple.FinderInfo to bundles there, which codesign rejects.
+STAGE="$(mktemp -d "${TMPDIR:-/tmp}/powermac-build.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
+APP="$STAGE/PowerMac.app"
 
 pick_sdk() {
   if [[ -n "${SDKROOT:-}" ]]; then return; fi
@@ -77,9 +82,19 @@ fi
 codesign --verify --strict --verbose=1 "$APP"
 
 echo "==> Packaging"
+mkdir -p "$DIST"
 ZIP="$DIST/PowerMac-macOS.zip"
-rm -f "$ZIP"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+rm -f "$ZIP" "$ZIP.sha256"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$STAGE/PowerMac-macOS.zip"
+# Verify the archive itself: unpack it and check the signature of what users get.
+mkdir "$STAGE/verify"
+ditto -x -k "$STAGE/PowerMac-macOS.zip" "$STAGE/verify"
+codesign --verify --strict "$STAGE/verify/PowerMac.app"
+cp "$STAGE/PowerMac-macOS.zip" "$ZIP"
 shasum -a 256 "$ZIP" | awk '{print $1}' > "$ZIP.sha256"
+# Local copy for `open dist/PowerMac.app` (git-ignored). Its directory may pick up
+# FinderInfo again in a synced folder; the zip above is the signed artifact.
+rm -rf "$DIST/PowerMac.app"
+ditto --noextattr "$APP" "$DIST/PowerMac.app"
 lipo -info "$APP/Contents/MacOS/PowerMac"
 echo "==> Done: $ZIP ($(du -h "$ZIP" | cut -f1)), sha256 $(cat "$ZIP.sha256")"

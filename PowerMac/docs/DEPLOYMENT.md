@@ -36,7 +36,7 @@ cd PowerMac
 scripts/build-app.sh
 ```
 
-Produces `dist/PowerMac.app`, `dist/PowerMac-macOS.zip`, `dist/PowerMac-macOS.zip.sha256`. The script runs `PowerMacSelfTest` first and aborts on failure. Variables:
+Produces `dist/PowerMac.app`, `dist/PowerMac-macOS.zip`, `dist/PowerMac-macOS.zip.sha256`. The script runs `PowerMacSelfTest` first and aborts on failure, assembles and signs the bundle in a temporary folder outside the repo (iCloud-synced folders add xattrs that break signing), and re-verifies the signature of the unpacked zip before copying it into `dist/`. Variables:
 
 | Variable | Example | Purpose |
 |---|---|---|

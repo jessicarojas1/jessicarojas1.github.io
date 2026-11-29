@@ -180,6 +180,9 @@ struct FancyZonesSettingsView: View {
             SettingRow(label: "Zone shortcuts", detail: "⌃⌥⌘1 … ⌃⌥⌘9 snap the focused window to that zone; ⌃⌥⌘← / ⌃⌥⌘→ move it to the previous / next zone.") {
                 Toggle("", isOn: $module.config.zoneHotkeysEnabled).labelsHidden().toggleStyle(.switch)
             }
+            SettingRow(label: "Move across displays", detail: "Past the last (or first) zone, ⌃⌥⌘→ / ⌃⌥⌘← continue onto the next display instead of wrapping.") {
+                Toggle("", isOn: $module.config.moveAcrossMonitors).labelsHidden().toggleStyle(.switch)
+            }
             SettingRow(label: "Open zone editor", detail: "Edits the layout of the display under the pointer.") {
                 HotkeyRecorder(hotkey: $module.config.editorHotkey)
             }
