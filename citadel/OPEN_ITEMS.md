@@ -94,6 +94,20 @@ Legend: ✅ done · 🟡 partial / caveated · ⬜ outstanding.
   `js/report.js` exporters remain DOM-bound and are still exercised only via the
   corpus/smoke path — a jsdom harness for those is left as a follow-up.)*
 
+- ✅ **2026-11-29 dependency advisories cleared** (`npm audit` → 0, prod and
+  dev). `npm audit fix` raised transitive `proxy-addr` (critical, IP spoofing),
+  `systeminformation`, `brace-expansion`, `qs`, `glob`/`minimatch`; the optional
+  OpenTelemetry deps moved to `@opentelemetry/sdk-node` /
+  `exporter-trace-otlp-http` `^0.223.2` and `auto-instrumentations-node`
+  `^0.81.2` (fixes the `JaegerPropagator` DoS and the `db.user` span leak).
+  **Verified:** lint, 99/99 tests, SARIF, benchmark, and console-mode tracing
+  emitting HTTP spans.
+- 🟡 **OpenTelemetry is held on the core-2.x line.** `auto-instrumentations-node`
+  ≥ 0.82 / `sdk-node` ≥ 0.300 need Node ≥ 22.15 and OTel core 3.x, while
+  `engines` is `>=18` and CI runs Node 20. **Impact:** future OTel advisories may
+  ship only on the 3.x line. **Action:** when moving the runtime/CI to Node 22,
+  bump the three OTel packages together and re-run the tracing check.
+
 ## AI / air-gap
 
 - ✅ AI "Explain & fix" is opt-in and egress-gated; `CITADEL_AIRGAP` hard-disables
