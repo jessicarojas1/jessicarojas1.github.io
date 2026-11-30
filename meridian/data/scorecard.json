@@ -1,14 +1,41 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "summary": {
-    "correct": 62,
-    "incorrect": 62,
-    "partial": 13,
-    "pending": 77,
-    "note": "2026-11-27: Congress's Nvidia inquiry widened from a corporate-governance question into an explicit pay-for-access allegation: Senate Democrats (reportedly Warren/Coons) opened an investigation into whether ~$26M in Nvidia contributions to Trump-linked projects influenced the administration's approval of H200 China chip sales, seeking records of what senior officials knew ahead of Trump's May 2026 China visit -- a third, independent track alongside the counterintelligence inquiry and the 24 Nov document-request letter; a new forecast tests whether this produces a concrete follow-up within 30 days. Iran's Hormuz mine claims multiplied again to a sixth and seventh in the current run (~26 Nov, near Khasab, Oman), still with zero CENTCOM claim-specific engagement, while a named independent analytics firm (Orbital Risk Intelligence) stated on 20 Nov it finds no supporting evidence for the claim pattern -- a new, more explicit form of independent skepticism than this program has previously been able to cite. Taiwan's local elections are now 1 day out with the PLA-posture assessment still unresolved. One standing forecast resolved this cycle: fc-2026-11-19-ant-firstweek-close graded CORRECT on the balance of available evidence (last confirmed close of $88.91 on 20 Nov, well above the $83 IPO price, with no negative catalyst identified through the window's close, though an exact 26 Nov closing print could not be independently confirmed). CISA KEV additions paused for the first multi-day stretch in this wave in several weeks (no new entry since the 25 Nov batch of 10); the zero-named-DIB-victim pattern persists unchanged. China's gallium/germanium/antimony/superhard-materials suspension's original one-year term expired today with still no primary MOFCOM/GACC text confirming the reported extension; a new forecast tests whether primary-source confirmation emerges within 14 days. The Senate Appropriations Committee's Golden Dome funding draft has not yet advanced to a floor vote or House conference.",
-    "updated": "2026-11-27"
+    "correct": 64,
+    "incorrect": 63,
+    "partial": 14,
+    "pending": 76,
+    "note": "2026-11-30: JMIC/UKMTO confirm 17 tanker attacks in the Strait of Hormuz since 1 Nov -- a wartime-high tempo -- while CENTCOM has gone silent (not merely denying) on Iran's newest mine claims; the 17 Nov Sheikh Isa Bahrain-axis pause reached ~13 days with no further strike, resolving fc-2026-11-24-bahrain-further-attack-30nov INCORRECT. Taiwan's 28 Nov local elections gave the DPP its first popular-vote win since 2014 (~48% to the KMT's ~47%) while the KMT retained more seats including Taipei; no PLA exercise has been named in response yet, and the separate, earlier fc-2026-11-12-taiwan-plaexercise-announcement (testing the pre-election window) resolved CORRECT. fc-2026-11-12-iran-no-major-strike also resolved CORRECT (no major overt U.S. strike within its window) and fc-2026-11-13-taiwan-vesselcount-reconciliation resolved PARTIAL (a ~70-vessel figure narrowed but did not fully reconcile the tracked ranges). The Senate Appropriations Committee's FY27 defense bill cutting Golden Dome ~46% to ~$9.4B and restricting SpaceX sole-sourcing on SB-AMTI/Space Data Network has still not reached a full Senate floor vote or House conference, with the 11 Dec CR deadline now 11 days out and the Senate NDAA separately stalled over Iran-war opposition and spending-growth concerns. Ex-Nvidia CEO Huang has agreed to testify before Senate Banking under subpoena threat, though no specific hearing date was confirmed despite the original 3 Dec ask. Russia struck Kyiv's grid again on 28 Nov, killing 10+ civilians, though no Russian official has yet explicitly framed it as Kerch Bridge retaliation. CISA KEV additions remain paused since the 25 Nov batch; the zero-named-DIB-victim pattern persists.",
+    "updated": "2026-11-30"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-11-30-huang-senate-banking-appears",
+      "date": "2026-11-30",
+      "forecast": "Jensen Huang will actually appear at a public Senate Banking Committee hearing (not merely a closed-door interview) within 14 days, confirming his reported but not-yet-dated acceptance of Chair Tim Scott's request.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the reported acceptance (The Hill, U.S. News) converts into an actual public appearance given the committee has not set a specific date despite the original 3 Dec ask. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-11-30-goldendome-senate-floor-vote",
+      "date": "2026-11-30",
+      "forecast": "The full Senate will hold a floor vote on its FY27 defense appropriations bill (carrying the ~$9.4B Golden Dome mark and the Section 8127 SpaceX sole-source restriction) within 21 days, ahead of the 11 Dec CR deadline.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the Senate mark advances procedurally before the funding deadline forces a stopgap or omnibus resolution. Tracked on the Golden Dome Procurement & FY27 Reconciliation Funding Risk thread."
+    },
+    {
+      "id": "fc-2026-11-30-ndaa-senate-floor-vote",
+      "date": "2026-11-30",
+      "forecast": "The Senate will hold a floor vote on its FY27 NDAA (S.4784) within 30 days, breaking the current blockade reportedly driven by Democratic opposition to the Iran war and concerns about defense-spending growth.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the year-end legislative calendar (CR deadline, ITAR omnibus) forces movement on the stalled NDAA. Tracked on the CMMC Implementation thread."
+    },
     {
       "id": "fc-2026-11-27-nvidia-payforaccess-followup",
       "date": "2026-11-27",
@@ -113,9 +140,9 @@
       "date": "2026-11-24",
       "forecast": "Iran or an Iran-aligned actor will conduct at least one further attack attempt against Bahrain or another GCC host-nation asset within the remainder of the standing window (by ~30 Nov), given the week-long pause since the 17 Nov Sheikh Isa claim.",
       "horizon": "0-6 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Narrower restatement of the standing further-attack question as its window nears close. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-11-30",
+      "note": "The window closed today with no further Bahrain-specific strike identified since the 17 Nov Sheikh Isa claim -- the pause on that specific axis reached ~13 days, even as the broader Hormuz mine-claim campaign (now 17 tankers since 1 Nov per JMIC) continued unabated on a separate axis."
     },
     {
       "id": "fc-2026-11-24-shenzhen-declaration-followthrough",
@@ -257,9 +284,9 @@
       "date": "2026-11-13",
       "forecast": "An independent, authoritative source (Taiwan MND, a named wire service, or a maritime-tracking firm) will reconcile the unreconciled 50-vs-100+ PLA/CCG vessel-count figures near Taiwan within 14 days.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Partial movement: Taiwanese security officials now cite ~70 vessels within the first island chain as of 13 Nov, a figure between the two previously cited ranges, but this does not fully reconcile ISW's and Taiwan NSC's differently sourced figures."
+      "outcome": "PARTIAL",
+      "resolvedDate": "2026-11-30",
+      "note": "The 14-day window closed ~27 Nov. Partial movement only: Taiwanese security officials cited ~70 vessels within the first island chain as of 13 Nov, a figure between the two previously cited ranges, but no source fully reconciled ISW's and Taiwan NSC's differently sourced figures within the window. Graded PARTIAL on the window's lapse."
     },
     {
       "id": "fc-2026-11-12-anthropic-price-above-range",
@@ -275,18 +302,18 @@
       "date": "2026-11-12",
       "forecast": "China will NOT publicly name or announce a large-scale PLA exercise around Taiwan within 14 days, despite ISW-CDOT's 6 Nov assessment of a 100+ vessel concentration simulating isolation operations.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Trending CORRECT: no PRC naming of the drills identified this cycle either; the concentration is reported scaling down to ~70 vessels by 13 Nov from a 100+ peak, consistent with the no-announcement thesis. No PRC naming of drills identified this cycle either; continues trending CORRECT with the window open through ~26 Nov."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-11-30",
+      "note": "The 14-day window closed ~26 Nov with no PRC naming of any large-scale PLA exercise identified at any point in the window. Graded CORRECT. (Distinct from the separate, later fc-2026-11-25-taiwan-election-pla-response, which tests PLA behavior after the 28 Nov election and remains PENDING.)"
     },
     {
       "id": "fc-2026-11-12-iran-no-major-strike",
       "date": "2026-11-12",
       "forecast": "Despite Trump's 11 Nov 'total victory' Veterans Day remarks, the US will not conduct a major overt strike against Iran within 14 days, consistent with reporting that Trump and Rubio continue to avoid actual re-escalation.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-11-30",
+      "note": "The 14-day window closed ~26 Nov with no major overt U.S. strike against Iran identified beyond the existing naval-blockade/skirmish posture (the 2-3 Nov Qeshm Island strikes predate this window and are tracked separately). Graded CORRECT."
     },
     {
       "id": "fc-2026-11-12-blacksea-nato-attribution-confirm",

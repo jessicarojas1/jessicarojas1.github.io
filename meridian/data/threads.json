@@ -2,15 +2,15 @@
   {
     "name": "U.S.-Iran Conflict / Strait of Hormuz",
     "firstDetected": "2026-09-07",
-    "status": "Iran claimed two more tankers struck mines near Oman's Khasab port around 26 Nov -- a sixth and seventh claim since 17 Nov -- with CENTCOM issuing no claim-specific response (its most recent relevant statement remains a 28 Oct general assertion that primary lanes are clear of mines). A named independent analytics firm (Orbital Risk Intelligence) stated on 20 Nov it finds no evidence for the claim pattern. The Bahrain-specific pause since the 17 Nov Sheikh Isa claim extends to roughly ten days.",
-    "importance": "Critical -- the gap between the volume of Iranian claims and the volume of independent/CENTCOM corroboration keeps widening, now reinforced by explicit independent skepticism, even as the Bahrain-specific axis of the campaign stays quiet.",
+    "status": "JMIC/UKMTO data confirm 17 tanker attacks in the Strait since 1 Nov, the highest sustained tempo of the war; a 29 Nov UKMTO advisory warns further attacks are highly likely in both directions. Iran claimed on ~28 Nov that three tankers transiting a prohibited zone east of the Strait had their AIS/navigation disabled and one struck a mine, catching fire -- unconfirmed independently, with CENTCOM issuing no claim-specific response. The Bahrain-specific pause since the 17 Nov Sheikh Isa claim has now extended to roughly 13 days, resolving the standing further-attack forecast INCORRECT.",
+    "importance": "Critical -- independently verified attack-count data (JMIC) now confirms a wartime-high tempo even as CENTCOM's claim-specific engagement has gone fully silent rather than actively denying, a meaningful shift from its October posture.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "ORANGE",
-    "assessment": "CLAIMED (by an interested party) on all mine-strike figures; REPORTED, from a single named commercial source, that an independent analytics firm finds no supporting evidence. ASSESSED LOW confidence that the Bahrain-specific and broader-Hormuz axes continue to move independently, as this program has tracked since 25 Nov.",
+    "assessment": "KNOWN (JMIC/UKMTO) on the 17-tanker attack count since 1 Nov, independent of either belligerent. CLAIMED (by an interested party) on the specifics of the 28 Nov mine-strike account. ASSESSED LOW confidence that CENTCOM's shift to silence reflects claim-volume triage rather than a deliberate strategic choice; the Bahrain-specific and broader-Hormuz axes continue to move independently, as tracked since 25 Nov.",
     "confidence": "LOW",
-    "lastChange": "2026-11-27 -- Iran claimed two more tankers mined near Khasab, Oman (~26 Nov), a sixth and seventh claim in the current run; CENTCOM has issued no claim-specific response. Orbital Risk Intelligence's 20 Nov no-evidence assessment is now cited as independent corroborating context for the credibility gap. No new Bahrain-specific strike identified (now ~10 days since 17 Nov).",
-    "orgRelevance": "Maintain elevated Gulf-adjacent shipping-insurance, logistics, and air-defense exposure assumptions; the widening claim-vs-corroboration gap, now reinforced by named independent skepticism, is itself a planning input.",
-    "nextIndicator": "Any CENTCOM statement addressing the 24-26 Nov claims specifically; a further Bahrain-specific attack through ~30 Nov; independent corroboration or CENTCOM reversal on the 17 Nov Sheikh Isa claim through ~3 Dec.",
+    "lastChange": "2026-11-30 -- JMIC confirms 17 tanker attacks since 1 Nov (wartime-high tempo); UKMTO's 29 Nov advisory warns further attacks are highly likely. Iran's ~28 Nov mine claim remains uncorroborated with no CENTCOM claim-specific response. The 17 Nov Sheikh Isa Bahrain-axis pause reached ~13 days with no further strike identified, resolving fc-2026-11-24-bahrain-further-attack-30nov INCORRECT.",
+    "orgRelevance": "Maintain elevated Gulf-adjacent shipping-insurance, logistics, and air-defense exposure assumptions on the strength of independently verified attack-count data, regardless of any single claim's veracity.",
+    "nextIndicator": "A CENTCOM response to the 24-28 Nov claims specifically (fc-2026-11-25-centcom-hormuz-mine-response, window closes ~2 Dec); any further Bahrain-specific attack; independent corroboration or CENTCOM reversal on the 17 Nov Sheikh Isa claim through ~3 Dec.",
     "history": [
       {
         "date": "2026-02-28",
@@ -263,21 +263,25 @@
       {
         "date": "2026-11-27",
         "note": "Iran claimed two more tankers mined near Khasab, Oman (~26 Nov), including a supertanker carrying 2M+ barrels -- a sixth and seventh claim since 17 Nov -- with no CENTCOM claim-specific response identified. Orbital Risk Intelligence (20 Nov) stated it finds no evidence for the claim pattern, a new named independent voice on the credibility gap. Bahrain-specific pause extends to ~10 days."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "JMIC/UKMTO confirm 17 tanker attacks since 1 Nov, the war's highest sustained tempo; UKMTO's 29 Nov advisory warns further attacks are highly likely in both directions. Iran claimed ~28 Nov that three tankers in a prohibited zone had one strike a mine and catch fire, unconfirmed and met with no CENTCOM claim-specific response. The Bahrain-axis pause since 17 Nov reached ~13 days, resolving fc-2026-11-24-bahrain-further-attack-30nov INCORRECT."
       }
     ]
   },
   {
     "name": "CMMC Implementation",
     "firstDetected": "2026-09-06",
-    "status": "The Reform Task Force report remains non-public for a nineteenth-plus consecutive tracked cycle. DDTC's ITAR omnibus proposed rule's comment period closes in 3 days (30 Nov); the 11 Dec CR deadline is 14 days out with no deal in place and the House Appropriations Chair signaling a further stopgap is more likely than full-year bills.",
-    "importance": "High -- three converging near-term deadlines (ITAR comment close, CR deadline, and the still-unresolved CMMC/FAR Overhaul timelines) continue to compress the same compliance/contracts staff heading into year-end.",
+    "status": "The Reform Task Force report remains non-public for a twentieth-plus consecutive tracked cycle. DDTC's ITAR omnibus proposed rule's comment period closes today (30 Nov); the 11 Dec CR deadline is 11 days out with no deal in place. NEW: Breaking Defense reports the Senate FY27 NDAA (S.4784) remains blocked from floor consideration specifically by Senate Democrats over opposition to the Iran war and concerns about defense-spending growth, a more specific attribution than the prior general-stall framing.",
+    "importance": "High -- three converging near-term deadlines (today's ITAR comment close, the 11 Dec CR, and the still-unresolved CMMC/FAR Overhaul/NDAA timelines) continue to compress the same compliance/contracts staff heading into year-end.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
-    "assessment": "Policy pause, not repeal, remains the leading read on CMMC. No evidence of a scope change behind the delay. On the CR: reporting suggests a further stopgap is more likely than either a clean full-year deal or a shutdown, given both the House Appropriations Chair's stated time constraint and internal Democratic/Republican splits.",
+    "assessment": "Policy pause, not repeal, remains the leading read on CMMC. No evidence of a scope change behind the delay. On the CR: reporting suggests a further stopgap is more likely than either a clean full-year deal or a shutdown, now reinforced by the NDAA's own partisan stall over the Iran war and spending-growth concerns.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new CMMC, FAR Overhaul, or NDAA development identified since 20 Nov. The ITAR omnibus comment period closes in 3 days (30 Nov). No CR/appropriations deal is in place as of this cycle; the 11 Dec deadline is now 14 days out.",
-    "orgRelevance": "Anchor compliance planning to DFARS Class Deviation 2026-O0025 Rev 3's confirmed terms; flag 30 Nov and 11 Dec as the next two concrete dates.",
-    "nextIndicator": "The 30 Nov ITAR comment-period close; any CR/appropriations floor action ahead of 11 Dec; a Federal Register notice, DFARS class deviation, or 32 CFR Part 170 amendment with a firm CMMC release date.",
+    "lastChange": "2026-11-30 -- DDTC's ITAR omnibus comment period closes today. No new CMMC or FAR Overhaul development identified since 20 Nov. The Senate NDAA (S.4784) remains blocked on the floor, reportedly by Senate Democrats over Iran-war opposition and defense-spending-growth concerns -- a newly specific attribution. The 11 Dec CR deadline is now 11 days out with no deal in place.",
+    "orgRelevance": "Anchor compliance planning to DFARS Class Deviation 2026-O0025 Rev 3's confirmed terms; flag today's ITAR comment close and 11 Dec as the next two concrete dates.",
+    "nextIndicator": "DDTC's disposition of ITAR omnibus comments; any CR/appropriations or NDAA floor action ahead of 11 Dec; a Federal Register notice, DFARS class deviation, or 32 CFR Part 170 amendment with a firm CMMC release date.",
     "history": [
       {
         "date": "2025-11-10",
@@ -506,6 +510,10 @@
       {
         "date": "2026-11-27",
         "note": "No new CMMC, FAR Overhaul, or NDAA development identified since 20 Nov. DDTC's ITAR omnibus comment period now closes in 3 days (30 Nov). No CR/appropriations deal in place; the 11 Dec deadline is now 14 days out."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "DDTC's ITAR omnibus comment period closes today. No new CMMC/FAR Overhaul development since 20 Nov. Breaking Defense specifically attributes the Senate NDAA's floor-vote stall to Democratic opposition over the Iran war and defense-spending growth. The 11 Dec CR deadline is now 11 days out with no deal in place."
       }
     ]
   },
@@ -518,7 +526,7 @@
     "indicatorLevel": "YELLOW",
     "assessment": "REPORTED with MODERATE confidence: multiple independent trade-press outlets converge on the same 28 Nov 2026-27 Jan 2027 extension window. ASSESSED that this remains a tactical, trade-truce-linked easing, not a resolution of the underlying military-affiliated-firm license denial, which is unaffected.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- The suspension's original one-year term expired today with still no primary MOFCOM/GACC text confirming the reported 28 Nov 2026-27 Jan 2027 extension's exact terms; this program continues to carry the extension as REPORTED, not KNOWN.",
+    "lastChange": "2026-11-30 -- Still no primary MOFCOM/GACC text confirming the reported 28 Nov 2026-27 Jan 2027 extension's exact terms, now three days past the suspension's nominal 27 Nov expiry; this program continues to carry the extension as REPORTED, not KNOWN.",
     "orgRelevance": "Continue BOM-exposure mapping and second-sourcing work at reduced, but not zero, urgency; the underlying military-affiliated-firm license denial remains unaffected by this extension.",
     "nextIndicator": "A primary MOFCOM/GACC text confirming the extension's exact terms; any sign the new 27 Jan 2027 date itself becomes contested as it approaches.",
     "history": [
@@ -761,6 +769,10 @@
       {
         "date": "2026-11-27",
         "note": "The suspension's original one-year term expired today with no primary MOFCOM/GACC text confirming the reported extension; still carried as REPORTED, not KNOWN."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No new PRC action and no primary MOFCOM/GACC text located, now three days past the suspension's nominal expiry; the extension remains REPORTED, not KNOWN. New forecast fc-2026-11-27-ggsb-suspension-primary-source continues to track this gap."
       }
     ]
   },
@@ -773,8 +785,8 @@
     "indicatorLevel": "ORANGE",
     "assessment": "KNOWN (cisa.gov, directly verified via search aggregation) on the prior 15 KEV entries and their vendors/categories; no new entries confirmed this cycle. ASSESSED that the continued absence of any named DIB/federal victim across all tracked families is increasingly inconsistent with genuinely limited targeting and more consistent with under-disclosure; today's pause in new entries is more likely a lull than a trend reversal given this wave's history.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new CISA KEV additions identified since the 25 Nov batch of 10, the first multi-day pause in this wave in several weeks. No named DIB/federal victim identified on any tracked family.",
-    "orgRelevance": "Continue validating exposure to the 23-25 Nov entries (Cisco Expressway, Danfoss, Xen Orchestra, HPE/Juniper, Mitel) regardless of today's pause.",
+    "lastChange": "2026-11-30 -- No new CISA KEV additions identified since the 25 Nov batch of 10, now a multi-day pause spanning this entire cycle. Cisco Expressway (CVE-2026-76466) exploitation used to pivot into internal collaboration infrastructure remains the most recent confirmed-active item. No named DIB/federal victim identified on any tracked family.",
+    "orgRelevance": "Continue validating exposure to the 23-25 Nov entries (Cisco Expressway, Danfoss, Xen Orchestra, HPE/Juniper, Mitel) regardless of the continued pause in new additions.",
     "nextIndicator": "The next new KEV addition; a named DIB/federal victim tied to any tracked CVE family, including Cisco Expressway; independent confirmation of secondarily-reported Check Point/SonicWall/Arista exploitation claims.",
     "history": [
       {
@@ -1020,6 +1032,10 @@
       {
         "date": "2026-11-27",
         "note": "No new KEV addition identified since the 25 Nov batch -- the first multi-day pause in this wave in several weeks. Still no named DIB/federal victim on any tracked family."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No new KEV addition identified across the full 27-30 Nov gap, extending the pause. Cisco Expressway (CVE-2026-76466) exploitation remains the most recent confirmed-active item. Still no named DIB/federal victim on any tracked family across more than two months; new forecast fc-2026-11-26-expressway-dib-victim tracks whether this specific entry breaks the pattern."
       }
     ]
   },
@@ -1032,7 +1048,7 @@
     "indicatorLevel": "RED",
     "assessment": "KNOWN on the bill's text and figures (Bloomberg, SOFREP, Air & Space Forces corroborate). ASSESSED that this is a genuine legislative challenge to both Golden Dome's funding trajectory and SpaceX's sole-source contracting position, not merely a one-chamber messaging document, given the specificity of named programs and dollar figures; whether it survives House conference is UNKNOWN.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new movement identified; the Senate Appropriations Committee's FY27 defense draft (cutting Golden Dome ~46% to ~$9.4B, restricting SpaceX's sole-source position on SB-AMTI and the Space Data Network) has not yet received a full Senate floor vote or moved to House conference.",
+    "lastChange": "2026-11-30 -- No new movement identified; the Senate Appropriations Committee's FY27 defense draft (cutting Golden Dome ~46% to ~$9.4B, restricting SpaceX's sole-source position on SB-AMTI and the Space Data Network) still has not received a full Senate floor vote or moved to House conference. New forecast fc-2026-11-26-goldendome-senate-cut-survives tracks whether the mark substantially survives; the 11 Dec CR deadline (now 11 days out) is the next concrete forcing point.",
     "orgRelevance": "Treat Golden Dome's funding trajectory and SpaceX's sole-source position on these two programs as actively contested; non-SpaceX primes/satellite providers may see a near-term competitive opening if the restriction survives conference.",
     "nextIndicator": "House conference treatment of Section 8127 and the funding level; any Golden Dome program slowdown or contract modification tied to the funding uncertainty; the independent cost estimate's eventual findings.",
     "history": [
@@ -1267,19 +1283,23 @@
       {
         "date": "2026-11-27",
         "note": "No new movement; the draft has not yet received a full Senate floor vote or moved to House conference."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No new movement; the draft still has not received a full Senate floor vote or moved to House conference. The 11 Dec CR deadline (11 days out) is the next concrete forcing point, and the Senate NDAA floor stall (tracked on the CMMC Implementation thread) adds a parallel legislative-calendar pressure."
       }
     ]
   },
   {
     "name": "Ukraine Ceasefire Diplomacy / Zaporizhzhia",
     "firstDetected": "2026-09-06",
-    "status": "No confirmed Russian strike has yet been explicitly linked by Russian officials to the 16-17 Nov Kerch Bridge strikes as retaliation, despite Putin's 19 Nov threat of a 'far more painful' response. Kushner separately said (19 Nov) Russia is 'comfortable' with NATO-like security guarantees for Ukraine -- a claim still not corroborated by any direct Russian government statement and in tension with Putin's own hardened rhetoric.",
-    "importance": "Critical -- two distinct, unresolved uncertainties (a possible large reprisal and an uncorroborated diplomatic claim) persisting together into a second week keep confidence in any near-term breakthrough low.",
+    "status": "Russia struck Kyiv's energy grid again on 28 Nov -- hitting the 750kV Kyivska substation for the second time in three days and a thermal power station in the region, killing 10+ civilians nationwide and forcing Ukraine to halt energy exports -- but no Russian official has explicitly framed these strikes as Kerch Bridge retaliation, despite Putin's 19 Nov threat of a 'far more painful' response. Kushner's 19 Nov claim that Russia is 'comfortable' with NATO-like security guarantees remains uncorroborated by any direct Russian government statement.",
+    "importance": "Critical -- confirmed, high-casualty strikes materialized within 48 hours of Zelensky's 26 Nov warning, yet the explicit reprisal-framing and diplomatic-corroboration questions both remain open, keeping confidence in any near-term breakthrough low.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
-    "assessment": "ASSESSED, LOW confidence: the gap between Kushner's claimed Russian posture and Putin's public rhetoric could reflect genuine behind-the-scenes progress, deliberate ambiguity as negotiating leverage, or overstatement by Kushner; open sources cannot distinguish between these.",
+    "assessment": "ASSESSED, LOW confidence: the gap between Kushner's claimed Russian posture and Putin's public rhetoric could reflect genuine behind-the-scenes progress, deliberate ambiguity as negotiating leverage, or overstatement by Kushner; open sources cannot distinguish between these. The 28 Nov strikes are consistent with the established attritional campaign and do not by themselves resolve whether an explicit Kerch Bridge reprisal is still coming.",
     "confidence": "LOW",
-    "lastChange": "2026-11-27 -- No confirmed Russian reprisal tied to the Kerch Bridge strikes identified; no Russian government corroboration of Kushner's 19 Nov 'comfortable with NATO-like security guarantees' claim identified. No new named Black Sea incident identified this cycle. Both tracked uncertainties remain open more than a week on.",
+    "lastChange": "2026-11-30 -- Russia struck Kyiv's grid again on 28 Nov (Kyivska substation hit twice in 3 days; thermal power station also hit), killing 10+ civilians nationwide and forcing an energy-export halt, confirming Zelensky's 26 Nov warning. No Russian official statement has explicitly tied these strikes to Kerch Bridge retaliation; no Russian government corroboration of Kushner's security-guarantee claim identified.",
     "orgRelevance": "Continue to assume continued attritional strikes through winter rather than a negotiated pause.",
     "nextIndicator": "Any large-scale Russian strike explicitly tied by officials to the bridge strikes; a direct Russian government statement corroborating or denying the Kushner 'broader format'/security-guarantee claims.",
     "history": [
@@ -1526,21 +1546,25 @@
       {
         "date": "2026-11-27",
         "note": "No new development on either tracked uncertainty; no new named Black Sea incident identified this cycle."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "Russia struck Kyiv's grid again 28 Nov (Kyivska substation hit twice in 3 days plus a thermal power station), killing 10+ civilians nationwide and forcing an energy-export halt -- confirming Zelensky's 26 Nov warning, but still not explicitly framed by any Russian official as Kerch Bridge retaliation. fc-2026-11-25-kerch-bridge-reprisal and fc-2026-11-24-berlin-format-corroborated both remain PENDING."
       }
     ]
   },
   {
     "name": "China-Taiwan Pressure / Trump-Xi Summit",
     "firstDetected": "2026-09-06",
-    "status": "Taiwan's nine-in-one local elections are now 1 day out (28 Nov). No new PLA exercise has been named; ISW/AEI analysis (via The Diplomat) separately assesses a possible unannounced large-scale exercise simulating encirclement of Taiwan may already be under way. Air-incursion activity is reported down 52% YoY even as naval/coast-guard presence stays only marginally reduced (-7% YoY).",
-    "importance": "High -- a concrete near-term political event (the election) arrives alongside an unresolved assessment of PLA posture; the standing forecast's test window opens only after the election, not before.",
-    "direction": "ESCALATING",
+    "status": "Taiwan's 28 Nov local elections gave the DPP a popular-vote win (~48% to the KMT's ~47%) -- its first since 2014 -- while the KMT retained more seats (11 of 22, including Taipei); the DPP expanded from 5 to 10 cities/counties. No PLA exercise has been named in response as of this cycle, within the standing 7-day forecast window (closes ~5 Dec).",
+    "importance": "High -- a genuine, measurable political shift (the popular-vote result) has now occurred, and the question of whether Beijing responds with a named exercise or stays silent is the live near-term test.",
+    "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
-    "assessment": "ASSESSED that the shift toward lower air-incursion activity but sustained naval/coast-guard presence reflects a change in the mix, not the overall level, of PRC gray-zone pressure. The 'silent exercise' assessment remains unconfirmed by any primary PLA announcement or independent imagery this cycle.",
+    "assessment": "KNOWN on the vote/seat totals (Bloomberg, Focus Taiwan), pending official CEC certification. ASSESSED that the popular-vote shift is the more durable signal than the seat count; two days of PRC silence is consistent with, but does not yet confirm, the 'unannounced pressure' pattern this thread has tracked. fc-2026-11-12-taiwan-plaexercise-announcement resolved CORRECT (no PRC naming within its own 14-day window, which closed ~26 Nov, before the election).",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- Taiwan's election is now 1 day out; no new PLA exercise named. The ISW/AEI 'silent exercise' assessment remains unconfirmed. fc-2026-11-25-taiwan-election-pla-response remains PENDING; its test window begins only after the 28 Nov vote.",
-    "orgRelevance": "Reinforces maritime ISR, undersea, counter-amphibious, and resilient PNT/comms demand context ahead of the vote.",
-    "nextIndicator": "Taiwan's 28 Nov election results; any named PLA exercise in the 7 days following the election; confirmation or denial of the 'silent exercise' assessment.",
+    "lastChange": "2026-11-30 -- Taiwan's 28 Nov local elections gave the DPP a popular-vote win (first since 2014); KMT retained more seats including Taipei. No PLA exercise named in the 2 days since; fc-2026-11-25-taiwan-election-pla-response remains PENDING with its window open through ~5 Dec. fc-2026-11-12-taiwan-plaexercise-announcement graded CORRECT (separate, earlier window closed ~26 Nov with no PRC naming).",
+    "orgRelevance": "Reinforces maritime ISR, undersea, counter-amphibious, and resilient PNT/comms demand context regardless of the election outcome.",
+    "nextIndicator": "Any named PLA exercise through ~5 Dec; CEC official certification of the election results; further ISW/AEI 'silent exercise' assessment.",
     "history": [
       {
         "date": "2026-09-02",
@@ -1757,6 +1781,10 @@
       {
         "date": "2026-11-26",
         "note": "Taiwan's election is 2 days out; no new PLA exercise named since the early-November vessel concentration. ISW/AEI separately assesses a possible unannounced 'silent' encirclement exercise may already be under way, unconfirmed by primary sources this cycle."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "Taiwan held its 28 Nov local elections: DPP won the popular vote (~48% to KMT's ~47%, first since 2014) and expanded to 10 of 22 cities/counties; KMT retained 11 seats including Taipei. No PLA exercise named in the 2 days since, within the standing 7-day forecast window (closes ~5 Dec). fc-2026-11-12-taiwan-plaexercise-announcement (a separate, earlier window) graded CORRECT."
       }
     ]
   },
@@ -1769,7 +1797,7 @@
     "indicatorLevel": "YELLOW",
     "assessment": "The original window's lapse without either a nomination or an explicit withdrawal most plausibly reflects genuine Senate-confirmation math friction specific to Parnell, not a deliberate broader delay; no evidence of an alternative candidate being actively advanced. The cyber-strategy item remains 'still pending per trade press, ambiguity resolved via secondary reconciliation.'",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new development; Adam Telle continues as acting Army Secretary with no new nomination identified. No new FY27 NDAA floor or conference action identified.",
+    "lastChange": "2026-11-30 -- No new development; Adam Telle continues as acting Army Secretary with no new nomination identified. The Senate FY27 NDAA (S.4784) remains blocked from floor consideration, reportedly by Senate Democrats over Iran-war opposition and defense-spending-growth concerns (Breaking Defense) -- tracked in more detail on the CMMC Implementation thread.",
     "orgRelevance": "Continuity/leadership-risk context only; no organization-specific action.",
     "nextIndicator": "A DOJ charging decision or formal declination in the Sylvia matter (fc-2026-11-09-sylvia-doj-outcome); an Army Secretary nomination.",
     "history": [
@@ -2000,21 +2028,25 @@
       {
         "date": "2026-11-27",
         "note": "No material change; Adam Telle continues as acting Army Secretary. No new FY27 NDAA floor or conference action identified."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No material change on the Army Secretary vacancy or the Sylvia DOJ referral. Breaking Defense specifically attributes the Senate NDAA's continued floor-vote block to Democratic opposition over the Iran war and defense-spending growth, a more specific attribution than previously tracked."
       }
     ]
   },
   {
     "name": "DoD/Federal AI Governance & Vendor Policy",
     "firstDetected": "2026-09-08",
-    "status": "Senate Democrats (reportedly Warren and Coons) are investigating whether Nvidia's ~$26M in contributions to Trump-linked projects influenced the administration's approval of H200 China chip sales, seeking records of what senior administration officials knew; this runs alongside the 24 Nov House committees' document-seeking letter, Jeffries' pledged probe of Nvidia/Lutnick, Schumer's export-ban allegation, and the confirmed Dec 1 (Huang, House closed-door) / Dec 2 (Teter) / ~Dec 3 (Senate Banking, Huang/Lutnick) hearing calendar. China has not retaliated against the 16 Nov chip rule; TSMC/Samsung/Nvidia compliance actions continue.",
+    "status": "Huang has agreed to testify before the Senate Banking Committee under subpoena threat, but Chair Tim Scott's office had not confirmed a specific hearing date as of this cycle despite an original 3 Dec ask -- a less settled calendar than previously tracked. House closed-door interviews remain set for Huang (1 Dec) and Nvidia GC Tim Teter (2 Dec). Separately, Senate Democrats (reportedly Warren and Coons) are investigating whether Nvidia's ~$26M in contributions to Trump-linked projects influenced the administration's approval of H200 China chip sales. China has not retaliated against the 16 Nov chip rule; TSMC/Samsung/Nvidia compliance actions continue.",
     "importance": "Critical -- the inquiry has widened from a corporate-governance/reinstatement question into an explicit pay-for-access allegation reaching the administration's own export-licensing decisions, a materially more serious category on top of the already-scheduled hearings.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
-    "assessment": "REPORTED (SCMP, Decrypt, Roll Call, The Hill, NBC News) with MODERATE confidence on the pay-for-access inquiry and the letter/statements. ASSESSED that the compliance actions (TSMC/Samsung shipment suspensions, Nvidia's H200/Hopper halt) satisfy the near-term enforcement test for the chip rule well ahead of its 90-day window, independent of whether China ever retaliates.",
+    "assessment": "REPORTED (SCMP, Decrypt, Roll Call, The Hill, NBC News, U.S. News) with MODERATE confidence on the pay-for-access inquiry, the hearing-acceptance reporting, and the letter/statements. ASSESSED that the compliance actions (TSMC/Samsung shipment suspensions, Nvidia's H200/Hopper halt) satisfy the near-term enforcement test for the chip rule well ahead of its 90-day window, independent of whether China ever retaliates.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- Senate Democrats opened a pay-for-access inquiry into whether Nvidia's $26M in political contributions influenced H200 China-export approval, seeking records of what senior administration officials knew; this adds a third, independent track to the 24 Nov document-request letter and the Dec 1-3 hearing calendar.",
-    "orgRelevance": "Treat any AI/GPU vendor-governance risk assessment as a live, three-track question (counterintelligence inquiry, document request, and now the pay-for-access allegation), not settled by Huang's reinstatement.",
-    "nextIndicator": "Whether Huang/Teter/Lutnick appear on the stated Dec 1-3 dates; any White House/Nvidia response to the document request or the pay-for-access allegation; a concrete Chinese retaliatory measure.",
+    "lastChange": "2026-11-30 -- Confirmed Huang has agreed to testify before Senate Banking under subpoena threat, but no specific date has been set by the committee despite the original 3 Dec ask -- a refinement of the previously tracked 'confirmed ~Dec 3' framing. House closed-door interviews (Huang 1 Dec, Teter 2 Dec) remain on the calendar. The pay-for-access inquiry (Warren/Coons) continues as a third, independent track; new forecast fc-2026-11-27-nvidia-payforaccess-followup tracks its near-term development.",
+    "orgRelevance": "Treat any AI/GPU vendor-governance risk assessment as a live, three-track question (counterintelligence inquiry, document request, and the pay-for-access allegation), not settled by Huang's reinstatement or his agreement to testify.",
+    "nextIndicator": "Confirmation of the Senate Banking hearing date; whether Huang/Teter/Lutnick appear on the stated Dec 1-2 dates; any White House/Nvidia response to the document request or the pay-for-access allegation; a concrete Chinese retaliatory measure.",
     "history": [
       {
         "date": "2026-08-28",
@@ -2243,6 +2275,10 @@
       {
         "date": "2026-11-27",
         "note": "Senate Democrats (reportedly Warren/Coons) opened an explicit pay-for-access inquiry into whether ~$26M in Nvidia contributions to Trump-linked projects influenced the administration's H200 China-export approval, seeking records of what senior officials knew ahead of Trump's May 2026 China visit -- a third, independent inquiry track alongside the counterintelligence and document-request questions. New forecast fc-2026-11-27-nvidia-payforaccess-followup added."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "Confirmed via The Hill/U.S. News: Huang has agreed to testify before Senate Banking under subpoena threat, but the committee has not set a specific date despite the original 3 Dec ask -- less settled than the previously tracked calendar. House closed-door interviews (Huang 1 Dec, Teter 2 Dec) remain on schedule. No new development on the pay-for-access inquiry or Chinese retaliation this cycle."
       }
     ]
   },
@@ -2251,11 +2287,11 @@
     "firstDetected": "2026-10-14",
     "status": "CONFIRMED: North Korea conducted its fourth weapons launch in roughly a month on 3-4 Nov -- multiple missiles plus a newly designed air-defense missile system and a long-range cruise missile -- its 11th suspected ballistic-missile test of 2026, per South Korea's Joint Chiefs of Staff and NK News. KCNA separately reported Kim Jong Un visiting a naval shipyard building a destroyer, adding a maritime-capability dimension to the testing pattern.",
     "importance": "Critical -- the pause that had downgraded this thread to UNCERTAIN has ended with new capability demonstrations and a resumed cadence, arriving alongside a fresh multilateral sanctions action and a reported China visit -- a convergence of signaling, diplomacy, and financial-pressure dynamics worth tracking together.",
-    "direction": "ESCALATING",
-    "indicatorLevel": "RED",
-    "assessment": "ASSESSED: the resumption after the cluster's longest pause, now confirmed by a further early-November test, reads as continued and renewed capability signaling rather than a confirmed step toward imminent conflict -- consistent with PACOM's own 'no immediate threat' characterization. CAPABILITY vs. INTENT: the SRBM and new-system demonstrations are demonstrated; broader strategic intent (leverage ahead of APEC vs. routine cadence vs. defiance of the new sanctions) remains ASSESSED, not confirmed.",
+    "direction": "UNCERTAIN",
+    "indicatorLevel": "YELLOW",
+    "assessment": "ASSESSED: the resumption after the cluster's longest pause, now confirmed by a further early-November test, reads as continued and renewed capability signaling rather than a confirmed step toward imminent conflict -- consistent with PACOM's own 'no immediate threat' characterization. The now-extended pause (nearly 4 weeks) argues for downgrading direction from ESCALATING to UNCERTAIN pending a further test. CAPABILITY vs. INTENT: the SRBM and new-system demonstrations are demonstrated; broader strategic intent (leverage ahead of APEC vs. routine cadence vs. defiance of the new sanctions) remains ASSESSED, not confirmed.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new North Korean missile or weapons test identified since the 3-4 Nov cluster, now roughly four weeks.",
+    "lastChange": "2026-11-30 -- No new North Korean missile or weapons test identified since the 3-4 Nov cluster, now nearly four weeks; direction downgraded ESCALATING to UNCERTAIN and indicator eased RED to YELLOW given the extended pause.",
     "orgRelevance": "Reinforces missile-warning/PNT and regional missile-defense demand context; no organization-specific action.",
     "nextIndicator": "Further missile events; any confirmed new DPRK naval-combatant capability; movement on a Trump-Kim meeting around the 18-19 Nov window (fc-2026-10-15-trump-kim-meeting).",
     "history": [
@@ -2406,6 +2442,10 @@
       {
         "date": "2026-11-27",
         "note": "No new test identified; pause extends to roughly four weeks since the 3-4 Nov cluster."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No new test identified; pause now extends to nearly four weeks since the 3-4 Nov cluster. Direction downgraded ESCALATING to UNCERTAIN and indicator eased RED to YELLOW given the sustained pause."
       }
     ]
   },
@@ -2418,7 +2458,7 @@
     "indicatorLevel": "RED",
     "assessment": "ASSESSED, MODERATE confidence: NATO continues to respond with calibrated reinforcement (radar, drones, patrol aircraft, intelligence teams) rather than treating the Romanian-waters strike as an Article 5 trigger. The alliance's own acknowledged ambiguity on Black Sea Article 4/5 applicability is a notable, previously unconfirmed-at-this-explicitness finding in its own right, not merely a restatement of calibrated reinforcement.",
     "confidence": "MODERATE",
-    "lastChange": "2026-11-27 -- No new named incident identified this cycle; no formal attribution and no Article 4/5 invocation or debate identified, consistent with fc-2026-11-17-blacksea-article5-noninvocation trending CORRECT (window not yet closed).",
+    "lastChange": "2026-11-30 -- No new named incident identified this cycle; no formal attribution and no Article 4/5 invocation or debate identified, consistent with fc-2026-11-17-blacksea-article5-noninvocation trending CORRECT (window not yet closed).",
     "orgRelevance": "Treat Black Sea/Danube-adjacent shipping, insurance, and energy-logistics exposure as rising, not stable; firms with Romanian, Bulgarian, or Ukrainian grain/energy supply-chain touchpoints should review exposure.",
     "nextIndicator": "A formal Article 4 consultation request or explicit NATO statement on Article 5 applicability; any further strike inside a NATO member's territorial waters.",
     "history": [
@@ -2565,6 +2605,10 @@
       {
         "date": "2026-11-27",
         "note": "No new named incident identified this cycle; no formal attribution and no Article 4/5 invocation or debate identified."
+      },
+      {
+        "date": "2026-11-30",
+        "note": "No new named incident identified this cycle; no formal attribution and no Article 4/5 invocation or debate identified, continuing to track toward fc-2026-11-17-blacksea-article5-noninvocation resolving CORRECT when its window closes ~8 Dec."
       }
     ]
   }
