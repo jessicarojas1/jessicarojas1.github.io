@@ -1,14 +1,50 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "summary": {
     "correct": 64,
     "incorrect": 63,
     "partial": 14,
-    "pending": 76,
-    "note": "2026-11-30: JMIC/UKMTO confirm 17 tanker attacks in the Strait of Hormuz since 1 Nov -- a wartime-high tempo -- while CENTCOM has gone silent (not merely denying) on Iran's newest mine claims; the 17 Nov Sheikh Isa Bahrain-axis pause reached ~13 days with no further strike, resolving fc-2026-11-24-bahrain-further-attack-30nov INCORRECT. Taiwan's 28 Nov local elections gave the DPP its first popular-vote win since 2014 (~48% to the KMT's ~47%) while the KMT retained more seats including Taipei; no PLA exercise has been named in response yet, and the separate, earlier fc-2026-11-12-taiwan-plaexercise-announcement (testing the pre-election window) resolved CORRECT. fc-2026-11-12-iran-no-major-strike also resolved CORRECT (no major overt U.S. strike within its window) and fc-2026-11-13-taiwan-vesselcount-reconciliation resolved PARTIAL (a ~70-vessel figure narrowed but did not fully reconcile the tracked ranges). The Senate Appropriations Committee's FY27 defense bill cutting Golden Dome ~46% to ~$9.4B and restricting SpaceX sole-sourcing on SB-AMTI/Space Data Network has still not reached a full Senate floor vote or House conference, with the 11 Dec CR deadline now 11 days out and the Senate NDAA separately stalled over Iran-war opposition and spending-growth concerns. Ex-Nvidia CEO Huang has agreed to testify before Senate Banking under subpoena threat, though no specific hearing date was confirmed despite the original 3 Dec ask. Russia struck Kyiv's grid again on 28 Nov, killing 10+ civilians, though no Russian official has yet explicitly framed it as Kerch Bridge retaliation. CISA KEV additions remain paused since the 25 Nov batch; the zero-named-DIB-victim pattern persists.",
-    "updated": "2026-11-30"
+    "pending": 80,
+    "note": "2026-12-01: Russian Kh-101 cruise missiles entered Polish airspace (~20 Nov) near the training area of Exercise KOALICJA 26.2, the Coalition of the Willing's first major exercise for a prospective postwar Multinational Force-Ukraine, with detailed reporting and Polish government reaction (Tusk calling it intentional provocation; a planned no-fly buffer) concentrated this week -- the most direct test yet of NATO's own acknowledged Article 4/5 ambiguity, also live on the Black Sea thread. Jensen Huang's closed-door House interview proceeded as scheduled today; the Senate Banking public hearing date remains unconfirmed despite the original 3 Dec ask. Budget analysts increasingly call full restoration of the Senate's ~46% Golden Dome cut 'near zero.' CISA's brief KEV pause ended with CVE-2026-61500 (Rejetto HTTP File Server, tied to reported Check Point management-server attacks) and the 30 Nov Drupal Core/GeoServer additions -- reaching into security-management infrastructure, with the zero-named-DIB-victim pattern still unbroken. China's Taiwan Affairs Office (29 Nov) dismissed the DPP's popular-vote win as unable to stop 'reunification'; no PLA exercise named, though a single unconfirmed report flags a possible year-end drill. No forecasts resolved today; four new PENDING forecasts added.",
+    "updated": "2026-12-01"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-01-poland-noflyzone",
+      "date": "2026-12-01",
+      "forecast": "Poland will formally announce or begin implementing a no-fly buffer zone along its border with Ukraine within 30 days, following PM Tusk's statement calling the ~20 Nov Kh-101 incursion near Exercise KOALICJA 26.2 an intentional provocation.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether Poland's announced national response materializes into a concrete, implemented measure. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+    },
+    {
+      "id": "fc-2026-12-01-kev-rejetto-checkpoint-dib-victim",
+      "date": "2026-12-01",
+      "forecast": "A named U.S. defense-industrial-base or federal-contractor victim of the CVE-2026-61500 (Rejetto HTTP File Server) exploitation chain, reported tied to Check Point security-management-server attacks, will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest, higher-consequence KEV entry (reaching into security-management infrastructure) breaks the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-01-huang-senate-banking-dateset",
+      "date": "2026-12-01",
+      "forecast": "The Senate Banking Committee will confirm a specific date for Jensen Huang's public hearing (previously requested for ~3 Dec) within 7 days.",
+      "horizon": "0-7 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the scheduling gap noted since 30 Nov closes quickly given today's House interview proceeded on schedule. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-01-taiwan-pla-drill-yearend",
+      "date": "2026-12-01",
+      "forecast": "China will NOT name or announce a large-scale PLA exercise explicitly tied to Taiwan's 28 Nov election by 31 Dec 2026, despite a single unconfirmed report of a warning from Taiwan's intelligence chief of a possible year-end drill, consistent with the established unannounced-pressure pattern.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Extends the standing 7-day fc-2026-11-25-taiwan-election-pla-response test to a year-end horizon specifically anchored to the intelligence-chief warning. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
+    },
     {
       "id": "fc-2026-11-30-huang-senate-banking-appears",
       "date": "2026-11-30",
