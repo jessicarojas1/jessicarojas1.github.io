@@ -1,14 +1,50 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "summary": {
-    "correct": 67,
-    "incorrect": 63,
+    "correct": 70,
+    "incorrect": 64,
     "partial": 14,
     "pending": 81,
-    "note": "2026-12-02: CENTCOM broke its Hormuz silence, disclosing a 29 Nov strike that destroyed an Iranian mine-laying USV and specifically denying a sharp new IRGC claim cluster (5+2+1 tankers, 1-2 Dec) -- resolving fc-2026-11-25-centcom-hormuz-mine-response CORRECT and marking the thread's first genuine posture shift since mid-November; direction raised to ESCALATING. China's gallium/germanium/antimony suspension extension is now primary-source-confirmed via MOFCOM Announcement No. 59 of 2026, resolving fc-2026-11-27-ggsb-suspension-primary-source CORRECT. Taiwan's election-response forecast also resolved CORRECT with no PLA exercise named in the 4 days since. On the Hill, Sen. Duckworth's NDAA condition and Sen. Bennet's CR rider sharpen the stall into an explicit Iran-war-funding fight nine days before the 11 Dec deadline, with Rep. DeLauro floating a February-dated punt. CISA added TYPO3 CMS (CVE-2026-125160) alongside the already-tracked Rejetto/Check Point entry, with the zero-named-DIB-victim pattern still unbroken across 17+ vendor families. Three forecasts resolved CORRECT today; four new PENDING forecasts added.",
-    "updated": "2026-12-02"
+    "note": "2026-12-03: Jensen Huang testified publicly before Senate Banking after reportedly admitting under closed-door House testimony that Nvidia chips were diverted to China via Megaspeed -- resolving fc-2026-11-30-huang-senate-banking-appears, fc-2026-12-01-huang-senate-banking-dateset, and fc-2026-11-24-nvidia-hearing-dates-held all CORRECT. The 17 Nov Sheikh Isa Bahrain-strike independent-corroboration test (fc-2026-11-19-centcom-sheikhisa-corroboration) lapsed INCORRECT with no corroboration found. Iran's 1-2 Dec Hormuz mine-strike claim cluster was reiterated via Reuters wire copy with no independent corroboration and no fresh CENTCOM statement confirmable this cycle (network collection gap). Golden Dome's Section 8127 SpaceX sole-source restriction on SB-AMTI/Space Data Network was independently confirmed in detail. The 11 Dec CR deadline is 8 days out, with Jeffries citing progress toward a deal pairing defense spending with Iran-war-funding limits. Three forecasts resolved CORRECT, one INCORRECT; four new PENDING forecasts added.",
+    "updated": "2026-12-03"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-03-huang-chip-diversion-fallout",
+      "date": "2026-12-03",
+      "forecast": "Congress, DOJ, or Commerce/BIS will take at least one additional concrete enforcement, investigative, or new-licensing action specifically tied to the admitted Nvidia-chip-diversion-to-China (Megaspeed) finding within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether today's public hearing and the underlying admission produce a concrete follow-on action rather than remaining rhetorical. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-03-taiwan-certification-pla-response",
+      "date": "2026-12-03",
+      "forecast": "China will NOT announce a PLA exercise explicitly tied to Taiwan's 28 Nov election within 7 days of the 4 Dec formal certification, consistent with the established unannounced-pressure pattern.",
+      "horizon": "0-7 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "A certification-anchored refinement of the standing year-end PLA-drill tests. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
+    },
+    {
+      "id": "fc-2026-12-03-xitrump-miami-g20-confirmed",
+      "date": "2026-12-03",
+      "forecast": "The reported 14-15 Dec Xi-Trump meeting at a G20 session in Miami will be officially confirmed by either the U.S. or Chinese government within 14 days.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the now multi-sourced (but still not officially confirmed) report converts into an official confirmation. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
+    {
+      "id": "fc-2026-12-03-cr-iran-rider-dealshape",
+      "date": "2026-12-03",
+      "forecast": "The eventual CR/funding resolution (whether by 11 Dec or a further punt) will include some explicit Iran-war-funding restriction language, rather than a clean CR/deal with no Iran-related provision, given Jeffries' and negotiators' reported move to pair new defense spending with Iran-war funding limits.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the Duckworth/Bennet funding-restriction demand survives into the final package. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+    },
     {
       "id": "fc-2026-12-02-hormuz-mine-claim-surge-corroboration",
       "date": "2026-12-02",
@@ -68,9 +104,9 @@
       "date": "2026-12-01",
       "forecast": "The Senate Banking Committee will confirm a specific date for Jensen Huang's public hearing (previously requested for ~3 Dec) within 7 days.",
       "horizon": "0-7 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the scheduling gap noted since 30 Nov closes quickly given today's House interview proceeded on schedule. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-03",
+      "note": "The committee's hearing page confirmed 3 Dec as the specific date, matching the original ~3 Dec ask, well within the 7-day window; the hearing occurred on schedule."
     },
     {
       "id": "fc-2026-12-01-taiwan-pla-drill-yearend",
@@ -86,9 +122,9 @@
       "date": "2026-11-30",
       "forecast": "Jensen Huang will actually appear at a public Senate Banking Committee hearing (not merely a closed-door interview) within 14 days, confirming his reported but not-yet-dated acceptance of Chair Tim Scott's request.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the reported acceptance (The Hill, U.S. News) converts into an actual public appearance given the committee has not set a specific date despite the original 3 Dec ask. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-03",
+      "note": "Huang testified publicly before the Senate Banking Committee as sole witness on 3 Dec 2026 ('Protecting America's AI Advantage: Oversight of U.S. Export Controls'), well within the 14-day window."
     },
     {
       "id": "fc-2026-11-30-goldendome-senate-floor-vote",
@@ -194,9 +230,9 @@
       "date": "2026-11-24",
       "forecast": "Jensen Huang will appear (voluntarily or under subpoena) for at least one of the reported House closed-door interviews (~1-2 Dec) or the Senate Banking public hearing (~3 Dec) within 14 days, rather than all of them slipping or being avoided entirely.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether reported congressional dates and subpoena leverage actually produce an appearance before the January 2027 House committee-control change. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-03",
+      "note": "Huang's House closed-door interview proceeded ~1 Dec and the Senate Banking public hearing occurred 3 Dec, both well within the 14-day window."
     },
     {
       "id": "fc-2026-11-24-berlin-format-corroborated",
@@ -293,9 +329,9 @@
       "date": "2026-11-19",
       "forecast": "Independent, non-US-government and non-Iranian-government corroboration (satellite imagery, a neutral maritime/security tracker, or a reversal by either side) of the 17 Nov Sheikh Isa Air Base radar-strike claim -- which CENTCOM explicitly denied as 'FALSE' -- will emerge within 14 days.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-03",
+      "note": "The 14-day window closes today (3 Dec) with no independent (non-US-government, non-Iranian-government) corroboration or CENTCOM reversal of the 17 Nov Sheikh Isa claim identified at any point."
     },
     {
       "id": "fc-2026-11-19-ant-firstweek-close",
