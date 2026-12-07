@@ -6,6 +6,7 @@ import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
 import { formatDateTime, roleLabel } from '@/format'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 interface AdminUser {
   id: string
@@ -134,7 +135,7 @@ useLeaveGuard(dirty)
 
 function selectUser(id: string): void {
   if (dirty.value) {
-    $q.dialog({ title: 'Discard unsaved changes?', message: 'The role changes for this user have not been saved.', cancel: { flat: true, noCaps: true, label: 'Keep editing' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Discard' }, focus: 'cancel' })
+    palDialog($q, { title: 'Discard unsaved changes?', message: 'The role changes for this user have not been saved.', cancel: { flat: true, noCaps: true, label: 'Keep editing' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Discard' }, focus: 'cancel' })
       .onOk(() => { selectedId.value = id })
     return
   }
@@ -210,7 +211,7 @@ watch(() => newUser.value.displayName, (name) => {
 })
 
 function resetPassword(user: AdminUser): void {
-  $q.dialog({ title: `Reset ${user.displayName}'s password?`, message: 'Their current password stops working immediately. You will see a temporary password once.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Reset password' }, focus: 'cancel', persistent: true })
+  palDialog($q, { title: `Reset ${user.displayName}'s password?`, message: 'Their current password stops working immediately. You will see a temporary password once.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Reset password' }, focus: 'cancel', persistent: true })
     .onOk(() => {
       void (async () => {
         try {
@@ -225,7 +226,7 @@ function resetPassword(user: AdminUser): void {
 }
 
 function resetMfa(user: AdminUser): void {
-  $q.dialog({ title: `Reset ${user.displayName}'s two-step sign-in?`, message: 'Use this when they have lost their phone and their recovery codes. Their authenticator app and recovery codes stop working, they are signed out everywhere, and they must set up a new app at their next sign-in. Confirm who is asking before you do this.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Reset two-step sign-in' }, focus: 'cancel', persistent: true })
+  palDialog($q, { title: `Reset ${user.displayName}'s two-step sign-in?`, message: 'Use this when they have lost their phone and their recovery codes. Their authenticator app and recovery codes stop working, they are signed out everywhere, and they must set up a new app at their next sign-in. Confirm who is asking before you do this.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Reset two-step sign-in' }, focus: 'cancel', persistent: true })
     .onOk(() => {
       void (async () => {
         actionError.value = null
@@ -245,7 +246,7 @@ function confirmSetActive(user: AdminUser, active: boolean): void {
     void setActive(user, true)
     return
   }
-  $q.dialog({ title: `Deactivate ${user.displayName}?`, message: 'They are signed out and cannot sign in until the account is reactivated. Their history is kept.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Deactivate' }, focus: 'cancel', persistent: true })
+  palDialog($q, { title: `Deactivate ${user.displayName}?`, message: 'They are signed out and cannot sign in until the account is reactivated. Their history is kept.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Deactivate' }, focus: 'cancel', persistent: true })
     .onOk(() => { void setActive(user, false) })
 }
 

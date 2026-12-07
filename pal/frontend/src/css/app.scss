@@ -36,6 +36,13 @@
   // QR codes stay dark-on-light in both themes: scanners need that contrast (not themed).
   --pal-qr-fg: #000000;
   --pal-qr-bg: #ffffff;
+  // Printed paper is always dark-on-white, whatever the screen theme (not themed).
+  --pal-paper-bg: #ffffff;
+  --pal-paper-text: #111827;
+  --pal-paper-muted: #4b5563;
+  --pal-paper-rule: #d1d5db;
+  --pal-paper-alert: #b91c1c;
+  --pal-paper-sunken: #f3f4f6;
   color-scheme: light;
 }
 
@@ -795,4 +802,93 @@ body {
   border: 1px solid var(--pal-border);
   border-radius: var(--pal-radius-sm);
   code { font-size: 1rem; letter-spacing: 0.05em; }
+}
+
+// Print / save-as-PDF view (PrintRevisionPage). On screen it is a paper preview; in print the
+// app controls disappear; the notice repeats in the page margin where the browser supports it.
+.pal-print-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--pal-space-4);
+}
+.pal-print-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pal-space-3);
+  margin-bottom: var(--pal-space-4);
+}
+.pal-print-sheet {
+  // The sheet is paper in both themes: re-point the theme tokens its content uses (document
+  // number, rich-text tables, muted text, links) to their light values.
+  --pal-surface: var(--pal-paper-bg);
+  --pal-surface-sunken: var(--pal-paper-sunken);
+  --pal-border: var(--pal-paper-rule);
+  --pal-text: var(--pal-paper-text);
+  --pal-text-muted: var(--pal-paper-muted);
+  --pal-primary-text: var(--pal-primary-on-light);
+  --pal-danger-text: var(--pal-paper-alert);
+  color-scheme: light;
+  background: var(--pal-paper-bg);
+  color: var(--pal-paper-text);
+  border-radius: var(--pal-radius);
+  box-shadow: var(--pal-shadow);
+  padding: var(--pal-space-8);
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: var(--pal-space-4) 0; }
+  .pal-muted { color: var(--pal-paper-muted); }
+}
+.pal-print-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pal-space-4);
+  padding-bottom: var(--pal-space-3);
+  border-bottom: 2px solid var(--pal-paper-rule);
+}
+.pal-print-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 600;
+}
+.pal-print-superseded {
+  margin: var(--pal-space-4) 0 0;
+  padding: var(--pal-space-3);
+  border: 2px solid var(--pal-paper-alert);
+  color: var(--pal-paper-alert);
+  font-weight: 700;
+}
+.pal-print-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--pal-space-2) var(--pal-space-6);
+  margin: 0 0 var(--pal-space-4);
+  dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pal-paper-muted); }
+  dd { margin: 0; }
+}
+.pal-print-hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; word-break: break-all; }
+.pal-print-footer {
+  margin-top: var(--pal-space-8);
+  padding-top: var(--pal-space-2);
+  border-top: 1px solid var(--pal-paper-rule);
+  font-size: 0.75rem;
+  color: var(--pal-paper-muted);
+}
+
+@page {
+  size: auto;
+  margin: 18mm 16mm 20mm;
+  // Page-margin boxes: Chrome and Firefox print these on every page; Safari ignores them,
+  // and the footer at the end of the sheet still carries the notice there.
+  @bottom-left { content: "Uncontrolled when printed"; font-size: 8pt; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; }
+}
+
+@media print {
+  body, .q-layout, .q-page-container { background: var(--pal-paper-bg) !important; color: var(--pal-paper-text) !important; }
+  .pal-no-print, .q-notifications { display: none !important; }
+  .pal-print-page { max-width: none; padding: 0; }
+  .pal-print-sheet { box-shadow: none; border-radius: 0; padding: 0; }
+  .pal-rt-figure, .pal-rt-image, table, pre, blockquote { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
 }

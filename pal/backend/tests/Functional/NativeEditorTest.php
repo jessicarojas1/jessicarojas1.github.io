@@ -542,6 +542,23 @@ final class NativeEditorTest extends WebTestCase
         $this->client->request('GET', '/api/revisions/'.$second);
         self::assertResponseIsSuccessful();
         self::assertTrue($this->json()['isCurrent']);
+        // The print view gets what a controlled printout needs (and the print is logged).
+        $this->client->request('GET', '/api/revisions/'.$second.'?print=1');
+        self::assertResponseIsSuccessful();
+        $printed = $this->json();
+        self::assertSame('Second Approver', $printed['approval']['by'] ?? null);
+        self::assertNotNull($printed['approval']['at'] ?? null);
+        self::assertNotSame('', $printed['document']['type']);
+        self::assertNotSame('', $printed['document']['department']);
+        self::assertNotSame('', $printed['document']['owner']);
+        self::assertSame([true], self::auditMessages('revision_printed'), 'the print is logged, flagged as the current version');
+        $this->client->request('GET', '/api/revisions/'.$second.'?print=view');
+        self::assertResponseIsSuccessful();
+        self::assertSame([true], self::auditMessages('revision_print_opened'));
+        // The print page cannot reach (or log) a superseded revision for an ordinary reader.
+        $this->client->request('GET', '/api/revisions/'.$first.'?print=1');
+        self::assertResponseStatusCodeSame(404);
+        self::assertSame([], self::auditMessages('revision_printed'));
         // Drafts are not served by this endpoint.
         $draft = $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/revisions');
         $this->as('author');
@@ -623,5 +640,23 @@ final class NativeEditorTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $this->client->request('GET', '/api/document-types/'.$this->typeId.'/templates');
         self::assertResponseStatusCodeSame(403);
+    }
+    /**
+     * `current` flags of the pal_audit records with this message from the last request.
+     *
+     * @return list<mixed>
+     */
+    private static function auditMessages(string $message): array
+    {
+        $handler = self::getContainer()->get('monolog.handler.pal_audit_test');
+        self::assertInstanceOf(\Monolog\Handler\TestHandler::class, $handler);
+        $found = [];
+        foreach ($handler->getRecords() as $record) {
+            if ($record->message === $message) {
+                $found[] = $record->context['current'] ?? null;
+            }
+        }
+
+        return $found;
     }
 }

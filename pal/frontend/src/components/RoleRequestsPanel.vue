@@ -4,6 +4,7 @@ import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
 import { formatDateTime, roleLabel } from '@/format'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 /**
  * Role changes held by the two-person rule (decision #31), and changes that went through
@@ -67,7 +68,7 @@ async function decide(request: RoleRequest, action: 'approve' | 'reject', note =
 }
 
 function approve(request: RoleRequest): void {
-  $q.dialog({
+  palDialog($q, {
     title: `Approve the role change for ${request.target.displayName}?`,
     message: `${request.requestedBy.displayName} asked to change their roles from ${list(request.from)} to ${list(request.to)}. You are the second person confirming it.`,
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
@@ -79,7 +80,7 @@ function approve(request: RoleRequest): void {
 
 function reject(request: RoleRequest): void {
   const cancel = request.canCancel
-  $q.dialog({
+  palDialog($q, {
     title: cancel ? 'Cancel your request?' : `Reject the role change for ${request.target.displayName}?`,
     message: cancel ? 'Nothing changes and the request is closed.' : 'Nothing changes. Optionally say why.',
     prompt: { model: '', type: 'text', label: cancel ? 'Note (optional)' : 'Reason (optional)' },

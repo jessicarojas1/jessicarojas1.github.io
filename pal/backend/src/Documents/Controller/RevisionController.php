@@ -121,7 +121,7 @@ final class RevisionController
      * revisions are logged like downloads.
      */
     #[Route('/api/revisions/{id}', name: 'api_revision_view', methods: ['GET'])]
-    public function view(#[CurrentUser] PalUser $user, string $id): JsonResponse
+    public function view(#[CurrentUser] PalUser $user, string $id, Request $request): JsonResponse
     {
         $revision = $this->documents->findRevision($id);
         $document = null === $revision ? null : $this->documents->findDocument(Row::string($revision, 'document_id'));
@@ -136,17 +136,36 @@ final class RevisionController
         if (!$allowed) {
             throw new ApiProblem(404, 'not_found', 'Revision not found.');
         }
-        if (!$isCurrent) {
-            $this->auditLog->info('revision_viewed', [
+        // Print / save-as-PDF page: `print=view` when it opens (recorded by the server, so it
+        // cannot be skipped), `print=1` when the browser's print dialog opens (advisory: sent by
+        // the page, and also sent if the dialog is then cancelled). Viewing an older version on
+        // screen is logged too.
+        $print = $request->query->get('print');
+        $event = match (true) {
+            '1' === $print => 'revision_printed',
+            'view' === $print => 'revision_print_opened',
+            !$isCurrent => 'revision_viewed',
+            default => null,
+        };
+        if (null !== $event) {
+            $this->auditLog->info($event, [
                 'user_id' => $user->id, 'document_id' => Row::string($document, 'id'), 'document_number' => Row::string($document, 'document_number'),
-                'revision_id' => $id, 'current' => false,
+                'revision_id' => $id, 'current' => $isCurrent,
             ]);
         }
         $file = $this->documents->primaryFile($id);
+        $workflow = $this->documents->latestWorkflow($id);
+        $approved = null !== $workflow && 'APPROVE' === ($workflow['decision'] ?? null);
 
         return new JsonResponse([
             'id' => $id,
-            'document' => ['id' => Row::string($document, 'id'), 'documentNumber' => Row::string($document, 'document_number')],
+            'document' => [
+                'id' => Row::string($document, 'id'),
+                'documentNumber' => Row::string($document, 'document_number'),
+                'type' => Row::string($document, 'type_name'),
+                'department' => Row::string($document, 'dept_name'),
+                'owner' => Row::string($document, 'owner_name'),
+            ],
             'label' => Row::int($revision, 'major').'.'.Row::int($revision, 'minor'),
             'title' => Row::string($revision, 'title'),
             'description' => Row::nullableString($revision, 'description'),
@@ -163,6 +182,10 @@ final class RevisionController
             'effectiveTo' => Row::nullableString($release, 'effective_to'),
             'isCurrent' => $isCurrent,
             'manifestHash' => Row::nullableString($revision, 'content_manifest_hash'),
+            'approval' => $approved ? [
+                'by' => Row::string($workflow, 'assignee_name'),
+                'at' => Row::nullableString($workflow, 'decided_at'),
+            ] : null,
         ]);
     }
 

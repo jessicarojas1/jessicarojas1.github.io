@@ -168,7 +168,7 @@ Allowed dependencies (`deptrac.yaml`): Platform → Audit, Identity (only so the
 | POST | `/api/revisions/{id}/submit`, `/reopen`, `/withdraw` | Owner or author + CSRF | Submit to one eligible approver (freezes the manifest hash); reopen a returned revision; withdraw with a reason |
 | POST | `/api/tasks/{id}/decision` | Assignee + CSRF, else 404 | `APPROVE`, `REJECT` or `REQUEST_CHANGES`; re-checks SoD, eligibility and the manifest hash |
 | POST | `/api/revisions/{id}/release` | `publication.release` + CSRF | Idempotent immediate release; re-verifies hashes of metadata and stored bytes |
-| GET | `/api/revisions/{id}` | Released revisions only. Current: published-read access; superseded: work-in-progress access; else 404 | One released revision read-only (metadata, body, file, effective period, `isCurrent`, manifest hash); non-current views logged on `pal_audit` as `revision_viewed` |
+| GET | `/api/revisions/{id}` | Released revisions only. Current: published-read access; superseded: work-in-progress access; else 404 | One released revision read-only (metadata, body, file, effective period, `isCurrent`, manifest hash, `document{type, department, owner}`, `approval{by, at}`); non-current views logged on `pal_audit` as `revision_viewed`. `?print=view` (print page opened) logs `revision_print_opened`; `?print=1` (print dialog opened, advisory) logs `revision_printed` |
  Streams the file as an attachment (`nosniff`, sandbox CSP); logged on `pal_audit` as `document_downloaded` |
 | GET | `/api/admin/reference` | `admin.types` | All types and departments, including inactive |
 | POST / PATCH | `/api/admin/departments[/{id}]` | `admin.departments` + CSRF | Departments |

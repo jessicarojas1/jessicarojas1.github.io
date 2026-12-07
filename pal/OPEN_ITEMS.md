@@ -149,7 +149,7 @@ Verified locally (PHP 8.5.10, PostgreSQL `pal_test`): PHPUnit 269 tests OK, PHPS
 | Open item | Impact | Suggested action |
 |---|---|---|
 | Frontend ESLint failed in CI (`@typescript-eslint/no-unnecessary-type-assertion` in `RichTextEditor.vue`, since the native editor change) | PAL CI was red on the frontend job, which also skipped the container job (Trivy) | ✅ Done (2026-11-10): removed the redundant cast in `withoutCellLayout()`; lint, vue-tsc and 74 frontend tests pass on a clean `npm ci` |
-| No automated dependency updates | Advisories are noticed only when CI fails | Add Renovate/Dependabot (already listed under L5 / SECURITY.md §1) |
+| ~~No automated dependency updates~~ | — | ✅ **Done (2026-12-06):** Dependabot covers PAL (Composer `pal/backend` with Symfony majors held on the 7.4 LTS line, npm `pal/frontend`, the Compose stack's images in `pal/deploy`), weekly, minor/patch grouped. **Not automated:** the Dockerfile's base images (`FROM ${PHP_IMAGE}` etc. from ARG defaults, which Dependabot does not resolve); with digest pinning (L5) this needs Renovate or a manual monthly bump |
 
 ## Product and UX gaps
 | Item | Impact | Action |
@@ -167,9 +167,10 @@ Verified locally (PHP 8.5.10, PostgreSQL `pal_test`): PHPUnit 269 tests OK, PHPS
 | Session warning and as-of filter not tested with VoiceOver/Safari or in a real browser | The dialog uses `aria-labelledby`/`aria-describedby` and focus moves to it; behaviour with assistive tech is unverified | Manual screen-reader pass before go-live (with the R15 axe run) |
 | Past approvers can read the superseded revision they approved | Same rule as download and compare (work-in-progress access includes past workflow assignees) | Accepted as the record-keeping rule; revisit if approvers should lose access after release |
 | Retiring a document (disposition other than `ACTIVE`) is not built yet | When it is, it must also close the publication's `visible_period`; otherwise the revision page and download would keep treating the last version as current | Part of the Phase 5 publication work |
-| Branding not yet in print/PDF output (repo branding standard) | Standard incomplete until reports exist | Add with reports/print styles (Phase 6). The "printed output" claim was removed from the UI |
+| ~~Branding not yet in print/PDF output~~ | — | ✅ **Done (2026-12-06, decision #34):** print / save-as-PDF view of any released revision with the organisation's logo and name, controlled-copy details and an "uncontrolled when printed" notice; opening the print page is logged by the server (`revision_print_opened`) and opening the print dialog by the page (`revision_printed`, advisory: also sent when cancelled; Cmd/Ctrl+P on ordinary pages is not recorded). Uses the browser's print dialog (no server PDF renderer); page numbers and the per-page notice appear where the browser supports CSS page-margin boxes (Chrome, Firefox; not Safari) |
 | Breadcrumbs (repo UI standard) | Not added in Phase 2 (the library has a filter toggle; no breadcrumbs anywhere) | Add with categories (Phase 3) |
-| Custom confirm dialog with `aria-labelledby` (Quasar's plugin dialog has no accessible name) | Screen readers announce an unnamed dialog | Not built in Phase 2; build a `ConfirmDialog` component (Phase 3) |
+| ~~Custom confirm dialog with `aria-labelledby`~~ | — | ✅ **Done (2026-12-06):** `PalDialog` (via `palDialog($q, …)`) replaces all 18 uses of Quasar's plugin dialog: accessible name and description, real heading, validation message instead of a silently disabled OK |
+| Print view / dialog UI audit (2026-12-06), not yet fixed | Print stamp time may be stale when printing via the button; superseded warning sits before the h1 (screen readers start at the title); tab title / default PDF filename is generic; focus ring colour on the sheet in dark mode; printed links lose their URL; pages 2+ lack doc number/revision; global `@page` applies to every print; missing "Approval: not recorded" / release date / attachment note; dialog errors show on blur; Escape does not cancel persistent dialogs | Fix next (UI audit list in the session); none blocks use |
 | Brief branding flash before the organisation's name and logo load | Cosmetic | Inline branding in the HTML response, or show a skeleton |
 
 ## Configuration and operations

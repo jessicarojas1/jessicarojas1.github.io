@@ -2,8 +2,9 @@
 #
 # Scope: every package ecosystem present in this monorepo. One `updates` entry
 # per (ecosystem, directory). Paths are verified to exist before being listed;
-# ecosystems with no manifest in the repo (e.g. composer — no composer.json
-# anywhere) are intentionally omitted (see REPORT).
+# ecosystems with no manifest in the repo are intentionally omitted (see REPORT).
+# Composer: pal/backend is listed. redoubt/ and verity/ also have a
+# composer.json and are not listed yet.
 #
 # Conventions:
 #   - schedule: weekly (Monday) to keep PR volume predictable.
@@ -308,6 +309,61 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/citadel/deploy/azure-gov"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+      - "docker"
+
+  # ---------------------------------------------------------------------------
+  # PAL (pal/): Composer backend, npm frontend, Docker base images. PAL's own CI
+  # (.github/workflows/pal-ci.yml) runs on these PRs: tests, PHPStan, Deptrac,
+  # composer/npm audit, gitleaks, container build + Trivy.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "composer"
+    directory: "/pal/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+      - "php"
+    ignore:
+      # Stay on the Symfony 7.4 LTS line (ADR-0008); a move to 8.x is a planned upgrade.
+      - dependency-name: "symfony/*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      composer-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "npm"
+    directory: "/pal/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+      - "javascript"
+    groups:
+      npm-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # pal/Dockerfile takes its base images from ARG defaults (FROM ${PHP_IMAGE}), which
+  # Dependabot's docker updater does not resolve, so base-image updates are not automated
+  # (OPEN_ITEMS: digest pinning / Renovate). The Compose stack's images (ClamAV, PostgreSQL) are.
+  - package-ecosystem: "docker-compose"
+    directory: "/pal/deploy"
     schedule:
       interval: "weekly"
       day: "monday"

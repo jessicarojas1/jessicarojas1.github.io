@@ -4,6 +4,7 @@ import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
 import { formatDateTime, roleLabel } from '@/format'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 interface Mapping {
   id: string
@@ -73,7 +74,7 @@ async function add(): Promise<void> {
 }
 
 function confirmRemove(mapping: Mapping): void {
-  $q.dialog({
+  palDialog($q, {
     title: 'Remove role mapping?',
     message: `Members of "${mapping.group.displayName}" will lose the ${roleLabel(mapping.role)} role unless another mapping grants it.`,
     cancel: { flat: true, noCaps: true, label: 'Cancel' },

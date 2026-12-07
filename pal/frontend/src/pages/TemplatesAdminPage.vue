@@ -9,6 +9,7 @@ import { useLeaveGuard } from '@/composables/useLeaveGuard'
 import { formatDateTime } from '@/format'
 import { isEmptyDocument, type RichTextNode } from '@/richText'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 const $q = useQuasar()
 const session = useSessionStore()
@@ -98,7 +99,7 @@ function confirmDiscard(then: () => void): void {
     then()
     return
   }
-  $q.dialog({
+  palDialog($q, {
     title: 'Discard your changes?',
     message: 'The template you are editing has unsaved changes.',
     cancel: { flat: true, noCaps: true, label: 'Keep editing' },
@@ -150,7 +151,7 @@ function restoreVersion(): void {
     applyVersion(v)
     return
   }
-  $q.dialog({
+  palDialog($q, {
     title: 'Replace your unsaved changes?',
     message: `The template has changes you have not saved. Restoring version ${v.version} replaces them.`,
     cancel: { flat: true, noCaps: true, label: 'Keep my changes' },
@@ -271,7 +272,7 @@ function toggleActive(): void {
     return
   }
   const activate = !formActive.value
-  $q.dialog({
+  palDialog($q, {
     title: activate ? 'Reactivate this template?' : 'Deactivate this template?',
     message: activate
       ? 'Authors can choose it again for new documents.'

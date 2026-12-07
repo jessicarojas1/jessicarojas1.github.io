@@ -188,6 +188,15 @@ watch(() => route.params.revisionId, () => void load(), { immediate: true })
           :href="`/api/revisions/${revision.id}/file`"
           :label="`Download ${revision.file.filename} (${formatBytes(revision.file.sizeBytes)})`"
         />
+        <div class="q-mt-sm">
+          <q-btn
+            flat
+            no-caps
+            icon="print"
+            label="Print or save as PDF"
+            :to="`/documents/${revision.document.id}/revisions/${revision.id}/print`"
+          />
+        </div>
       </section>
 
       <section
