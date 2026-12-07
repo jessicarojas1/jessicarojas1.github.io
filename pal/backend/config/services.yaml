@@ -1,0 +1,58 @@
+parameters:
+    pal.upload_daily_bytes_default: 524288000
+    pal.max_image_bytes_default: 10485760
+    # Temporary (must-change) password lifetime in hours. 0 disables expiry (the default, so an
+    # upgrade never starts locking anyone out); operators opt in per policy. See SECURITY.md.
+    pal.temp_password_max_age_hours_default: 0
+    # Optional passphrase for an encrypted Entra client private key. Empty = the key is unencrypted.
+    pal.oidc_client_key_passphrase_default: ''
+    # Optional comma-separated Entra object IDs granted Owner (god mode) until an Owner is granted
+    # in-app. Unset on most deployments, so it defaults to empty here (a bare env() with no default
+    # resolves to null and would break role resolution on every /api request). See SECURITY.md.
+    env(PAL_BOOTSTRAP_OWNER_OIDS): ''
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/**/Message/*.php'
+            - '../src/Audit/AuditEntry.php'
+            - '../src/Audit/AuditActor.php'
+            - '../src/Audit/AuditChainReport.php'
+            - '../src/Identity/User/PalUser.php'
+            - '../src/Identity/Oidc/AuthorizationRequest.php'
+            - '../src/Identity/Oidc/IdTokenClaims.php'
+            - '../src/Identity/Oidc/OidcException.php'
+            - '../src/Identity/Directory/Directory{GroupInfo,UserInfo,Exception}.php'
+            - '../src/Identity/Directory/SyncSummary.php'
+            - '../src/Identity/Local/TemporaryPasswordExpiredException.php'
+            - '../src/Platform/Http/ApiProblem.php'
+            - '../src/Settings/Branding.php'
+
+    # Message handlers live next to their messages; register them explicitly.
+    App\Audit\Message\VerifyAuditChainHandler: ~
+    App\Identity\Message\SyncDirectoryHandler: ~
+    App\Identity\Message\SyncDirectoryGroupHandler: ~
+
+    App\Identity\Directory\DirectoryAdapter: '@App\Identity\Directory\GraphDirectoryAdapter'
+
+    # Sessions in PostgreSQL on their own PDO connection (separate from DBAL, so session
+    # locking never interferes with application transactions). Advisory locks avoid
+    # holding a transaction open for the whole request.
+    Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:
+        arguments:
+            - '%env(DATABASE_URL)%'
+            - { db_table: sessions, lock_mode: 1 }
+
+    # Distributed lock for the scheduler, using PostgreSQL advisory locks (no extra infrastructure).
+    pal.lock.store:
+        class: Symfony\Component\Lock\Store\DoctrineDbalPostgreSqlStore
+        arguments: ['@doctrine.dbal.default_connection']
+    pal.lock.factory:
+        class: Symfony\Component\Lock\LockFactory
+        arguments: ['@pal.lock.store']

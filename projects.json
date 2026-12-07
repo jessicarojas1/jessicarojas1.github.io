@@ -1,10 +1,38 @@
 [
   {
+    "title": "PowerMac — PowerToys for macOS",
+    "description": "Native macOS menu-bar utility suite inspired by Microsoft PowerToys: FancyZones window layouts with a zone editor, Color Picker, Awake, Run launcher, Text Extractor OCR, Screen Ruler, mouse utilities, Image Resizer, PowerRename, File Locksmith, Hosts File Editor, Advanced Paste, Keyboard Manager, Workspaces and Shortcut Guide. Downloadable universal app (Apple Silicon + Intel).",
+    "image": "assets/images/portfolio_site.png",
+    "tags": ["macOS", "Swift", "SwiftUI", "Productivity", "Window Management"],
+    "link": "PowerMac/index.html"
+  },
+  {
+    "title": "MIDAS — The Billionaire Investor Brain",
+    "description": "An interactive decision operating system modeling how a billion-dollar allocator thinks — four pillars (asymmetric bet identification, risk-adjusted thinking, conviction sizing, patience architecture) plus five advanced faculties: a Bayesian base-rate updater, a Monte Carlo survival simulator (canvas fan-chart of fractional-Kelly lifetimes with ruin/drawdown stats), a time-arbitrage compounding engine, a pre-mortem inversion red team with a live fragility score, and a cognitive-bias firewall. It all converges in The Allocator's Verdict — a live composite scorecard fusing edge, survival, robustness and clarity into one GO / SIZE-DOWN / PASS conviction gauge (with hard vetoes on negative EV or a fatal risk), driven by one-click scenario archetypes. Also a live Asymmetry Engine (EV, payoff ratio, Kelly sizing), a conviction sizer, and a browser-persisted conviction journal with invalidation triggers. Hand-rolled HiDPI canvas charts, theme-aware, CSP-compliant, zero backend.",
+    "image": "assets/images/portfolio_site.png",
+    "tags": ["Finance", "AI", "Decision Science", "JavaScript", "Kelly Criterion", "Monte Carlo", "Bayesian", "Mental Models"],
+    "link": "investorbrain.html"
+  },
+  {
     "title": "Sentinel QMS",
     "description": "Enterprise Quality Management System for aerospace, manufacturing & defense — AS9100D / ISO 9001, CMMC 2.0 L2, DFARS / NIST 800-171 — fully deployable to AWS GovCloud and Azure Government. 13 modules (documents, NCR/MRB, CAPA 8D, audits, supplier quality, calibration, training, change control, risk, FAI/AS9102, management review, complaints, KPIs). FastAPI + PostgreSQL API with immutable audit trail & 21 CFR Part 11 e-signatures, React/TypeScript SPA, and Terraform + Kubernetes IaC for both government clouds.",
     "image": "assets/images/sentinel_qms.png",
     "tags": ["QMS", "AS9100", "CMMC", "NIST 800-171", "FastAPI", "React", "Terraform", "AWS GovCloud", "Azure Gov"],
     "link": "https://sentinel-qms.onrender.com"
+  },
+  {
+    "title": "REDOUBT — GMRE Program Portal Framework",
+    "description": "Reusable, secure program / subcontractor portal for proposal & program execution — one framework, many isolated program instances. Seven permission-aware modules (two-pane IAM console, announcements, documents, task orders, jobs, directory, global search) plus a Content Administration hub. Defense-grade access control (program × company × role × zone) with a hard US-person export gate for CUI/ITAR content and per-company / per-contract isolation. Permission-aware REST API (/api/v1) + HMAC-signed webhooks, append-only audit, strict CSP + CSRF. PHP 8.2 + PostgreSQL, containerized for on-prem Kubernetes / Azure Government / AWS GovCloud with Microsoft 365 GCC High as the document system of record. Backed by a 44-check test suite run in CI.",
+    "image": "assets/images/portfolio_site.png",
+    "tags": ["Program Portal", "PHP", "PostgreSQL", "Kubernetes", "GCC High", "CUI", "ITAR", "CMMC", "NIST 800-171", "REST API", "Webhooks"],
+    "link": "https://redoubt-program-portal.onrender.com"
+  },
+  {
+    "title": "Verity — Enterprise Identity & Access Governance",
+    "description": "Identity Governance & Administration (IGA) platform — unified visibility into who has access to what, across every connected application. Canonical identity directory with a one-person-to-many-accounts rollup, a high-performance Enterprise Access Matrix (6 scoped views, server-side pagination, saved views, CSV export), manual/audited identity correlation, a structured Dynamic Fields engine, and a two-pane Admin IAM console with a true role-default / explicit-grant / explicit-deny permission model. Authorization is enforced server-side via a dual-scoping engine — recursive-CTE reporting-chain checks for supervisors and ownership checks for system owners. PHP 8.2 + PostgreSQL, strict CSP with per-request nonces and no inline styles.",
+    "image": "assets/images/portfolio_site.png",
+    "tags": ["IGA", "IAM", "PHP", "PostgreSQL", "RBAC", "Audit", "Access Matrix"],
+    "link": "https://verity-n4r1.onrender.com"
   },
   {
     "title": "Compliance Tracker",

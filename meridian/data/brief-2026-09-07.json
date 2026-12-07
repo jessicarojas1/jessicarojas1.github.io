@@ -1,0 +1,1106 @@
+{
+  "version": 2,
+  "date": "2026-09-07",
+  "reportingWindow": "2026-09-05 ~1800Z - 2026-09-07 ~1630Z (with 24-72h look-back)",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": {
+    "generatedBy": "scheduled",
+    "model": "claude-sonnet-5",
+    "generatedAt": "2026-09-07T16:31:19Z",
+    "webSearch": true
+  },
+  "bluf": [
+    {
+      "what": "The U.S.-Iran conflict escalated sharply over the weekend: on 5 Sep the IRGC fired ballistic missiles at a U.S. carrier and destroyer in the Gulf (both evaded, no casualties); CENTCOM retaliated by disabling two Iranian tankers and destroying a third. On 6 Sep Iran's IRGC Navy struck three more tankers and three U.S.-linked vessels and claimed (unconfirmed by the U.S.) an attack on a U.S. unmanned surface vessel; Iran's parliament speaker threatened a 'faster, heavier and more painful' response.",
+      "matters": "This is the sharpest, most direct reciprocal exchange of fire between U.S. and Iranian forces since the conflict reignited in July, carrying real miscalculation and Hormuz-disruption risk to a strait carrying roughly a quarter of global seaborne oil trade.",
+      "changes": "Elevates force-protection, munitions-expenditure, and energy-market risk in CENTCOM; Brent crude rose over 8% for the week.",
+      "needToKnow": "This is today's most consequential and fastest-moving development; treat as the top story."
+    },
+    {
+      "what": "President Trump called Putin, then held an hour-long call with Zelensky on 7 Sep after an envoy briefing; the Kremlin says Putin agreed to a 30-day halt on strikes against Ukrainian energy infrastructure if Kyiv reciprocates in kind — short of a comprehensive ceasefire.",
+      "matters": "The first concrete, leader-level bilateral commitment (if it holds) since the capital-strike pause, narrower than a ceasefire but broader than the prior 3-day Kyiv-Moscow pause.",
+      "changes": "Moves the diplomatic track from envoy-level signaling to a specific, verifiable (energy-infrastructure) commitment.",
+      "needToKnow": "Confirmation of Kyiv's reciprocal commitment and any violation reporting are the next concrete indicators."
+    },
+    {
+      "what": "China's June 2026 entity-list export ban is confirmed to have specifically named U.S. rare-earth developers MP Materials and USA Rare Earth among ten defense-linked firms, layered atop the existing 0.1%-content licensing regime and the military-affiliation license-denial rule.",
+      "matters": "This is a materially more targeted and harder-to-mitigate tactic than broad-based export licensing — it strikes directly at the firms the U.S. is relying on to build domestic rare-earth alternatives.",
+      "changes": "Sharpens the DIB rare-earth chokepoint from a general chokepoint into a named-target campaign against domestic substitution efforts.",
+      "needToKnow": "Firms should confirm whether magnet/rare-earth suppliers are among the named entities."
+    },
+    {
+      "what": "The Pentagon administered polygraph exams to roughly 50 of the ~1,500-2,000 Joint Staff members in August in an unprecedented leak investigation tied to reporting on depleted munitions stockpiles (long-range missiles, Patriot interceptors).",
+      "matters": "The scale and specificity indicate stockpile depletion serious enough to trigger an extraordinary internal-security response, even as the underlying figures remain non-public.",
+      "changes": "New reporting since the prior brief; signals continued strain on munitions stocks concurrent with active CENTCOM operations.",
+      "needToKnow": "Treat as corroborating evidence for sustained munitions-replenishment demand, not a direct operational concern."
+    },
+    {
+      "what": "Trump named Adam Telle acting Army Secretary following Dan Driscoll's 2 Sep resignation; Sean Parnell (Pentagon chief spokesman, a Hegseth ally) has emerged as the leading contender for the permanent post among at least four candidates.",
+      "matters": "Resolves the immediate leadership vacuum but signals the permanent pick may prioritize alignment with Secretary Hegseth over the modernization agenda Driscoll was reportedly defending.",
+      "changes": "New since the resignation; the acting appointment reduces near-term disruption risk.",
+      "needToKnow": "Watch the formal nomination and confirmation posture, given reported allegations against Parnell."
+    },
+    {
+      "what": "The Zaporizhzhia nuclear plant remains on emergency diesel power — its 15th external-power loss of 2026, without off-site power since 20 Aug — with roughly 10 days of onsite fuel; IAEA-brokered local repair work continues under the 5 Sep local ceasefire and had not been confirmed complete as of this brief.",
+      "matters": "The quantified fuel figure sharpens the timeline: a station blackout is now a live risk on a roughly two-week clock absent repair completion.",
+      "changes": "No confirmation yet that external power has been restored.",
+      "needToKnow": "The most time-sensitive nuclear-safety risk currently being tracked."
+    },
+    {
+      "what": "No new CISA KEV catalog additions confirmed since the 4 Sep Chromium V8 entry; the 2-4 Sep cohort (SonicWall SMA1000, JFrog Artifactory, LiteLLM, Sangoma Switchvox, Kestra, Starlette, Chromium) remains the active BOD 26-04 remediation priority. Separately, researchers reported active exploitation (not yet KEV-listed) of an unauthenticated MikroTik RouterOS flaw, a maximum-severity ASUS Control Center Enterprise vulnerability, and a Magento/Adobe Commerce zero-day.",
+      "matters": "No new KEV pressure, but three newly reported actively-exploited flaws outside KEV warrant proactive patching ahead of formal listing.",
+      "changes": "Continuity on KEV; new reporting on MikroTik/ASUS/Magento exploitation.",
+      "needToKnow": "Don't wait for KEV listing — treat all three as active-exploitation priorities now."
+    },
+    {
+      "what": "CMMC Phases 2-4 remain suspended pending the Reform Task Force review; internal findings to the DoW CIO remain targeted for ~13 September (under a week away), with a public report expected ~28 September. No new substantive information has surfaced.",
+      "matters": "No material change, but the internal-reporting date is now imminent — contractors should be in final compliance-readiness posture, not a holding pattern.",
+      "changes": "Time-to-decision has shortened; no substantive change to the pause itself.",
+      "needToKnow": "Continue maintaining SPRS and NIST SP 800-171 controls regardless of the review's outcome."
+    }
+  ],
+  "top3": [
+    {
+      "development": "IRGC ballistic-missile fire on a U.S. carrier and destroyer (5 Sep); CENTCOM disables/destroys three Iranian tankers; Iran strikes three more tankers plus U.S.-linked vessels and claims an unmanned-vessel attack (6 Sep); Iran threatens a 'faster, heavier, more painful' response.",
+      "assessment": "ASSESSED: this is the sharpest escalation rung of the reignited conflict — direct, reciprocal military fire between uniformed forces rather than the tanker-interdiction pattern of prior weeks. KNOWN via CENTCOM's own releases; REPORTED and partly UNCONFIRMED (the unmanned-vessel claim) via Iranian state/IRGC channels.",
+      "whyMatters": "Materially raises miscalculation risk in a strait carrying roughly a quarter of global seaborne oil trade, with direct force-protection, munitions-expenditure, and energy-market consequences.",
+      "orgImpact": "Reassess Hormuz-transit shipping, personnel, and supply-chain exposure; energy-cost and freight-routing contingency planning is warranted industry-wide.",
+      "myImpact": "If your organization has any Gulf-transiting logistics, energy exposure, or CENTCOM-postured customers, this is a same-day briefing item for leadership.",
+      "recommendation": "ACT: reassess Hormuz-linked exposure now; DISCUSS with leadership as the period's dominant risk driver.",
+      "confidence": "HIGH"
+    },
+    {
+      "development": "Trump-Putin call (7 Sep) yields a reported Russian commitment to a 30-day halt on strikes against Ukrainian energy infrastructure, contingent on Ukrainian reciprocity, followed by an hour-long Trump-Zelensky call.",
+      "assessment": "ASSESSED: a narrower, more specific commitment than a comprehensive ceasefire, but a step beyond the prior 3-day capital-strike pause; REPORTED via Kremlin readout, not yet independently verified as holding.",
+      "whyMatters": "The first leader-level, potentially verifiable bilateral commitment of this diplomatic cycle; energy-infrastructure protection has direct humanitarian and demand-signal implications for European air-defense/grid-resilience needs heading into winter.",
+      "orgImpact": "No direct organizational action; sustains European air-defense, counter-UAS, and grid-resilience demand context regardless of outcome.",
+      "myImpact": "Relevant as macro diplomatic/demand context; watch for confirmation of Kyiv's reciprocal commitment.",
+      "recommendation": "WATCH: track confirmation of Ukrainian reciprocity and any violation reporting over the next 72 hours.",
+      "confidence": "MODERATE"
+    },
+    {
+      "development": "China's June 2026 entity-list export ban is confirmed to specifically target U.S. rare-earth developers MP Materials and USA Rare Earth among ten named defense-linked firms, layered on the existing 0.1%-content licensing regime and military-affiliation denial rule.",
+      "assessment": "ASSESSED: a surgical, harder-to-mitigate escalation of the rare-earth chokepoint aimed directly at the firms central to Western supply-chain diversification, corroborated across CSIS, Morgan Lewis, and Benchmark Minerals reporting.",
+      "whyMatters": "Undercuts the primary U.S. policy response (domestic substitution) to the broader magnet chokepoint constraining munitions and platform production.",
+      "orgImpact": "Firms with rare-earth-dependent hardware BOMs should confirm supplier exposure to named entities and diversify beyond them.",
+      "myImpact": "If hardware procurement touches magnets, this materially changes the second-source calculus — named entities are now themselves under direct Chinese restriction.",
+      "recommendation": "VALIDATE: confirm whether rare-earth/magnet suppliers include MP Materials, USA Rare Earth, or other June 2026 entity-list additions.",
+      "confidence": "HIGH"
+    }
+  ],
+  "watchboard": [
+    {
+      "issue": "U.S.-Iran Conflict / Strait of Hormuz",
+      "status": "Direct ballistic-missile fire on a U.S. carrier/destroyer (5 Sep); reciprocal tanker strikes and an unconfirmed unmanned-vessel attack claim (6 Sep); Iran threatens harsher retaliation.",
+      "direction": "ESCALATING",
+      "risk": "Miscalculation, further strikes on U.S.-linked vessels, Hormuz disruption, oil-price shock",
+      "opportunity": "Naval force-protection, munitions replenishment, ISR, integrated air/missile defense demand",
+      "confidence": "HIGH",
+      "nextIndicator": "Whether Iran follows through on its retaliation threat; further CENTCOM tanker interdictions; oil-price trajectory"
+    },
+    {
+      "issue": "Ukraine Ceasefire Diplomacy",
+      "status": "3-day Kyiv-Moscow capital-strike pause (5 Sep) followed by a Trump-Putin call (7 Sep) yielding a reported 30-day energy-infrastructure strike-halt commitment, contingent on Kyiv reciprocity; Trump-Zelensky call followed.",
+      "direction": "UNCERTAIN",
+      "risk": "Commitment collapses or is not reciprocated; frontline tempo unchanged regardless",
+      "opportunity": "A durable energy-infrastructure truce would reduce near-term grid-resilience urgency but sustain air-defense demand",
+      "confidence": "MODERATE",
+      "nextIndicator": "Confirmation of Ukrainian reciprocity; any reported violation of the energy-infrastructure halt"
+    },
+    {
+      "issue": "Critical Minerals / Rare-Earth Magnets",
+      "status": "China's June 2026 entity-list ban confirmed to specifically target MP Materials and USA Rare Earth among ten firms, layered on the Dec 2025 military-affiliation license-denial rule.",
+      "direction": "ESCALATING",
+      "risk": "Direct targeting of domestic-substitution firms undercuts the primary U.S. mitigation strategy",
+      "opportunity": "Allied/non-targeted-entity sourcing, DoD mine-to-magnet investment, recycling/substitution",
+      "confidence": "HIGH",
+      "nextIndicator": "Further Chinese entity-list or licensing actions; DoD mine-to-magnet award cadence; FORGE-initiative disbursement"
+    },
+    {
+      "issue": "Actively Exploited Edge / AI-Infra CVEs",
+      "status": "No new KEV adds since 4 Sep Chromium entry; the 2-4 Sep cohort remains the active priority; researchers separately report active exploitation of MikroTik RouterOS, ASUS Control Center Enterprise, and a Magento/Adobe Commerce zero-day, none yet KEV-listed.",
+      "direction": "STABLE",
+      "risk": "Unpatched trust-boundary and e-commerce platforms remain exploitable footholds",
+      "opportunity": "Accelerated patch/Zero-Trust and identity-security maturity",
+      "confidence": "MODERATE",
+      "nextIndicator": "KEV listing of MikroTik/ASUS/Magento flaws; further KEV adds; defense-sector intrusion reporting"
+    },
+    {
+      "issue": "CMMC Implementation",
+      "status": "Phases 2-4 remain suspended pending Reform Task Force review; internal findings to DoW CIO targeted ~13 Sep (under a week away), public report ~28 Sep; DFARS 7012/7021 and SPRS remain active.",
+      "direction": "UNCERTAIN",
+      "risk": "Mis-scoped compliance spend or wrongful stand-down of CUI safeguarding ahead of the decision window",
+      "opportunity": "Window to finalize 800-171 evidence and C3PAO readiness before the ~13 Sep determination",
+      "confidence": "MODERATE",
+      "nextIndicator": "DoW CIO internal determination ~13 Sep; Federal Register notice or public report ~28 Sep"
+    },
+    {
+      "issue": "Golden Dome Procurement",
+      "status": "Commercial Solutions Opening remains open through 2031; pre-year-end 2026 space-based-interceptor ground/flight testing and 2027 orbital demonstrations remain the near-term milestones; no new award news this cycle.",
+      "direction": "ESCALATING",
+      "risk": "Schedule/integration risk toward the pre-2027 test milestones",
+      "opportunity": "Space sensing, interceptors, ground, and integration/MBSE demand",
+      "confidence": "MODERATE",
+      "nextIndicator": "SBI ground/flight test outcomes; further SDA Tranche launches"
+    },
+    {
+      "issue": "DoD Leadership Continuity",
+      "status": "Adam Telle named acting Army Secretary; Sean Parnell (Hegseth ally) emerges as leading contender for the permanent post among at least four candidates under review by chief of staff Susie Wiles.",
+      "direction": "UNCERTAIN",
+      "risk": "Permanent pick prioritizes alignment over Driscoll's modernization agenda; contested confirmation for Parnell given reported allegations",
+      "opportunity": "Acting appointment reduces near-term programmatic disruption",
+      "confidence": "MODERATE",
+      "nextIndicator": "Formal nomination of a permanent Army Secretary and SASC confirmation posture"
+    }
+  ],
+  "sections": [
+    {
+      "id": "strategic",
+      "title": "STRATEGIC INTELLIGENCE (GEOPOLITICS)",
+      "items": [
+        {
+          "headline": "Trump-Putin call yields reported 30-day energy-infrastructure strike-halt commitment, contingent on Kyiv reciprocity; Trump-Zelensky call follows",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "REPORTED (Kremlin readout, via Kyiv Independent/Tsarizm): following envoy briefings from Witkoff and Kushner, Trump called Putin on 7 Sep; the Kremlin said Putin agreed to halt strikes on Ukrainian energy infrastructure for 30 days if Ukraine reciprocates. Trump then held an hour-long call with Zelensky. A comprehensive ceasefire was not reached.",
+          "context": "Follows the narrower 5 Sep, 3-day Kyiv-Moscow capital-strike pause during the envoy visit.",
+          "change": "From a time-boxed capital-strike pause to a specific, potentially longer-duration and verifiable (energy-infrastructure) commitment, contingent on reciprocity.",
+          "significance": "The first concrete bilateral commitment of this diplomatic cycle beyond a symbolic pause, though it excludes the broader frontline.",
+          "causation": "Sustained U.S. mediation pressure (Witkoff/Kushner shuttle diplomacy) converting into a direct leader-level call.",
+          "actorIntent": "ASSESSED: Russia is offering a bounded, reversible concession (energy infrastructure only) while preserving frontline offensive tempo and capability; Ukraine's incentive is protecting its power grid ahead of winter.",
+          "implications": "If it holds, reduces near-term grid-resilience urgency for Ukraine but does not reduce frontline munitions/air-defense demand.",
+          "secondOrder": "A verified halt would still leave sustained pull-through for air defense, counter-UAS, and munitions replenishment given the unresolved frontline.",
+          "thirdOrder": "Could become a confidence-building step toward a broader framework if reciprocity holds through the 30-day window; failure would revert to full-spectrum strikes.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Confirmed Ukrainian reciprocal commitment",
+              "Any reported violation of the energy-infrastructure halt",
+              "Follow-on envoy rounds or a public framework document"
+            ]
+          },
+          "alt": {
+            "leading": "A genuine, bounded de-escalation step that holds for its term.",
+            "alternative": "A stalling tactic that lapses amid mutual accusations of violation.",
+            "wildcard": "The energy-infrastructure halt becomes a template that expands to broader categories."
+          },
+          "orgImpact": "Industry-level: continuity of European A&D demand; a successful halt would ease near-term grid/energy-infrastructure risk without reducing air-defense demand.",
+          "myImpact": "No direct enterprise-tech action; relevant as macro diplomatic and demand context.",
+          "takeaway": "A narrower, more concrete commitment than the prior capital-strike pause — watch for confirmed Ukrainian reciprocity as the next real signal, not the call itself.",
+          "sources": [
+            {
+              "title": "Kyiv Independent - Trump's first call after peace talks briefing will be Putin, source says",
+              "url": "https://kyivindependent.com/trumps-first-call-after-peace-talks-briefing-will-be-putin-source-says/"
+            },
+            {
+              "title": "Tsarizm - Trump To Call Putin First, Then Zelensky, After Envoys Deliver Moscow-Kyiv Briefing",
+              "url": "https://tsarizm.com/news/eastern-europe/2026/09/07/trump-to-call-putin-first-then-zelensky-after-envoys-deliver-moscow-kyiv-briefing/"
+            }
+          ]
+        },
+        {
+          "headline": "Zaporizhzhia nuclear plant: 15th power loss of 2026, ~10 days of diesel remaining, repairs continue under local ceasefire",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: the Russian-controlled Zaporizhzhia plant has been without external power since 20 Aug 2026 (its 15th loss of the year), relying on emergency diesel generators with roughly 10 days of onsite fuel as of this brief. An IAEA-brokered local ceasefire took effect 5 Sep to allow repair of the damaged Ferrosplavna line; repair completion had not been confirmed as of this brief's compilation.",
+          "change": "Quantified ~10-day fuel figure sharpens the timeline versus prior general 'running low' framing; repair status remains unconfirmed.",
+          "significance": "A loss-of-cooling event would be a major nuclear-safety incident with regional and global implications.",
+          "actorIntent": "UNKNOWN: both sides have incentive to avoid a blackout incident, supporting the local ceasefire's durability, but attribution of any future violation is unresolved.",
+          "indicators": {
+            "level": "ORANGE",
+            "list": [
+              "IAEA confirmation of external-power restoration",
+              "Any resumption of hostilities near the repair corridor",
+              "Diesel-resupply confirmation if repairs are not completed in time"
+            ]
+          },
+          "orgImpact": "Industry-level; primarily relevant to nuclear-safety monitoring and critical-infrastructure-resilience stakeholders.",
+          "takeaway": "The clock is now measured in days, not weeks — the most time-sensitive nuclear-safety risk being tracked this cycle.",
+          "sources": [
+            {
+              "title": "World Nuclear News - IAEA concern over diesel supply for Zaporizhzhia generators",
+              "url": "https://www.world-nuclear-news.org/articles/iaea-concern-over-diesel-supply-for-zaporizhzhia-generators"
+            },
+            {
+              "title": "Al Jazeera - Ukrainian nuclear power plant without external power for over a week",
+              "url": "https://www.aljazeera.com/news/2026/8/29/ukrainian-nuclear-power-plant-without-external-power-for-over-a-week"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usdefense",
+      "title": "U.S. DEFENSE & NATIONAL SECURITY",
+      "items": [
+        {
+          "headline": "Trump names Adam Telle acting Army Secretary; Sean Parnell emerges as top contender for permanent post",
+          "priority": "MEDIUM",
+          "confidence": "HIGH",
+          "observation": "KNOWN: following Dan Driscoll's 2 Sep resignation, Trump named Adam Telle (previously Assistant Secretary of the Army for Civil Works) acting Army Secretary. REPORTED: Sean Parnell, the Pentagon's chief spokesman and a Hegseth ally, has emerged as the leading contender for the permanent post among at least four candidates under review by chief of staff Susie Wiles; Parnell could face confirmation friction given reported past allegations and GOP-hawk support for Driscoll.",
+          "change": "Fills the immediate leadership vacuum; introduces a specific frontrunner for the permanent role.",
+          "significance": "The permanent pick will signal whether Driscoll's modernization agenda continues, is redirected, or stalls.",
+          "actorIntent": "ASSESSED: administration likely to prioritize alignment with Secretary Hegseth over continuity with Driscoll's agenda, pending final selection.",
+          "implications": "Limited near-term contract disruption expected under the acting Secretary; uncertainty concentrated in the permanent-nominee decision.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Formal nomination of a permanent Army Secretary",
+              "SASC confirmation-hearing scheduling",
+              "Any Army modernization re-scoping under the acting Secretary"
+            ]
+          },
+          "orgImpact": "Industry-level; Army modernization-program bidders and incumbents should watch for signals from the acting Secretary and any nominee's confirmation hearing.",
+          "myImpact": "Continuity/leadership-risk context; no direct enterprise-tech action.",
+          "takeaway": "The vacancy is provisionally filled, but the permanent nominee's identity and confirmability remain the modernization-continuity signal to watch.",
+          "sources": [
+            {
+              "title": "Federal News Network - Trump names Adam Telle acting Army secretary after Driscoll's departure",
+              "url": "https://federalnewsnetwork.com/army/2026/09/trump-names-adam-telle-as-acting-army-secretary-following-the-departure-of-dan-driscoll/"
+            },
+            {
+              "title": "Semafor - Parnell emerging as top contender for Army secretary",
+              "url": "https://www.semafor.com/article/09/02/2026/parnell-emerging-as-top-contender-for-army-secretary"
+            }
+          ]
+        },
+        {
+          "headline": "Pentagon polygraphs ~50 Joint Staff members in unprecedented leak hunt over munitions-stockpile reporting",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "REPORTED (CBS News, Al Jazeera): investigators administered polygraph exams in August to roughly 50 of the ~1,500-2,000 Joint Staff members, asking whether they disclosed classified information to journalists regarding reporting on depleted stocks of long-range missiles and Patriot interceptors. Legal and military experts describe the scale as unprecedented for the Joint Staff in modern history.",
+          "change": "New reporting on the scale and target of an internal-security campaign.",
+          "significance": "Indicates stockpile depletion serious enough to prompt an extraordinary internal-security response, occurring alongside active CENTCOM operations that consume munitions.",
+          "actorIntent": "ASSESSED: aimed at both identifying sources and deterring future internal disclosure of readiness shortfalls.",
+          "implications": "Risks chilling legitimate internal reporting on readiness gaps that Congress and industry rely on for oversight.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Any resulting personnel actions",
+              "Measurable reduction in future stockpile/readiness reporting",
+              "Congressional oversight response"
+            ]
+          },
+          "orgImpact": "Industry-level; munitions and interceptor suppliers should note stockpile strain is significant enough to prompt this response, even absent public figures.",
+          "myImpact": "Corroborating evidence for sustained near-term replenishment demand; not a direct operational concern.",
+          "takeaway": "The polygraph campaign is itself a signal — stockpile depletion is serious enough to trigger an unprecedented internal leak hunt.",
+          "sources": [
+            {
+              "title": "CBS News - Top military officials faced polygraphs over leaks of sensitive information on weapons stockpiles, sources say",
+              "url": "https://www.cbsnews.com/news/top-military-officials-polygraphs-leaks-pentagon-weapons-hegseth-trump/"
+            },
+            {
+              "title": "Al Jazeera - Pentagon polygraphs dozens of US military staff over media leaks",
+              "url": "https://www.aljazeera.com/news/2026/9/5/pentagon-polygraphs-military-staff-over-media-leaks-report"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aerospace",
+      "title": "AEROSPACE & DEFENSE INDUSTRY",
+      "items": [
+        {
+          "headline": "No material new prime-contract news; Labor Day holiday reduced federal contract-listing activity",
+          "priority": "MEDIUM",
+          "confidence": "HIGH",
+          "observation": "KNOWN: 7 Sep 2026 is the U.S. Labor Day holiday; no new daily DoD contract listings were identified beyond the previously reported 3-4 Sep batch (Northrop Grumman's $508.5M MDA ballistic-missile-target flight-test-support award; Lockheed Martin Aegis and MK 41 VLS sustainment modifications of $20.3M, $9.5M, and $40.1M).",
+          "change": "Scheduling/publication gap tied to the holiday, not a demand slowdown.",
+          "significance": "Sustainment and test-support funding remains a durable, lower-visibility demand stream distinct from headline procurement, particularly with active Gulf operations likely to generate near-term awards.",
+          "orgImpact": "Industry-level demand signal for missile-defense-testing and naval-sustainment contractors.",
+          "takeaway": "No new contract data this cycle — a holiday-driven publication gap; watch for awards tied to Strait of Hormuz operational tempo once listings resume.",
+          "sources": [
+            {
+              "title": "GlobalSecurity.org - Contracts for Sept. 4, 2026",
+              "url": "https://www.globalsecurity.org/military/library/news/2026/09/dod-contracts_4591558.htm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "title": "CYBER THREAT INTELLIGENCE",
+      "items": [
+        {
+          "headline": "No new CISA KEV additions since 4 Sep; three newly reported actively-exploited flaws (MikroTik RouterOS, ASUS Control Center, Magento/Adobe Commerce) not yet KEV-listed",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "threat": "Unauthenticated remote access/administrative takeover of network and device-management infrastructure; e-commerce platform compromise enabling storefront takeover.",
+          "observedActivity": "REPORTED: active exploitation of an unauthenticated MikroTik RouterOS flaw, a maximum-severity ASUS Control Center Enterprise vulnerability allowing remote takeover, and a Magento/Adobe Commerce zero-day used to seize online stores. None confirmed added to CISA KEV as of this brief.",
+          "affected": "MikroTik RouterOS (network infrastructure/routers); ASUS Control Center Enterprise (enterprise device management); Magento Open Source / Adobe Commerce (e-commerce). Continuity: SonicWall SMA1000, JFrog Artifactory, LiteLLM, Sangoma Switchvox, Kestra, Starlette, Chromium V8 (all in KEV since 2-4 Sep).",
+          "exploitation": "Actively exploited per independent security-research reporting (MikroTik, ASUS, Magento); not yet KEV-listed. The 2-4 Sep KEV cohort remains actively exploited per CISA/CVE records (CVE-2026-9586, -48710, -49869, -59822, -82329, -83548, -83549, -85046).",
+          "observation": "KNOWN: no further CISA KEV catalog additions confirmed since the 4 Sep Chromium V8 entry (CVE-2026-85046).",
+          "change": "Continuity on formal KEV listings; new independent-researcher reporting on three additional actively-exploited products.",
+          "significance": "Router, device-management, and e-commerce platforms sit on network and transaction trust boundaries common across enterprise and defense-contractor environments.",
+          "actorIntent": "ASSESSED: continued attacker focus on identity, network-infrastructure, and transaction-platform trust boundaries.",
+          "secondOrder": "Unpatched infrastructure becomes a foothold for lateral movement, data theft, or e-commerce fraud ahead of formal KEV listing and associated remediation deadlines.",
+          "indicators": {
+            "level": "ORANGE",
+            "list": [
+              "KEV listing of MikroTik, ASUS ACC, or Magento CVEs",
+              "Further KEV additions in the same product classes",
+              "Defense-sector intrusion attribution"
+            ]
+          },
+          "defenseRelevance": "High — the 2-4 Sep cohort is common in contractor environments subject to DFARS 7012 safeguarding; the newly reported flaws affect widely deployed network and e-commerce infrastructure.",
+          "posture": "Continue BOD 26-04-aligned remediation for the 2-4 Sep cohort; proactively patch/mitigate MikroTik RouterOS, ASUS Control Center Enterprise, and Magento/Adobe Commerce given active-exploitation reporting, without waiting for formal KEV listing.",
+          "orgImpact": "Directly actionable for any enterprise running these products; validate DFARS 7012/SPRS safeguarding controls around network infrastructure.",
+          "myImpact": "Own remediation across both the confirmed KEV cohort and the newly reported flaws; be ready to report control status.",
+          "takeaway": "Don't wait for KEV listing on MikroTik, ASUS ACC, or Magento — treat all three as active-exploitation priorities now.",
+          "sources": [
+            {
+              "title": "CISA - Adds One Known Exploited Vulnerability to Catalog (Sep 4, 2026)",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/09/04/cisa-adds-one-known-exploited-vulnerability-catalog"
+            },
+            {
+              "title": "CISA - Adds Seven Known Exploited Vulnerabilities to Catalog (Sep 2, 2026)",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/09/02/cisa-adds-seven-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "title": "The Hacker News - CISA Adds Seven Exploited Flaws as Attackers Deploy Reverse Shells and Crypto Miners",
+              "url": "https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & EMERGING TECHNOLOGY",
+      "items": [
+        {
+          "headline": "DoD's GenAI.mil rollout and forthcoming cyber strategy — no material change",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "REPORTED: the Department of War's expansion of military-tailored ChatGPT and Grok access via GenAI.mil to its workforce, and a new DoD cyber strategy emphasizing offensive cyber, AI adoption, and industry ties, continue to be reported as previously described; the cyber strategy remained expected 'as soon as next week' per prior reporting, with no confirmed release yet.",
+          "change": "No material change since the prior brief.",
+          "significance": "Combines large-scale generative-AI access with a strategic pivot toward AI-integrated offensive cyber operations — both a capability accelerator and a governance/security surface.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Formal release of the DoD cyber strategy",
+              "Any AI-model security/evaluation requirements specified alongside adoption goals"
+            ]
+          },
+          "orgImpact": "Enterprises adopting similar AI-gateway/agent tooling should treat them as production, identity-bearing services requiring patching, authN/Z, and logging.",
+          "myImpact": "No new action required this cycle; continue prior AI-governance posture.",
+          "takeaway": "No new development this cycle; the cyber strategy release remains the concrete milestone to watch.",
+          "sources": [
+            {
+              "title": "Federal News Network - Defense Dept opens use of three major AI tools for employees",
+              "url": "https://federalnewsnetwork.com/federal-newscast/2026/09/defense-dept-opens-use-of-three-major-ai-tools-for-employees/"
+            },
+            {
+              "title": "Defense One - Pentagon cyber strategy expected as soon as next week, sources say",
+              "url": "https://www.defenseone.com/policy/2026/09/pentagon-cyber-strategy-expected-soon-next-week-sources-say/415781/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "title": "SPACE & STRATEGIC SYSTEMS",
+      "items": [
+        {
+          "headline": "Golden Dome procurement continues; no material new development this cycle",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: the Golden Dome Commercial Solutions Opening remains open (through an announced window into 2031); reporting continues to cite a pre-year-end 2026 target for initial space-based-interceptor ground/flight testing and 2027 orbital demonstrations. No new award or testing-milestone news identified this cycle.",
+          "change": "No material change since the prior brief.",
+          "significance": "Establishes a large, multi-year homeland-missile-defense demand base spanning sensing, interceptors, and integration.",
+          "orgImpact": "Industry-level; primes and space/sensor suppliers on SDA/MDA vehicles benefit most directly.",
+          "takeaway": "No new Golden Dome news this cycle — the pre-year-end SBI test remains the key indicator to watch.",
+          "sources": [
+            {
+              "title": "ExecutiveGov - Pentagon Issues Golden Dome CSO to Accelerate Next-Gen Missile Defense",
+              "url": "https://www.executivegov.com/articles/golden-dome-cso-dow-missile-defense"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dib",
+      "title": "DEFENSE INDUSTRIAL BASE",
+      "items": [
+        {
+          "headline": "China's rare-earth export-control regime: entity-list actions confirmed to target MP Materials and USA Rare Earth directly",
+          "priority": "CRITICAL",
+          "confidence": "HIGH",
+          "observation": "KNOWN: in June 2026 China added ten U.S. entities to its dual-use export control list, prohibiting exports to them, including domestic rare-earth developers MP Materials and USA Rare Earth alongside eight other defense-linked firms — layered atop the existing 0.1%-content licensing regime (in effect since Oct 2025) and the military-affiliation license-denial rule (in effect since 1 Dec 2025).",
+          "change": "Confirms Chinese export controls are being applied tactically against the specific U.S. firms central to domestic rare-earth/magnet substitution efforts, not merely as a broad trade lever.",
+          "significance": "Directly undercuts the primary U.S. policy response (domestic substitution) to the broader rare-earth chokepoint.",
+          "causation": "Beijing's use of critical-minerals dominance as targeted strategic leverage against named substitution efforts.",
+          "actorIntent": "ASSESSED: coercive, targeted leverage aimed at slowing Western rare-earth self-sufficiency rather than general trade pressure.",
+          "implications": "Elevates supplier-risk, qualification, and second-sourcing priorities specifically around named entities.",
+          "secondOrder": "Diversification toward non-targeted, allied, or recycled sources; higher procurement costs and qualification timelines.",
+          "thirdOrder": "Long-term restructuring of the magnet ecosystem around entities outside China's targeting reach.",
+          "indicators": {
+            "level": "RED",
+            "list": [
+              "Further Chinese entity-list or licensing actions",
+              "DoD mine-to-magnet award cadence and FORGE-initiative disbursement",
+              "Any PRC licensing carve-outs"
+            ]
+          },
+          "scenarios": {
+            "mostLikely": "Continued targeted pressure on named entities alongside gradual domestic/allied substitution.",
+            "bestCase": "Partial PRC relief or accelerated non-targeted domestic capacity.",
+            "worstCase": "Expanded entity-list targeting further constrains substitution efforts.",
+            "highImpactLowProb": "A near-term magnet shortage that visibly slows a major named program."
+          },
+          "orgImpact": "Firms with magnet-dependent hardware BOMs should confirm whether suppliers are among entity-listed firms and map second-order exposure.",
+          "myImpact": "If hardware procurement touches magnets, this changes the second-source calculus — named entities are themselves now under direct Chinese restriction.",
+          "takeaway": "China is not just restricting rare-earth exports broadly — it is specifically targeting the named U.S. firms building domestic alternatives, a materially different and harder-to-mitigate risk.",
+          "sources": [
+            {
+              "title": "Benchmark Minerals - China targets US rare earth and defence entities with export ban",
+              "url": "https://source.benchmarkminerals.com/article/china-targets-us-rare-earth-and-defence-linked-entities-with-dual-use-export-ban"
+            },
+            {
+              "title": "CSIS - China's new rare earth and magnet restrictions threaten US defense supply chains",
+              "url": "https://www.csis.org/analysis/chinas-new-rare-earth-and-magnet-restrictions-threaten-us-defense-supply-chains"
+            }
+          ]
+        },
+        {
+          "headline": "Secure Space Network mobile-SCIF initiative — no material change",
+          "priority": "MEDIUM",
+          "confidence": "HIGH",
+          "observation": "KNOWN: the Department of War's Secure Space Network (approximately 50 mobile SCIFs plus pursuit of nine privately owned classified facilities in eight tech-hub cities), announced 3 Sep, has no reported update this cycle.",
+          "change": "No material change.",
+          "significance": "A concrete DIB-expansion mechanism distinct from funding-only initiatives, potentially opening classified work to firms without existing fixed SCIF infrastructure.",
+          "orgImpact": "Industry-level; relevant to any firm pursuing classified DoD work without existing fixed SCIF infrastructure.",
+          "takeaway": "No new information this cycle; continue monitoring for onboarding announcements.",
+          "sources": [
+            {
+              "title": "DefenseScoop - Pentagon kicks off pursuit of mobile SCIFs to aid defense companies",
+              "url": "https://defensescoop.com/2026/09/03/mobile-scif-secure-space-network/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contracting",
+      "title": "CONTRACTING / REGULATORY INTELLIGENCE",
+      "items": [
+        {
+          "headline": "CMMC Reform Task Force review — no material change; ~13 Sep internal deadline now under a week away",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "REPORTED: CMMC Phases 2-4 remain suspended pending the 60-day Reform Task Force review; internal findings to the DoW CIO remain targeted for ~13 Sep, with a public report expected ~28 Sep. KNOWN: DFARS 252.204-7012 safeguarding, SPRS affirmations, and 7021/7025 award-conditioning clauses remain in force.",
+          "change": "No new substantive information; the internal-reporting date is now approximately one week out.",
+          "significance": "The decision window is now imminent — contractors should be finalizing compliance readiness rather than holding.",
+          "actorIntent": "ASSESSED: policy recalibration continues; reinstatement or reform remains the leading outcome given the standing program rule.",
+          "implications": "Sustains demand for 800-171 implementation, SSP/POA&M work, and C3PAO readiness; reduces certainty on assessment timing until the ~13 Sep determination.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "DoW CIO internal determination ~13 Sep",
+              "Federal Register notice or public report ~28 Sep",
+              "Any revised phased timeline"
+            ]
+          },
+          "orgImpact": "Directly relevant to any DoD contractor/subcontractor handling CUI: keep SPRS current and maintain 800-171 controls regardless of the review's outcome.",
+          "myImpact": "This governs your compliance roadmap — move from monitoring to final-readiness posture given the approaching internal deadline.",
+          "takeaway": "No new information, but the ~13 Sep internal deadline is close enough that compliance teams should be finalizing readiness, not waiting.",
+          "sources": [
+            {
+              "title": "Federal News Network - Pentagon suspends CMMC phase two requirements, launches review of program",
+              "url": "https://federalnewsnetwork.com/cybersecurity/2026/07/pentagon-suspends-cmmc-phase-two-requirements-launches-review-of-program/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "title": "STRATEGIC COMPETITOR WATCH",
+      "items": [
+        {
+          "headline": "Iran escalates Strait of Hormuz conflict with direct fire on U.S. warships and threatens harsher retaliation",
+          "priority": "CRITICAL",
+          "confidence": "HIGH",
+          "observedAction": "IRGC fired ballistic missiles at a U.S. carrier and destroyer (5 Sep, both evaded); IRGC Navy struck three more tankers and three U.S.-linked vessels and claimed (unconfirmed) an attack on a U.S. unmanned surface vessel (6 Sep); Iran's parliament speaker threatened a 'faster, heavier and more painful' response.",
+          "likelyObjective": "Assert claimed sovereignty/control over the Strait of Hormuz, impose economic and military cost on the U.S. presence, and signal resolve amid the reignited conflict.",
+          "capability": "Demonstrated: ballistic-missile launch capability against U.S. naval assets and sustained tanker-interdiction capability. The claimed unmanned-vessel attack is unconfirmed.",
+          "intentAssessment": "ASSESSED: deliberate, calculated escalation intended to raise costs and demonstrate resolve rather than an opening move toward full-scale conflict; capability to sustain and escalate further is credible given the demonstrated missile launch.",
+          "observation": "KNOWN via CENTCOM releases for the U.S. side of the exchange; REPORTED/CLAIMED via IRGC statements for the Iranian side.",
+          "change": "Moved from a tanker-interdiction pattern to direct, reciprocal military fire between U.S. and Iranian forces at sea.",
+          "significance": "The clearest escalation ladder of the conflict since it reignited in July, with direct force-protection and global-oil-market implications.",
+          "indicators": {
+            "level": "RED",
+            "list": [
+              "Whether Iran follows through on its retaliation threat",
+              "Any strike on a U.S.-flagged or clearly U.S.-linked vessel",
+              "Further CENTCOM tanker interdictions",
+              "Oil-price trajectory"
+            ]
+          },
+          "orgImpact": "Industry-level: energy-sector and shipping-dependent organizations should reassess Hormuz-transit risk and insurance exposure.",
+          "myImpact": "If any Gulf-transiting logistics or energy exposure exists, this is a same-day leadership-briefing item.",
+          "takeaway": "This is now the single most consequential, fastest-moving development in the reporting window.",
+          "sources": [
+            {
+              "title": "CENTCOM - Destroys 3 IRGC Oil Tankers After Iran Targets 2 U.S. Navy Warships",
+              "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4591744/centcom-destroys-3-irgc-oil-tankers-after-iran-targets-2-us-navy-warships/"
+            },
+            {
+              "title": "Al Jazeera - US, Iran engaged in tanker war: Where is the months-long conflict headed?",
+              "url": "https://www.aljazeera.com/news/2026/9/6/us-iran-engaged-in-tanker-war-where-is-the-months-long-conflict-headed"
+            }
+          ]
+        },
+        {
+          "headline": "China: Sept. 24 Trump-Xi White House visit remains the confirmed U.S.-side plan; formal Chinese confirmation not independently verified this cycle",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observedAction": "Trump extended the invitation for Xi to visit the White House on 24 Sep during the May 2026 Beijing state banquet, reaffirmed in subsequent U.S. reporting tying the date to the UN General Assembly window; no new U.S. or Chinese statement narrowing or confirming logistics was identified this cycle.",
+          "likelyObjective": "Convert the eight-month tariff truce into a more structural bilateral arrangement; both sides retain incentive for a successful summit given prior investment.",
+          "capability": "N/A (diplomatic engagement, not a capability claim).",
+          "intentAssessment": "ASSESSED: both sides remain oriented toward the 24 Sep date, but unresolved friction points (Taiwan, rare earths, trade) mean expectations for major deliverables remain low per prior reporting.",
+          "observation": "REPORTED, continuity from prior cycles; no material change identified.",
+          "change": "No material change since the prior brief.",
+          "significance": "A leader-level summit with a firm date keeps all open U.S.-China friction points in play simultaneously.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Formal Chinese Foreign Ministry confirmation",
+              "Any pre-summit rare-earth or Taiwan-related concession or escalation"
+            ]
+          },
+          "orgImpact": "Industry-level; Indo-Pacific-facing and rare-earth-dependent programs should watch the pre-summit period closely.",
+          "takeaway": "No new confirmation this cycle — the 24 Sep date stands on the U.S. side; watch for Chinese confirmation and any pre-summit rare-earth movement.",
+          "sources": [
+            {
+              "title": "WTOP News - Trump invites Chinese President Xi Jinping for a Sept. 24 visit at the White House",
+              "url": "https://wtop.com/world/2026/05/trump-invites-chinese-president-xi-jinping-for-a-sept-24-visit-at-the-white-house/"
+            },
+            {
+              "title": "CNBC - Trump-Xi Washington summit: Why some expectations are low",
+              "url": "https://www.cnbc.com/2026/09/02/trump-xi-summit-iran-china-trade-elections.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allies",
+      "title": "ALLIES & PARTNERS",
+      "items": [
+        {
+          "headline": "NATO's autumn exercise cycle continues; Ample Strike and Falcon Leap begin 7 Sep",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: the Czech-led Ample Strike and Dutch-led Falcon Leap exercises begin 7 Sep, joining Namejs 26 (Latvia, through 8 Oct), REPMUS/Dynamic Messenger (Portugal, through 25 Sep), and the JEF's Lion Protector 26 (through 12 Oct); Steadfast Duel, Steadfast Noon, and Steadfast Dagger follow through autumn.",
+          "change": "Continuity of a high exercise tempo; two new drills begin this cycle.",
+          "significance": "Sustained, large-scale multinational exercises signal continued alliance cohesion and readiness investment heading into autumn.",
+          "orgImpact": "Industry-level; NATO-interoperability-focused suppliers should track exercise after-action reports for capability gaps.",
+          "takeaway": "A steady-state readiness signal, not a new strategic development.",
+          "sources": [
+            {
+              "title": "TheDefenseWatch - NATO Exercises 2026: Full Calendar of Confirmed Military Drills",
+              "url": "https://thedefensewatch.com/policy-strategy/nato-exercise-calendar-2026/"
+            }
+          ]
+        },
+        {
+          "headline": "Australia's independent public inquiry into AUKUS concludes hearings; report due November",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: Australia's independent, crowdfunded public inquiry into AUKUS concluded its final public hearing on 3 Sep in Canberra, with testimony including former Deputy PM Kim Beazley; commissioners will draft a comprehensive report for presentation at the National Press Club in early November.",
+          "change": "Hearings concluded; report drafting phase begins.",
+          "significance": "A genuine, if non-governmental, scrutiny milestone for AUKUS in Australia, distinct from the Pillar II industrial workstream and ITAR-exemption issues.",
+          "orgImpact": "Industry-level; firms with AUKUS-dependent Australian workstreams should be aware of this domestic-scrutiny track.",
+          "takeaway": "Watch the November report as a potential political-risk indicator distinct from the industrial program's own progress.",
+          "sources": [
+            {
+              "title": "nuclear-news - Inquiry into AUKUS - final public hearing today",
+              "url": "https://nuclear-news.net/2026/09/03/inquiry-into-aukus-final-public-hearing-today/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "crossDomain": [
+    {
+      "a": "IRGC ballistic-missile fire on a U.S. carrier/destroyer and reciprocal tanker strikes",
+      "b": "Pentagon's unprecedented Joint Staff polygraph campaign over munitions-stockpile leak reporting",
+      "implication": "Active Gulf combat operations are drawing down the same munitions stocks (long-range missiles, Patriot interceptors) whose depletion reporting triggered the leak investigation — the operational tempo and the internal-security response are two faces of the same readiness-strain story."
+    },
+    {
+      "a": "China's June 2026 entity-list targeting of MP Materials and USA Rare Earth",
+      "b": "Golden Dome and precision-munitions procurement ramp",
+      "implication": "Targeted Chinese restriction on the specific firms building domestic magnet alternatives could throttle exactly the missile-defense and munitions programs now being funded — a demand-vs-materials mismatch that is worsening, not stabilizing."
+    },
+    {
+      "a": "Trump-Putin 30-day energy-infrastructure strike-halt commitment",
+      "b": "Floated 24 Sep Trump-Xi White House summit",
+      "implication": "Two parallel great-power diplomatic tracks are advancing in the same window; a stumble on either (a broken Ukraine commitment, an unconfirmed or contentious Xi visit) would compound uncertainty for organizations tracking both European and Indo-Pacific demand signals."
+    }
+  ],
+  "resurfaced": [
+    {
+      "issue": "U.S.-Iran conflict / Strait of Hormuz tanker war",
+      "originalEvent": "War began 28 Feb 2026 (Operation Epic Fury); ceasefire collapsed 8 Jul 2026 after Iran began targeting Hormuz shipping; ongoing tanker-interdiction pattern through August",
+      "previousAssessment": "A sustained but tanker-focused interdiction pattern with periodic U.S. responses.",
+      "newInfo": "5-6 Sep direct ballistic-missile fire on a U.S. carrier and destroyer, U.S. destruction/disabling of three Iranian tankers, further Iranian tanker strikes, and an explicit threat of harsher retaliation.",
+      "whyNow": "This cycle's research surfaced the full scope and reciprocity of the naval exchange for the first time in this brief series.",
+      "whatChanged": "Moved from a background tanker-interdiction pattern to direct, reciprocal military fire between U.S. and Iranian forces at sea.",
+      "updatedAssessment": "Now the single most consequential, fastest-moving thread being tracked, carrying direct force-protection, munitions, and global-oil-market implications."
+    },
+    {
+      "issue": "CMMC third-party assessment scaling",
+      "originalEvent": "Program rule and DFARS acquisition rule effective Nov 2025; suspended 13 Jul 2026 pending a 60-day review",
+      "previousAssessment": "Policy pause, not repeal; reformed program and reset timeline the leading outcome.",
+      "newInfo": "No substantive new information; the ~13 Sep internal-report date is now under a week away.",
+      "whyNow": "Approaching decision date warrants continued tracking even absent new substance.",
+      "whatChanged": "Nothing substantive; time-to-decision has simply shortened.",
+      "updatedAssessment": "Contractors should be in final compliance-readiness posture given the imminent internal-reporting date."
+    }
+  ],
+  "weakSignals": [
+    {
+      "signal": "Iran's IRGC claimed (unconfirmed by the U.S.) an attack on a U.S. unmanned surface vessel attempting to enter the Strait of Hormuz.",
+      "whyUnusual": "If accurate, marks unmanned U.S. maritime systems as a newly contested target set.",
+      "potentialTrend": "Autonomous naval assets become a routine target in future gray-zone and conventional conflict.",
+      "evidence": "IRGC statement reported by Al Jazeera/regional outlets; not confirmed by CENTCOM.",
+      "confirm": "U.S. official confirmation or denial of the claim.",
+      "disconfirm": "No corroborating U.S. statement within the coming days.",
+      "confidence": "LOW"
+    },
+    {
+      "signal": "Pentagon's unprecedented Joint Staff polygraph campaign, explicitly tied to munitions-stockpile reporting.",
+      "whyUnusual": "Polygraph campaigns of this scale are not typical for the Joint Staff.",
+      "potentialTrend": "Growing institutional alarm over stockpile depletion driving extraordinary internal-security measures, with a chilling effect on oversight-relevant reporting.",
+      "evidence": "CBS News/Al Jazeera reporting on ~50 polygraphed staff.",
+      "confirm": "Further personnel actions or expanded investigation scope.",
+      "disconfirm": "No follow-through beyond the initial reported round.",
+      "confidence": "MODERATE"
+    },
+    {
+      "signal": "China's June 2026 entity-list additions naming MP Materials and USA Rare Earth specifically.",
+      "whyUnusual": "A more surgical targeting of named substitution-effort firms than broad-based restriction.",
+      "potentialTrend": "Expanding entity-list targeting of any firm central to Western rare-earth self-sufficiency.",
+      "evidence": "Benchmark Minerals/CSIS reporting on the ten named firms.",
+      "confirm": "Additional entity-list actions naming other DoD mine-to-magnet awardees.",
+      "disconfirm": "No further targeted entity-list action over the coming months.",
+      "confidence": "MODERATE"
+    },
+    {
+      "signal": "Trump-Putin energy-infrastructure strike-halt commitment reported via Kremlin readout only, not yet independently corroborated as verified or reciprocated.",
+      "whyUnusual": "A specific, category-bounded (energy infrastructure) commitment is a different diplomatic instrument than the prior capital-strike pause.",
+      "potentialTrend": "Category-bounded truces become a template for incremental de-escalation absent a comprehensive ceasefire.",
+      "evidence": "Kremlin readout via Kyiv Independent/Tsarizm reporting.",
+      "confirm": "Ukrainian confirmation of reciprocal commitment; sustained absence of energy-infrastructure strikes.",
+      "disconfirm": "Reported strikes on energy infrastructure by either side within the 30-day window.",
+      "confidence": "LOW"
+    },
+    {
+      "signal": "Romania's Russian-strike count near its border nearly doubling year-over-year (54 in 2026 vs. 28 in all of 2025).",
+      "whyUnusual": "A quiet, frontline-adjacent escalation trend without a single headline-grabbing incident.",
+      "potentialTrend": "Rising baseline risk of a miscalculation or casualty event on NATO's eastern flank.",
+      "evidence": "Romanian Defense Ministry figures reported this period.",
+      "confirm": "Continued upward trend in the incident count or a casualty event.",
+      "disconfirm": "A plateau or decline in reported incidents.",
+      "confidence": "LOW"
+    }
+  ],
+  "adImpact": "This cycle's dominant story remains the sharp escalation of the U.S.-Iran conflict in the Strait of Hormuz — direct ballistic-missile fire on a U.S. carrier and destroyer, reciprocal tanker strikes, and an explicit Iranian threat of harsher retaliation — which directly reinforces near-term demand for munitions replenishment, naval force protection, air/missile defense, and ISR in the CENTCOM theater, now compounded by an unprecedented internal leak hunt targeting reporting on munitions-stockpile depletion. In parallel, the rare-earth chokepoint has sharpened from a general licensing regime into a targeted entity-list campaign against the specific U.S. firms building domestic alternatives (MP Materials, USA Rare Earth), meaningfully raising the difficulty of near-term mitigation for magnet-dependent programs including Golden Dome and precision munitions. On the diplomatic side, a Trump-Putin call has produced a narrower, potentially verifiable 30-day energy-infrastructure strike-halt commitment — a step beyond the prior capital-strike pause but well short of a ceasefire — while a 24 Sep Trump-Xi Washington summit remains the U.S.-side plan without fresh Chinese confirmation this cycle. Golden Dome and the Secure Space Network continue as durable, multi-year demand and market-access signals respectively, without material new developments this cycle. The CMMC Reform Task Force's internal-reporting date (~13 Sep) is now imminent, and the Zaporizhzhia nuclear plant's diesel-fuel clock (~10 days) is the most time-sensitive nuclear-safety risk being tracked. Net: the acute risk picture (Hormuz) has escalated further this cycle, a bounded diplomatic opening has emerged in Ukraine, and the medium-term structural constraints (rare earths, CMMC uncertainty, the cyber KEV-plus-unlisted cohort) remain unresolved and increasingly compound with the acute risks rather than operating independently of them.",
+  "orgImpact": {
+    "immediate": [
+      "Reassess Strait of Hormuz shipping, personnel, and supply-chain exposure given the direct 5-6 Sep U.S.-Iran military exchange and Iran's explicit escalation threat.",
+      "Continue BOD 26-04-aligned remediation for the 2-4 Sep KEV cohort, and proactively patch/mitigate MikroTik RouterOS, ASUS Control Center Enterprise, and Magento/Adobe Commerce given active-exploitation reporting."
+    ],
+    "nearTerm": [
+      "Move CMMC compliance planning to final-readiness posture given the ~13 Sep Reform Task Force internal deadline; confirm SPRS and NIST SP 800-171 status are current.",
+      "Confirm whether rare-earth-magnet suppliers include MP Materials, USA Rare Earth, or other June 2026 Chinese entity-list additions, and assess second-order sourcing exposure.",
+      "Evaluate insurance, freight-routing, and energy-cost contingency planning given Hormuz-linked oil-price volatility."
+    ],
+    "strategic": [
+      "Map rare-earth-magnet exposure in hardware BOMs and pursue second-sourcing outside entity-listed and China-affiliated suppliers.",
+      "Evaluate positioning for Golden Dome (SDA/MDA vehicles) and the Secure Space Network mobile-SCIF initiative.",
+      "Track the outcome of the Trump-Putin energy-infrastructure commitment and the 24 Sep Trump-Xi summit as parallel indicators of the broader strategic-competition and European-security trajectory."
+    ],
+    "none": [
+      "NATO's routine autumn exercise cycle and Australia's AUKUS domestic-inquiry hearings are macro context with no direct near-term organizational action."
+    ]
+  },
+  "appliesToMe": [
+    {
+      "topic": "Strait of Hormuz escalation",
+      "understand": "Direct, reciprocal military fire between U.S. and Iranian forces at sea is a materially higher-risk event than the prior tanker-interdiction pattern.",
+      "care": "It carries force-protection, munitions-expenditure, and global oil-market implications.",
+      "couldBeAsked": "Are we exposed via shipping, personnel, energy costs, or CENTCOM-linked customers?",
+      "investigate": "Any Gulf-transiting logistics, energy-price hedging, or CENTCOM-postured contract exposure.",
+      "discuss": "Brief leadership on this as the period's dominant risk driver.",
+      "monitor": "CENTCOM releases and oil-price trajectory.",
+      "consider": "Contingency planning for freight routing and energy-cost volatility."
+    },
+    {
+      "topic": "Rare-earth entity-list targeting",
+      "understand": "China is now specifically restricting exports to the named U.S. firms building domestic rare-earth alternatives, not just applying broad licensing controls.",
+      "care": "This directly affects the viability of second-sourcing strategies that rely on those named firms.",
+      "couldBeAsked": "Do our magnet-dependent suppliers include any of the ten named entities?",
+      "investigate": "Full supplier BOM mapping against the June 2026 entity list.",
+      "discuss": "Sourcing strategy with supply-chain/procurement leadership.",
+      "monitor": "Further Chinese entity-list actions and DoD mine-to-magnet awards.",
+      "consider": "Diversifying second-source qualification beyond entities Beijing has already targeted."
+    },
+    {
+      "topic": "CMMC decision window",
+      "understand": "The Reform Task Force's internal findings are due to the DoW CIO around 13 Sep — now under a week away.",
+      "care": "The outcome will determine whether assessment scaling resumes, is restructured, or is further delayed.",
+      "couldBeAsked": "Are we ready if the timeline resumes on short notice?",
+      "investigate": "Current SPRS score and SSP/POA&M completeness.",
+      "discuss": "Whether to accelerate C3PAO scheduling ahead of the determination.",
+      "monitor": "Any Federal Register or DoW CIO statement around 13 Sep.",
+      "consider": "Finalizing rather than pausing readiness work given the imminent date."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "category": "ACT",
+      "recommendation": "Reassess Strait of Hormuz shipping, personnel, and supply-chain exposure now given the direct 5-6 Sep U.S.-Iran military exchange and Iran's explicit escalation threat.",
+      "rationale": "This is the sharpest escalation of the conflict to date, with real miscalculation and market-disruption risk.",
+      "evidence": "CENTCOM public releases; multiple independent outlets (NBC, Al Jazeera, Fortune).",
+      "timing": "Immediate (24-72h).",
+      "owner": "Risk/operations leadership",
+      "trigger": "Already met — direct fire has occurred.",
+      "riskOfAction": "Review/contingency-planning effort.",
+      "riskOfInaction": "Unmanaged exposure to shipping disruption, personnel risk, or energy-cost volatility.",
+      "confidence": "HIGH"
+    },
+    {
+      "priority": 2,
+      "category": "ACT",
+      "recommendation": "Patch/mitigate MikroTik RouterOS, ASUS Control Center Enterprise, and Magento/Adobe Commerce given active-exploitation reporting, without waiting for formal CISA KEV listing; continue remediation of the 2-4 Sep KEV cohort.",
+      "rationale": "Independent researcher reporting indicates active exploitation of trust-boundary and transaction-platform infrastructure.",
+      "evidence": "Security-researcher reporting; CISA KEV entries for the 2-4 Sep cohort.",
+      "timing": "Immediate (24-72h).",
+      "owner": "Security operations / infrastructure",
+      "trigger": "Active-exploitation reporting already present.",
+      "riskOfAction": "Minor change-management/downtime.",
+      "riskOfInaction": "Compromise, lateral movement, data theft, or storefront takeover.",
+      "confidence": "MODERATE"
+    },
+    {
+      "priority": 3,
+      "category": "REVIEW",
+      "recommendation": "Finalize CMMC compliance readiness ahead of the ~13 Sep Reform Task Force internal-reporting deadline; confirm SPRS and NIST SP 800-171 status are current.",
+      "rationale": "The decision window is now imminent; obligations persist regardless of the review's outcome.",
+      "evidence": "CMMC suspension analyses; DFARS 7012/7021 final rule.",
+      "timing": "Near-term (this week).",
+      "owner": "Compliance / GRC",
+      "trigger": "The approaching ~13 Sep internal determination.",
+      "riskOfAction": "Continued compliance spend during uncertainty.",
+      "riskOfInaction": "Award ineligibility; safeguarding-evidence decay.",
+      "confidence": "MODERATE"
+    },
+    {
+      "priority": 4,
+      "category": "VALIDATE",
+      "recommendation": "Confirm whether rare-earth-magnet suppliers include MP Materials, USA Rare Earth, or other June 2026 Chinese entity-list additions, and assess second-order sourcing exposure.",
+      "rationale": "China is now targeting the specific firms central to domestic substitution, a materially different risk than broad-based restriction.",
+      "evidence": "Benchmark Minerals/CSIS reporting on the ten named entities.",
+      "timing": "Near-term (weeks).",
+      "owner": "Supply chain / procurement",
+      "trigger": "Confirmed entity-list exposure or any program-level magnet shortage signal.",
+      "riskOfAction": "Sourcing/qualification effort.",
+      "riskOfInaction": "Production/lead-time exposure concentrated in already-targeted suppliers.",
+      "confidence": "HIGH"
+    },
+    {
+      "priority": 5,
+      "category": "WATCH",
+      "recommendation": "Track the Trump-Putin energy-infrastructure commitment, the ~13 Sep CMMC internal determination, and the 24 Sep Trump-Xi summit as three parallel near-term inflection points.",
+      "rationale": "Each carries material downstream implications with concrete dates in the coming days to weeks.",
+      "evidence": "7 Sep Trump-Putin/Zelensky calls; CMMC review timeline; floated summit date.",
+      "timing": "Ongoing.",
+      "owner": "Strategy / GRC",
+      "trigger": "Any of the three dates resolving.",
+      "riskOfAction": "Minimal.",
+      "riskOfInaction": "Missing a diplomatic, compliance, or trade-policy inflection.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "decisionMemos": [],
+  "questionsToAsk": [
+    {
+      "audience": "Operations",
+      "question": "Do we have any shipping, personnel, or supply-chain dependencies transiting or near the Strait of Hormuz, and what is our contingency plan if disruption worsens?"
+    },
+    {
+      "audience": "Cyber",
+      "question": "Do we run MikroTik RouterOS, ASUS Control Center Enterprise, or Magento/Adobe Commerce anywhere, and what is our remediation timeline ahead of any formal KEV listing?"
+    },
+    {
+      "audience": "Engineering",
+      "question": "Which of our rare-earth-magnet suppliers, if any, appear on China's June 2026 entity list (MP Materials, USA Rare Earth, or the other eight named firms)?"
+    },
+    {
+      "audience": "Executives",
+      "question": "Are we in final CMMC compliance-readiness posture ahead of the ~13 Sep Reform Task Force internal determination?"
+    },
+    {
+      "audience": "Finance",
+      "question": "What is our exposure to oil-price volatility given the Strait of Hormuz escalation, and do we need updated energy-cost hedging?"
+    }
+  ],
+  "questionsAsked": [
+    {
+      "question": "How serious is the U.S.-Iran escalation this weekend, and does it affect us?",
+      "answer": "This is the most acute escalation of the conflict since it reignited in July: direct ballistic-missile fire on a U.S. carrier and destroyer, followed by mutual tanker strikes and an explicit Iranian threat of harsher retaliation. If your organization has shipping, personnel, or supply-chain exposure in or near the Strait of Hormuz, or is dependent on oil-price stability, reassess exposure now.",
+      "evidence": "CENTCOM public releases; NBC, Al Jazeera, Fortune reporting.",
+      "caveat": "Iran's claimed attack on a U.S. unmanned surface vessel remains unconfirmed by the U.S."
+    },
+    {
+      "question": "Is our rare-earth/magnet exposure worse than previously understood?",
+      "answer": "Potentially, if your suppliers include MP Materials or USA Rare Earth — both were specifically named in China's June 2026 entity-list export ban, a more targeted and harder-to-mitigate action than the general licensing regime alone. Confirm supplier exposure now.",
+      "evidence": "Benchmark Minerals, CSIS reporting.",
+      "caveat": "The full list of ten named firms beyond MP Materials and USA Rare Earth was not independently verified against a primary Chinese-government source."
+    },
+    {
+      "question": "Does the Trump-Putin call mean the Ukraine war is ending?",
+      "answer": "No. It produced a reported, narrower commitment — a 30-day halt on strikes against energy infrastructure, contingent on Ukrainian reciprocity — not a comprehensive ceasefire. Frontline combat and the broader air-defense/munitions demand picture are unaffected pending confirmation this commitment holds.",
+      "evidence": "Kremlin readout via Kyiv Independent/Tsarizm reporting.",
+      "caveat": "Not yet independently verified as reciprocated or holding."
+    }
+  ],
+  "watch2472h": [
+    "Whether Iran follows through on its threatened 'faster, heavier, more painful' response, and any further strikes on U.S.-linked vessels in the Strait of Hormuz.",
+    "Confirmation of Ukrainian reciprocity on the reported 30-day energy-infrastructure strike halt, and any violation reporting.",
+    "IAEA updates on Zaporizhzhia external-power restoration given the ~10-day diesel-fuel window.",
+    "Any CISA KEV additions for the MikroTik RouterOS, ASUS Control Center Enterprise, or Magento/Adobe Commerce vulnerabilities."
+  ],
+  "watch730d": [
+    "CMMC Reform Task Force internal findings (~13 Sep) and public report (~28 Sep), and any revised phased-implementation timeline.",
+    "Trajectory of the U.S.-Iran conflict: further escalation, a diplomatic off-ramp, or a return to the tanker-interdiction status quo.",
+    "Golden Dome space-based-interceptor ground/flight test results ahead of the year-end 2026 target and 2027 orbital demonstration.",
+    "Formal nomination and confirmation process for a permanent Army Secretary."
+  ],
+  "watch312mo": [
+    "Further Chinese rare-earth entity-list or licensing actions, and DoD mine-to-magnet award/FORGE-initiative disbursement.",
+    "Whether the 24 Sep Trump-Xi summit occurs, and any rare-earth or Taiwan-related movement before or during it.",
+    "Durability of any Ukraine energy-infrastructure truce and its evolution toward or away from a broader framework.",
+    "Australia's independent AUKUS inquiry report, due at the National Press Club in early November."
+  ],
+  "strategicSurprise": [
+    {
+      "development": "Iran follows through on its threatened retaliation with a strike on a clearly U.S.-flagged vessel or a direct hit on a U.S. warship.",
+      "why": "Iran has now demonstrated both the willingness and capability for direct fire on U.S. naval assets, and has explicitly threatened escalation.",
+      "impact": "Would likely trigger a major U.S. military response and a sharp, sustained oil-price shock, with second-order effects across global shipping and defense procurement."
+    },
+    {
+      "development": "A Zaporizhzhia nuclear-safety incident before external power is restored.",
+      "why": "The plant is now operating on a roughly 10-day fuel margin amid unresolved repair status.",
+      "impact": "Would reorder the entire European security and diplomacy picture, potentially overtaking even the Hormuz escalation as the dominant story."
+    },
+    {
+      "development": "China cancels or indefinitely postpones the 24 Sep Trump-Xi summit over rare-earth or Taiwan friction.",
+      "why": "Beijing has not yet formally confirmed the visit, and unresolved entity-list and Taiwan issues could be used as leverage.",
+      "impact": "Would remove the near-term venue for resolving rare-earth and trade friction, prolonging DIB supply-chain uncertainty."
+    }
+  ],
+  "wrongAbout": [
+    "We assess the Iran-Hormuz exchange as calculated escalation short of a bid for full-scale war — but if Iran's unmanned-vessel claim is confirmed and represents a deliberate widening of the target set, we could be underweighting the speed of further escalation.",
+    "We treat the Trump-Putin energy-infrastructure commitment as a genuine, if narrow, step forward — but if it proves to be stalling rhetoric with no real behavioral change, our characterization of the diplomatic track as 'active' would be overstated.",
+    "We rate the rare-earth entity-list action as a significant escalation of the existing chokepoint — but if MP Materials and USA Rare Earth have limited near-term reliance on China-routed inputs, the practical near-term production impact could be lower than the structural-risk framing suggests."
+  ],
+  "redTeam": [
+    {
+      "issue": "Strait of Hormuz escalation assessment",
+      "objection": "CENTCOM's own framing ('if you shoot at two of our ships, we will impose an even higher economic cost') suggests a controlled, proportionate U.S. response calibrated to deter further escalation rather than genuine crisis instability; treating this as the top CRITICAL story risks over-indexing on dramatic imagery (missile fire, tanker destruction) over the more mundane reality that both sides may be signaling resolve within a bounded, sustainable pattern.",
+      "response": "The counter-argument has merit on U.S. intent, but does not account for Iran's explicit threat of a 'faster, heavier, more painful' response and the demonstrated willingness to fire ballistic missiles directly at a carrier and destroyer — a materially different risk category than tanker interdiction alone. We hold HIGH confidence that this is the reporting window's most consequential development; confidence in whether it remains 'controlled and bounded' versus genuinely escalatory is MODERATE and should be reassessed with each new indicator."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "On 5 Sep the IRGC fired ballistic missiles at a U.S. carrier and destroyer; both evaded with no U.S. casualties; CENTCOM retaliated by disabling/destroying three Iranian oil tankers.",
+      "source": "CENTCOM public release",
+      "pubDate": "2026-09-05",
+      "eventDate": "2026-09-05",
+      "type": "original",
+      "corroborating": [
+        "https://www.nbcnews.com/world/iran/us-strikes-3-iranian-oil-tankers-iran-targets-rcna596222",
+        "https://www.aljazeera.com/news/2026/9/6/us-iran-engaged-in-tanker-war-where-is-the-months-long-conflict-headed"
+      ],
+      "reliability": "High (primary)",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "On 6 Sep Iran's IRGC Navy struck three more oil tankers and three U.S.-linked vessels and claimed an attack on a U.S. unmanned surface vessel; Iran's parliament speaker threatened a 'faster, heavier, more painful' response.",
+      "source": "Al Jazeera / Fortune, citing IRGC statements",
+      "pubDate": "2026-09-06",
+      "eventDate": "2026-09-06",
+      "type": "secondary",
+      "corroborating": [
+        "https://fortune.com/2026/09/06/iran-faster-heavier-painful-oil-tankers-attack-attempt-warships/"
+      ],
+      "reliability": "Medium (IRGC-sourced claims, U.S. unmanned-vessel attack unconfirmed)",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "Trump called Putin on 7 Sep; Kremlin says Putin agreed to a 30-day halt on strikes against Ukrainian energy infrastructure if Ukraine reciprocates; Trump then held an hour-long call with Zelensky.",
+      "source": "Kyiv Independent / Tsarizm, citing Kremlin readout and White House statements",
+      "pubDate": "2026-09-07",
+      "eventDate": "2026-09-07",
+      "type": "secondary",
+      "corroborating": [],
+      "reliability": "Medium (single-source Kremlin readout for the specific 30-day term; call occurrence corroborated by White House statements)",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "China's June 2026 entity-list additions specifically named U.S. rare-earth developers MP Materials and USA Rare Earth among ten firms.",
+      "source": "Benchmark Minerals / CSIS",
+      "pubDate": "2026",
+      "eventDate": "2026-06",
+      "type": "secondary",
+      "corroborating": [
+        "https://www.csis.org/analysis/chinas-new-rare-earth-and-magnet-restrictions-threaten-us-defense-supply-chains"
+      ],
+      "reliability": "High (specialist trade press and think tank)",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The Pentagon polygraphed roughly 50 Joint Staff members in August in an unprecedented leak investigation tied to munitions-stockpile reporting.",
+      "source": "CBS News",
+      "pubDate": "2026-09-05",
+      "eventDate": "2026-08",
+      "type": "original",
+      "corroborating": [
+        "https://www.aljazeera.com/news/2026/9/5/pentagon-polygraphs-military-staff-over-media-leaks-report"
+      ],
+      "reliability": "High (named-outlet reporting with sourcing)",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "Trump named Adam Telle acting Army Secretary; Sean Parnell is the reported top contender for the permanent post.",
+      "source": "Federal News Network / Semafor",
+      "pubDate": "2026-09",
+      "eventDate": "2026-09",
+      "type": "original",
+      "corroborating": [
+        "https://www.semafor.com/article/09/02/2026/parnell-emerging-as-top-contender-for-army-secretary"
+      ],
+      "reliability": "High",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The Zaporizhzhia plant has lost external power for the 15th time in 2026 (since 20 Aug) and has roughly 10 days of onsite diesel fuel remaining; an IAEA-brokered local ceasefire took effect 5 Sep.",
+      "source": "World Nuclear News / Al Jazeera",
+      "pubDate": "2026-09",
+      "eventDate": "2026-08-20 / 2026-09-05",
+      "type": "secondary",
+      "corroborating": [
+        "https://www.world-nuclear-news.org/articles/iaea-concern-over-diesel-supply-for-zaporizhzhia-generators"
+      ],
+      "reliability": "High (specialist nuclear-industry press)",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "No new CISA KEV catalog additions confirmed since the 4 Sep Chromium V8 entry; the 2-4 Sep cohort remains actively exploited.",
+      "source": "CISA alerts",
+      "pubDate": "2026-09-02 / 2026-09-04",
+      "eventDate": "2026-09",
+      "type": "original",
+      "corroborating": [
+        "https://thehackernews.com/2026/09/cisa-adds-seven-exploited-flaws-as.html"
+      ],
+      "reliability": "High (primary)",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "Trump extended an invitation for Xi to visit the White House on 24 Sep 2026 during the May Beijing summit; no fresh Chinese confirmation identified this cycle.",
+      "source": "WTOP News / CNBC",
+      "pubDate": "2026-05 / 2026-09-02",
+      "eventDate": "2026-05",
+      "type": "original",
+      "corroborating": [
+        "https://www.cnbc.com/2026/09/02/trump-xi-summit-iran-china-trade-elections.html"
+      ],
+      "reliability": "High",
+      "confidence": "MODERATE"
+    }
+  ],
+  "gaps": {
+    "confirmedFacts": [
+      "CENTCOM's 5-6 Sep public releases on the tanker strikes and warship targeting (primary).",
+      "CISA KEV additions on 2 Sep and 4 Sep 2026 (primary).",
+      "Adam Telle's appointment as acting Army Secretary (primary/named-outlet reporting).",
+      "China's June 2026 entity-list action naming MP Materials and USA Rare Earth (corroborated by CSIS and Benchmark Minerals)."
+    ],
+    "assumptions": [
+      {
+        "assumption": "The recipient is a senior enterprise-technology/cybersecurity/compliance leader in an aerospace/defense organization.",
+        "whyRequired": "To scope 'top3.myImpact', 'appliesToMe', and organizational impact.",
+        "impactIfWrong": "Personal-relevance framing would need re-tailoring; the intelligence itself is unaffected."
+      },
+      {
+        "assumption": "The Kremlin's reported 30-day energy-infrastructure strike-halt term is accurately reflected in available secondary reporting, absent a full official transcript.",
+        "whyRequired": "Only a Kremlin readout (via secondary outlets) was available for the specific term at the time of this sweep.",
+        "impactIfWrong": "The exact duration or scope of any commitment could differ from what is reported here."
+      }
+    ],
+    "intelGaps": [
+      "Iran's claimed attack on a U.S. unmanned surface vessel (6 Sep) has not been independently confirmed by U.S. officials.",
+      "Whether Ukraine has formally reciprocated the reported 30-day energy-infrastructure strike-halt commitment was not confirmed as of this brief's compilation.",
+      "Confirmation that IAEA-brokered repairs at Zaporizhzhia have restored external power was not available as of this brief's compilation.",
+      "The exact CVE identifiers and formal vendor-advisory status for the MikroTik RouterOS, ASUS Control Center Enterprise, and Magento/Adobe Commerce vulnerabilities were not independently verified against primary vendor or CISA sources.",
+      "Formal Chinese Foreign Ministry confirmation of the 24 Sep Trump-Xi White House visit was not identified in this sweep."
+    ],
+    "competing": [
+      "CMMC: reformed-and-reinstated vs. significantly reduced scope — credible sources continue to differ on the likely ~13 Sep/~28 Sep outcome.",
+      "Iran-Hormuz trajectory: a bounded, deterrence-calibrated exchange (per CENTCOM's own framing) vs. a genuinely escalatory spiral (per Iran's explicit retaliation threat) — both readings are argued in current reporting."
+    ],
+    "confidenceLimits": [
+      "The Trump-Putin 30-day energy-infrastructure term rests on a single Kremlin readout relayed through secondary outlets, not an official White House transcript.",
+      "Iran's unmanned-vessel-attack claim and the precise MikroTik/ASUS/Magento CVE details rest on single/secondary reporting not yet independently corroborated."
+    ],
+    "whatWouldChange": [
+      "U.S. or CENTCOM confirmation (or denial) of the claimed unmanned-vessel attack would materially sharpen the Hormuz assessment.",
+      "Ukrainian government confirmation of reciprocity on the energy-infrastructure halt would raise confidence in that thread from MODERATE toward HIGH.",
+      "A DoW CIO determination reinstating a near-term CMMC timeline would raise confidence in maintaining full readiness investment.",
+      "Formal Chinese confirmation of the Trump-Xi visit would resolve the current summit-logistics uncertainty."
+    ],
+    "collectionPriorities": [
+      "Monitor CENTCOM public releases, Reuters, and AP for confirmation or denial of Iran's claimed unmanned-vessel attack and any further Strait of Hormuz exchanges.",
+      "Monitor the Federal Register and DoW CIO releases for the CMMC Reform Task Force's ~13 Sep and ~28 Sep outputs.",
+      "Track IAEA statements for Zaporizhzhia fuel-resupply or power-restoration completion given the ~10-day window.",
+      "Monitor CISA KEV catalog and vendor bulletins directly for MikroTik, ASUS, and Magento listings.",
+      "Monitor for formal Chinese (Foreign Ministry/state media) confirmation of the 24 Sep Trump-Xi summit."
+    ]
+  },
+  "forecastReview": [
+    {
+      "priorForecast": "CMMC 60-day review will conclude with a reformed-but-intact program and a reset timeline (v1 baseline).",
+      "date": "2026-09-06",
+      "outcome": "PENDING",
+      "note": "Internal DoW CIO determination now targeted ~13 Sep, under a week away; no outcome yet."
+    },
+    {
+      "priorForecast": "Golden Dome award tempo will accelerate into early 2027.",
+      "date": "2026-09-06",
+      "outcome": "PENDING",
+      "note": "No new award data this cycle (holiday-driven publication gap); consistent so far, pre-year-end SBI test remains the key milestone."
+    },
+    {
+      "priorForecast": "The Kyiv-Moscow strike pause will lapse at term absent a broader framework.",
+      "date": "2026-09-06",
+      "outcome": "PARTIAL",
+      "note": "The narrow capital-strike pause gave way, within its window, to a Trump-Putin call producing a different, more specific (energy-infrastructure) 30-day commitment rather than a simple lapse back to full strikes or a comprehensive framework — a partial, category-bounded outcome distinct from either forecast branch."
+    },
+    {
+      "priorForecast": "China will not materially relax rare-earth/magnet controls on military-affiliated firms in the near term.",
+      "date": "2026-09-06",
+      "outcome": "CORRECT",
+      "note": "Confirmed and extended: the June 2026 entity-list action shows continued tightening (specifically targeting MP Materials and USA Rare Earth), not relaxation."
+    }
+  ]
+}

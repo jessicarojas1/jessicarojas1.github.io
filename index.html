@@ -79,13 +79,32 @@
     <!-- Hero Section -->
     <section class="hero-section reveal" style="position:relative;overflow:hidden;">
       <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+      <div class="hud-corners" aria-hidden="true"></div>
+      <div class="hud-corners-inner" aria-hidden="true"></div>
       <div class="container text-center hero-content">
+        <!-- Status badge -->
+        <div class="d-flex justify-content-center mb-3">
+          <span class="cyber-badge">
+            <span class="status-dot online" aria-hidden="true"></span>
+            CLEARANCE ACTIVE &nbsp;·&nbsp; SYSTEM SECURE
+          </span>
+        </div>
         <h1 class="display-3 fw-bold glitch-text" data-text="Jessica Rojas">Jessica Rojas</h1>
-        <div>🦡</div>
         <p class="lead mb-4 hero-subtitle"></p>
-        <div>
-          <a href="Resume_Jessica_R_FEB_2026.pdf" download class="btn btn-primary btn-lg me-2">Download Resume</a>
-          <a href="contact.html" class="btn btn-outline-light btn-lg">Contact Me</a>
+        <!-- Cert pills row -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" aria-label="Certifications">
+          <span class="cyber-badge">CISSP</span>
+          <span class="cyber-badge">CEH</span>
+          <span class="cyber-badge">ECES</span>
+          <span class="cyber-badge">CompTIA Sec+</span>
+          <span class="cyber-badge">CMMC L2</span>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="Resume_Jessica_R_FEB_2026.pdf" download class="btn btn-primary btn-lg">
+            Download Resume
+          </a>
+          <a href="contact.html" class="btn btn-outline-cerulean btn-lg">Contact Me</a>
+          <a href="projects.html" class="btn btn-outline-primary btn-lg">View Projects</a>
         </div>
       </div>
     </section>
@@ -104,7 +123,7 @@
                   <span class="dot dot-green"></span>
                 </div>
                 <span class="terminal-title">jrojas@secure-shell — bash</span>
-                <span style="font-size:0.68rem;color:#484f58;font-family:monospace;">type <strong style="color:#ff5811">help</strong></span>
+                <span class="terminal-hint">type <strong>help</strong></span>
               </div>
               <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
               <div class="terminal-input-line">
@@ -132,23 +151,67 @@
         </div>
 
         <!-- Stats Row -->
-        <div class="row row-cols-1 row-cols-md-3 g-4 mt-3 justify-content-center">
+        <div class="row row-cols-2 row-cols-md-4 g-4 mt-3 justify-content-center">
           <div class="col">
-            <div class="stat-card-home text-center p-4">
-              <div class="display-4 fw-bold" style="color:var(--bs-primary)" data-count="5" data-suffix="+">5+</div>
-              <div class="mt-2 fw-semibold">Years of Experience</div>
+            <div class="stat-card-home text-center">
+              <div class="num" data-count="10" data-suffix="+">10+</div>
+              <div class="lbl">Years in Security</div>
             </div>
           </div>
           <div class="col">
-            <div class="stat-card-home text-center p-4">
-              <div class="display-4 fw-bold" style="color:var(--bs-primary)" data-count="5">5</div>
-              <div class="mt-2 fw-semibold">Certifications</div>
+            <div class="stat-card-home text-center">
+              <div class="num" data-count="5">5</div>
+              <div class="lbl">Certifications</div>
             </div>
           </div>
           <div class="col">
-            <div class="stat-card-home text-center p-4">
-              <div class="display-4 fw-bold" style="color:var(--bs-primary)" data-count="3">3</div>
-              <div class="mt-2 fw-semibold">Degrees</div>
+            <div class="stat-card-home text-center">
+              <div class="num" data-count="110" data-suffix="+">110+</div>
+              <div class="lbl">CMMC Controls</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stat-card-home text-center">
+              <div class="num" data-count="7">7</div>
+              <div class="lbl">Yrs Military Svc</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Pillars -->
+    <section class="py-5 reveal">
+      <div class="container">
+        <h2 class="section-title">Core Disciplines</h2>
+        <div class="cyber-hr mb-4"></div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 reveal-scale reveal-d1">
+            <div class="mission-card text-center">
+              <span class="mission-icon">🛡️</span>
+              <h3>Cybersecurity GRC</h3>
+              <p>CMMC · NIST 800-171 · ISO 27001 · SOC 2 · Risk Assessment · Audit Management</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal-scale reveal-d2">
+            <div class="mission-card text-center">
+              <span class="mission-icon">⚔️</span>
+              <h3>Offensive Security</h3>
+              <p>Penetration Testing · CEH methodology · Vulnerability Scanning · OSINT · Red Team Concepts</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal-scale reveal-d3">
+            <div class="mission-card text-center">
+              <span class="mission-icon">☁️</span>
+              <h3>Cloud &amp; DevSecOps</h3>
+              <p>AWS · Azure · Docker · CI/CD · Infrastructure as Code · Cloud Security Architecture</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal-scale reveal-d4">
+            <div class="mission-card text-center">
+              <span class="mission-icon">🤖</span>
+              <h3>AI Governance</h3>
+              <p>AI Risk Frameworks · LLM Security · Responsible AI Strategy · Ethics &amp; Compliance</p>
             </div>
           </div>
         </div>

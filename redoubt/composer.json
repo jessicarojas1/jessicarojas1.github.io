@@ -1,0 +1,31 @@
+{
+  "name": "gmre/redoubt",
+  "description": "REDOUBT — GMRE Program Portal Framework. Discovery-phase scaffold (PHP, Docker/Render deployable).",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.2",
+    "ext-curl": "*",
+    "ext-openssl": "*",
+    "ext-json": "*",
+    "ext-pdo": "*"
+  },
+  "suggest": {
+    "ext-pdo_pgsql": "Required for the PostgreSQL portal database (Phase 1+)"
+  },
+  "autoload": {
+    "psr-4": {
+      "Redoubt\\": "app/"
+    }
+  },
+  "scripts": {
+    "start": "php -S 0.0.0.0:8080 -t public",
+    "health": "curl -fsS http://localhost:8080/health || exit 1",
+    "test": "php tests/run.php",
+    "lint": "for f in $(find app public tests -name '*.php'); do php -l \"$f\" >/dev/null || exit 1; done && echo OK"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}
