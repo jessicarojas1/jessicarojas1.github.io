@@ -24,7 +24,8 @@ final class PermissionCatalog
             ]],
             'document' => ['label' => 'Documents', 'icon' => '📁', 'actions' => [
                 'document.view' => 'View', 'document.create' => 'Upload',
-                'document.edit' => 'Edit', 'document.view.customer' => 'View (customer zone)',
+                'document.edit' => 'Edit', 'document.comment' => 'Comment',
+                'document.view.customer' => 'View (customer zone)',
                 'document.view.contracts' => 'View (contracts zone)',
             ]],
             'taskorder' => ['label' => 'Task Orders', 'icon' => '📄', 'actions' => [
@@ -43,6 +44,11 @@ final class PermissionCatalog
             ]],
             'finance' => ['label' => 'Financial', 'icon' => '💲', 'actions' => [
                 'finance.view' => 'View financials',
+            ]],
+            'review' => ['label' => 'Review & Approval', 'icon' => '✅', 'actions' => [
+                'review.view' => 'View review items', 'review.submit' => 'Create / submit (author)',
+                'review.peer' => 'Peer review', 'review.qa' => 'QA review',
+                'review.authorize' => 'Executive authorization',
             ]],
             'iam' => ['label' => 'Access & Security', 'icon' => '🔐', 'actions' => [
                 'access.view' => 'View access', 'access.request' => 'Request access (sponsor)',

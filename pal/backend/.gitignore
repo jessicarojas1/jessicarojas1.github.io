@@ -1,0 +1,27 @@
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+# Never commit any .env file; .env.example is the only template
+/.env
+/.env.*
+!/.env.example
+
+# Tool caches
+/.deptrac.cache
+/.phpunit.cache/
+
+# Stored blobs must never be under the web root or in git (see Storage/BlobDirectory).
+/public/var/
