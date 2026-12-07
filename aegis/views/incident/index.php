@@ -191,6 +191,7 @@ $_filterCount = count(array_filter([
     </table>
   </div>
 </div>
+<?php if (!empty($pagination)): ?><?= Pagination::render($pagination, '/incident') ?><?php endif; ?>
 
 <?php
 $content = ob_get_clean();

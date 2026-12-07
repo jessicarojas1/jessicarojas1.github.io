@@ -63,7 +63,7 @@ security boundary. The anon key is the only Supabase credential exposed to the b
 | Docker Desktop | latest (only if self-hosting Supabase locally) | Runs the local Supabase stack |
 | Anthropic API key | optional | Enables real AI Copilot output |
 
-Node deps (installed by `npm install`): `next@16.2.9`, `react@19`, `@supabase/supabase-js`,
+Node deps (installed by `npm install`): `next@16.4.6`, `react@19`, `@supabase/supabase-js`,
 `@supabase/ssr`, `@anthropic-ai/sdk`, `recharts`, `lucide-react`, `react-dropzone`,
 `react-hot-toast`, `clsx`, `tailwind-merge`, `date-fns`, `uuid`. Dev: `typescript`,
 `tailwindcss`, `eslint`, `ts-node`.

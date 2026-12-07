@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('bsTheme')||'dark');})()</script>
   <link rel="icon" href="favicon.ico" />
@@ -185,7 +186,7 @@
             <h4 class="mb-0 fw-bold">Dashboard</h4>
             <div class="text-secondary small" id="dash-date"></div>
           </div>
-          <button class="btn btn-sm btn-outline-secondary" onclick="window.print()">Print Report</button>
+          <button class="btn btn-sm btn-outline-secondary" data-action="print-page">Print Report</button>
         </div>
         <div class="row g-3 mb-4" id="kpi-row"></div>
         <div class="row g-3 mb-4">
@@ -204,7 +205,7 @@
       <div class="module" id="mod-risks">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Risk Register</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#riskModal" onclick="openRiskModal()">+ Add Risk</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#riskModal" data-action="open-risk-modal">+ Add Risk</button>
         </div>
         <div class="d-flex flex-wrap gap-2 mb-3">
           <select class="form-select form-select-sm" style="width:auto" id="risk-filter-sev"><option value="">All Severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
@@ -222,7 +223,7 @@
       <div class="module" id="mod-controls">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Controls Library</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#ctrlModal" onclick="openCtrlModal()">+ Add Control</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#ctrlModal" data-action="open-ctrl-modal">+ Add Control</button>
         </div>
         <div class="d-flex flex-wrap gap-2 mb-3">
           <select class="form-select form-select-sm" style="width:auto" id="ctrl-filter-fw"><option value="">All Frameworks</option><option value="iso27001">ISO 27001:2022</option><option value="nistcsf">NIST CSF 2.0</option><option value="cmmc2">CMMC 2.0</option><option value="iso42001">ISO 42001:2023</option><option value="soc2">SOC 2</option></select>
@@ -236,7 +237,7 @@
       <div class="module" id="mod-policies">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Policy Manager</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#policyModal" onclick="openPolicyModal()">+ Add Policy</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#policyModal" data-action="open-policy-modal">+ Add Policy</button>
         </div>
         <div class="row g-3 mb-3" id="policy-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Policy</th><th>Version</th><th>Owner</th><th>Status</th><th>Review Due</th><th>Approved By</th><th></th></tr></thead><tbody id="policy-tbody"></tbody></table></div>
@@ -246,7 +247,7 @@
       <div class="module" id="mod-compliance">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <h4 class="mb-0 fw-bold">Compliance Overview</h4>
-          <button class="btn btn-sm btn-outline-secondary" onclick="exportComplianceCSV()">Export CSV</button>
+          <button class="btn btn-sm btn-outline-secondary" data-action="export-compliance-csv">Export CSV</button>
         </div>
         <div class="row g-3 mb-4" id="compliance-fw-cards"></div>
         <h6 class="fw-semibold mb-3">Controls Detail</h6>
@@ -257,7 +258,7 @@
       <div class="module" id="mod-poam">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Plan of Action &amp; Milestones</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#poamModal" onclick="openPoamModal()">+ Add Item</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#poamModal" data-action="open-poam-modal">+ Add Item</button>
         </div>
         <div class="row g-3 mb-3" id="poam-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>ID</th><th>Item</th><th>Control</th><th>Owner</th><th>Status</th><th>Due</th><th>Cost</th><th></th></tr></thead><tbody id="poam-tbody"></tbody></table></div>
@@ -267,7 +268,7 @@
       <div class="module" id="mod-exceptions">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Exception Register</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#excModal" onclick="openExcModal()">+ Add Exception</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#excModal" data-action="open-exc-modal">+ Add Exception</button>
         </div>
         <div class="alert alert-warning small py-2 mb-3">Control exceptions carry residual risk. All exceptions require management approval and must be reviewed before their expiry date.</div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Control</th><th>Justification</th><th>Risk Type</th><th>Approved By</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody id="exc-tbody"></tbody></table></div>
@@ -277,7 +278,7 @@
       <div class="module" id="mod-incidents">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Incident Management</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#incModal" onclick="openIncModal()">+ Log Incident</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#incModal" data-action="open-inc-modal">+ Log Incident</button>
         </div>
         <div class="row g-3 mb-3" id="inc-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>ID</th><th>Incident</th><th>Type</th><th>Severity</th><th>Status</th><th>Reported</th><th>Reported By</th><th></th></tr></thead><tbody id="inc-tbody"></tbody></table></div>
@@ -287,7 +288,7 @@
       <div class="module" id="mod-assets">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Asset Inventory</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#assetModal" onclick="openAssetModal()">+ Add Asset</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#assetModal" data-action="open-asset-modal">+ Add Asset</button>
         </div>
         <div class="row g-3 mb-3" id="asset-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Name</th><th>Type</th><th>Criticality</th><th>Owner</th><th>Location</th><th>Status</th><th>Linked Risks</th><th></th></tr></thead><tbody id="asset-tbody"></tbody></table></div>
@@ -297,7 +298,7 @@
       <div class="module" id="mod-vendors">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Vendor Risk</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#vendorModal" onclick="openVendorModal()">+ Add Vendor</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#vendorModal" data-action="open-vendor-modal">+ Add Vendor</button>
         </div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Vendor</th><th>Service</th><th>Data Access</th><th>Risk</th><th>Review Due</th><th>Status</th><th>Contact</th><th></th></tr></thead><tbody id="vendor-tbody"></tbody></table></div>
       </div>
@@ -342,7 +343,7 @@
         </ul>
         <div id="ai-tab-summary">
           <p class="text-secondary small mb-3">Generates a GRC posture summary based on your live data.</p>
-          <button class="btn btn-primary btn-sm mb-3" onclick="aiGenSummary()">Generate Summary</button>
+          <button class="btn btn-primary btn-sm mb-3" data-action="ai-gen-summary">Generate Summary</button>
           <div class="ai-output" id="ai-out-summary">Click Generate to produce your executive summary…</div>
         </div>
         <div id="ai-tab-policy" style="display:none">
@@ -361,7 +362,7 @@
               </select>
             </div>
             <div class="col-md-2 d-flex align-items-end">
-              <button class="btn btn-primary btn-sm w-100" onclick="aiGenPolicy()">Generate</button>
+              <button class="btn btn-primary btn-sm w-100" data-action="ai-gen-policy">Generate</button>
             </div>
           </div>
           <div class="ai-output" id="ai-out-policy">Select a policy type and click Generate…</div>
@@ -373,7 +374,7 @@
               <select class="form-select form-select-sm" id="ai-risk-select"></select>
             </div>
             <div class="col-md-2 d-flex align-items-end">
-              <button class="btn btn-primary btn-sm w-100" onclick="aiGenRisk()">Analyse</button>
+              <button class="btn btn-primary btn-sm w-100" data-action="ai-gen-risk">Analyse</button>
             </div>
           </div>
           <div class="ai-output" id="ai-out-risk">Select a risk and click Analyse…</div>
@@ -385,7 +386,7 @@
               <select class="form-select form-select-sm" id="ai-ctrl-select"></select>
             </div>
             <div class="col-md-2 d-flex align-items-end">
-              <button class="btn btn-primary btn-sm w-100" onclick="aiGenControl()">Get Guidance</button>
+              <button class="btn btn-primary btn-sm w-100" data-action="ai-gen-control">Get Guidance</button>
             </div>
           </div>
           <div class="ai-output" id="ai-out-control">Select a control and click Get Guidance…</div>
@@ -396,7 +397,7 @@
       <div class="module" id="mod-activity">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Activity Log</h4>
-          <button class="btn btn-sm btn-outline-danger" data-rbac-min="admin" onclick="clearActivity()">Clear Log</button>
+          <button class="btn btn-sm btn-outline-danger" data-rbac-min="admin" data-action="clear-activity">Clear Log</button>
         </div>
         <div id="activity-list"></div>
       </div>
@@ -419,7 +420,7 @@
                   </select>
                 </div>
                 <div class="mb-3"><label class="form-label small fw-semibold">Claude API Key (optional)</label><input type="password" class="form-control" id="settings-apikey" placeholder="sk-ant-…" /><div class="form-text">When set, the AI Assistant will use real Claude responses.</div></div>
-                <button class="btn btn-sm btn-primary" onclick="saveSettings()">Save Settings</button>
+                <button class="btn btn-sm btn-primary" data-action="save-settings">Save Settings</button>
               </div>
             </div>
           </div>
@@ -428,7 +429,7 @@
               <div class="card-header fw-semibold small text-danger">Danger Zone</div>
               <div class="card-body">
                 <p class="small text-secondary mb-2">Reset all GRC data to factory defaults. Cannot be undone.</p>
-                <button class="btn btn-sm btn-outline-danger" onclick="resetData()">Reset All Data</button>
+                <button class="btn btn-sm btn-outline-danger" data-action="reset-data">Reset All Data</button>
               </div>
             </div>
           </div>
@@ -443,18 +444,18 @@
           <h4 class="mb-0 fw-bold me-auto">KPI Metrics</h4>
           <!-- View switcher -->
           <div class="btn-group btn-group-sm" id="metrics-view-btns" role="group">
-            <button class="btn btn-outline-secondary metrics-view-btn active" data-view="grid" onclick="setMetricsView('grid',this)">⊞ Grid</button>
-            <button class="btn btn-outline-secondary metrics-view-btn" data-view="list" onclick="setMetricsView('list',this)">☰ List</button>
+            <button class="btn btn-outline-secondary metrics-view-btn active" data-view="grid" data-action="metrics-view">⊞ Grid</button>
+            <button class="btn btn-outline-secondary metrics-view-btn" data-view="list" data-action="metrics-view">☰ List</button>
           </div>
           <!-- Columns -->
-          <select class="form-select form-select-sm" style="width:auto" id="metrics-cols" onchange="renderMetrics()">
+          <select class="form-select form-select-sm" style="width:auto" id="metrics-cols">
             <option value="2">2 Columns</option>
             <option value="3" selected>3 Columns</option>
             <option value="4">4 Columns</option>
             <option value="6">6 Columns</option>
           </select>
           <!-- Card style -->
-          <select class="form-select form-select-sm" style="width:auto" id="metrics-card-style" onchange="renderMetrics()">
+          <select class="form-select form-select-sm" style="width:auto" id="metrics-card-style">
             <option value="flat">Flat</option>
             <option value="bordered">Bordered</option>
             <option value="gradient">Gradient</option>
@@ -463,7 +464,7 @@
             <option value="glass">Glass</option>
           </select>
           <!-- Color theme -->
-          <select class="form-select form-select-sm" style="width:auto" id="metrics-theme" onchange="renderMetrics()">
+          <select class="form-select form-select-sm" style="width:auto" id="metrics-theme">
             <option value="custom">Custom Colors</option>
             <option value="corporate">Corporate Blue</option>
             <option value="security">Security Red</option>
@@ -474,7 +475,7 @@
             <option value="neon">Neon</option>
           </select>
           <!-- Chart type override -->
-          <select class="form-select form-select-sm" style="width:auto" id="metrics-chart-override" onchange="renderMetrics()">
+          <select class="form-select form-select-sm" style="width:auto" id="metrics-chart-override">
             <option value="">Per-KPI Chart</option>
             <option value="line">All — Line</option>
             <option value="bar">All — Bar</option>
@@ -482,7 +483,7 @@
             <option value="doughnut">All — Doughnut</option>
             <option value="gauge">All — Gauge</option>
           </select>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" onclick="openKpiModal()">+ Add KPI</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-action="open-kpi-modal">+ Add KPI</button>
         </div>
 
         <!-- Summary strip -->
@@ -493,7 +494,7 @@
 
         <!-- Focus view (single KPI expanded) -->
         <div id="metrics-focus" style="display:none">
-          <button class="btn btn-sm btn-outline-secondary mb-3" onclick="closeFocus()">← Back</button>
+          <button class="btn btn-sm btn-outline-secondary mb-3" data-action="close-focus">← Back</button>
           <div id="metrics-focus-content"></div>
         </div>
       </div>
@@ -553,7 +554,7 @@
       <div class="module" id="mod-projects">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Remediation Projects</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#projectModal" onclick="openProjectModal()">+ New Project</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#projectModal" data-action="open-project-modal">+ New Project</button>
         </div>
         <div class="row g-3 mb-3" id="project-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Project</th><th>Priority</th><th>Status</th><th>Owner</th><th>Progress</th><th>Target Date</th><th>Budget</th><th>Linked</th><th></th></tr></thead><tbody id="project-tbody"></tbody></table></div>
@@ -563,7 +564,7 @@
       <div class="module" id="mod-audits">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Audit Management</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#auditModal" onclick="openAuditModal()">+ New Audit</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#auditModal" data-action="open-audit-modal">+ New Audit</button>
         </div>
         <div class="row g-3 mb-3" id="audit-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Audit</th><th>Type</th><th>Scope</th><th>Lead</th><th>Status</th><th>Start</th><th>End</th><th>Findings</th><th></th></tr></thead><tbody id="audit-tbody"></tbody></table></div>
@@ -573,7 +574,7 @@
       <div class="module" id="mod-training">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Training &amp; Awareness</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#trainingModal" onclick="openTrainingModal()">+ Add Training</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#trainingModal" data-action="open-training-modal">+ Add Training</button>
         </div>
         <div class="row g-3 mb-3" id="training-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Training Program</th><th>Type</th><th>Required For</th><th>Frequency</th><th>Completion</th><th>Due Date</th><th>Provider</th><th></th></tr></thead><tbody id="training-tbody"></tbody></table></div>
@@ -583,7 +584,7 @@
       <div class="module" id="mod-bcp">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Business Continuity &amp; DR</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#bcpModal" onclick="openBcpModal()">+ Add BCP Item</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#bcpModal" data-action="open-bcp-modal">+ Add BCP Item</button>
         </div>
         <div class="alert alert-info small py-2 mb-3">Track Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) for critical systems and processes.</div>
         <div class="row g-3 mb-3" id="bcp-kpis"></div>
@@ -594,7 +595,7 @@
       <div class="module" id="mod-regs">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Regulatory Register</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#regModal" onclick="openRegModal()">+ Add Regulation</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#regModal" data-action="open-reg-modal">+ Add Regulation</button>
         </div>
         <div class="row g-3 mb-3" id="reg-kpis"></div>
         <div class="table-responsive"><table class="table table-sm table-hover align-middle"><thead class="table-dark"><tr><th>Regulation / Standard</th><th>Jurisdiction</th><th>Applicability</th><th>Owner</th><th>Next Review</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="reg-tbody"></tbody></table></div>
@@ -604,7 +605,7 @@
       <div class="module" id="mod-kri">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="mb-0 fw-bold">Key Risk Indicators</h4>
-          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#kriModal" onclick="openKriModal()">+ Add KRI</button>
+          <button class="btn btn-sm btn-primary" data-rbac-min="editor" data-bs-toggle="modal" data-bs-target="#kriModal" data-action="open-kri-modal">+ Add KRI</button>
         </div>
         <p class="text-secondary small mb-3">KRIs are leading indicators that signal emerging risks before they materialize. Set thresholds to trigger alerts.</p>
         <div class="row g-3 mb-4" id="kri-cards"></div>
@@ -650,7 +651,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Description / Notes</label><textarea class="form-control" id="risk-description" rows="3"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveRisk()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-risk">Save</button></div>
     </div>
   </div>
 </div>
@@ -691,7 +692,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Linked Projects</label><select multiple class="form-select form-select-sm" id="ctrl-linked-projects" size="4"></select></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveCtrl()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-ctrl">Save</button></div>
     </div>
   </div>
 </div>
@@ -717,7 +718,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Summary / Scope</label><textarea class="form-control" id="policy-summary" rows="3"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="savePolicy()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-policy">Save</button></div>
     </div>
   </div>
 </div>
@@ -754,7 +755,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Lessons Learned / Actions Taken</label><textarea class="form-control" id="inc-lessons" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveInc()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-inc">Save</button></div>
     </div>
   </div>
 </div>
@@ -790,7 +791,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Notes</label><textarea class="form-control" id="asset-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveAsset()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-asset">Save</button></div>
     </div>
   </div>
 </div>
@@ -816,7 +817,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Description / Milestones</label><textarea class="form-control" id="poam-description" rows="3"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="savePoam()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-poam">Save</button></div>
     </div>
   </div>
 </div>
@@ -846,7 +847,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Compensating Controls</label><textarea class="form-control" id="exc-compensating" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveExc()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-exc">Save</button></div>
     </div>
   </div>
 </div>
@@ -881,7 +882,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Notes / Certifications</label><textarea class="form-control" id="vendor-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveVendor()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-vendor">Save</button></div>
     </div>
   </div>
 </div>
@@ -909,7 +910,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Notes / Objectives</label><textarea class="form-control" id="audit-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveAudit()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-audit">Save</button></div>
     </div>
   </div>
 </div>
@@ -938,7 +939,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Notes</label><textarea class="form-control" id="training-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveTraining()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-training">Save</button></div>
     </div>
   </div>
 </div>
@@ -968,7 +969,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Notes / Dependencies</label><textarea class="form-control" id="bcp-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveBcp()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-bcp">Save</button></div>
     </div>
   </div>
 </div>
@@ -995,7 +996,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Key Obligations / Notes</label><textarea class="form-control" id="reg-notes" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveReg()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-reg">Save</button></div>
     </div>
   </div>
 </div>
@@ -1024,7 +1025,7 @@
           <div class="col-12"><label class="form-label small fw-semibold">Description / Measurement Method</label><textarea class="form-control" id="kri-desc" rows="2"></textarea></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveKri()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-kri">Save</button></div>
     </div>
   </div>
 </div>
@@ -1048,7 +1049,7 @@
           <div class="col-md-4"><label class="form-label small fw-semibold">Start Date</label><input type="date" class="form-control" id="project-start" /></div>
           <div class="col-md-4"><label class="form-label small fw-semibold">Target Date</label><input type="date" class="form-control" id="project-target" /></div>
           <div class="col-md-4"><label class="form-label small fw-semibold">Budget ($)</label><input type="number" class="form-control" id="project-budget" min="0" /></div>
-          <div class="col-12"><label class="form-label small fw-semibold">Progress (0–100%)</label><input type="range" class="form-range" id="project-progress" min="0" max="100" step="5" oninput="document.getElementById('project-progress-val').textContent=this.value+'%'" /><span id="project-progress-val" class="small text-secondary">0%</span></div>
+          <div class="col-12"><label class="form-label small fw-semibold">Progress (0–100%)</label><input type="range" class="form-range" id="project-progress" min="0" max="100" step="5" /><span id="project-progress-val" class="small text-secondary">0%</span></div>
           <div class="col-12"><label class="form-label small fw-semibold">Description</label><textarea class="form-control" id="project-desc" rows="2"></textarea></div>
           <div class="col-12"><hr class="my-1"/><div class="fw-semibold small mb-2">Link to GRC Entities</div></div>
           <div class="col-md-6"><label class="form-label small fw-semibold">Linked Controls</label><select multiple class="form-select form-select-sm" id="project-linked-controls" size="4"></select></div>
@@ -1057,7 +1058,7 @@
           <div class="col-md-6"><label class="form-label small fw-semibold">Linked Assets</label><select multiple class="form-select form-select-sm" id="project-linked-assets" size="4"></select></div>
         </div>
       </div>
-      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveProject()">Save</button></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" data-action="save-project">Save</button></div>
     </div>
   </div>
 </div>
@@ -1538,7 +1539,7 @@ function buildHeatMap(){
     for(let i=1;i<=5;i++){
       const s=l*i;const cls=s>=20?'h-red':s>=10?'h-orange':s>=5?'h-yellow':'h-green';
       const cnt=(DB.risks||[]).filter(r=>r.likelihood==l&&r.impact==i).length;
-      html+=`<td class="${cls}" onclick="heatClick(${l},${i})" title="Score ${s}">${cnt||''}</td>`;
+      html+=`<td class="${cls}" data-heat-l="${l}" data-heat-i="${i}" title="Score ${s}">${cnt||''}</td>`;
     }
     html+='</tr>';
   }
@@ -1564,7 +1565,7 @@ function renderRiskTable(){
   }
   document.getElementById('risk-tbody').innerHTML=rows.length?rows.map((r,i)=>{
     const sc=riskScore(r);const sv=riskSevFromScore(sc);
-    return`<tr><td class="text-secondary small">${i+1}</td><td><div class="fw-semibold small">${escHtml(r.title)}</div><div class="text-secondary" style="font-size:.72rem">${escHtml(r.description||'')}</div></td><td><span class="badge bg-secondary">${escHtml(r.category)}</span></td><td><span class="badge ${sevClass(sv)}">${sv}</span></td><td class="fw-bold">${sc}</td><td><span class="badge ${treatClass(r.treatment)}">${escHtml(r.treatment)}</span></td><td><span class="badge bg-secondary">${escHtml(r.status)}</span></td><td class="small">${escHtml(r.owner||'–')}</td><td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openRiskModal('${r.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteRisk('${r.id}')">🗑</button>`:''}</td></tr>`;
+    return`<tr><td class="text-secondary small">${i+1}</td><td><div class="fw-semibold small">${escHtml(r.title)}</div><div class="text-secondary" style="font-size:.72rem">${escHtml(r.description||'')}</div></td><td><span class="badge bg-secondary">${escHtml(r.category)}</span></td><td><span class="badge ${sevClass(sv)}">${sv}</span></td><td class="fw-bold">${sc}</td><td><span class="badge ${treatClass(r.treatment)}">${escHtml(r.treatment)}</span></td><td><span class="badge bg-secondary">${escHtml(r.status)}</span></td><td class="small">${escHtml(r.owner||'–')}</td><td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="risk" data-id="${r.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="risk" data-id="${r.id}">🗑</button>`:''}</td></tr>`;
   }).join(''):'<tr><td colspan="9" class="text-center text-secondary py-3">No risks match filters.</td></tr>';
 }
 function renderRisks(){
@@ -1642,10 +1643,10 @@ function renderControls(){
     <td><div class="fw-semibold small">${escHtml(c.name)}</div><div class="text-secondary" style="font-size:.72rem">${escHtml(c.desc||'')}</div>${ctrlLinksHtml(c)}</td>
     <td>${(c.frameworks||[]).map(fwTag).join('')}</td>
     <td><span class="badge ${ctrlStatusClass(c.status)}">${escHtml(c.status)}</span></td>
-    <td>${canEdit()?`<span style="cursor:pointer" onclick="toggleMet('${c.id}')" title="Click to cycle Met status">${metBadge(c.met)}</span>`:metBadge(c.met)}</td>
+    <td>${canEdit()?`<span style="cursor:pointer" data-toggle-met="${c.id}" title="Click to cycle Met status">${metBadge(c.met)}</span>`:metBadge(c.met)}</td>
     <td class="small">${escHtml(c.owner||'–')}</td>
     <td class="small">${fmtDate(c.lastTested)}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openCtrlModal('${c.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteCtrl('${c.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="ctrl" data-id="${c.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="ctrl" data-id="${c.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No controls match filters.</td></tr>';
   // Also update table header to include Met column
   const thead=document.querySelector('#mod-controls thead tr');
@@ -1748,7 +1749,7 @@ function renderPolicies(){
     <td><span class="badge ${stBadge(p.status)}">${escHtml(p.status)}</span></td>
     <td class="small ${p.reviewDue&&p.reviewDue<TODAY?'text-danger fw-semibold':''}">${fmtDate(p.reviewDue)}</td>
     <td class="small">${escHtml(p.approvedBy||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openPolicyModal('${p.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deletePolicy('${p.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="policy" data-id="${p.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="policy" data-id="${p.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="7" class="text-center text-secondary py-3">No policies yet.</td></tr>';
 }
 let policyModalBS;
@@ -1835,7 +1836,7 @@ function renderPoam(){
     <td><span class="badge ${poamClass(item.status)}">${escHtml(item.status)}</span></td>
     <td class="small ${item.due&&item.due<TODAY&&item.status!=='completed'?'text-danger fw-semibold':''}">${fmtDate(item.due)}</td>
     <td class="small">${item.cost?'$'+Number(item.cost).toLocaleString():'–'}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openPoamModal('${item.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deletePoam('${item.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="poam" data-id="${item.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="poam" data-id="${item.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No POA&M items.</td></tr>';
 }
 let poamModalBS;
@@ -1881,7 +1882,7 @@ function renderExceptions(){
     <td class="small">${escHtml(ex.approver||'–')}</td>
     <td class="small ${ex.expiry&&ex.expiry<TODAY?'text-danger fw-semibold':''}">${fmtDate(ex.expiry)}</td>
     <td><span class="badge ${excClass(ex.status)}">${escHtml(ex.status)}</span></td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openExcModal('${ex.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteExc('${ex.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="exc" data-id="${ex.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="exc" data-id="${ex.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="7" class="text-center text-secondary py-3">No exceptions logged.</td></tr>';
 }
 let excModalBS;
@@ -1939,7 +1940,7 @@ function renderIncidents(){
     <td><span class="badge ${incClass(inc.status)}">${escHtml(inc.status)}</span></td>
     <td class="small">${fmtDate(inc.date)}</td>
     <td class="small">${escHtml(inc.reportedBy||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openIncModal('${inc.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteInc('${inc.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="inc" data-id="${inc.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="inc" data-id="${inc.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No incidents logged.</td></tr>';
 }
 let incModalBS;
@@ -1993,7 +1994,7 @@ function renderAssets(){
     <td class="small">${escHtml(a.location||'–')}</td>
     <td><span class="badge ${a.status==='Active'?'bg-success':a.status==='Inactive'?'bg-secondary':'bg-dark'}">${escHtml(a.status)}</span></td>
     <td class="small">${escHtml(a.risks||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openAssetModal('${a.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteAsset('${a.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="asset" data-id="${a.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="asset" data-id="${a.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No assets.</td></tr>';
 }
 let assetModalBS;
@@ -2044,7 +2045,7 @@ function renderVendors(){
     <td class="small ${v.reviewDue&&v.reviewDue<TODAY?'text-danger fw-semibold':''}">${fmtDate(v.reviewDue)}</td>
     <td><span class="badge ${stBadge(v.status)}">${escHtml(v.status)}</span></td>
     <td class="small">${escHtml(v.contact||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openVendorModal('${v.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteVendor('${v.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="vendor" data-id="${v.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="vendor" data-id="${v.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No vendors.</td></tr>';
 }
 let vendorModalBS;
@@ -2168,7 +2169,7 @@ function renderGaps(){
   });
   const pct=required.length?Math.round((covered+partial*0.5)/required.length*100):0;
   document.getElementById('gap-kpi-row').innerHTML=kpiCard(required.length,'Required Controls')+kpiCard(covered,'Covered','success')+kpiCard(partial,'Partial','warning')+kpiCard(missing,'Missing','danger');
-  document.getElementById('gap-list').innerHTML=`<div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Overall coverage for ${FW_LABELS[fw]||fw}</span><strong>${pct}%</strong></div><div class="compliance-bar"><div class="compliance-fill" style="width:${pct}%;background:${pct>=80?'#198754':pct>=50?'#ffc107':'#dc3545'}"></div></div></div>`+rows.join('');
+  document.getElementById('gap-list').innerHTML=`<div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Overall coverage for ${FW_LABELS[fw]||fw}</span><strong>${pct}%</strong></div><div class="compliance-bar"><div class="compliance-fill" style="width:${pct}%;background:${pct>=80?'var(--bs-success)':pct>=50?'var(--bs-warning)':'var(--bs-danger)'}"></div></div></div>`+rows.join('');
   document.getElementById('gap-fw-select').onchange=renderGaps;
 }
 
@@ -2190,8 +2191,8 @@ function renderTrends(){
     <div class="col-md-4 col-lg-2-4">
       <div class="card"><div class="card-body py-2 px-3">
         <div class="small text-secondary mb-1">${FW_LABELS[f.fw]||f.fw}</div>
-        <div class="fw-bold" style="font-size:1.4rem;color:${f.pct>=80?'#198754':f.pct>=50?'#ffc107':'#dc3545'}">${f.pct}%</div>
-        <div class="compliance-bar mt-1"><div class="compliance-fill" style="width:${f.pct}%;background:${f.pct>=80?'#198754':f.pct>=50?'#ffc107':'#dc3545'}"></div></div>
+        <div class="fw-bold" style="font-size:1.4rem;color:${f.pct>=80?'var(--bs-success)':f.pct>=50?'var(--bs-warning)':'var(--bs-danger)'}">${f.pct}%</div>
+        <div class="compliance-bar mt-1"><div class="compliance-fill" style="width:${f.pct}%;background:${f.pct>=80?'var(--bs-success)':f.pct>=50?'var(--bs-warning)':'var(--bs-danger)'}"></div></div>
       </div></div>
     </div>`).join('');
 }
@@ -2481,7 +2482,7 @@ function saveSettings(){
   document.getElementById('sidebar-org').textContent=DB.settings.org||'My Organization';
   applyRBAC();
   log('Settings','Updated organization settings');
-  const btn=document.querySelector('[onclick="saveSettings()"]');
+  const btn=document.querySelector('[data-action="save-settings"]');
   if(btn){const orig=btn.textContent;btn.textContent='✓ Saved';btn.disabled=true;setTimeout(()=>{btn.textContent=orig;btn.disabled=false;},1500);}
 }
 function resetData(){
@@ -2595,6 +2596,65 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // Render first module
   navigate('dashboard');
+
+  // CSP-compliant delegation for data-action buttons
+  document.addEventListener('click', function(e) {
+    // Color swatch picker
+    var sw = e.target.closest('[data-color]');
+    if (sw && sw.classList.contains('kpi-preset-swatch')) {
+      var inp = document.getElementById('kpi-color');
+      if (inp) inp.value = sw.dataset.color;
+      return;
+    }
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    var ACT = {
+      'print-page':              () => window.print(),
+      'export-compliance-csv':   exportComplianceCSV,
+      'ai-gen-summary':          aiGenSummary,
+      'ai-gen-policy':           aiGenPolicy,
+      'ai-gen-risk':             aiGenRisk,
+      'ai-gen-control':          aiGenControl,
+      'clear-activity':          clearActivity,
+      'save-settings':           saveSettings,
+      'reset-data':              resetData,
+      'close-focus':             closeFocus,
+      'open-risk-modal':         openRiskModal,
+      'open-ctrl-modal':         openCtrlModal,
+      'open-policy-modal':       openPolicyModal,
+      'open-poam-modal':         openPoamModal,
+      'open-exc-modal':          openExcModal,
+      'open-inc-modal':          openIncModal,
+      'open-asset-modal':        openAssetModal,
+      'open-vendor-modal':       openVendorModal,
+      'open-kpi-modal':          openKpiModal,
+      'open-project-modal':      openProjectModal,
+      'open-audit-modal':        openAuditModal,
+      'open-training-modal':     openTrainingModal,
+      'open-bcp-modal':          openBcpModal,
+      'open-reg-modal':          openRegModal,
+      'open-kri-modal':          openKriModal,
+      'save-risk':               saveRisk,
+      'save-ctrl':               saveCtrl,
+      'save-policy':             savePolicy,
+      'save-inc':                saveInc,
+      'save-asset':              saveAsset,
+      'save-poam':               savePoam,
+      'save-exc':                saveExc,
+      'save-vendor':             saveVendor,
+      'save-audit':              saveAudit,
+      'save-training':           saveTraining,
+      'save-bcp':                saveBcp,
+      'save-reg':                saveReg,
+      'save-kri':                saveKri,
+      'save-project':            saveProject,
+      'metrics-view':            () => setMetricsView(el.dataset.view, el),
+      'save-kpi':                saveKpi,
+      'add-data-point':          addDataPoint,
+    };
+    if (ACT[act]) ACT[act]();
+  });
 });
 </script>
 
@@ -2621,7 +2681,7 @@ function renderAudits(){
     <td class="small">${fmtDate(a.start)}</td>
     <td class="small">${fmtDate(a.end)}</td>
     <td class="text-center"><span class="badge ${Number(a.findings)>5?'sev-high':Number(a.findings)>2?'sev-medium':'bg-secondary'}">${a.findings||0}</span></td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openAuditModal('${a.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteAudit('${a.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="audit" data-id="${a.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="audit" data-id="${a.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="9" class="text-center text-secondary py-3">No audits yet.</td></tr>';
 }
 let auditModalBS;
@@ -2676,7 +2736,7 @@ function renderTraining(){
     <td style="min-width:120px"><div class="d-flex align-items-center gap-2"><div class="compliance-bar flex-grow-1"><div class="compliance-fill" style="width:${pct}%;background:${barColor}"></div></div><span class="small">${pct}%</span></div></td>
     <td class="small ${t.due&&t.due<TODAY&&pct<100?'text-danger fw-semibold':''}">${fmtDate(t.due)}</td>
     <td class="small">${escHtml(t.provider||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openTrainingModal('${t.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteTraining('${t.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="training" data-id="${t.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="training" data-id="${t.id}">🗑</button>`:''}</td>
   </tr>`;}).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No training programs.</td></tr>';
 }
 let trainingModalBS;
@@ -2729,7 +2789,7 @@ function renderBcp(){
     <td class="small">${escHtml(b.owner||'–')}</td>
     <td class="small ${!b.lastTested?'text-danger':''}">${fmtDate(b.lastTested)||'Never'}</td>
     <td>${b.testResult?`<span class="badge ${resultBadge(b.testResult)}">${b.testResult}</span>`:'<span class="badge bg-secondary">Untested</span>'}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openBcpModal('${b.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteBcp('${b.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="bcp" data-id="${b.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="bcp" data-id="${b.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="9" class="text-center text-secondary py-3">No BCP items.</td></tr>';
 }
 let bcpModalBS;
@@ -2782,7 +2842,7 @@ function renderRegs(){
     <td class="small ${r.review&&r.review<TODAY?'text-danger fw-semibold':''}">${fmtDate(r.review)}</td>
     <td><span class="badge ${stClass(r.status)}">${escHtml(r.status)}</span></td>
     <td class="small" style="max-width:200px;white-space:normal">${escHtml(r.notes||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openRegModal('${r.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteReg('${r.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="reg" data-id="${r.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="reg" data-id="${r.id}">🗑</button>`:''}</td>
   </tr>`).join(''):'<tr><td colspan="8" class="text-center text-secondary py-3">No regulations added.</td></tr>';
 }
 let regModalBS;
@@ -2864,7 +2924,7 @@ function renderKri(){
     <td class="small text-secondary">${escHtml(k.unit||'–')}</td>
     <td>${trendIcon(k.trend)} ${escHtml(k.trend||'–')}</td>
     <td class="small">${escHtml(k.owner||'–')}</td>
-    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openKriModal('${k.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteKri('${k.id}')">🗑</button>`:''}</td>
+    <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="kri" data-id="${k.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="kri" data-id="${k.id}">🗑</button>`:''}</td>
   </tr>`;}).join(''):'<tr><td colspan="9" class="text-center text-secondary py-3">No KRIs defined.</td></tr>';
 }
 let kriModalBS;
@@ -3039,7 +3099,7 @@ function renderIAudit(){
         </div>
         <div class="d-flex gap-2 align-items-center">
           <span class="small text-secondary">${fmtDate(s.date)}</span>
-          <button class="btn btn-sm btn-outline-danger" onclick="deleteAuditSession('${s.id}')">🗑</button>
+          <button class="btn btn-sm btn-outline-danger" data-delete="audit-session" data-id="${s.id}">🗑</button>
         </div>
       </div>
       <div class="card-body">
@@ -3094,7 +3154,7 @@ function renderProjects(){
       <td class="small ${p.target&&p.target<TODAY&&p.status!=='completed'?'text-danger fw-semibold':''}">${fmtDate(p.target)}</td>
       <td class="small">${p.budget?'$'+Number(p.budget).toLocaleString():'–'}</td>
       <td>${totalLinks?`<span class="badge bg-secondary">${totalLinks} links</span>`:'–'}</td>
-      <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" onclick="openProjectModal('${p.id}')">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" onclick="deleteProject('${p.id}')">🗑</button>`:''}</td>
+      <td class="actions">${canEdit()?`<button class="btn btn-sm btn-outline-secondary me-1" data-open="project" data-id="${p.id}">✏️</button>`:''}${canAdmin()?`<button class="btn btn-sm btn-outline-danger" data-delete="project" data-id="${p.id}">🗑</button>`:''}</td>
     </tr>`;}).join(''):'<tr><td colspan="9" class="text-center text-secondary py-3">No projects yet.</td></tr>';
 }
 function populateProjectLinkSelects(p){
@@ -3303,7 +3363,7 @@ function renderMetricsGrid(){
     const color=getKpiColor(k);
     const chartId='kpic_'+k.id;
     html+=`<div class="${colCls}">
-      <div class="card kpi-m-card h-100 ${cardCls}" style="--kpi-color:${color}" onclick="focusKpi('${k.id}')">
+      <div class="card kpi-m-card h-100 ${cardCls}" style="--kpi-color:${color}" data-focus-kpi="${k.id}">
         <div class="card-body p-3">
           <div class="d-flex justify-content-between align-items-start mb-1">
             <div class="fw-semibold small text-truncate me-2" title="${escHtml(k.name)}">${escHtml(k.name)}</div>
@@ -3316,10 +3376,10 @@ function renderMetricsGrid(){
           </div>
           <div class="text-muted small mb-2">Target: ${k.target} ${escHtml(k.unit)} &nbsp;·&nbsp; <span class="text-muted">${escHtml(k.category||'')}</span></div>
           <div class="kpi-sparkline"><canvas id="${chartId}"></canvas></div>
-          <div class="d-flex gap-1 mt-2" onclick="event.stopPropagation()">
-            <button class="btn btn-outline-secondary btn-sm flex-fill" onclick="openKpiDataModal('${k.id}')">+ Data</button>
-            <button class="btn btn-outline-primary btn-sm flex-fill" onclick="openKpiModal('${k.id}')">Edit</button>
-            <button class="btn btn-outline-danger btn-sm" onclick="deleteKpi('${k.id}')"><i class="bi bi-trash"></i></button>
+          <div class="d-flex gap-1 mt-2" data-stop-propagation>
+            <button class="btn btn-outline-secondary btn-sm flex-fill" data-open-kpi-data="${k.id}">+ Data</button>
+            <button class="btn btn-outline-primary btn-sm flex-fill" data-open="kpi" data-id="${k.id}">Edit</button>
+            <button class="btn btn-outline-danger btn-sm" data-delete="kpi" data-id="${k.id}"><i class="bi bi-trash"></i></button>
           </div>
         </div>
       </div>
@@ -3352,9 +3412,9 @@ function renderMetricsList(){
       <td><span class="${tr.cls} fs-5">${tr.arrow}</span></td>
       <td style="width:120px"><canvas id="${sparkId}" height="40"></canvas></td>
       <td>
-        <button class="btn btn-outline-secondary btn-sm me-1" onclick="openKpiDataModal('${k.id}')">Data</button>
-        <button class="btn btn-outline-primary btn-sm me-1" onclick="openKpiModal('${k.id}')">Edit</button>
-        <button class="btn btn-outline-danger btn-sm" onclick="deleteKpi('${k.id}')">Del</button>
+        <button class="btn btn-outline-secondary btn-sm me-1" data-open-kpi-data="${k.id}">Data</button>
+        <button class="btn btn-outline-primary btn-sm me-1" data-open="kpi" data-id="${k.id}">Edit</button>
+        <button class="btn btn-outline-danger btn-sm" data-delete="kpi" data-id="${k.id}">Del</button>
       </td>
     </tr>`;
   });
@@ -3442,7 +3502,7 @@ function focusKpi(id){
   const sorted=[...(k.data||[])].sort((a,b)=>a.date.localeCompare(b.date));
   let tableRows=sorted.map(d=>`<tr><td>${d.date}</td><td>${d.value} ${escHtml(k.unit)}</td></tr>`).join('');
   document.getElementById('metrics-focus-content').innerHTML=`
-    <button class="btn btn-outline-secondary btn-sm mb-3" onclick="closeFocus()">← Back to all KPIs</button>
+    <button class="btn btn-outline-secondary btn-sm mb-3" data-action="close-focus">← Back to all KPIs</button>
     <div class="row g-3">
       <div class="col-md-3">
         <div class="card h-100">
@@ -3460,8 +3520,8 @@ function focusKpi(id){
             <div class="d-flex justify-content-between small mt-1"><span>Direction:</span><strong>${k.targetDir==='higher'?'↑ Higher better':'↓ Lower better'}</strong></div>
             <div class="d-flex justify-content-between small"><span>Trend:</span><strong class="${tr.cls}">${tr.arrow}</strong></div>
             <div class="mt-3 d-flex gap-2 flex-column">
-              <button class="btn btn-outline-secondary btn-sm" onclick="openKpiDataModal('${k.id}')">Manage Data Points</button>
-              <button class="btn btn-outline-primary btn-sm" onclick="openKpiModal('${k.id}')">Edit KPI</button>
+              <button class="btn btn-outline-secondary btn-sm" data-open-kpi-data="${k.id}">Manage Data Points</button>
+              <button class="btn btn-outline-primary btn-sm" data-open="kpi" data-id="${k.id}">Edit KPI</button>
             </div>
           </div>
         </div>
@@ -3571,7 +3631,7 @@ function refreshDataModalTable(k){
   if(!k) return;
   const sorted=[...(k.data||[])].sort((a,b)=>b.date.localeCompare(a.date));
   document.getElementById('kpi-data-tbody').innerHTML=sorted.length
-    ?sorted.map(d=>`<tr><td>${d.date}</td><td>${d.value} ${escHtml(k.unit)}</td><td><button class="btn btn-outline-danger btn-sm py-0" onclick="deleteDataPoint('${d.date}')">×</button></td></tr>`).join('')
+    ?sorted.map(d=>`<tr><td>${d.date}</td><td>${d.value} ${escHtml(k.unit)}</td><td><button class="btn btn-outline-danger btn-sm py-0" data-delete-dp="${d.date}">×</button></td></tr>`).join('')
     :'<tr><td colspan="3" class="text-muted text-center">No data points yet</td></tr>';
 }
 
@@ -3599,6 +3659,80 @@ function deleteDataPoint(date){
   dbSave(DB);
   refreshDataModalTable(k);
 }
+
+/* ── CSP-compliant delegation — ID-wired controls + template-literal buttons ── */
+(function(){
+  /* Static filter controls wired by ID */
+  var byId = document.getElementById.bind(document);
+  var on   = function(id, evt, fn){ var el=byId(id); if(el) el.addEventListener(evt, fn); };
+  ['metrics-cols','metrics-card-style','metrics-theme','metrics-chart-override']
+    .forEach(function(id){ on(id,'change',function(){ if(typeof renderMetrics==='function') renderMetrics(); }); });
+  on('project-progress','input',function(){
+    var v=byId('project-progress-val');
+    if(v) v.textContent=this.value+'%';
+  });
+
+  /* Heatmap cell clicks */
+  document.addEventListener('click', function(e){
+    /* Stop-propagation shim */
+    if(e.target.closest('[data-stop-propagation]')){
+      var wrap=e.target.closest('[data-stop-propagation]');
+      if(wrap && wrap!==e.target && !e.target.closest('[data-open],[data-delete],[data-focus-kpi],[data-open-kpi-data],[data-toggle-met]'))
+        e.stopPropagation();
+    }
+
+    /* Heatmap */
+    var hm=e.target.closest('[data-heat-l]');
+    if(hm && typeof heatClick==='function'){
+      heatClick(+hm.dataset.heatL, +hm.dataset.heatI); return;
+    }
+
+    /* Toggle-met */
+    var tm=e.target.closest('[data-toggle-met]');
+    if(tm && typeof toggleMet==='function'){ toggleMet(tm.dataset.toggleMet); return; }
+
+    /* Focus KPI card */
+    var fk=e.target.closest('[data-focus-kpi]');
+    if(fk && !e.target.closest('[data-open],[data-delete],[data-open-kpi-data]')){
+      if(typeof focusKpi==='function') focusKpi(fk.dataset.focusKpi); return;
+    }
+
+    /* Open KPI data modal */
+    var kd=e.target.closest('[data-open-kpi-data]');
+    if(kd){ if(typeof openKpiDataModal==='function') openKpiDataModal(kd.dataset.openKpiData); return; }
+
+    /* Delete data point */
+    var dp=e.target.closest('[data-delete-dp]');
+    if(dp){ if(typeof deleteDataPoint==='function') deleteDataPoint(dp.dataset.deleteDp); return; }
+
+    /* Generic open modal with ID */
+    var openEl=e.target.closest('[data-open][data-id]');
+    if(openEl){
+      var t=openEl.dataset.open, id=openEl.dataset.id;
+      var OPEN={
+        risk:openRiskModal,ctrl:openCtrlModal,policy:openPolicyModal,poam:openPoamModal,
+        exc:openExcModal,inc:openIncModal,asset:openAssetModal,vendor:openVendorModal,
+        kpi:openKpiModal,project:openProjectModal,audit:openAuditModal,
+        training:openTrainingModal,bcp:openBcpModal,reg:openRegModal,kri:openKriModal
+      };
+      if(OPEN[t] && typeof OPEN[t]==='function') OPEN[t](id); return;
+    }
+
+    /* Generic delete with ID */
+    var delEl=e.target.closest('[data-delete][data-id]');
+    if(delEl){
+      var t=delEl.dataset.delete, id=delEl.dataset.id;
+      var DEL={
+        risk:deleteRisk,ctrl:deleteCtrl,policy:deletePolicy,poam:deletePoam,
+        exc:deleteExc,inc:deleteInc,asset:deleteAsset,vendor:deleteVendor,
+        kpi:deleteKpi,project:deleteProject,audit:deleteAudit,
+        training:deleteTraining,bcp:deleteBcp,reg:deleteReg,kri:deleteKri,
+        'audit-session':deleteAuditSession
+      };
+      if(DEL[t] && typeof DEL[t]==='function') DEL[t](id); return;
+    }
+  }, true); /* capture=true so stop-propagation works correctly */
+})();
 </script>
 
 <!-- KPI Define/Edit Modal -->
@@ -3662,14 +3796,14 @@ function deleteDataPoint(date){
             <div class="d-flex gap-2 align-items-center">
               <input type="color" class="form-control form-control-color" id="kpi-color" value="#0d6efd" style="width:50px">
               <div class="d-flex flex-wrap gap-1" id="kpi-color-presets">
-                <span class="kpi-preset-swatch" data-color="#0d6efd" style="background:#0d6efd;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Blue" onclick="document.getElementById('kpi-color').value='#0d6efd'"></span>
-                <span class="kpi-preset-swatch" data-color="#dc3545" style="background:#dc3545;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Red" onclick="document.getElementById('kpi-color').value='#dc3545'"></span>
-                <span class="kpi-preset-swatch" data-color="#198754" style="background:#198754;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Green" onclick="document.getElementById('kpi-color').value='#198754'"></span>
-                <span class="kpi-preset-swatch" data-color="#fd7e14" style="background:#fd7e14;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Orange" onclick="document.getElementById('kpi-color').value='#fd7e14'"></span>
-                <span class="kpi-preset-swatch" data-color="#6f42c1" style="background:#6f42c1;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Purple" onclick="document.getElementById('kpi-color').value='#6f42c1'"></span>
-                <span class="kpi-preset-swatch" data-color="#20c997" style="background:#20c997;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Teal" onclick="document.getElementById('kpi-color').value='#20c997'"></span>
-                <span class="kpi-preset-swatch" data-color="#ffc107" style="background:#ffc107;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Yellow" onclick="document.getElementById('kpi-color').value='#ffc107'"></span>
-                <span class="kpi-preset-swatch" data-color="#e83e8c" style="background:#e83e8c;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Pink" onclick="document.getElementById('kpi-color').value='#e83e8c'"></span>
+                <span class="kpi-preset-swatch" data-color="#0d6efd" style="background:#0d6efd;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Blue"></span>
+                <span class="kpi-preset-swatch" data-color="#dc3545" style="background:#dc3545;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Red"></span>
+                <span class="kpi-preset-swatch" data-color="#198754" style="background:#198754;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Green"></span>
+                <span class="kpi-preset-swatch" data-color="#fd7e14" style="background:#fd7e14;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Orange"></span>
+                <span class="kpi-preset-swatch" data-color="#6f42c1" style="background:#6f42c1;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Purple"></span>
+                <span class="kpi-preset-swatch" data-color="#20c997" style="background:#20c997;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Teal"></span>
+                <span class="kpi-preset-swatch" data-color="#ffc107" style="background:#ffc107;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Yellow"></span>
+                <span class="kpi-preset-swatch" data-color="#e83e8c" style="background:#e83e8c;width:22px;height:22px;border-radius:4px;cursor:pointer;display:inline-block;border:2px solid transparent" title="Pink"></span>
               </div>
             </div>
           </div>
@@ -3677,7 +3811,7 @@ function deleteDataPoint(date){
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveKpi()">Save KPI</button>
+        <button class="btn btn-primary" data-action="save-kpi">Save KPI</button>
       </div>
     </div>
   </div>
@@ -3703,7 +3837,7 @@ function deleteDataPoint(date){
             <input type="number" class="form-control" id="dp-value" placeholder="Enter value" step="any">
           </div>
           <div class="col-md-3">
-            <button class="btn btn-success w-100" onclick="addDataPoint()">+ Add Point</button>
+            <button class="btn btn-success w-100" data-action="add-data-point">+ Add Point</button>
           </div>
         </div>
         <table class="table table-sm table-hover" id="kpi-data-table">

@@ -1,0 +1,261 @@
+{
+  "kind": "weekly",
+  "weekOf": "2026-11-28 to 2026-12-04",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": {
+    "generatedBy": "scheduled",
+    "model": "claude-sonnet-5",
+    "generatedAt": "2026-12-04T12:00:00Z",
+    "webSearch": true
+  },
+  "executiveSummary": "The week's defining movement was two long-running political fights converting from rhetoric into documented record and concrete legislative mechanism. On AI governance, Jensen Huang went from a reinstated CEO under a cloud to a sworn witness who told the Senate Banking Committee on 3 Dec that Nvidia chips are being smuggled into China through intermediaries and that his own security team is working with the government to find the leakage -- a documented enforcement-gap admission, not a denial -- even as he denied knowingly violating export law and confirmed active SEC 'discussions'; Commerce Secretary Lutnick's own testimony was reported deferred past the committee's January 2027 gavel change, meaning the oversight record builds now while the next compounding pressure point slips into next year. On the funding calendar, Senate Majority Leader Thune's cloture filing on a shell bill gave the Iran-war-funding-restriction fight its first actual legislative vehicle, with Republicans reportedly warming to pairing it with new defense/munitions money -- a material shift from a month of pure positioning, though whether the FY27 NDAA rides the same vehicle remains contested and the 11 Dec deadline is now seven days out. On Hormuz, the campaign crossed from one-sided unanswered Iranian claims into an actual two-sided kinetic exchange: CENTCOM disclosed a 29 Nov strike destroying an Iranian mine-laying drone boat and explicitly denied a sharp 1-2 Dec surge of IRGC tanker-mine claims (5+2+1) as false, resolving a seven-day forecast CORRECT, even as a longer-running companion forecast testing independent corroboration of the Sheikh Isa Bahrain claim lapsed INCORRECT with no corroboration ever found. Elsewhere the week resolved more cleanly: Taiwan's 28 Nov local elections produced a genuine DPP popular-vote shift with no PLA exercise named in response, resolving that standing forecast CORRECT for a second consecutive cycle; China's gallium/germanium/antimony/superhard-materials suspension extension to 27 Jan 2027 is now confirmed by a named MOFCOM instrument rather than trade press, and the reported 14-15 Dec Xi-Trump Miami G20 meeting is now independently dated via the City of Doral's own event page. The cyber-exploitation wave widened again (TYPO3, GeoServer, Drupal, a newly-named 'GT13' Rejetto-HFS-to-Check-Point campaign chain) while a scorecard backlog cleanup this cycle closed eight overdue CVE-victim forecasts, seven of them INCORRECT or PARTIAL -- reinforcing that the zero-named-DIB-victim pattern, now three months old across 18+ vendor families, is itself the more durable and reportable finding than any individual new CVE.",
+  "whatChanged": [
+    "Jensen Huang testified publicly under oath before the Senate Banking Committee (3 Dec), converting a months-long political dispute over Nvidia's China-export judgment calls into a documented admission: chip smuggling into China is occurring through intermediaries (Megaspeed), his security team is working with the government on it, and Nvidia is in confirmed SEC 'discussions' -- while he said 'no sir' to knowingly violating export law.",
+    "Commerce Secretary Lutnick's own Senate Banking testimony, previously tracked toward ~10 Dec, is now reported deferred until after the committee's January 2027 gavel change -- the oversight record builds on Huang now while the next compounding pressure point moves out of this year.",
+    "Senate Majority Leader Thune filed cloture on a shell bill to serve as the government-funding vehicle, with Republicans reportedly warming to pairing a Democratic-demanded Iran-war-funding restriction with new defense/munitions-replenishment money -- the first concrete legislative mechanism after weeks of pure positioning; whether the FY27 NDAA folds into the same vehicle remains contested (DeLauro opposes, Kaine open), with the 11 Dec deadline now seven days out.",
+    "The Hormuz mine-claim campaign crossed from one-sided unanswered Iranian claims into an actual two-sided kinetic exchange: CENTCOM disclosed a 29 Nov strike destroying an Iranian mine-laying USV and specifically denied a 1-2 Dec surge of IRGC tanker-mine claims (5+2+1) as false, before claim activity paused through 4 Dec with no further CENTCOM statement specific to that cluster.",
+    "Russian Kh-101 cruise missiles entered Polish (NATO-member) airspace on/around 20 Nov near the Coalition of the Willing's first major Multinational Force-Ukraine exercise; Poland's PM Tusk called it an intentional provocation and announced a planned no-fly buffer rather than invoking Article 4 -- a calibrated-response test this program is now tracking alongside the similarly ambiguous Black Sea attribution question.",
+    "China's MOFCOM Announcement No. 59 of 2026 extending the gallium/germanium/antimony/superhard-materials export-suspension to 27 Jan 2027 moved from trade-press reporting to independently corroborated primary-source confirmation (VOA, S&P Global), and the reported 14-15 Dec Xi-Trump Miami G20 meeting is now independently dated via the City of Doral's own event page rather than resting on press reporting alone.",
+    "Taiwan's 28 Nov local elections delivered the DPP's first popular-vote win since 2014 (provisionally refined to 9 of 22 top local offices, with a 173-vote Yunlin recount pending); Beijing's Taiwan Affairs Office met it with rhetorical dismissal, not a named PLA exercise, resolving the standing forecast CORRECT for a second consecutive window.",
+    "The cyber-exploitation wave widened into new categories again (TYPO3 CMS, GeoServer, Drupal Core) and an independent researcher named the Rejetto-HFS-to-Check-Point intrusion chain 'GT13,' detailing 22-24 compromised Check Point Security Management Servers; a scorecard backlog review this cycle closed eight overdue CVE-victim-identification forecasts, seven resolving INCORRECT/PARTIAL and reinforcing the three-month-old zero-named-DIB-victim pattern."
+  ],
+  "trendsEmerging": [
+    {
+      "trend": "Congressional AI-vendor oversight has moved from alleging a governance or influence problem to documenting an actual enforcement-gap admission on the record, which changes the kind of legislative or licensing response that becomes available.",
+      "evidence": "The week opened with a pay-for-access allegation (contributions-vs-H200-approval) still unresolved and closed with Huang's sworn acknowledgment that smuggling is occurring and that Nvidia itself is working the leakage problem with the government -- a documented fact a committee can legislate against, distinct from an allegation it can only investigate.",
+      "soWhat": "Expect the next concrete step to be a licensing-practice or chip-tracking legislative proposal rather than another hearing; AI/GPU compute-vendor risk assessments should treat this as a durable regulatory-tightening input, not a one-cycle news story.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "The year-end legislative calendar is converging multiple unresolved fights (Iran-war funding, the NDAA, Golden Dome's SpaceX sole-source restriction, CMMC) onto a single shell-bill vehicle, raising the odds that a single 11 Dec outcome resolves several of this program's longest-running threads at once.",
+      "evidence": "Thune's cloture filing is explicitly described as the funding vehicle under consideration for pairing Iran-war-funding limits with defense money; Sen. Kaine has floated folding the NDAA into the same bill; the CMMC Reform Task Force report remains non-public with no separate vehicle identified.",
+      "soWhat": "Do not plan compliance or contracting calendars around any one thread resolving independently; the 11 Dec deadline is now the single highest-leverage near-term date across CMMC, NDAA, and Golden Dome funding exposure.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "State and institutional actors across every domain this program tracks continue to choose calibrated, reversible pressure over discrete, attributable action -- Russia's Polish-airspace incursion, Iran's unanswered mine claims, and China's rhetorical-only Taiwan response all fit the same pattern.",
+      "evidence": "Poland responded to a NATO-member airspace violation with a no-fly buffer, not an Article 4 request; CENTCOM engaged specifically only once (29 Nov-2 Dec) in an otherwise unanswered multi-week Iranian claim campaign; Beijing's Taiwan Affairs Office dismissed the DPP's win rhetorically rather than naming an exercise for a second straight election cycle.",
+      "soWhat": "Treat any single quiet cycle on these threads as inconclusive, not confirmatory de-escalation; the pattern argues for continued elevated contingency planning even absent a discrete triggering event.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "The persistent absence of any named DIB/federal-contractor victim across 18+ actively-exploited CVE families, now past three months, has become a more analytically significant and durable finding than the individual vulnerabilities themselves.",
+      "evidence": "A dedicated scorecard backlog review this cycle closed eight overdue victim-identification forecasts, seven resolving INCORRECT or PARTIAL against the pattern and one (predicting no victim would surface) resolving CORRECT; the exploited-category set keeps widening (CMS, geospatial, security-management infrastructure) without breaking the pattern.",
+      "soWhat": "Stop treating each new KEV addition as a fresh alarm in isolation; the recurring question worth escalating is whether and when this pattern finally breaks, not whether another vendor family gets added.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "gotWorse": [
+    "AI-chip export-control integrity moved from a political allegation to a sworn admission that smuggling into China is occurring, with Nvidia's own security team now working the leakage problem alongside the government -- a materially more serious finding than anything this program had previously been able to cite on this thread.",
+    "A NATO member's sovereign airspace was entered by Russian cruise missiles at the exact moment allies were demonstrating a prospective postwar Ukraine security force, the most direct test yet of Article 4/5 applicability to this specific kind of incident, alongside continued Russian strikes on Kyiv's power grid that killed at least 10 civilians (28 Nov).",
+    "The Hormuz mine-claim campaign's claim volume kept climbing even as CENTCOM's engagement remained limited to a single specific response window (29 Nov-2 Dec) before reverting to silence on the newest 1-2 Dec cluster through 4 Dec."
+  ],
+  "gotBetter": [
+    "China's gallium/germanium/antimony/superhard-materials suspension extension to 27 Jan 2027 moved from unconfirmed trade-press reporting to independently corroborated primary-source confirmation (MOFCOM Announcement No. 59 of 2026), and the 14-15 Dec Xi-Trump Miami summit is now independently dated via an official government source rather than press reporting alone.",
+    "Taiwan's election resolved without a named PLA exercise for a second consecutive forecast window, reinforcing the established unannounced-pressure pattern over a declared-exercise response even after a genuine domestic political shift.",
+    "Congress produced its first concrete legislative mechanism (Thune's shell-bill cloture filing) on the Iran-war-funding fight after weeks of pure positioning, with Republicans reportedly warming to a negotiated outcome rather than a shutdown.",
+    "CENTCOM broke a multi-week pattern of pure silence on Iran's mine claims by disclosing an actual kinetic strike and issuing a specific denial of the newest claim cluster, giving this program its first verifiable U.S.-side data point on this campaign in weeks."
+  ],
+  "newsCycleMissed": [
+    "Huang's sworn admission that chip smuggling to China is occurring is being covered primarily as a dramatic hearing moment ('yikes,' in one outlet's framing); the more consequential frame -- that this is now a documented enforcement-gap finding Congress can legislate against, distinct from the reinstatement and pay-for-access questions that remain separately open -- received less forward-looking analysis than the testimony theater itself.",
+    "Thune's shell-bill cloture filing is being covered as a process story about avoiding a shutdown; its function as the first concrete vehicle that could simultaneously resolve the NDAA, Golden Dome funding, and Iran-war-restriction fights in one 11 Dec outcome received comparatively little attention.",
+    "The scorecard backlog cleanup's finding -- that seven of eight overdue CVE-victim forecasts resolved against the 'a victim will surface' thesis -- is a structurally important data point about the actual DIB cyber-risk picture (claims of imminent exploitation consequences are not materializing on their stated timelines) that received no dedicated coverage because it is a pattern visible only across many data points, not a single news event."
+  ],
+  "assumptionsChanged": [
+    {
+      "was": "Nvidia's AI-governance exposure was primarily a reinstatement-process and political-influence story (the board's conduct, the pay-for-access allegation) with the underlying export-control compliance question still unresolved but unconfirmed either way.",
+      "now": "Huang's own sworn testimony confirms the underlying compliance failure is real -- chips are reaching China via intermediaries -- while the reinstatement-process and pay-for-access questions remain separately, independently open.",
+      "implication": "Treat the compliance/leakage finding as a settled fact for planning purposes going forward, while continuing to track the governance and influence questions as distinct, unresolved tracks with their own timelines."
+    },
+    {
+      "was": "The Iran-war-funding fight was a positioning exercise -- parallel Democratic demands (Duckworth on the NDAA, Bennet on the CR) with no Republican leadership engagement and no concrete legislative vehicle identified.",
+      "now": "Senate Republicans are reportedly warming to pairing the restriction with new defense money on an actual filed vehicle (Thune's shell bill), converting the fight from positioning to a live negotiation with a real near-term resolution path.",
+      "implication": "Shift planning assumptions from 'likely punt or stalemate' toward 'a negotiated deal pairing new defense spending with some Iran-funding language is now a credible near-term outcome,' while still tracking the NDAA-fold-in question as a separate open variable."
+    },
+    {
+      "was": "The Hormuz mine-claim campaign was read as a one-sided pattern of Iranian claims met with persistent CENTCOM silence, making the claim-vs-verification gap itself the stable, trackable feature.",
+      "now": "CENTCOM has demonstrated it will engage specifically when it chooses to (the 29 Nov-2 Dec window), meaning the silence on the newest 1-2 Dec cluster through 4 Dec should be read as a choice or a lag, not evidence the claims are automatically false or unimportant.",
+      "implication": "Do not default to 'no CENTCOM response' as a settled low-confidence signal; each new claim cluster now needs its own assessment of whether a response is pending versus genuinely absent."
+    }
+  ],
+  "threatsAccelerating": [
+    "AI-chip export-control leakage, now a documented sworn admission rather than an allegation, with Commerce Secretary Lutnick's own testimony deferred past the committee's January 2027 handover -- the compliance record builds while executive-branch accountability testimony slips.",
+    "The Hormuz mine-claim-and-counter-strike exchange, now a verified two-sided kinetic pattern rather than a one-sided unanswered claim campaign.",
+    "The year-end legislative calendar's single-vehicle convergence risk (CMMC/NDAA/Golden Dome/Iran-funding all potentially resolving or stalling together on one 11 Dec outcome).",
+    "The edge/identity/CMS/security-management-infrastructure CVE wave's zero-named-DIB-victim pattern, now past three months and widening in target-category scope even as individual new-addition tempo varies week to week."
+  ],
+  "opportunitiesEmerging": [
+    "Independently confirmed primary-source dating of the China rare-earth suspension extension and the 14-15 Dec Xi-Trump Miami summit gives supply-chain and BOM-exposure planning a firmer calendar to work against than trade-press reporting alone provided.",
+    "A first concrete legislative vehicle on the Iran-funding/CR fight reduces the odds of a lame-duck funding lapse, giving compliance and contracting planning a clearer near-term path even before final terms are set.",
+    "CENTCOM's demonstrated willingness to engage specifically on the Hormuz mine-claim pattern creates a new, citable U.S.-government data point that can be weighed against Iranian claims going forward, improving the overall evidentiary basis for Gulf-exposure risk assessments.",
+    "The scorecard's own backlog-cleanup finding -- that claimed imminent CVE-exploitation consequences have repeatedly not materialized within their forecast windows -- is itself a usable benchmark for calibrating how much weight to give future individual CVE alarms."
+  ],
+  "threadMovement": [
+    {
+      "thread": "DoD/Federal AI Governance & Vendor Policy (Nvidia)",
+      "from": "ESCALATING -- Huang agreed to testify under subpoena threat; a three-track congressional inquiry (counterintelligence, document-request, pay-for-access) was converging on Dec 1-3 hearings",
+      "to": "ESCALATING, now on a documented record -- Huang testified publicly 3 Dec and acknowledged chip smuggling into China is occurring while denying knowing violation of export law; Lutnick's own testimony is reported deferred past the January 2027 committee handover",
+      "note": "The compliance/leakage question moved from allegation to sworn admission this week; the governance and pay-for-access tracks remain separately open and unresolved."
+    },
+    {
+      "thread": "CMMC Implementation / NDAA-CR Brinkmanship / Golden Dome Funding",
+      "from": "UNCERTAIN -- Senate Democrats explicitly tied Iran-war-funding restrictions to both the NDAA (Duckworth) and the CR (Bennet), with no concrete legislative vehicle identified and the CR deadline nine days out",
+      "to": "UNCERTAIN, now with a concrete vehicle -- Thune filed cloture on a shell bill as the funding mechanism, with GOP reportedly warming to pairing the restriction with new defense money; whether the NDAA folds in remains contested; the deadline is now seven days out; Senate appropriators separately confirmed SB-AMTI funded at ~$2B against a $7.7B reconciliation ask, with Section 8127's SpaceX sole-source bar still standing and no floor vote yet",
+      "note": "This is the first concrete procedural artifact after weeks of pure positioning on the funding fight; Golden Dome's specific appropriated figures are now firmer even as the broader bill's fate is not."
+    },
+    {
+      "thread": "U.S.-Iran Conflict / Strait of Hormuz",
+      "from": "ESCALATING -- CENTCOM struck an Iranian mine-laying USV (29 Nov) and disputed a 5+2+1 tanker mine-strike claim surge (1-2 Dec) as false",
+      "to": "ESCALATING, now paused on new claims -- no further mine-strike claim identified since the 1-2 Dec Musandam cluster and no CENTCOM statement specific to that cluster through 4 Dec, though CENTCOM's 30 Nov general 'routes clear of mines' statement stands; the Bahrain-specific axis pause extends to ~17 days with its own corroboration forecast lapsing INCORRECT",
+      "note": "The campaign demonstrated it can move from one-sided silence to an actual two-sided kinetic exchange within days; this program now explicitly tracks the Bahrain-specific and broader-Hormuz-mine axes as independent, and treats any quiet stretch on either as inconclusive rather than de-escalatory."
+    },
+    {
+      "thread": "Ukraine Ceasefire Diplomacy / Zaporizhzhia / NATO Reassurance-Force Planning",
+      "from": "ESCALATING -- a corrected multi-day gap revealed the 16-17 Nov Kerch Bridge strikes and Putin's resulting rejection of a Black Sea/energy truce",
+      "to": "ESCALATING, now with a direct NATO-adjacent incident -- Russian Kh-101 missiles entered Polish airspace near the Coalition of the Willing's first major postwar-force exercise (reported ~20 Nov, surfaced this cycle), and Russia struck Kyiv's grid again on 28 Nov, killing 10+ civilians; Poland is responding with a planned no-fly buffer rather than Article 4",
+      "note": "The thread has moved from a Ukraine-Russia bilateral dynamic to one testing NATO's own acknowledged ambiguity about Article 4/5 applicability, alongside the structurally similar Black Sea attribution question."
+    },
+    {
+      "thread": "Critical Minerals / Rare-Earth Magnets",
+      "from": "DEESCALATING -- a second consecutive extension (through 27 Jan 2027) was reported by multiple trade-press outlets, though no primary MOFCOM/GACC text had yet confirmed it",
+      "to": "DEESCALATING, now primary-source confirmed -- MOFCOM Announcement No. 59 of 2026 is independently corroborated (VOA, S&P Global), and the 14-15 Dec Xi-Trump Miami G20 meeting is now independently dated via the City of Doral's own event page",
+      "note": "Both open questions flagged last week -- primary-source confirmation of the extension and firm dating of the summit -- resolved this week in the deescalatory direction; the underlying military-affiliated-firm license denial remains unaffected."
+    },
+    {
+      "thread": "China-Taiwan Pressure / Trump-Xi Summit",
+      "from": "UNCERTAIN -- Taiwan's 28 Nov local elections gave the DPP a popular-vote win; Beijing had not yet responded",
+      "to": "UNCERTAIN, resolved on schedule -- the Taiwan Affairs Office dismissed the result rhetorically with no PLA exercise named, resolving the standing forecast CORRECT for a second consecutive cycle; the vote count was refined (DPP 9/22 offices, Yunlin recount pending) and today's expected CEC certification was not independently confirmed this cycle",
+      "note": "A second consecutive clean resolution in the unannounced-pressure direction strengthens confidence in this pattern, though the pending recount and unconfirmed certification keep the thread technically open."
+    },
+    {
+      "thread": "Actively Exploited Edge / DevOps / Identity / AI-Infra / CMS CVEs",
+      "from": "ESCALATING -- TYPO3 CMS and Rejetto HFS (Check Point-linked) added to KEV; zero named DIB victim persisting across 16+ vendor families",
+      "to": "ESCALATING, with a backlog resolution -- GeoServer and Drupal Core were added and the Rejetto-to-Check-Point chain was named 'GT13' with detail on 22-24 compromised management servers; a scorecard review this cycle closed eight overdue victim-identification forecasts, seven INCORRECT/PARTIAL, reinforcing the now three-month-old zero-named-DIB-victim pattern",
+      "note": "Category scope keeps widening even as the single most consequential open question on this thread -- whether a named defense-sector victim will ever surface -- continues to resolve against the alarm thesis, forecast after forecast."
+    }
+  ],
+  "decisionsApproaching": [
+    {
+      "decision": "Whether Thune's shell-bill vehicle advances to a Senate floor vote carrying an Iran-war-funding restriction paired with new defense money, whether the FY27 NDAA folds into the same vehicle, and whether Congress avoids a funding lapse at the 11 Dec deadline.",
+      "by": "11 Dec (7 days out)",
+      "why": "A single outcome here could simultaneously resolve or further compress the CMMC Reform Task Force timeline, Golden Dome's SpaceX sole-source fight, and the stalled NDAA -- the highest-leverage near-term date across multiple tracked threads."
+    },
+    {
+      "decision": "Whether Commerce Secretary Lutnick's deferred Senate Banking testimony is rescheduled before year-end despite reporting that it is pushed past the January 2027 gavel change, and whether Nvidia's confirmed SEC 'discussions' produce a formal investigation or subpoena.",
+      "by": "within 30-45 days",
+      "why": "Determines whether executive-branch accountability on the AI-chip leakage finding keeps pace with the now-documented congressional record, or whether the compliance question outruns the oversight process."
+    },
+    {
+      "decision": "Whether CENTCOM issues any further claim-specific statement on the 1-2 Dec Musandam mine-strike cluster, or whether a new Iranian claim or Bahrain-axis strike breaks the current pause.",
+      "by": "within days to ~2 weeks",
+      "why": "Tests whether CENTCOM's demonstrated willingness to engage specifically (29 Nov-2 Dec) was a one-off or the start of a sustained claim-by-claim response pattern."
+    },
+    {
+      "decision": "Whether Taiwan's Central Election Commission formally certifies the 28 Nov results (including the pending Yunlin recount) and whether any PLA exercise follows certification.",
+      "by": "within days of certification",
+      "why": "A second concrete near-term test of the unannounced-pressure pattern, now immediately following a forecast that already resolved CORRECT on the election result itself."
+    },
+    {
+      "decision": "Whether the 14-15 Dec Xi-Trump Miami G20 meeting proceeds as scheduled and whether it produces any rare-earth- or tariff-truce-specific outcome ahead of the 27 Jan 2027 and 10 Jan 2027 clocks.",
+      "by": "14-15 Dec",
+      "why": "The now officially dated summit is the next concrete test of whether the critical-minerals relief pattern continues or the underlying trade truce comes under renewed strain."
+    }
+  ],
+  "leadershipDiscussion": [
+    "Whether any AI/GPU compute-sourcing, vendor-risk, or roadmap plan should be revisited now that Nvidia's own CEO has sworn to Congress that chip smuggling to China is occurring, independent of how the separate reinstatement and pay-for-access questions resolve.",
+    "Whether compliance and contracting calendars should be actively scenario-planned against a single 11 Dec outcome that could move CMMC, the NDAA, and Golden Dome's SpaceX sole-source restriction together, rather than tracking each as an independent timeline.",
+    "Whether Gulf-adjacent logistics, insurance, and travel exposure assumptions should be updated to reflect that CENTCOM will engage specifically on some Iranian claims but not others, rather than treating the absence of a response as a reliable low-risk signal.",
+    "Whether European/NATO-adjacent risk planning should account for the Polish-airspace incursion as evidence that calibrated, below-threshold provocations against alliance territory are now an active feature of the war, not a hypothetical.",
+    "Whether this program's own three-month-old zero-named-DIB-victim pattern across 18+ CVE families should shift internal risk-communication practice toward flagging the pattern itself as the headline finding, rather than re-alerting on each individual new KEV addition."
+  ],
+  "forecastLedger": [
+    {
+      "forecast": "The reported 14-15 Dec Xi-Trump meeting at a G20 session in Miami will be officially confirmed by either the U.S. or Chinese government within 14 days (fc-2026-12-03-xitrump-miami-g20-confirmed).",
+      "outcome": "CORRECT",
+      "note": "The City of Doral's official G20 event page independently confirmed the date and venue within one day of the forecast being written, well inside the 14-day window."
+    },
+    {
+      "forecast": "Jensen Huang will actually appear at a public Senate Banking Committee hearing (not merely a closed-door interview) within 14 days (fc-2026-11-30-huang-senate-banking-appears).",
+      "outcome": "CORRECT",
+      "note": "Huang testified publicly before Senate Banking as sole witness on 3 Dec, within the 14-day window."
+    },
+    {
+      "forecast": "Jensen Huang will appear for at least one of the reported House closed-door interviews (~1-2 Dec) or the Senate Banking public hearing (~3 Dec) within 14 days, rather than all slipping or being avoided (fc-2026-11-24-nvidia-hearing-dates-held).",
+      "outcome": "CORRECT",
+      "note": "Both the House closed-door interview (~1 Dec) and the Senate Banking public hearing (3 Dec) occurred as scheduled."
+    },
+    {
+      "forecast": "CENTCOM or another US official will issue an on-the-record confirmation or denial specifically addressing Iran's 24 Nov claim of three tankers hit by mines in the Strait of Hormuz, within 7 days (fc-2026-11-25-centcom-hormuz-mine-response).",
+      "outcome": "CORRECT",
+      "note": "CENTCOM disclosed the 29 Nov USV strike and issued specific denials of the broader 1-2 Dec claim cluster within the 7-day window."
+    },
+    {
+      "forecast": "Within 7 days of Taiwan's 28 Nov local elections, China will NOT name or announce a large-scale PLA exercise explicitly tied to the results (fc-2026-11-25-taiwan-election-pla-response).",
+      "outcome": "CORRECT",
+      "note": "The window closed with no PLA exercise named since the Taiwan Affairs Office's 29 Nov dismissive statement."
+    },
+    {
+      "forecast": "Independent, non-US-government and non-Iranian-government corroboration of the 17 Nov Sheikh Isa Air Base radar-strike claim -- which CENTCOM explicitly denied as 'FALSE' -- will emerge within 14 days (fc-2026-11-19-centcom-sheikhisa-corroboration).",
+      "outcome": "INCORRECT",
+      "note": "The 14-day window closed 3 Dec with no independent corroboration or CENTCOM reversal ever identified."
+    },
+    {
+      "forecast": "Iran or an Iran-aligned actor will conduct at least one further attack attempt against Bahrain or another GCC host-nation asset within the remainder of the standing window, by ~30 Nov (fc-2026-11-24-bahrain-further-attack-30nov).",
+      "outcome": "INCORRECT",
+      "note": "The window closed 30 Nov with no further Bahrain-specific strike identified since 17 Nov, even as the broader Hormuz mine-claim campaign continued on a separate axis."
+    },
+    {
+      "forecast": "NATO or a member-state government will issue a further, corroborating on-record attribution of the 28 Oct Contship Jet sinking to Russian forces within 21 days, beyond a single Newsweek-sourced NATO-official quote (fc-2026-11-12-blacksea-nato-attribution-confirm).",
+      "outcome": "INCORRECT",
+      "note": "The 21-day window closed ~3 Dec with no further corroborating on-record attribution identified in any subsequent cycle."
+    }
+  ],
+  "outlookNextWeek": [
+    "Whether Thune's shell-bill vehicle produces a Senate floor vote, whether the NDAA folds in, and whether a deal or a further punt resolves the 11 Dec funding deadline.",
+    "Whether Commerce Secretary Lutnick's deferred testimony is rescheduled, and whether Nvidia's confirmed SEC 'discussions' advance to a formal investigation or subpoena.",
+    "Whether CENTCOM issues any statement on the 1-2 Dec Musandam mine-strike cluster, or whether a new claim or Bahrain-axis strike breaks the current pause.",
+    "Whether Taiwan's Central Election Commission certifies the 28 Nov results (including the Yunlin recount) and whether any PLA response follows.",
+    "Whether the 14-15 Dec Xi-Trump Miami G20 meeting proceeds as scheduled and produces any rare-earth- or tariff-truce-specific outcome.",
+    "Whether the CISA KEV widening trend (CMS, geospatial, security-management infrastructure) continues, and whether a named DIB/federal-contractor victim finally surfaces on any of the 18+ tracked CVE families.",
+    "Whether a confirmed further incident on the Polish-airspace or Black Sea maritime-attack threads clarifies NATO's Article 4/5 threshold question, or whether the calibrated-pressure pattern holds without a clarifying event."
+  ],
+  "gaps": {
+    "assumptions": [
+      "Recipient is a senior enterprise-technology/security/compliance leader in an aerospace/defense environment; organizational impact is held at industry level per standing OPSEC guidance.",
+      "Reporting that Commerce Secretary Lutnick's testimony is deferred past the January 2027 committee handover is drawn from hearing-coverage aggregation rather than a dedicated primary scheduling statement; treated as REPORTED, not KNOWN."
+    ],
+    "intelGaps": [
+      "No CENTCOM statement specifically addressing the 1-2 Dec Musandam mine-strike cluster has been identified as of this cycle.",
+      "No primary Senate Appropriations or House conference floor-action text on the Thune shell bill, the NDAA fold-in question, or Section 8127's final disposition has been identified.",
+      "No independent confirmation of today's expected Taiwan Central Election Commission certification was located this cycle.",
+      "Whether Nvidia's SEC 'discussions' have produced any additional formal step beyond Huang's disclosure could not be confirmed this cycle."
+    ],
+    "whatWouldChange": [
+      "A CENTCOM statement on the Musandam cluster, or a confirmed incident independently corroborating or disconfirming it.",
+      "A Senate floor vote or House conference outcome on the shell-bill/NDAA/Golden Dome funding package.",
+      "Confirmation of Taiwan's election certification and any accompanying or absent PLA response.",
+      "Any formal SEC action, subpoena, or document production tied to Nvidia's disclosed 'discussions' or the pay-for-access inquiry."
+    ],
+    "collectionPriorities": [
+      "Lawful, passive, open-source monitoring of Senate/House floor schedules for the shell-bill, NDAA, and Golden Dome provisions ahead of 11 Dec.",
+      "Lawful, passive monitoring of CENTCOM/DoD public statements and UKMTO/JMIC advisories for any claim-specific Hormuz response.",
+      "Lawful, passive monitoring of CISA KEV catalog updates and named threat-research reporting (e.g., GT13) for any named DIB/federal-contractor victim."
+    ]
+  },
+  "sources": [
+    { "claim": "Jensen Huang testified publicly before the Senate Banking Committee on 3 Dec 2026, acknowledged that Nvidia chips are being smuggled into China, said 'no sir' when asked if he believes Nvidia violated export law, and confirmed Nvidia is in SEC 'discussions.'", "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html", "confidence": "HIGH" },
+    { "claim": "Nvidia CEO Jensen Huang told Congress in closed-door House testimony (~1 Dec) that he did not compromise national security and that the company did not knowingly divert chips to China.", "url": "https://www.wusf.org/2026-12-01/nvidia-ceo-huang-tells-congress-he-didnt-compromise-national-security", "confidence": "HIGH" },
+    { "claim": "Senate Majority Leader Thune filed cloture on a shell bill to serve as the government-funding vehicle, with Republicans reportedly warming to pairing an Iran-war-funding restriction with new defense/munitions-replenishment money.", "url": "https://thehill.com/homenews/senate/6255190-lawmakersconsiderndaacrcombo/", "confidence": "MODERATE" },
+    { "claim": "House Minority Leader Jeffries said (2 Dec) a government shutdown can be avoided, with reporting that negotiators are closing in on a deal pairing new defense-spending growth with Iran-war-funding limits.", "url": "https://www.thefiscaltimes.com/2026/12/02/Jeffries-Says-Government-Shutdown-Can-Be-Avoided", "confidence": "MODERATE" },
+    { "claim": "CENTCOM said it struck and destroyed an Iranian unmanned surface vessel attempting to lay sea mines in the Strait of Hormuz on/around 29 Nov 2026, a week after saying it had cleared mines from primary transit routes.", "url": "https://www.stripes.com/theaters/middle_east/2026-11-29/us-destroys-iranian-drone-laying-mines-hormuz-23617665.html", "confidence": "HIGH" },
+    { "claim": "Iran's state media claimed a tanker caught fire after hitting a mine in the Strait of Hormuz on 2 Dec 2026, part of a 1-2 Dec claim cluster CENTCOM disputed as false.", "url": "https://www.usnews.com/news/world/articles/2026-12-02/iran-says-tanker-catches-fire-after-hitting-sea-mine-in-strait-of-hormuz", "confidence": "MODERATE" },
+    { "claim": "Russian Kh-101 cruise missiles targeted a Coalition of the Willing exercise site, with Poland describing missiles crossing into its airspace near the drill.", "url": "https://ukdefencejournal.org.uk/poland-says-russian-missile-targeted-coalition-exercise/", "confidence": "MODERATE-HIGH" },
+    { "claim": "Russia and Ukraine struck each other's energy infrastructure around 28 Nov 2026, with Russian strikes on Ukraine killing at least 10 people nationwide.", "url": "https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10", "confidence": "HIGH" },
+    { "claim": "China's Ministry of Commerce extended the suspension of its gallium/germanium/antimony export ban to the United States through 27 Jan 2027 via MOFCOM Announcement No. 59 of 2026.", "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027", "confidence": "HIGH" },
+    { "claim": "The 2026 G20 Summit is officially scheduled for 14-15 December 2026 at Trump National Doral in Miami.", "url": "https://www.cityofdoral.com/Elected-officials/Christi-Fraga/Doral-at-the-Center-of-G20", "confidence": "HIGH" },
+    { "claim": "Taiwan's Taiwan Affairs Office said the DPP's 28 Nov local-election popular-vote win cannot stop 'reunification,' with mainstream island opinion framed as favoring peace and cross-strait exchange.", "url": "https://www.scmp.com/news/china/politics/article/3376162/taiwans-local-election-results-wont-change-cross-strait-course-beijing-says", "confidence": "MODERATE" },
+    { "claim": "Senate appropriators funded the SB-AMTI program at roughly $2 billion, well below the $7.7 billion sought in the reconciliation request.", "url": "https://www.defensedaily.com/sb-amti-gets-6-billion-less-in-senate-bill-than-envisioned-by-daf-for-reconciliation/space/", "confidence": "MODERATE" },
+    { "claim": "A Check Point Security Management Server intrusion campaign exploiting the Rejetto HTTP File Server flaw has been named 'GT13' by independent researchers, who detailed a chain compromising 22-24 management servers.", "url": "https://www.csoonline.com/article/4253068/check-point-security-management-servers-hit-in-global-cyberattack-campaign.html", "confidence": "MODERATE" },
+    { "claim": "CISA added the TYPO3 CMS and Rejetto HTTP File Server flaws to its Known Exploited Vulnerabilities catalog.", "url": "https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html", "confidence": "HIGH" }
+  ]
+}
