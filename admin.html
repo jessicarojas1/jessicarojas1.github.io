@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -109,14 +110,14 @@
         <!-- ── Users tab ─────────────────────────────────────────── -->
         <div class="tab-pane fade show active" id="admin-tab-users" role="tabpanel">
           <div class="d-flex mb-4">
-            <button class="btn btn-primary ms-auto" id="show-add-user-btn" onclick="toggleAddUser()">+ Add User</button>
+            <button class="btn btn-primary ms-auto" id="show-add-user-btn" data-action="toggle-add-user">+ Add User</button>
           </div>
 
         <!-- ── Inline Add User Panel ───────────────────────────────── -->
         <div class="card mb-4" id="add-user-panel" style="display:none">
           <div class="card-header d-flex justify-content-between align-items-center">
             <strong>New User</strong>
-            <button type="button" class="btn-close" onclick="toggleAddUser()" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-action="toggle-add-user" aria-label="Close"></button>
           </div>
           <div class="card-body">
             <div class="row g-4">
@@ -133,7 +134,7 @@
                 </div>
                 <div class="mb-3">
                   <label for="new-role" class="form-label">Role <span class="text-danger">*</span></label>
-                  <select class="form-select" id="new-role" onchange="highlightPermCol(this.value)">
+                  <select class="form-select" id="new-role">
                     <option value="viewer">Viewer</option>
                     <option value="reader">Reader</option>
                     <option value="editor">Editor</option>
@@ -142,8 +143,8 @@
                 </div>
                 <div class="alert alert-danger d-none py-2 small" id="add-user-error" role="alert"></div>
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-primary flex-grow-1" id="create-user-btn" onclick="doAddUser()">Create User</button>
-                  <button type="button" class="btn btn-outline-secondary" onclick="toggleAddUser()">Cancel</button>
+                  <button type="button" class="btn btn-primary flex-grow-1" id="create-user-btn" data-action="do-add-user">Create User</button>
+                  <button type="button" class="btn btn-outline-secondary" data-action="toggle-add-user">Cancel</button>
                 </div>
               </div>
 
@@ -345,15 +346,15 @@
               <span class="text-secondary small fw-normal ms-2">approximate location from visitor timezone · drag to rotate · scroll to zoom</span>
               <div class="ms-auto d-flex gap-2 align-items-center">
                 <span class="small text-secondary me-1">
-                  <span style="color:#4ade80">&#9679;</span> visits &nbsp;
-                  <span style="color:#f97316">&#9679;</span> bots
+                  <span style="color:var(--neon-green)">&#9679;</span> visits &nbsp;
+                  <span style="color:var(--bs-warning)">&#9679;</span> bots
                 </span>
                 <button class="btn btn-sm btn-outline-secondary" id="globe-toggle-btn">&#9646;&#9646; Pause</button>
               </div>
             </div>
-            <div style="background:#060d1f;border-radius:0 0 calc(var(--bs-border-radius) - 1px) calc(var(--bs-border-radius) - 1px);overflow:hidden;min-height:460px;display:flex;align-items:center;justify-content:center">
+            <div style="background:var(--globe-bg);border-radius:0 0 calc(var(--bs-border-radius) - 1px) calc(var(--bs-border-radius) - 1px);overflow:hidden;min-height:460px;display:flex;align-items:center;justify-content:center">
               <div id="globe-container" style="width:100%;height:460px;"></div>
-              <div id="globe-loading" style="position:absolute;color:#4ade80;font-size:.85rem;pointer-events:none">Loading globe…</div>
+              <div id="globe-loading" style="position:absolute;color:var(--neon-green);font-size:.85rem;pointer-events:none">Loading globe…</div>
             </div>
           </div>
 
@@ -459,14 +460,14 @@
           <div class="row g-4">
             <div class="col-md-4">
               <label for="approve-role" class="form-label">Assign Role</label>
-              <select class="form-select" id="approve-role" onchange="highlightApprovePermCol(this.value)">
+              <select class="form-select" id="approve-role">
                 <option value="viewer">Viewer</option>
                 <option value="reader">Reader</option>
                 <option value="editor">Editor</option>
                 <option value="admin">Admin</option>
               </select>
               <div class="alert alert-danger d-none py-2 small mt-3" id="approve-error" role="alert"></div>
-              <button type="button" class="btn btn-success w-100 mt-3" onclick="doApproveRequest()">Approve &amp; Create Account</button>
+              <button type="button" class="btn btn-success w-100 mt-3" data-action="approve-request">Approve &amp; Create Account</button>
             </div>
             <div class="col-md-8">
               <div class="table-responsive">
@@ -517,7 +518,7 @@
             <input type="password" class="form-control" id="changepw-confirm" autocomplete="new-password" />
           </div>
           <div class="alert alert-danger d-none py-2 small" id="changepw-error" role="alert"></div>
-          <button type="button" class="btn btn-primary w-100" onclick="doChangePassword()">Update Password</button>
+          <button type="button" class="btn btn-primary w-100" data-action="change-password">Update Password</button>
         </div>
       </div>
     </div>
@@ -536,14 +537,14 @@
           <div class="row g-4">
             <div class="col-md-4">
               <label for="changerole-select" class="form-label">New Role</label>
-              <select class="form-select" id="changerole-select" onchange="highlightRolePermCol(this.value)">
+              <select class="form-select" id="changerole-select">
                 <option value="viewer">Viewer</option>
                 <option value="reader">Reader</option>
                 <option value="editor">Editor</option>
                 <option value="admin">Admin</option>
               </select>
               <div class="alert alert-danger d-none py-2 small mt-3" id="changerole-error" role="alert"></div>
-              <button type="button" class="btn btn-primary w-100 mt-3" onclick="doChangeRole()">Update Role</button>
+              <button type="button" class="btn btn-primary w-100 mt-3" data-action="change-role">Update Role</button>
             </div>
             <div class="col-md-8">
               <div class="table-responsive">
@@ -1394,6 +1395,30 @@
       });
     }
   });
-  </script>
+  
+  /* ── Wired by ID: role select handlers (CSP-compliant) ─────────── */
+  (function(){
+    var selectors = [
+      ['new-role',           function(v){ if(typeof highlightPermCol       ==='function') highlightPermCol(v); }],
+      ['approve-role',       function(v){ if(typeof highlightApprovePermCol==='function') highlightApprovePermCol(v); }],
+      ['changerole-select',  function(v){ if(typeof highlightRolePermCol   ==='function') highlightRolePermCol(v); }],
+    ];
+    selectors.forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(el) el.addEventListener('change', function(e){ pair[1](e.target.value); });
+    });
+  })();
+/* ── CSP-compliant admin delegation ──────────────────────────────── */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  var act = el.dataset.action;
+  if      (act === 'toggle-add-user'  && typeof toggleAddUser    === 'function') toggleAddUser();
+  else if (act === 'do-add-user'      && typeof doAddUser        === 'function') doAddUser();
+  else if (act === 'approve-request'  && typeof doApproveRequest === 'function') doApproveRequest();
+  else if (act === 'change-password'  && typeof doChangePassword === 'function') doChangePassword();
+  else if (act === 'change-role'      && typeof doChangeRole     === 'function') doChangeRole();
+});
+</script>
 </body>
 </html>
