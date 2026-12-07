@@ -29,6 +29,10 @@ class IncidentController {
 
         $whereSQL = implode(' AND ', $where);
 
+        // Server-side pagination (TD-5). WHERE references i.* only, so COUNT needs no joins.
+        $incidentTotal = (int) (Database::fetchOne("SELECT COUNT(*) AS c FROM incidents i WHERE {$whereSQL}", $params)['c'] ?? 0);
+        $pagination = Pagination::build($incidentTotal);
+
         $incidents = Database::fetchAll(
             "SELECT i.*,
                     u1.name AS reported_by_name,
@@ -45,8 +49,9 @@ class IncidentController {
                  WHEN 'low'      THEN 4
                  ELSE 5
                END,
-               i.created_at DESC",
-            $params
+               i.created_at DESC
+             LIMIT ? OFFSET ?",
+            array_merge($params, [$pagination['perPage'], $pagination['offset']])
         );
 
         $summary = Database::fetchOne(
