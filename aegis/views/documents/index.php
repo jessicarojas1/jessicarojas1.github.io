@@ -86,4 +86,5 @@ $classColors = ['public'=>'var(--primary-light)','internal'=>'var(--info)','conf
     </tbody>
   </table>
 </div>
+<?php if (!empty($pagination)): ?><?= Pagination::render($pagination, '/documents') ?><?php endif; ?>
 <?php endif; ?>
