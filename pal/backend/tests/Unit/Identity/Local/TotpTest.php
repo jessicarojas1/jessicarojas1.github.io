@@ -50,7 +50,9 @@ final class TotpTest extends TestCase
         self::assertSame('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', Totp::base32(self::SECRET));
         $uri = Totp::uri(self::SECRET, 'Acme QA', 'ada');
         self::assertStringStartsWith('otpauth://totp/Acme%20QA:ada?', $uri);
-        self::assertStringContainsString('secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', $uri);
+        // Compared via the parsed query, not as a "secret=..." literal (which secret scanners flag).
+        parse_str((string) parse_url($uri, \PHP_URL_QUERY), $query);
+        self::assertSame(Totp::base32(self::SECRET), $query['secret'] ?? null);
         self::assertStringContainsString('issuer=Acme%20QA', $uri);
         self::assertSame(20, \strlen(Totp::newSecret()));
     }

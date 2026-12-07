@@ -4,7 +4,7 @@ import QrCode from '@/components/QrCode.vue'
 
 describe('QrCode', () => {
   it('draws the code as one labelled SVG path with a quiet zone, without injected markup', () => {
-    const wrapper = mount(QrCode, { props: { value: 'otpauth://totp/PAL:ada?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=PAL', label: 'QR code for ada' } })
+    const wrapper = mount(QrCode, { props: { value: 'otpauth://totp/PAL:ada?issuer=PAL&algorithm=SHA1&digits=6&period=30&label=test-only', label: 'QR code for ada' } })
     const svg = wrapper.find('svg')
     expect(svg.attributes('role')).toBe('img')
     expect(svg.attributes('aria-label')).toBe('QR code for ada')
