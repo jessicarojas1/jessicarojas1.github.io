@@ -270,7 +270,11 @@ CREATE TABLE IF NOT EXISTS risks (
     confidence VARCHAR(10) DEFAULT 'medium' CHECK (confidence IN ('low','medium','high')),
     target_likelihood INTEGER CHECK (target_likelihood BETWEEN 1 AND 5),
     target_impact INTEGER CHECK (target_impact BETWEEN 1 AND 5),
-    target_score INTEGER NOT NULL DEFAULT 0
+    target_score INTEGER NOT NULL DEFAULT 0,
+    -- Treatment/roadmap fields (promoted from the index.php runtime block, migration 039)
+    treatment_plan TEXT,
+    treatment_status VARCHAR(50),
+    due_date DATE
 );
 
 CREATE TABLE IF NOT EXISTS risk_score_history (
@@ -602,6 +606,10 @@ CREATE TABLE IF NOT EXISTS vendor_assessments (
     score           INTEGER CHECK (score BETWEEN 0 AND 100),
     findings        TEXT,
     recommendations TEXT,
+    -- Promoted from the index.php runtime block (migration 039)
+    overall_score        INTEGER CHECK (overall_score IS NULL OR (overall_score >= 0 AND overall_score <= 100)),
+    risk_rating          VARCHAR(20),
+    next_assessment_date DATE,
     created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

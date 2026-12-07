@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>PowerMac</string>
+	<key>CFBundleExecutable</key><string>PowerMac</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundleIdentifier</key><string>com.powermac.app</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>PowerMac</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__BUILD__</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<!-- Menu-bar app: no Dock icon until the Settings window opens. -->
+	<key>LSUIElement</key><true/>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>PowerMac — open-source utilities for macOS.</string>
+	<key>NSAppleEventsUsageDescription</key><string>PowerMac uses AppleScript to ask macOS for administrator rights when you save the hosts file, and to ask Finder to empty the Trash when you choose that command in PowerMac Run.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>Resize with PowerMac</string></dict>
+			<key>NSMessage</key><string>resizeImages</string>
+			<key>NSPortName</key><string>PowerMac</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendTypes</key><array><string>NSFilenamesPboardType</string><string>public.file-url</string></array>
+			<key>NSSendFileTypes</key><array><string>public.image</string></array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>Rename with PowerMac</string></dict>
+			<key>NSMessage</key><string>renameFiles</string>
+			<key>NSPortName</key><string>PowerMac</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendTypes</key><array><string>NSFilenamesPboardType</string><string>public.file-url</string></array>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key><dict><key>default</key><string>What’s Using This? (PowerMac)</string></dict>
+			<key>NSMessage</key><string>whatIsUsingThis</string>
+			<key>NSPortName</key><string>PowerMac</string>
+			<key>NSRequiredContext</key><dict/>
+			<key>NSSendTypes</key><array><string>NSFilenamesPboardType</string><string>public.file-url</string></array>
+			<key>NSSendFileTypes</key><array><string>public.item</string></array>
+		</dict>
+	</array>
+</dict>
+</plist>

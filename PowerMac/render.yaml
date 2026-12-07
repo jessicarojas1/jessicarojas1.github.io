@@ -1,0 +1,21 @@
+# PowerMac — Render Blueprint
+# =============================================================================
+# PowerMac is a native macOS app; Render cannot run it. What Render CAN host is
+# the download portal (install page + signed zip), built from ./Dockerfile, whose
+# first stage also runs the PowerMacCore self-test on Linux (the deploy fails if
+# a check fails). GitHub Pages already serves the same portal at
+# https://jessicarojas1.github.io/PowerMac/ — deploying this is optional.
+#
+# Prerequisite: dist/PowerMac-macOS.zip and .sha256 must be committed (produced on
+# macOS by scripts/build-app.sh).
+# =============================================================================
+services:
+  - type: web
+    name: powermac-portal
+    runtime: docker
+    rootDir: PowerMac
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true

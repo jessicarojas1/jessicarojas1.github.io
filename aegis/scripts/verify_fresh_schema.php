@@ -85,6 +85,14 @@ $expectedColumns = [
     ['audit_findings', 'audit_id'],
     ['vendors', 'risk_tier'],       // VendorController filters/orders by this
     ['vendors', 'vendor_code'],
+    // Promoted from the runtime block to migration 039 (TD-4) — previously
+    // runtime-only, so a fresh migrations-only install lacked them.
+    ['risks', 'treatment_plan'],
+    ['risks', 'treatment_status'],
+    ['risks', 'due_date'],
+    ['vendor_assessments', 'overall_score'],
+    ['vendor_assessments', 'risk_rating'],
+    ['vendor_assessments', 'next_assessment_date'],
 ];
 $expectedTables = ['totp_used_codes', 'ai_inference_log', 'password_history', 'user_notification_prefs'];
 

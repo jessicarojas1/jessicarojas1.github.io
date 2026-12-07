@@ -52,6 +52,14 @@ keys, foreign keys, indexes, constraints, notable status/enum fields, the immuta
 > removed too. What remains is redundant-but-harmless self-heal DDL for **live**
 > tables (all also created by `schema.sql` + migrations) plus data seeds/backfills,
 > with drift now **CI-guarded by `scripts/verify_fresh_schema.php`** (Phase 25).
+>
+> **Two authoritative sources (Phase 31, TD-4).** Migration **039** promoted the
+> last 6 runtime-only columns (`risks.treatment_plan/treatment_status/due_date`,
+> `vendor_assessments.overall_score/risk_rating/next_assessment_date`) into the
+> migrations + `schema.sql` + `schema.full.sql`. A fresh `install.php` schema and
+> the schema after the runtime block runs are now **identical** (verified by diff),
+> so schema lives authoritatively in just `schema.sql` + `database/migrations/`;
+> the runtime block is a redundant self-heal mirror, not a schema source.
 
 ---
 
