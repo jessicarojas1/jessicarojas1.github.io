@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -86,7 +87,13 @@
   <main id="main-content" class="container-fluid px-4 py-4">
     <div class="d-flex align-items-start justify-content-between mb-4 flex-wrap gap-3">
       <div>
-        <h1 class="h3 fw-bold mb-0">🎯 Cyber Career Command Center</h1>
+        <div class="mb-2">
+          <span class="cyber-badge">
+            <span class="status-dot online" aria-hidden="true"></span>
+            CAREER INTEL &nbsp;·&nbsp; ACTIVE
+          </span>
+        </div>
+        <h1 class="h3 fw-bold mb-0">Cyber Career Command Center</h1>
         <p class="text-secondary small mb-0 mt-1">Map your path from where you are to where you want to be — certs, skills, salary, labs</p>
       </div>
       <div class="d-flex gap-2">
@@ -146,7 +153,7 @@
           <div class="section-label mt-1">Labs Completed</div>
         </div></div>
         <div class="col-6 col-md-3"><div class="card p-3 text-center">
-          <div class="h3 fw-bold" id="dash-salary-gap" style="color:#22c55e">—</div>
+          <div class="h3 fw-bold" id="dash-salary-gap" style="color:var(--bs-success)">—</div>
           <div class="section-label mt-1">Salary Potential</div>
         </div></div>
       </div>
@@ -657,7 +664,7 @@
           <div class="step-num">${i+1}</div>
           <div class="flex-grow-1">
             <div class="fw-semibold">${r.label}
-              <span class="badge ms-2" style="background:#6c757d;font-size:.7rem">L${r.level} · ${levelLabel(r.level)}</span>
+              <span class="badge ms-2" style="background:var(--bs-secondary);font-size:.7rem">L${r.level} · ${levelLabel(r.level)}</span>
             </div>
             <div class="small text-secondary mt-1">${fmtSalary(r.salary[0])} – ${fmtSalary(r.salary[1])}</div>
             <div class="small mt-2">
@@ -666,7 +673,7 @@
             </div>
             ${stepCerts.length ? `<div class="small mt-2">
               <span class="fw-semibold">Suggested certs:</span>
-              ${stepCerts.map(c=>`<span class="badge" style="background:#e8f4fd;color:#0d6efd;margin:2px">${c.name}</span>`).join('')}
+              ${stepCerts.map(c=>`<span class="badge" style="background:var(--bs-primary-bg-subtle);color:var(--bs-primary);margin:2px">${c.name}</span>`).join('')}
             </div>`:''}
           </div>
         </div>`;
@@ -849,7 +856,7 @@
           <div class="fw-bold">${fmtSalary(r.salary[0])}</div>
           <div class="small text-secondary">to</div>
           <div class="fw-bold text-success">${fmtSalary(r.salary[1])}</div>
-          <span class="badge mt-2" style="background:#e8f4fd;color:#0d6efd">L${r.level}</span>
+          <span class="badge mt-2" style="background:var(--bs-primary-bg-subtle);color:var(--bs-primary)">L${r.level}</span>
         </div>
       </div>`).join('');
   }
@@ -880,7 +887,7 @@
           </div>
           <div class="small mb-3">
             <span class="fw-semibold">Skills:</span>
-            ${l.skills.map(s=>{const sk=SKILLS.find(x=>x.id===s);return `<span class="badge" style="background:#e8f4fd;color:#0d6efd;margin:2px">${sk?.label||s}</span>`;}).join('')}
+            ${l.skills.map(s=>{const sk=SKILLS.find(x=>x.id===s);return `<span class="badge" style="background:var(--bs-primary-bg-subtle);color:var(--bs-primary);margin:2px">${sk?.label||s}</span>`;}).join('')}
           </div>
           <div class="d-flex justify-content-between align-items-center mt-auto">
             <span class="small text-secondary">~${l.hours}h</span>
