@@ -140,6 +140,7 @@ Same set as the Linux guide (full descriptions: [SINGLE_LINUX_SERVER.md §5](SIN
 | `PAL_CLAMD_ADDRESS` | `tcp://pal-clamav:3310` | ClamAV daemon. Empty or unreachable: uploads are refused | ConfigMap |
 | `PAL_ALLOW_UNSCANNED_UPLOADS` | `0` | Leave `0` and run ClamAV. `1` is an explicit opt-out honoured in any environment (logged as error, recorded `none (unscanned)` in prod) — not for a cluster holding real documents | ConfigMap |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` / `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | `admin` / 12+ characters, one-off | First local administrator; temporary password. Delete after first sign-in | Secret `pal-bootstrap`, migrate Job only |
+| `PAL_MFA_ENCRYPTION_KEY` (+ `_PREVIOUS` during rotation) | 44-character random value | Encrypts local accounts' authenticator-app (TOTP) secrets (AES-256-GCM, HKDF-derived). **Required whenever local accounts exist** (every local account must use MFA): without it local sign-in answers 503 and `/health/ready` reports `mfa_key: fail`. ≥ 32 characters (`openssl rand -base64 32`). **Secret**, kept out of the database and its backups; back it up separately (losing it means every local account re-enrols). Rotation: old value to `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`, new value here, run `pal:mfa:reencrypt`, then remove the previous key. `*_FILE` variants supported | Secret `pal-runtime` (web pods) |
 
 Image defaults (leave as is): `APP_ENV=prod`, `APP_DEBUG=0`, `PAL_SESSION_COOKIE_NAME=__Host-pal_session`, `PAL_SESSION_COOKIE_SECURE=1`.
 

@@ -4,12 +4,15 @@
 #   deploy/smoke-test.sh https://pal.example.internal
 #
 # Read-only checks (no account needed): liveness, readiness (database, migrations, schema,
-# storage), Host-header protection, security headers and CSP on the SPA, stored files not
+# storage, mfa_key), Host-header protection, security headers and CSP on the SPA, stored files not
 # reachable from the web root, API refuses anonymous calls.
 #
 # With a test account (never a real administrator) it also signs in and exercises the
 # upload pipeline. Set, for example:
 #   PAL_SMOKE_USERNAME=smoke.tester PAL_SMOKE_PASSWORD=... deploy/smoke-test.sh https://...
+# Local accounts must use an authenticator app (MFA). Give the smoke account one and set a
+# command that prints its current 6-digit code, for example with oathtool:
+#   PAL_SMOKE_MFA_CODE_CMD='oathtool --totp -b "$SMOKE_TOTP_SECRET"'
 # Optional:
 #   PAL_SMOKE_EICAR=1      upload the EICAR test string and expect it to be blocked (real ClamAV)
 #   PAL_SMOKE_SKIP_SPA=1   skip SPA header checks (when testing the API without nginx)
@@ -116,10 +119,24 @@ else
   printf '{"username":"%s","password":"%s"}' "$(esc "$PAL_SMOKE_USERNAME")" "$(esc "$PAL_SMOKE_PASSWORD")" > "$WORK/login.json"
   code=$(status POST /auth/password -H 'Content-Type: application/json' -H "X-CSRF-Token: $login_csrf" --data-binary "@$WORK/login.json")
   rm -f "$WORK/login.json"
+  # Second step for an account with an authenticator app (every enrolled local account).
+  if [ "$code" = 200 ] && grep -q '"mfaRequired":true' "$WORK/body"; then
+    if [ -z "${PAL_SMOKE_MFA_CODE_CMD:-}" ]; then
+      code="mfa"
+      printf '%s' 'the smoke account uses MFA: set PAL_SMOKE_MFA_CODE_CMD to a command that prints its current code' > "$WORK/body"
+    else
+      mfa_code="$(sh -c "$PAL_SMOKE_MFA_CODE_CMD" | tr -dc '0-9' | head -c 6)"
+      printf '{"code":"%s"}' "$mfa_code" > "$WORK/mfa.json"
+      code=$(status POST /auth/mfa -H 'Content-Type: application/json' -H "X-CSRF-Token: $login_csrf" --data-binary "@$WORK/mfa.json")
+      rm -f "$WORK/mfa.json"
+    fi
+  fi
   if [ "$code" != 200 ]; then
-    fail "sign in" "POST /auth/password returned $code: $(head -c 200 "$WORK/body")"
+    fail "sign in" "sign-in (password, then code) returned $code: $(head -c 200 "$WORK/body")"
   elif grep -q '"mustChangePassword":true' "$WORK/body"; then
     fail "sign in" "the smoke account still has a temporary password; sign in once and change it"
+  elif grep -q '"mustEnrolMfa":true' "$WORK/body"; then
+    fail "sign in" "the smoke account has no authenticator app yet; sign in once and set one up"
   else
     pass "sign in"
     code=$(status GET /api/me)

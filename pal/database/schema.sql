@@ -11,7 +11,7 @@
 --
 -- Idempotent: safe to run repeatedly against a fresh or existing database.
 -- Requires PostgreSQL 16+ (17 in production). Covers migrations up to
--- Version20261128000001.
+-- Version20261129000001.
 -- =============================================================================
 
 
@@ -705,3 +705,30 @@ $$;
 
 CREATE OR REPLACE TRIGGER trg_document_review_immutable BEFORE UPDATE OR DELETE ON document_review FOR EACH ROW EXECUTE FUNCTION pal_document_review_immutable();
 CREATE OR REPLACE TRIGGER trg_document_review_no_truncate BEFORE TRUNCATE ON document_review FOR EACH STATEMENT EXECUTE FUNCTION pal_document_review_immutable();
+
+-- -----------------------------------------------------------------------------
+-- MFA for local accounts (Version20261129000001, decision #33)
+-- TOTP secrets are AES-256-GCM ciphertext under PAL_MFA_ENCRYPTION_KEY ("v1.<kid>.<data>");
+-- recovery codes are single-use and stored only as SHA-256 hashes.
+-- -----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS local_mfa (
+    user_id           uuid PRIMARY KEY REFERENCES local_credential (user_id),
+    secret_ciphertext text NOT NULL,
+    confirmed_at      timestamptz NULL,
+    last_used_step    bigint NULL,
+    created_at        timestamptz NOT NULL DEFAULT now(),
+    updated_at        timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_local_mfa_secret CHECK (secret_ciphertext LIKE 'v1.%' AND octet_length(secret_ciphertext) <= 512)
+);
+
+CREATE TABLE IF NOT EXISTS local_mfa_recovery_code (
+    id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id    uuid NOT NULL REFERENCES local_credential (user_id),
+    code_hash  text NOT NULL,
+    used_at    timestamptz NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_local_mfa_recovery_hash CHECK (code_hash ~ '^[0-9a-f]{64}$')
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_local_mfa_recovery_code ON local_mfa_recovery_code (user_id, code_hash);

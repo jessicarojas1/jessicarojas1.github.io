@@ -10,6 +10,8 @@ export interface Me {
     username?: string | null
     signInMethod?: 'password' | 'entra'
     mustChangePassword?: boolean
+    /** Local accounts without an authenticator app must set one up first (decision #33). */
+    mustEnrolMfa?: boolean
   }
   roles: string[]
   permissions: string[]

@@ -117,6 +117,7 @@ All variables from [SINGLE_LINUX_SERVER.md §5](SINGLE_LINUX_SERVER.md#5-environ
 | `PAL_MAX_IMAGE_BYTES` | `10485760` (default) | Largest image for document content (images are re-encoded without metadata; never above `PAL_MAX_UPLOAD_BYTES`; 413 `file_too_large`) |
 | `PAL_CLAMD_ADDRESS` | `clamd:3310` | Local clamd. Uploads are refused without it unless `PAL_ALLOW_UNSCANNED_UPLOADS=1` is set as an explicit opt-out (honoured in any environment; logged as error and recorded `none (unscanned)` in prod). Keep clamd in an air-gapped install — never store real documents unscanned |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` / `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | `admin` / 12+ characters, one-off | First local administrator (required in Situation B); temporary password. Delete after first sign-in |
+| `PAL_MFA_ENCRYPTION_KEY` (+ `_PREVIOUS` during rotation) | 44-character random value from the offline secret store | Encrypts local accounts' authenticator-app (TOTP) secrets (AES-256-GCM, HKDF-derived). **Required whenever local accounts exist** (every local account must use MFA): without it local sign-in answers 503 and `/health/ready` reports `mfa_key: fail`. ≥ 32 characters (`openssl rand -base64 32`). **Secret**, kept out of the database and its backups; back it up separately (losing it means every local account re-enrols). Rotation: old value to `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`, new value here, run `pal:mfa:reencrypt`, then remove the previous key. `*_FILE` variants supported. Air-gapped: generate it on the enclave host (no external service involved; TOTP works offline) |
 | `OIDC_*`, `GRAPH_BASE_URL` | *(leave `OIDC_TENANT_ID`/`OIDC_CLIENT_ID` at placeholders, credentials blank)* | Situation B: SSO shows as "Not connected" |
 
 ## 6. Configuration references
@@ -210,7 +211,7 @@ As in [SINGLE_LINUX_SERVER.md §7](SINGLE_LINUX_SERVER.md#7-verification), plus:
 |---|---|---|---|
 | 1 | Image provenance | `docker image inspect --format '{{index .RepoDigests 0}}' registry.example.internal/pal:1.0.0` | Digest matches the release record from the build host |
 | 2 | No unexpected egress | Review the proxy/firewall log after a sign-in and a sync | Only the authority and Graph hosts |
-| 3 | Liveness / readiness | `curl -fsS http://127.0.0.1:8080/health/live`; `curl -sS https://pal.example.internal/health/ready` | `ok`; `ready` with `"database":"ok","migrations":"ok","schema_version":"ok","storage":"ok"` |
+| 3 | Liveness / readiness | `curl -fsS http://127.0.0.1:8080/health/live`; `curl -sS https://pal.example.internal/health/ready` | `ok`; `ready` with `"database":"ok","migrations":"ok","schema_version":"ok","mfa_key":"ok","storage":"ok"` |
 | 4 | Secrets resolved | `docker compose -f deploy/compose.yaml exec web sh -c 'test -r "$OIDC_CLIENT_CERT_PATH" && test -r "$OIDC_CLIENT_KEY_PATH" && echo readable'` | `readable` |
 | 4a | Local admin sign-in + forced change | Sign in with `PAL_BOOTSTRAP_LOCAL_ADMIN_*` | Redirected to `/change-password`; after the change, the dashboard. Then delete both values |
 | 5 | Entra sign-in (Situation A) | Browse PAL and sign in | Signed in; not on `/sign-in?auth_error=…` |

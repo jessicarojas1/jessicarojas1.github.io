@@ -36,6 +36,7 @@ Plain language: after a server failure, at most the last 15 minutes of changes c
 |---|---|---|---|
 | PostgreSQL `app_user` | Users keyed by Entra `(tid, oid)` or a local username, display name, email, timezone preference, active flag | DB backup | Entra users re-provision on next sign-in, but timezone preferences and deactivation history are lost; local users are lost; **revisions and audit reference these rows** |
 | PostgreSQL `local_credential`, `user_role` | Password hashes, lockout state, explicit roles | DB backup | Local accounts cannot sign in; explicit roles must be re-entered |
+| PostgreSQL `local_mfa`, `local_mfa_recovery_code` + **`PAL_MFA_ENCRYPTION_KEY`** | Local accounts' authenticator-app secrets (encrypted) and hashed recovery codes | DB backup **and** the key, backed up separately (secret store / break-glass envelope) | Without the key the restored secrets cannot be decrypted: local sign-in fails until each account is reset (`pal:users:reset-mfa`) and re-enrols. Back up the key whenever it is rotated |
 | PostgreSQL `document`, `revision`, `revision_file`, `document_grant`, `workflow_*`, `approval_decision`, `publication`, `org_unit`, `document_type`, `numbering_counter` | Document records, approvals, publications, reference data | DB backup | **Document control record lost**; cannot be regenerated |
 | PostgreSQL `revision.body_json` / `body_text` | Content written in PAL's editor (canonical JSON + search text). Unlike uploaded files it lives **in the database**, not the blob store, so a DB restore alone brings it back; its SHA-256 is part of each approval's manifest hash | DB backup | **Editor-written documents lost**; cannot be regenerated |
 | PostgreSQL `revision_editing` | Who is editing a draft right now (advisory, lapses after 150 s) | DB backup (no value in restoring) | None: editors re-claim on their next keystroke |
@@ -206,9 +207,9 @@ Assumes the single-host Compose deployment with an **external** PostgreSQL 17 ma
     docker compose -f pal/deploy/compose.yaml up -d web worker
     curl -fsS https://<pal-host>/health/ready
     ```
-    Expected: `{"status":"ready","checks":{"database":"ok","migrations":"ok","schema_version":"ok","storage":"ok"}}`.
+    Expected: `{"status":"ready","checks":{"database":"ok","migrations":"ok","schema_version":"ok","mfa_key":"ok","storage":"ok"}}`. `mfa_key: fail` means local accounts exist but `PAL_MFA_ENCRYPTION_KEY` is missing or too short: restore it from the secret store **with the value that was in use when the backup was taken** (or set that value as `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`).
 
-11. **Functional checks.** Sign in; confirm roles in `GET /api/me`; open Admin → Role mappings; **download a published document** and upload a test file (confirms blobs and clamd); run a directory sync so memberships reflect the directory now:
+11. **Functional checks.** Sign in (with a local account this proves the MFA key decrypts the restored secrets: password, then the authenticator code); confirm roles in `GET /api/me`; open Admin → Role mappings; **download a published document** and upload a test file (confirms blobs and clamd); run a directory sync so memberships reflect the directory now:
     ```bash
     docker compose -f pal/deploy/compose.yaml run --rm --no-deps migrate console pal:directory:sync
     ```

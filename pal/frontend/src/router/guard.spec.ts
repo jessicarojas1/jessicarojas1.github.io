@@ -52,6 +52,21 @@ describe('navigation guard', () => {
     expect(await guard(route('change-password'))).toBe(true)
   })
 
+  it('then requires an authenticator app for local accounts, keeping the destination', async () => {
+    const session = useSessionStore()
+    session.status = 'authenticated'
+    session.me = { user: { id: '1', displayName: 'A', email: null, timezone: null, mustChangePassword: true, mustEnrolMfa: true }, roles: [], permissions: [], csrfToken: 't', defaultTimezone: 'America/Denver', session: { idleTimeoutSeconds: 3600, absoluteExpiresAt: null } }
+    // The temporary password comes first.
+    expect(await guard(route('library'))).toEqual({ name: 'change-password' })
+
+    session.me.user.mustChangePassword = false
+    expect(await guard(route('library', {}, '/library?q=calibration'))).toEqual({ name: 'set-up-mfa', query: { returnTo: '/library?q=calibration' } })
+    expect(await guard(route('dashboard'))).toEqual({ name: 'set-up-mfa', query: {} })
+    expect(await guard(route('set-up-mfa'))).toBe(true)
+
+    session.me.user.mustEnrolMfa = false
+    expect(await guard(route('library'))).toBe(true)
+  })
   it('lets public pages through and skips sign-in when already authenticated', async () => {
     const session = useSessionStore()
     session.status = 'anonymous'

@@ -38,6 +38,14 @@ final class PalUser implements UserInterface, EquatableInterface
          * for SSO accounts (no local credential).
          */
         public readonly ?string $passwordChangedAt = null,
+        /**
+         * When the account's authenticator app was confirmed (local accounts), or null when it
+         * has none. Any change signs out every session still holding the old value: a reset or
+         * replacement (value → null), and also enrolment (null → value), so a session opened
+         * with the password alone is never upgraded when the real user enrols. The enrolling
+         * session itself is kept by MfaController refreshing its token.
+         */
+        public readonly ?string $mfaConfirmedAt = null,
     ) {
         if ('' === $id) {
             throw new \InvalidArgumentException('A user must have an ID.');
@@ -61,6 +69,12 @@ final class PalUser implements UserInterface, EquatableInterface
     public function isLocal(): bool
     {
         return null !== $this->username;
+    }
+
+    /** Every local account must use an authenticator app (decision #33). */
+    public function mustEnrolMfa(): bool
+    {
+        return $this->isLocal() && null === $this->mfaConfirmedAt;
     }
 
     public function auditActor(): AuditActor
@@ -91,6 +105,7 @@ final class PalUser implements UserInterface, EquatableInterface
         // MeController refreshing its token (so only other sessions are revoked).
         return $user instanceof self
             && $user->id === $this->id
-            && $user->passwordChangedAt === $this->passwordChangedAt;
+            && $user->passwordChangedAt === $this->passwordChangedAt
+            && $user->mfaConfirmedAt === $this->mfaConfirmedAt;
     }
 }

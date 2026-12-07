@@ -53,13 +53,22 @@ final class LocalAccountService
     /**
      * @return string|null the user ID when the password is correct and the account usable
      */
-    public function verify(string $username, string $password): ?string
+    /**
+     * Checks a username and password. Returns null on any failure (same answer whether or not
+     * the account exists). For an account with MFA the password alone does not sign in:
+     * `mfaRequired` is true, the failure counter is NOT reset (so wrong codes after a right
+     * password still lead to lockout), and completeSecondFactor() finishes the sign-in.
+     *
+     * @return array{userId: string, mfaRequired: bool}|null
+     */
+    public function verify(string $username, string $password): ?array
     {
         $username = self::normalizeUsername($username);
         $row = '' === $username ? false : $this->connection->fetchAssociative(<<<'SQL'
             SELECT u.id, u.display_name, u.username, u.is_active, c.password_hash, c.failed_attempts, c.locked_until,
-                   c.must_change, c.password_changed_at
+                   c.must_change, c.password_changed_at, m.confirmed_at IS NOT NULL AS mfa_enrolled
             FROM app_user u JOIN local_credential c ON c.user_id = u.id
+            LEFT JOIN local_mfa m ON m.user_id = u.id
             WHERE u.username = ?
             SQL, [$username]);
         if (false === $row) {
@@ -103,17 +112,118 @@ final class LocalAccountService
             throw new TemporaryPasswordExpiredException();
         }
 
-        $this->connection->transactional(function () use ($userId, $row, $password, $actor): void {
+        $mfaRequired = true === $row['mfa_enrolled'];
+        $this->connection->transactional(function () use ($userId, $row, $password, $actor, $mfaRequired): void {
             $rehash = PasswordPolicy::needsRehash(Row::string($row, 'password_hash')) ? PasswordPolicy::hash($password) : null;
+            if ($mfaRequired) {
+                $this->connection->executeStatement('UPDATE local_credential SET password_hash = COALESCE(?, password_hash), updated_at = now() WHERE user_id = ?', [$rehash, $userId]);
+                // A right password is evidence even when the code then fails (a stolen password).
+                $this->audit->record(new AuditEntry('USER_MFA_CHALLENGED', $actor, 'app_user', $userId, ['method' => 'password']));
+
+                return;
+            }
             $this->connection->executeStatement(
                 'UPDATE local_credential SET failed_attempts = 0, locked_until = NULL, password_hash = COALESCE(?, password_hash), updated_at = now() WHERE user_id = ?',
                 [$rehash, $userId],
             );
             $this->connection->executeStatement('UPDATE app_user SET last_login_at = now(), first_login_at = COALESCE(first_login_at, now()) WHERE id = ?', [$userId]);
-            $this->audit->record(new AuditEntry('USER_SIGNED_IN', $actor, 'app_user', $userId, ['method' => 'password']));
+            // Not yet enrolled: the session is limited to enrolling (MfaEnrolmentRequiredSubscriber).
+            $this->audit->record(new AuditEntry('USER_SIGNED_IN', $actor, 'app_user', $userId, ['method' => 'password', 'mfa' => 'enrolment_required']));
         });
 
-        return $userId;
+        return ['userId' => $userId, 'mfaRequired' => $mfaRequired];
+    }
+
+    /**
+     * The second sign-in step: a current authenticator code or an unused recovery code for an
+     * account whose password was just verified. Wrong codes count towards the same lockout as
+     * wrong passwords. $passwordVersion is the account's password_changed_at when the password
+     * was verified: if an administrator reset the password in between, the attempt is refused.
+     * Returns the user ID on success, null otherwise.
+     *
+     * @throws MfaUnavailableException when the stored secret cannot be decrypted (the failure
+     *                                 is audited first)
+     */
+    public function completeSecondFactor(string $userId, string $code, MfaService $mfa, ?string $passwordVersion = null): ?string
+    {
+        $row = $this->connection->fetchAssociative('SELECT display_name, username FROM app_user WHERE id = ? AND username IS NOT NULL', [$userId]);
+        if (false === $row) {
+            return null;
+        }
+        $now = $this->clock->now();
+        $actor = AuditActor::localUser($userId, Row::string($row, 'display_name'), Row::string($row, 'username'));
+        $outcome = $this->connection->transactional(function () use ($userId, $code, $mfa, $now, $actor, $passwordVersion): string {
+            $credential = $this->connection->fetchAssociative('SELECT locked_until, password_changed_at FROM local_credential WHERE user_id = ? FOR UPDATE', [$userId]);
+            $active = true === $this->connection->fetchOne('SELECT is_active FROM app_user WHERE id = ?', [$userId]);
+            $locked = false !== $credential && null !== $credential['locked_until'] && new \DateTimeImmutable(Row::string($credential, 'locked_until')) > $now;
+            $stale = false !== $credential && null !== $passwordVersion && Row::string($credential, 'password_changed_at') !== $passwordVersion;
+            $reason = false === $credential ? 'no_credential' : ($locked ? 'locked' : (!$active ? 'inactive' : ($stale ? 'password_changed' : null)));
+            $factor = null;
+            if (null === $reason) {
+                try {
+                    $factor = $mfa->consume($userId, $code);
+                } catch (MfaUnavailableException) {
+                    $reason = 'mfa_unavailable';
+                }
+            }
+            if (null !== $factor) {
+                $this->connection->executeStatement('UPDATE local_credential SET failed_attempts = 0, locked_until = NULL, updated_at = now() WHERE user_id = ?', [$userId]);
+                $this->connection->executeStatement('UPDATE app_user SET last_login_at = now(), first_login_at = COALESCE(first_login_at, now()) WHERE id = ?', [$userId]);
+                $this->audit->record(new AuditEntry('USER_SIGNED_IN', $actor, 'app_user', $userId, ['method' => 'password', 'mfa' => $factor]));
+
+                return 'ok';
+            }
+            if (null === $reason) {
+                $this->recordFailedAttempt($userId, $actor);
+            }
+            $this->audit->record(new AuditEntry('USER_SIGN_IN_FAILED', $actor, 'app_user', $userId, ['method' => 'password', 'step' => 'mfa'], $reason ?? 'wrong_mfa_code'));
+
+            return $reason ?? 'wrong_mfa_code';
+        });
+        if ('mfa_unavailable' === $outcome) {
+            throw new MfaUnavailableException();
+        }
+
+        return 'ok' === $outcome ? $userId : null;
+    }
+
+    /**
+     * Counts one failed authentication (wrong password or wrong code) and locks the account
+     * after MAX_FAILED_ATTEMPTS. Call inside a transaction; an already-locked account is left
+     * as it is.
+     */
+    public function recordFailedAttempt(string $userId, AuditActor $actor): void
+    {
+        $credential = $this->connection->fetchAssociative('SELECT failed_attempts, locked_until FROM local_credential WHERE user_id = ? FOR UPDATE', [$userId]);
+        $now = $this->clock->now();
+        if (false === $credential || (null !== $credential['locked_until'] && new \DateTimeImmutable(Row::string($credential, 'locked_until')) > $now)) {
+            return;
+        }
+        $attempts = Row::int($credential, 'failed_attempts') + 1;
+        $lockUntil = $attempts >= self::MAX_FAILED_ATTEMPTS ? $now->modify('+'.self::LOCKOUT_MINUTES.' minutes') : null;
+        $this->connection->executeStatement(
+            'UPDATE local_credential SET failed_attempts = ?, locked_until = COALESCE(?::timestamptz, locked_until), updated_at = now() WHERE user_id = ?',
+            [null === $lockUntil ? $attempts : 0, $lockUntil?->format('Y-m-d H:i:s.uP'), $userId],
+        );
+        if (null !== $lockUntil) {
+            $this->audit->record(new AuditEntry('USER_LOCKED_OUT', $actor, 'app_user', $userId, ['minutes' => self::LOCKOUT_MINUTES]));
+        }
+    }
+
+    /** True while the account is locked out (signed-in MFA changes are refused meanwhile). */
+    public function isLocked(string $userId): bool
+    {
+        $until = $this->connection->fetchOne('SELECT locked_until FROM local_credential WHERE user_id = ?', [$userId]);
+
+        return \is_string($until) && new \DateTimeImmutable($until) > $this->clock->now();
+    }
+
+    /** The credential version (password_changed_at) used to bind the second sign-in step. */
+    public function passwordVersion(string $userId): ?string
+    {
+        $value = $this->connection->fetchOne('SELECT password_changed_at FROM local_credential WHERE user_id = ?', [$userId]);
+
+        return \is_string($value) ? $value : null;
     }
 
     /**

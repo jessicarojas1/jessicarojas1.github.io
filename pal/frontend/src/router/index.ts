@@ -21,6 +21,7 @@ export const router = createRouter({
   routes: [
     { path: '/sign-in', name: 'sign-in', component: () => import('@/pages/SignInPage.vue'), meta: { public: true, title: 'Sign in' } },
     { path: '/change-password', name: 'change-password', component: () => import('@/pages/ChangePasswordPage.vue'), meta: { title: 'Change password' } },
+    { path: '/set-up-mfa', name: 'set-up-mfa', component: () => import('@/pages/SetUpMfaPage.vue'), meta: { title: 'Set up two-step sign-in' } },
     { path: '/unavailable', name: 'unavailable', component: () => import('@/pages/UnavailablePage.vue'), meta: { public: true, title: 'PAL is unavailable' } },
     {
       path: '/',
@@ -66,6 +67,10 @@ export async function guard(to: RouteLocationNormalized): Promise<true | { name:
   // A temporary password must be replaced before anything else.
   if (session.me?.user.mustChangePassword === true && to.name !== 'change-password') {
     return { name: 'change-password' }
+  }
+  // Then an authenticator app (the server refuses everything else until there is one).
+  if (session.me?.user.mustChangePassword !== true && session.me?.user.mustEnrolMfa === true && to.name !== 'set-up-mfa') {
+    return { name: 'set-up-mfa', query: to.name === 'dashboard' ? {} : { returnTo: to.fullPath } }
   }
   if (to.meta.permission !== undefined && !session.can(to.meta.permission)) {
     return { name: 'forbidden' }

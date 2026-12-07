@@ -47,4 +47,16 @@ final class PalUserEqualityTest extends TestCase
 
         self::assertTrue($session->isEqualTo($refreshed));
     }
+    public function testAnyChangeOfMfaStateEndsOtherSessions(): void
+    {
+        $mfa = fn (?string $at): PalUser => new PalUser('user-1', null, null, 'Ada', null, null, [], 'ada', false, 'v1', $at);
+
+        self::assertFalse($mfa(null)->isEqualTo($mfa('2026-11-29 10:00:00+00')), 'a password-only session is not upgraded when the account enrols elsewhere');
+        self::assertTrue($mfa('2026-11-29 10:00:00+00')->isEqualTo($mfa('2026-11-29 10:00:00+00')));
+        self::assertFalse($mfa('2026-11-29 10:00:00+00')->isEqualTo($mfa(null)), 'an admin reset or self-removal ends other sessions');
+        self::assertFalse($mfa('2026-11-29 10:00:00+00')->isEqualTo($mfa('2026-11-29 12:00:00+00')), 'a replaced app ends sessions from before');
+        self::assertTrue($mfa(null)->mustEnrolMfa());
+        self::assertFalse($mfa('2026-11-29 10:00:00+00')->mustEnrolMfa());
+        self::assertFalse((new PalUser('user-2', 't', 'o', 'Entra', null, null, []))->mustEnrolMfa(), 'single sign-on accounts use the IdP\'s MFA');
+    }
 }

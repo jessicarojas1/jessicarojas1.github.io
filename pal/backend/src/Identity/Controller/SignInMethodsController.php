@@ -54,4 +54,13 @@ final class SignInMethodsController
     {
         return new JsonResponse(['error' => 'invalid_credentials', 'message' => 'The username or password is incorrect.'], 401);
     }
+
+    /**
+     * Handled by MfaAuthenticator; this route exists so routing does not 404 first.
+     */
+    #[Route('/auth/mfa', name: 'auth_mfa', methods: ['POST'])]
+    public function mfa(): JsonResponse
+    {
+        return new JsonResponse(['error' => 'mfa_expired', 'message' => 'Enter your username and password again.'], 401);
+    }
 }

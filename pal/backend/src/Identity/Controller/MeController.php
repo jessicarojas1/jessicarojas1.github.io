@@ -57,6 +57,7 @@ final class MeController
                 'username' => $user->username,
                 'signInMethod' => $user->isLocal() ? 'password' : 'entra',
                 'mustChangePassword' => $user->mustChangePassword,
+                'mustEnrolMfa' => $user->mustEnrolMfa(),
             ],
             'roles' => array_map(fn (GlobalRole $role): string => $role->value, $user->globalRoles),
             'permissions' => RolePermissionMap::permissionsFor($user->globalRoles),

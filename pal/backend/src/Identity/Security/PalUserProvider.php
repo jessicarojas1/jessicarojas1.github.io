@@ -44,6 +44,7 @@ final class PalUserProvider implements UserProviderInterface
             Row::nullableString($row, 'username'),
             true === ($row['must_change'] ?? false),
             Row::nullableString($row, 'password_changed_at'),
+            Row::nullableString($row, 'mfa_confirmed_at'),
         );
     }
 

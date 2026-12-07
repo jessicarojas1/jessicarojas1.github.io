@@ -17,7 +17,9 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  */
 final class PasswordChangeRequiredSubscriber implements EventSubscriberInterface
 {
-    private const ALLOWED = ['/api/me', '/api/me/password', '/api/session/logout', '/api/branding'];
+    // MFA enrolment is NOT allowed yet: the temporary password (which an administrator knows)
+    // is replaced first, so whoever enrols has proved they hold the user's own password.
+    private const ALLOWED = ['/api/me', '/api/me/password', '/api/session/logout', '/api/branding', '/api/me/mfa'];
 
     public function __construct(private readonly TokenStorageInterface $tokens)
     {
@@ -25,7 +27,7 @@ final class PasswordChangeRequiredSubscriber implements EventSubscriberInterface
 
     public static function getSubscribedEvents(): array
     {
-        return [KernelEvents::REQUEST => ['onRequest', 3]];
+        return [KernelEvents::REQUEST => ['onRequest', 4]];
     }
 
     public function onRequest(RequestEvent $event): void

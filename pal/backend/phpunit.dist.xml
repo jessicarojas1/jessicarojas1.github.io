@@ -35,6 +35,7 @@
         <env name="PAL_CLAMD_ADDRESS" value="" />
         <env name="PAL_ALLOW_UNSCANNED_UPLOADS" value="0" />
         <env name="PAL_TEMP_PASSWORD_MAX_AGE_HOURS" value="24" />
+        <env name="PAL_MFA_ENCRYPTION_KEY" value="test-only-mfa-key-not-used-anywhere-else-0123456789" />
     </php>
 
     <testsuites>

@@ -160,6 +160,7 @@ Configure on the Container Apps (secrets as `secretref:`). Full descriptions: [S
 | `PAL_CLAMD_ADDRESS` | `tcp://pal-clamav:3310` | ClamAV daemon (verify the internal hostname and port exposure in your environment). Empty or unreachable: uploads are refused | web |
 | `PAL_ALLOW_UNSCANNED_UPLOADS` | `0` | Leave `0` and run ClamAV. `1` is an explicit opt-out honoured in any environment (logged as error, recorded `none (unscanned)` in prod) — not for production with real documents | web |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` / `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | `admin` / `secretref:` | First local administrator; temporary password. Delete after first sign-in | migrate job |
+| `PAL_MFA_ENCRYPTION_KEY` (+ `_PREVIOUS` during rotation) | `secretref:mfa-encryption-key` (Key Vault; same in Commercial and Azure Government) | Encrypts local accounts' authenticator-app (TOTP) secrets (AES-256-GCM, HKDF-derived). **Required whenever local accounts exist** (every local account must use MFA): without it local sign-in answers 503 and `/health/ready` reports `mfa_key: fail`. ≥ 32 characters (`openssl rand -base64 32`). **Secret**, kept out of the database and its backups; back it up separately (losing it means every local account re-enrols). Rotation: old value to `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`, new value here, run `pal:mfa:reencrypt`, then remove the previous key. `*_FILE` variants supported | web |
 
 Image defaults to keep: `APP_ENV=prod`, `APP_DEBUG=0`, `PAL_SESSION_COOKIE_NAME=__Host-pal_session`, `PAL_SESSION_COOKIE_SECURE=1`.
 

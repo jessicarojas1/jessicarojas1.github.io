@@ -33,6 +33,9 @@
   --pal-diff-add-border: #1e7a3c;
   --pal-diff-del-bg: #fdecea;
   --pal-diff-del-border: #b3261e;
+  // QR codes stay dark-on-light in both themes: scanners need that contrast (not themed).
+  --pal-qr-fg: #000000;
+  --pal-qr-bg: #ffffff;
   color-scheme: light;
 }
 
@@ -776,4 +779,20 @@ body {
 .pal-editor-content .ProseMirror img.ProseMirror-selectednode {
   outline: 3px solid var(--pal-focus);
   outline-offset: 2px;
+}
+
+// MFA set-up (decision #33)
+.pal-qr { display: block; max-width: 100%; height: auto; border-radius: var(--pal-radius-sm); }
+.pal-qr-bg { fill: var(--pal-qr-bg); }
+.pal-qr-fg { fill: var(--pal-qr-fg); }
+.pal-secret-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; word-break: break-all; }
+.pal-recovery-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--pal-space-2) var(--pal-space-4);
+  padding: var(--pal-space-3) var(--pal-space-3) var(--pal-space-3) var(--pal-space-8);
+  background: var(--pal-surface-sunken);
+  border: 1px solid var(--pal-border);
+  border-radius: var(--pal-radius-sm);
+  code { font-size: 1rem; letter-spacing: 0.05em; }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Identity\Security;
 
 use App\Identity\Local\LocalAccountService;
+use App\Identity\Local\MfaService;
 use App\Identity\Local\TemporaryPasswordExpiredException;
 use App\Platform\Http\ApiProblem;
 use App\Platform\Http\JsonBody;
@@ -30,6 +31,10 @@ use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPasspor
  * is required (token from GET /auth/methods). Throttled per client IP and per username,
  * with account lockout in LocalAccountService. Every failure gets the same answer, so
  * the response never reveals whether an account exists.
+ *
+ * For an account with an authenticator app, a right password does not sign in: the session
+ * remembers the pending account for MfaAuthenticator::MAX_AGE seconds and the answer is
+ * `{"ok":false,"mfaRequired":true}`; POST /auth/mfa then finishes the sign-in.
  */
 final class LocalPasswordAuthenticator extends AbstractAuthenticator
 {
@@ -45,6 +50,7 @@ final class LocalPasswordAuthenticator extends AbstractAuthenticator
         #[Autowire(service: 'limiter.login_username')]
         private readonly RateLimiterFactory $usernameLimiter,
         private readonly CsrfTokenManagerInterface $csrf,
+        private readonly MfaService $mfa,
     ) {
     }
 
@@ -75,18 +81,30 @@ final class LocalPasswordAuthenticator extends AbstractAuthenticator
         if (!$this->csrf->isTokenValid(new CsrfToken(self::CSRF_ID, $csrfToken))) {
             throw new CustomUserMessageAuthenticationException('invalid_credentials');
         }
+        // Fail closed: every local account needs MFA, which needs the encryption key. This is
+        // server configuration, not account state, so answering before the password leaks nothing.
+        if (!$this->mfa->isAvailable()) {
+            throw new CustomUserMessageAuthenticationException('mfa_unavailable');
+        }
+        $session = $request->getSession();
+        $session->remove(MfaAuthenticator::PENDING_KEY);
         try {
-            $userId = $this->accounts->verify($username, $password);
+            $result = $this->accounts->verify($username, $password);
         } catch (TemporaryPasswordExpiredException) {
             // Only reachable with a correct password, so a distinct answer here leaks nothing new.
             throw new CustomUserMessageAuthenticationException('password_expired');
         }
-        if (null === $userId) {
+        if (null === $result) {
             throw new CustomUserMessageAuthenticationException('invalid_credentials');
+        }
+        if ($result['mfaRequired']) {
+            // Bound to the password version: an administrator reset in between voids the second step.
+            $session->set(MfaAuthenticator::PENDING_KEY, ['user' => $result['userId'], 'username' => $username, 'at' => $this->clock->now()->getTimestamp(), 'pw' => $this->accounts->passwordVersion($result['userId'])]);
+            throw new CustomUserMessageAuthenticationException('mfa_required');
         }
 
         return new SelfValidatingPassport(
-            new UserBadge($userId, $this->users->loadUserByIdentifier(...)),
+            new UserBadge($result['userId'], $this->users->loadUserByIdentifier(...)),
             [new CsrfTokenBadge(self::CSRF_ID, $csrfToken)],
         );
     }
@@ -99,12 +117,16 @@ final class LocalPasswordAuthenticator extends AbstractAuthenticator
         return new JsonResponse([
             'ok' => true,
             'mustChangePassword' => $user instanceof \App\Identity\User\PalUser && $user->mustChangePassword,
+            'mustEnrolMfa' => $user instanceof \App\Identity\User\PalUser && $user->mustEnrolMfa(),
         ]);
     }
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         return match ($exception->getMessageKey()) {
+            // Not an error: the password was right and the second step follows.
+            'mfa_required' => new JsonResponse(['ok' => false, 'mfaRequired' => true]),
+            'mfa_unavailable' => new JsonResponse(['error' => 'mfa_unavailable', 'message' => 'Sign-in with a PAL account is unavailable: multi-factor authentication is not configured on this server. Contact your administrator.'], 503),
             'too_many_attempts' => new JsonResponse(['error' => 'too_many_attempts', 'message' => 'Too many sign-in attempts. Wait a few minutes and try again.'], 429),
             'password_expired' => new JsonResponse(['error' => 'password_expired', 'message' => 'Your temporary password has expired. Ask an administrator to reset it.'], 403),
             'invalid_request' => new JsonResponse(['error' => 'invalid_request', 'message' => 'The sign-in request was malformed.'], 400),

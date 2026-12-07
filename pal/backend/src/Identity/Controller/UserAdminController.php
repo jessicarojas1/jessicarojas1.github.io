@@ -11,6 +11,7 @@ use App\Identity\Authorization\Permission;
 use App\Identity\Authorization\RoleAssignments;
 use App\Identity\Authorization\RolePermissionMap;
 use App\Identity\Local\LocalAccountService;
+use App\Identity\Local\MfaService;
 use App\Identity\User\PalUser;
 use App\Platform\Database\Row;
 use App\Platform\Http\ApiProblem;
@@ -36,6 +37,7 @@ final class UserAdminController
         private readonly LocalAccountService $accounts,
         private readonly AuditLogger $audit,
         private readonly RoleAssignments $assignments,
+        private readonly MfaService $mfa,
     ) {
     }
 
@@ -51,7 +53,7 @@ final class UserAdminController
         }
         $rows = $this->connection->fetchAllAssociative(<<<SQL
             SELECT u.id, u.display_name, u.email, u.username, u.source, u.is_active, u.last_login_at,
-                   c.locked_until, c.must_change,
+                   c.locked_until, c.must_change, (SELECT mfa.confirmed_at IS NOT NULL FROM local_mfa mfa WHERE mfa.user_id = u.id) AS mfa_enrolled,
                    COALESCE((SELECT string_agg(ur.role, ',') FROM user_role ur WHERE ur.user_id = u.id), '') AS explicit_roles,
                    COALESCE((SELECT string_agg(DISTINCT m.role, ',') FROM global_role_mapping m
                              JOIN group_membership gm ON gm.group_id = m.group_id AND gm.valid_to IS NULL
@@ -77,6 +79,8 @@ final class UserAdminController
                 'lastSignInAt' => Row::nullableString($r, 'last_login_at'),
                 'lockedUntil' => Row::nullableString($r, 'locked_until'),
                 'mustChangePassword' => true === $r['must_change'],
+                // Local accounts only; null for single sign-on (MFA is the identity provider's).
+                'mfaEnrolled' => null === $r['username'] ? null : true === $r['mfa_enrolled'],
                 'explicitRoles' => array_values(array_filter(explode(',', Row::string($r, 'explicit_roles')))),
                 'groupRoles' => array_values(array_filter(explode(',', Row::string($r, 'group_roles')))),
             ], $rows),
@@ -211,8 +215,58 @@ final class UserAdminController
         if ($id !== $admin->id && \in_array(GlobalRole::Owner, $targetRoles, true) && !$admin->hasRole(GlobalRole::Owner)) {
             throw new ApiProblem(403, 'owner_reset_forbidden', 'Only another Owner can reset an Owner\'s password.');
         }
+        // Two different people (decision #33): an administrator who cleared this account's MFA,
+        // which is not set up again yet, may not also issue its password.
+        if ($id !== $admin->id && $this->lastActor($id, ['USER_MFA_RESET']) === $admin->id
+            && false === $this->connection->fetchOne('SELECT 1 FROM local_mfa WHERE user_id = ? AND confirmed_at IS NOT NULL', [$id])) {
+            throw new ApiProblem(409, 'same_admin_reset', 'You reset this account\'s two-step sign-in. Another administrator must reset its password, so no single person can take the account over.');
+        }
 
         return new JsonResponse(['ok' => true, 'temporaryPassword' => $this->accounts->resetPassword($admin, $id)]);
+    }
+
+    /**
+     * Removes someone's authenticator app (lost or replaced phone); they must set up a new one
+     * at their next sign-in, and their sessions end. Same authority rules as a password reset:
+     * together the two would hand over the account, so each is audited separately.
+     */
+    #[Route('/api/admin/users/{id}/reset-mfa', name: 'api_admin_user_reset_mfa', methods: ['POST'])]
+    public function resetMfa(#[CurrentUser] PalUser $admin, string $id): JsonResponse
+    {
+        $this->requireUser($id);
+        if ($id === $admin->id) {
+            throw new ApiProblem(409, 'reset_own_mfa', 'To replace your own authenticator app, use Preferences › Sign-in security.');
+        }
+        $targetRoles = $this->effectiveRoles($id);
+        $this->assertNoEscalation($admin, $targetRoles);
+        if (\in_array(GlobalRole::Owner, $targetRoles, true) && !$admin->hasRole(GlobalRole::Owner)) {
+            throw new ApiProblem(403, 'owner_reset_forbidden', 'Only another Owner can reset an Owner\'s multi-factor authentication.');
+        }
+        // Two different people: the administrator who issued the temporary password still in
+        // force may not also clear the second factor (together they would hand over the account).
+        if (true === $this->connection->fetchOne('SELECT must_change FROM local_credential WHERE user_id = ?', [$id])
+            && $this->lastActor($id, ['USER_PASSWORD_RESET', 'LOCAL_USER_CREATED']) === $admin->id) {
+            throw new ApiProblem(409, 'same_admin_reset', 'You issued this account\'s temporary password. Another administrator must reset its two-step sign-in, so no single person can take the account over.');
+        }
+        $this->mfa->reset($admin->auditActor(), $id);
+
+        return new JsonResponse(['ok' => true]);
+    }
+
+    /**
+     * Who most recently recorded one of these events about the account (audit trail).
+     *
+     * @param list<string> $types
+     */
+    private function lastActor(string $userId, array $types): ?string
+    {
+        $actor = $this->connection->fetchOne(
+            'SELECT actor_user_id FROM audit_event WHERE subject_type = \'app_user\' AND subject_id = ? AND event_type IN (?) ORDER BY id DESC LIMIT 1',
+            [$userId, $types],
+            [\Doctrine\DBAL\ParameterType::STRING, \Doctrine\DBAL\ArrayParameterType::STRING],
+        );
+
+        return \is_string($actor) ? $actor : null;
     }
 
     /**

@@ -17,6 +17,8 @@ interface AdminUser {
   lastSignInAt: string | null
   lockedUntil: string | null
   mustChangePassword: boolean
+  /** Local accounts: authenticator app set up; null for single sign-on. */
+  mfaEnrolled: boolean | null
   explicitRoles: string[]
   groupRoles: string[]
 }
@@ -222,6 +224,22 @@ function resetPassword(user: AdminUser): void {
     })
 }
 
+function resetMfa(user: AdminUser): void {
+  $q.dialog({ title: `Reset ${user.displayName}'s two-step sign-in?`, message: 'Use this when they have lost their phone and their recovery codes. Their authenticator app and recovery codes stop working, they are signed out everywhere, and they must set up a new app at their next sign-in. Confirm who is asking before you do this.', cancel: { flat: true, noCaps: true, label: 'Cancel' }, ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Reset two-step sign-in' }, focus: 'cancel', persistent: true })
+    .onOk(() => {
+      void (async () => {
+        actionError.value = null
+        try {
+          await api(`/api/admin/users/${user.id}/reset-mfa`, { method: 'POST' })
+          $q.notify({ type: 'positive', message: `${user.displayName} must set up a new authenticator app at their next sign-in.` })
+          await load()
+        } catch (e) {
+          actionError.value = e instanceof ApiError ? e.message : 'Two-step sign-in could not be reset.'
+        }
+      })()
+    })
+}
+
 function confirmSetActive(user: AdminUser, active: boolean): void {
   if (active) {
     void setActive(user, true)
@@ -400,6 +418,8 @@ onMounted(load)
             · Last sign-in: {{ selected.lastSignInAt ? formatDateTime(selected.lastSignInAt, session.effectiveTimezone) : 'never' }}
             <span v-if="selected.lockedUntil && new Date(selected.lockedUntil) > new Date()"> · Locked until {{ formatDateTime(selected.lockedUntil, session.effectiveTimezone) }}</span>
             <span v-if="selected.mustChangePassword"> · Must change password</span>
+            <span v-if="selected.mfaEnrolled === true"> · Two-step sign-in on</span>
+            <span v-else-if="selected.mfaEnrolled === false"> · Two-step sign-in not set up yet</span>
           </p>
           <q-banner
             v-if="pendingByUser[selected.id]"
@@ -424,6 +444,14 @@ onMounted(load)
               icon="lock_reset"
               label="Reset password"
               @click="resetPassword(selected)"
+            />
+            <q-btn
+              v-if="selected.signInMethod === 'password' && selected.mfaEnrolled === true && selected.id !== session.me?.user.id"
+              outline
+              no-caps
+              icon="phonelink_erase"
+              label="Reset two-step sign-in"
+              @click="resetMfa(selected)"
             />
             <q-btn
               v-if="selected.id !== session.me?.user.id"

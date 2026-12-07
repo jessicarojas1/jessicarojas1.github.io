@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
+import MfaSettings from '@/components/MfaSettings.vue'
 import { useSessionStore } from '@/stores/session'
 
 const $q = useQuasar()
@@ -76,5 +77,7 @@ async function save(): Promise<void> {
         />
       </div>
     </form>
+
+    <MfaSettings v-if="session.me?.user.signInMethod === 'password'" />
   </div>
 </template>

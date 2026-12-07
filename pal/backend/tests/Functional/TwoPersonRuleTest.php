@@ -213,6 +213,7 @@ final class TwoPersonRuleTest extends WebTestCase
         self::assertResponseStatusCodeSame(201);
         $this->users['puppet'] = (string) $created['id'];
         $this->db->executeStatement('UPDATE local_credential SET must_change = false WHERE user_id = ?', [$created['id']]);
+        self::enrolMfa($this->db, (string) $created['id']);
 
         $requestId = (string) $this->call($this->as('alice'), 'PUT', '/api/admin/users/'.$this->users['alice'].'/roles', ['roles' => ['OWNER', 'SYSTEM_ADMINISTRATOR']])['requestId'];
         self::assertResponseStatusCodeSame(202);

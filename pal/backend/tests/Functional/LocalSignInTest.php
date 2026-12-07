@@ -37,10 +37,13 @@ final class LocalSignInTest extends WebTestCase
      *
      * @param list<GlobalRole> $roles
      */
-    private function account(string $username, array $roles = [], bool $mustChange = false): string
+    private function account(string $username, array $roles = [], bool $mustChange = false, bool $mfa = true): string
     {
         $created = self::getContainer()->get(LocalAccountService::class)->create(AuditActor::system('test'), null, $username, ucfirst($username), null, $roles);
         $this->db->executeStatement('UPDATE local_credential SET password_hash = ?, must_change = ? WHERE user_id = ?', [PasswordPolicy::hash(self::PASSWORD), $mustChange ? 'true' : 'false', $created['id']]);
+        if ($mfa) {
+            self::enrolMfa($this->db, $created['id']);
+        }
 
         return $created['id'];
     }
@@ -56,6 +59,11 @@ final class LocalSignInTest extends WebTestCase
     {
         $csrf ??= $this->loginCsrf();
         $this->client->request('POST', '/auth/password', server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $csrf], content: json_encode(['username' => $username, 'password' => $password]));
+        // Accounts with an authenticator app (the default here) finish with a current code.
+        if (true === ($this->json()['mfaRequired'] ?? null)) {
+            $userId = (string) $this->db->fetchOne('SELECT id FROM app_user WHERE username = ?', [LocalAccountService::normalizeUsername($username)]);
+            $this->client->request('POST', '/auth/mfa', server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $csrf], content: json_encode(['code' => self::totpNow($this->db, $userId)]));
+        }
 
         return $this->client->getResponse()->getStatusCode();
     }

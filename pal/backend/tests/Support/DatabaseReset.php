@@ -83,4 +83,31 @@ trait DatabaseReset
         $connection->executeStatement('INSERT INTO group_membership (group_id, user_id) VALUES (?, ?)', [$groupId, $userId]);
         $connection->executeStatement('INSERT INTO global_role_mapping (role, group_id) VALUES (?, ?)', [$role, $groupId]);
     }
+    /** Fixed test-only TOTP secret used by enrolMfa() and totpNow(). */
+    protected const TEST_TOTP_SECRET = "12345678901234567890";
+
+    /**
+     * Gives a local account a confirmed authenticator app (decision #33: every local account
+     * must have one before it can use PAL). Uses the real secret box, so sign-in works end to end.
+     */
+    protected static function enrolMfa(Connection $connection, string $userId): void
+    {
+        $box = static::getContainer()->get(\App\Identity\Local\MfaSecretBox::class);
+        $connection->executeStatement(
+            "INSERT INTO local_mfa (user_id, secret_ciphertext, confirmed_at) VALUES (?, ?, now())
+             ON CONFLICT (user_id) DO UPDATE SET secret_ciphertext = EXCLUDED.secret_ciphertext, confirmed_at = now(), last_used_step = NULL",
+            [$userId, $box->encrypt(self::TEST_TOTP_SECRET, $userId)],
+        );
+    }
+
+    /**
+     * A current code for TEST_TOTP_SECRET. Clears the replay guard first, so a test can sign the
+     * same account in more than once within one 30-second step.
+     */
+    protected static function totpNow(Connection $connection, string $userId): string
+    {
+        $connection->executeStatement("UPDATE local_mfa SET last_used_step = NULL WHERE user_id = ?", [$userId]);
+
+        return \App\Identity\Local\Totp::code(self::TEST_TOTP_SECRET, \App\Identity\Local\Totp::step(time()));
+    }
 }

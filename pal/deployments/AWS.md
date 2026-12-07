@@ -185,6 +185,7 @@ Secrets are injected through the task definition's `secrets` (`valueFrom` = secr
 | `PAL_CLAMD_ADDRESS` | `tcp://pal-clamav.pal.local:3310` | ClamAV daemon (your Service Connect / Cloud Map name). Empty or unreachable: uploads are refused | web |
 | `PAL_ALLOW_UNSCANNED_UPLOADS` | `0` | Leave `0`. Ignored when `APP_ENV=prod` | web |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` / `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | `admin` / secret `pal/bootstrap-admin-password` | First local administrator; temporary password. Delete after first sign-in | migrate |
+| `PAL_MFA_ENCRYPTION_KEY` (+ `_PREVIOUS` during rotation) | secret `pal/mfa-encryption-key` (Secrets Manager; same in Commercial `aws` and GovCloud `aws-us-gov`) | Encrypts local accounts' authenticator-app (TOTP) secrets (AES-256-GCM, HKDF-derived). **Required whenever local accounts exist** (every local account must use MFA): without it local sign-in answers 503 and `/health/ready` reports `mfa_key: fail`. ≥ 32 characters (`openssl rand -base64 32`). **Secret**, kept out of the database and its backups; back it up separately (losing it means every local account re-enrols). Rotation: old value to `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`, new value here, run `pal:mfa:reencrypt`, then remove the previous key. `*_FILE` variants supported | web |
 
 Image defaults to keep: `APP_ENV=prod`, `APP_DEBUG=0`, `PAL_SESSION_COOKIE_NAME=__Host-pal_session`, `PAL_SESSION_COOKIE_SECURE=1`.
 
