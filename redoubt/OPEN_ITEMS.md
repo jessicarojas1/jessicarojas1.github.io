@@ -64,9 +64,29 @@ requirement.** The blockers below flow from these.
   on publish + audit (`Announcements`, `AnnouncementsController`, `app_announcements.php`).
 - **Documents module** (Annex H): `/app/documents` (register/edit/delete + zone filters),
   gated per zone through Authorize incl. the **US-person export gate** and **company
-  scoping**; `open()` re-authorizes before redirecting (defense-in-depth for CUI/ITAR);
+  scoping**; `open()` re-authorizes before serving (defense-in-depth for CUI/ITAR);
   `GET /api/v1/documents` (export-controlled excluded for API clients); Graph client
-  ready for live SharePoint resolve (`Documents`, `DocumentsController`, `app_documents.php`).
+  ready for live SharePoint resolve. Supports **direct file upload** (e.g. a diagram)
+  OR a SharePoint link: uploads are validated (extension allowlist + content-sniffed
+  MIME + 25&nbsp;MB cap), stored under a **randomized name outside the web root**, and
+  kept as downloadable **versions** when a new file is uploaded; served only through the authorized download endpoint as an **attachment with
+  `nosniff`** (no inline execution); delete removes the blob. Uploaded **raster
+  images** (png/jpg/gif/webp) also get an **inline thumbnail + full preview** via a
+  separate authorized `preview` endpoint (`inline` disposition + `nosniff`); SVG and
+  Office/PDF are never rendered inline (they fall back to download). Each document shows its
+  own **approval state** and can be **submitted for review**, and carries a
+  **comment thread** usable from the read-only interface (anyone who can see the
+  document + holds `document.comment`); a new comment notifies the other thread participants who can still see the document, which also surfaces in their digest; authors delete their own comments and document editors can moderate any (`Documents`, `DocumentComments`,
+  `DocumentsController`, `app_documents.php`).
+- **Review & Approval module**: `/app/reviews` — lifecycle **Concept → WIP →
+  Approved** routed **author → peer (optional) → QA → exec authorization**, each
+  step permission-gated (`review.view/submit/peer/qa/authorize`); per-step
+  notifications to the next approver, a per-user "awaiting you" queue, optional
+  document linkage + due-date SLAs, and full decision history/audit.
+  `GET /api/v1/reviews` is permission-trimmed (export-controlled links + titles
+  redacted for API clients); `review.submitted` / `review.approved` /
+  `review.rejected` emit signed webhooks (`ReviewWorkflow`, `ReviewController`,
+  `app_reviews.php`).
 - **Task Orders module** (Annex H): `/app/task-orders` (create/edit/award/delete),
   program- and company-scoped; award emits `taskorder.awarded` webhook + audit;
   `GET /api/v1/task-orders` (`TaskOrders`, `TaskOrdersController`, `app_taskorders.php`).
@@ -90,10 +110,28 @@ Jobs, Directory, Search).
   revoke, last-used stamp) and **webhooks** (create with events → one-time HMAC
   signing secret, per-subscription delivery log, "send test", delete). Self-service
   API/webhook management (`ApiClients`, `Webhooks` admin methods,
-  `IntegrationsController`, `app_integrations.php`).
+  `IntegrationsController`, `app_integrations.php`). Plus **inbound connectors**
+  (register ATS/Finance/Contracts/Teams/SharePoint systems — config stored,
+  secrets referenced by name only; enable/disable/delete) (`Connectors`).
+- **Review digests** (`Digest`): push pending-review reminders beyond the in-portal
+  bell. A program summary card is POSTed to each active **Teams** connector webhook,
+  and a personalized email goes to each approver with work waiting via **Graph
+  sendMail** (GCC High, from `DIGEST_MAIL_SENDER`). Both channels are optional and
+  resolved at run time — unconfigured ones are skipped safely (air-gap friendly).
+  Trigger on a schedule with the `bin/digest.php` runner (cron / Kubernetes CronJob)
+  or on demand from the Integrations console ("Send review digests now"). Recipients
+  and items are resolved through the same Authorize engine as the UI.
+- **OpenAPI 3 spec + API docs** — public `GET /api/v1/openapi.json` (no data) and a
+  human **`/app/api-docs`** page (auth, endpoints, scopes, webhook events +
+  signature-verification snippet) (`OpenApi`, `ApiDocsController`).
+- **CSV export** of permission-trimmed lists — roster, task orders, documents,
+  directory (`GET /app/export?type=…`), gated by each list's own permission, with
+  a ⬇ CSV button on those pages (`ExportController`).
 - **Program Analytics & Health** (`/app/analytics`, audit.view): content KPIs, a
   hand-rolled SVG 14-day activity chart, 7-day adoption gauge, top-actions bars,
-  and a compliance panel — all from the audit trail + content tables, offline
+  a compliance panel, and a **Review & Approval SLA panel** (open / overdue /
+  due-soon tallies, stage breakdown, average approved cycle time, and the oldest
+  open items with aging) — all from the audit trail + content tables, offline
   (no chart CDN) (`Analytics`, `AnalyticsController`, `app_analytics.php`).
 - **Compliance Audit Log viewer** (`/app/admin/audit`, audit.view): the
   append-only trail (time · actor · action · target · IP) with action filter and
@@ -102,8 +140,8 @@ Jobs, Directory, Search).
   announcements, documents, task orders, jobs, milestones, FAQ, quick links —
   ranked, cited sources + synthesized answer; **cannot surface anything outside
   the asker's access** (verified: won't leak an ITAR doc to a non-US person).
-  Retrieval only (works air-gapped); a self-hosted in-enclave LLM can later
-  compose from these same trimmed sources (`Assistant`, `AssistantController`).
+  Retrieval by default (air-gapped); an OPTIONAL self-hosted in-enclave LLM (Ollama)
+  composes the answer from these SAME trimmed sources when `ASSISTANT_LLM_URL` is set — it never sees anything outside the asker's access (`Assistant`, `LlmClient`, `AssistantController`).
 - **⌘K / Ctrl-K command palette**: global quick-nav across only the destinations
   the user may access, plus "Search for…" and "Ask the assistant…" actions
   (`palette.js`, footer overlay).
@@ -138,10 +176,12 @@ Jobs, Directory, Search).
 - **Content Administration console** (§15): `/app/admin/content` — one hub that
   aggregates only the content types the user may author, with visible counts and
   quick links; grants no authority of its own (`ContentAdminController`).
-- **Automated test suite** (zero-dependency): `php tests/run.php` — 116 checks
-  (15 authorization-engine logic + 92 live-DB assertions: modules, job targeting,
-  Settings/Branding sanitization, notification fan-out, onboarding lifecycle, local
-  auth, sample loader) via `tests/lib/T` + `tests/lib/Seed`; DB tests self-skip
+- **Automated test suite** (zero-dependency): `php tests/run.php` — 221 checks
+  (15 authorization-engine logic + 198 live-DB assertions: modules, job targeting,
+  Settings/Branding sanitization, notification fan-out, review/approval workflow +
+  its next-approver notifications, per-user review queue, and document↔review
+  linkage, onboarding lifecycle, local auth, sample loader) via `tests/lib/T` +
+  `tests/lib/Seed`; DB tests self-skip
   unless `REDOUBT_TEST_DB=1`. An end-to-end HTTP flow (setup → local login → app)
   is also verified.
 - **CI**: `.github/workflows/redoubt-ci.yml` lints every PHP file and runs the full
@@ -160,7 +200,13 @@ Jobs, Directory, Search).
   Entra SSO is now optional (a "Sign in with Microsoft" button when configured).
   `/` → app/sign-in; discovery docs moved to `/about` (linked as "Docs" in-app).
   Verified end to end (setup → local login → app → sample content → live branding).
-- **Sample data loader** (`Sample::load`) populates one program across every module.
+- **Sample / guided-demo loader** (`Sample::load`, opt-in at `/setup`) populates one
+  program across every module — companies, announcements, documents (incl. an
+  ITAR/CUI item), task orders, targeted jobs, directory, milestones, a pending
+  onboarding request, branding, and **six review items spread across the lifecycle**
+  (Concept, at-peer/QA/exec, approved, plus one overdue and one due-soon, two linked
+  to documents) so the workflow, dashboard queue, and SLA analytics all show live
+  data on first login.
 
 **Phase 2 (next):**
 
@@ -195,9 +241,11 @@ Jobs, Directory, Search).
   webhook. **Jobs + Directory + Search: 13/13** against a live DB — draft→open +
   `job.posted` webhook, visibility-trimmed directory, and **permission-trimmed
   search that does not leak the ITAR doc to a non-US person**. Bugs caught & fixed
-  These checks are now a **repeatable suite** (`php tests/run.php`, 116 checks —
-  incl. job targeting by company/contract/program-wide + filters, and
-  Settings/Branding persistence + sanitization) enforced in CI. Bugs caught & fixed in the process: PHP `bool` bound via native
+  These checks are now a **repeatable suite** (`php tests/run.php`, 221 checks —
+  incl. job targeting by company/contract/program-wide + filters, the
+  review/approval workflow with next-approver notifications + per-user queue +
+  document↔review linkage, and Settings/Branding persistence + sanitization)
+  enforced in CI. Bugs caught & fixed in the process: PHP `bool` bound via native
   prepares became `''` (Db now emits `true`/`false`); webhook `@>` needed `::jsonb`;
   reused `:pid` broke native prepares; `Db::update` now appends `updated_at` only
   when the column exists (+ `updated_at` on `announcement`/`app_user`/`task_order`).

@@ -125,7 +125,41 @@ CREATE TABLE IF NOT EXISTS document_ref (
     sp_item_id    TEXT,                          -- SharePoint/Graph item id (for Graph resolve)
     web_url       TEXT,                          -- SharePoint web URL (direct-open fallback)
     title         TEXT,
+    -- Optional portal-stored upload (e.g. a diagram). Content lives outside the
+    -- web root; stored_path is a randomized filename, never the original name.
+    stored_path   TEXT,
+    original_name TEXT,
+    mime_type     TEXT,
+    size_bytes    BIGINT,
     updated_at    TIMESTAMPTZ
+);
+-- Idempotent migrations for databases created before uploads existed.
+ALTER TABLE document_ref ADD COLUMN IF NOT EXISTS stored_path   TEXT;
+ALTER TABLE document_ref ADD COLUMN IF NOT EXISTS original_name TEXT;
+ALTER TABLE document_ref ADD COLUMN IF NOT EXISTS mime_type     TEXT;
+ALTER TABLE document_ref ADD COLUMN IF NOT EXISTS size_bytes    BIGINT;
+
+-- Prior uploaded versions of a document (newest current file lives on document_ref).
+CREATE TABLE IF NOT EXISTS document_version (
+    id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    document_id   BIGINT NOT NULL REFERENCES document_ref(id) ON DELETE CASCADE,
+    program_id    BIGINT NOT NULL REFERENCES program(id) ON DELETE CASCADE,
+    stored_path   TEXT NOT NULL,
+    original_name TEXT,
+    mime_type     TEXT,
+    size_bytes    BIGINT,
+    uploaded_by   BIGINT REFERENCES app_user(id),
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Threaded discussion on a document, available from the read-only interface.
+CREATE TABLE IF NOT EXISTS document_comment (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    document_id BIGINT NOT NULL REFERENCES document_ref(id) ON DELETE CASCADE,
+    program_id  BIGINT NOT NULL REFERENCES program(id) ON DELETE CASCADE,
+    author_id   BIGINT REFERENCES app_user(id),
+    body        TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE IF NOT EXISTS task_order (
@@ -304,12 +338,50 @@ CREATE TABLE IF NOT EXISTS access_request (
 );
 
 -- ---------------------------------------------------------------------------
+-- Review / approval workflow: items move Concept -> WIP -> Approved, routed
+-- author -> peer reader (optional) -> QA reviewer -> exec authorization.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS review_item (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    program_id   BIGINT NOT NULL REFERENCES program(id) ON DELETE CASCADE,
+    title        TEXT NOT NULL,
+    kind         TEXT NOT NULL DEFAULT 'deliverable',
+    description  TEXT,
+    ref_url      TEXT,
+    stage        TEXT NOT NULL DEFAULT 'concept' CHECK (stage IN ('concept','wip','approved')),
+    current_step TEXT NOT NULL DEFAULT 'author'  CHECK (current_step IN ('author','peer','qa','exec','done')),
+    document_id  BIGINT REFERENCES document_ref(id) ON DELETE SET NULL,  -- optional: the document under review
+    due_date     DATE,                                                   -- optional: review SLA / target date
+    created_by   BIGINT REFERENCES app_user(id),
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+-- Idempotent migrations for databases created before these columns existed.
+ALTER TABLE review_item ADD COLUMN IF NOT EXISTS document_id BIGINT REFERENCES document_ref(id) ON DELETE SET NULL;
+ALTER TABLE review_item ADD COLUMN IF NOT EXISTS due_date DATE;
+
+CREATE TABLE IF NOT EXISTS review_action (
+    id        BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    item_id   BIGINT NOT NULL REFERENCES review_item(id) ON DELETE CASCADE,
+    step      TEXT NOT NULL,          -- submit | peer | qa | exec | reopen
+    action    TEXT NOT NULL,          -- submit | approve | reject | skip | reopen
+    actor_id  BIGINT REFERENCES app_user(id),
+    comment   TEXT,
+    at        TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------------
 -- Indexes (idempotent)
 -- ---------------------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_access_req_prog     ON access_request(program_id, status);
+CREATE INDEX IF NOT EXISTS idx_review_item_prog    ON review_item(program_id, stage);
+CREATE INDEX IF NOT EXISTS idx_review_item_doc     ON review_item(document_id);
+CREATE INDEX IF NOT EXISTS idx_review_action_item  ON review_action(item_id, at);
 CREATE INDEX IF NOT EXISTS idx_prog_member_user   ON program_membership(user_id);
 CREATE INDEX IF NOT EXISTS idx_announcement_prog  ON announcement(program_id);
 CREATE INDEX IF NOT EXISTS idx_docref_prog_zone   ON document_ref(program_id, zone);
+CREATE INDEX IF NOT EXISTS idx_doc_comment_doc    ON document_comment(document_id, id);
+CREATE INDEX IF NOT EXISTS idx_doc_version_doc     ON document_version(document_id, id);
 CREATE INDEX IF NOT EXISTS idx_taskorder_prog     ON task_order(program_id);
 CREATE INDEX IF NOT EXISTS idx_job_prog           ON job_requisition(program_id);
 CREATE INDEX IF NOT EXISTS idx_audit_prog_at      ON audit_event(program_id, at);
