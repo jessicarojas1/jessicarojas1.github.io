@@ -19,11 +19,16 @@ class DocumentController {
         if ($search) { $where[] = "(d.title ILIKE ? OR d.doc_number ILIKE ?)"; $params[] = "%{$search}%"; $params[] = "%{$search}%"; }
         $whereStr = implode(' AND ', $where);
 
+        // Server-side pagination (TD-5). WHERE references d.* only.
+        $docTotal = (int) (Database::fetchOne("SELECT COUNT(*) AS c FROM documents d WHERE {$whereStr}", $params)['c'] ?? 0);
+        $pagination = Pagination::build($docTotal);
+
         $documents = Database::fetchAll(
             "SELECT d.*, u.name as owner_name
              FROM documents d LEFT JOIN users u ON d.owner_id = u.id
-             WHERE {$whereStr} ORDER BY d.updated_at DESC",
-            $params
+             WHERE {$whereStr} ORDER BY d.updated_at DESC
+             LIMIT ? OFFSET ?",
+            array_merge($params, [$pagination['perPage'], $pagination['offset']])
         );
 
         $pageTitle    = 'Documents';

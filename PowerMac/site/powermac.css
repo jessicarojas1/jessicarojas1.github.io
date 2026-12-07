@@ -1,0 +1,14 @@
+.pm-hero { padding: 4rem 0 3rem; }
+.pm-lead { max-width: 640px; }
+.pm-hash code { word-break: break-all; }
+.pm-brand-icon { border-radius: 6px; }
+.pm-feature {
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  background: var(--bs-tertiary-bg);
+}
+.pm-feature h3 { color: var(--bs-primary); margin-bottom: .4rem; }
+.pm-feature p { margin: 0; font-size: .9rem; color: var(--bs-secondary-color); }
+.pm-steps li { margin-bottom: .6rem; }
