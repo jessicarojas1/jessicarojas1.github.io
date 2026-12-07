@@ -79,7 +79,7 @@ services:
 
   db:
     profiles: ["bundled-db"]
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     # pal_admin is the bootstrap superuser, used only for administration. On first start,
     # init-roles.sh creates the least-privilege pal_owner (migrations) and pal_app (runtime) roles.
     environment:
