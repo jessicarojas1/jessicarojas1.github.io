@@ -4042,6 +4042,9 @@ CREATE TABLE IF NOT EXISTS aegis.risks (
     tenant_id bigint DEFAULT 1 NOT NULL,
     source character varying(100),
     source_external_id character varying(500),
+    treatment_plan text,
+    treatment_status character varying(50),
+    due_date date,
     CONSTRAINT risks_assessment_status_check CHECK (((assessment_status)::text = ANY ((ARRAY['draft'::character varying, 'pending_review'::character varying, 'approved'::character varying])::text[]))),
     CONSTRAINT risks_confidence_check CHECK (((confidence)::text = ANY ((ARRAY['low'::character varying, 'medium'::character varying, 'high'::character varying])::text[]))),
     CONSTRAINT risks_impact_check CHECK (((impact >= 1) AND (impact <= 5))),
@@ -4839,9 +4842,13 @@ CREATE TABLE IF NOT EXISTS aegis.vendor_assessments (
     score integer,
     findings text,
     recommendations text,
+    overall_score integer,
+    risk_rating character varying(20),
+    next_assessment_date date,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     tenant_id bigint DEFAULT 1 NOT NULL,
+    CONSTRAINT vendor_assessments_overall_score_check CHECK ((overall_score IS NULL OR ((overall_score >= 0) AND (overall_score <= 100)))),
     CONSTRAINT vendor_assessments_score_check CHECK (((score >= 0) AND (score <= 100))),
     CONSTRAINT vendor_assessments_status_check CHECK (((status)::text = ANY ((ARRAY['planned'::character varying, 'in_progress'::character varying, 'completed'::character varying, 'cancelled'::character varying])::text[])))
 );
