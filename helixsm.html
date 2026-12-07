@@ -2,13 +2,29 @@
 <html lang="en" data-bs-theme="light">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HELIX — ITIL 4 Service Management</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230891B2'/%3E%3Cpath d='M11,6 C20,6 20,17 11,20 C20,20 20,31 28,31' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M29,6 C20,6 20,17 29,20 C20,20 20,31 12,31' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E" />
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
-:root{--hsm-sidebar:#0a0f1a;--hsm-accent:#0891B2;--hsm-accent-bg:rgba(8,145,178,.13);--hsm-accent-hot:#ff5811;}
+    :root { --hx-portal-header: #1e2139; }
+      --hx-ci-server:    var(--bs-primary-bg-subtle);
+      --hx-ci-network:   var(--bs-success-bg-subtle);
+      --hx-ci-ws:        var(--bs-warning-bg-subtle);
+      --hx-ci-software:  var(--bs-purple, #ede9fe);
+      --hx-ci-service:   var(--bs-danger-bg-subtle);
+      --hx-ci-db:        var(--bs-info-bg-subtle);
+      --hx-ci-storage:   var(--bs-success-bg-subtle);
+      --hx-ci-cloud:     var(--bs-info-bg-subtle);
+      --hx-ci-other:     var(--bs-light);
+      --hx-pink-bg:      #fce7f3;
+      --hx-purple-bg:    #ede9fe;
+      --hx-purple-text:  #7c3aed;
+      --hx-stars-muted:  #d1d5db;
+      --hx-badge-dark:   #374151;
+  :root{--hsm-sidebar:#0a0f1a;--hsm-accent:#0891B2;--hsm-accent-bg:rgba(8,145,178,.13);--hsm-accent-hot:#ff5811;}
 *{box-sizing:border-box;}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 /* ── Sidebar ── */
@@ -163,7 +179,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
   <a class="nav-link" href="#" data-mod="activity"><i class="bi bi-activity"></i> Activity Log</a>
 
   <div id="sidebar-bottom">
-    <a class="nav-link" href="#" onclick="openPortal();return false"><i class="bi bi-display"></i> Self-Service Portal</a>
+    <a class="nav-link" href="#" data-action="open-portal"><i class="bi bi-display"></i> Self-Service Portal</a>
     <a class="nav-link" href="#" data-mod="settings"><i class="bi bi-gear"></i> Settings</a>
   </div>
 </nav>
@@ -173,13 +189,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
   <div id="major-inc-banner">
     <span class="blink">🚨 MAJOR INCIDENT — </span>
     <span id="major-inc-text"></span>
-    <button class="btn btn-sm btn-outline-light ms-3 py-0" onclick="clearMajorIncident()">Clear</button>
+    <button class="btn btn-sm btn-outline-light ms-3 py-0" data-action="clear-major-incident">Clear</button>
   </div>
   <div id="topbar">
     <div class="page-title" id="page-title">Dashboard</div>
     <div class="topbar-right">
-      <button class="btn btn-sm btn-outline-secondary" onclick="navigate('catalog')"><i class="bi bi-plus-lg"></i> New Request</button>
-      <button class="btn btn-sm btn-primary" onclick="openIncidentModal()"><i class="bi bi-exclamation-triangle"></i> Log Incident</button>
+      <button class="btn btn-sm btn-outline-secondary" data-action="navigate-catalog"><i class="bi bi-plus-lg"></i> New Request</button>
+      <button class="btn btn-sm btn-primary" data-action="open-incident-modal"><i class="bi bi-exclamation-triangle"></i> Log Incident</button>
       <span class="badge bg-secondary" id="topbar-org">HelixCorp</span>
     </div>
   </div>
@@ -196,7 +212,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
       <div class="row g-3 mb-3">
         <div class="col-md-7">
           <div class="stat-card">
-            <div class="sect-hdr"><h5>🔴 Critical &amp; High Incidents</h5><a href="#" class="small text-primary" onclick="navigate('incidents')">View all →</a></div>
+            <div class="sect-hdr"><h5>🔴 Critical &amp; High Incidents</h5><a href="#" class="small text-primary" data-action="navigate-incidents">View all →</a></div>
             <div id="dash-critical-inc"></div>
           </div>
         </div>
@@ -210,13 +226,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
       <div class="row g-3">
         <div class="col-md-4">
           <div class="stat-card h-100">
-            <div class="sect-hdr"><h5>📅 Upcoming Changes</h5><a href="#" class="small text-primary" onclick="navigate('changes')">View all →</a></div>
+            <div class="sect-hdr"><h5>📅 Upcoming Changes</h5><a href="#" class="small text-primary" data-action="navigate-changes">View all →</a></div>
             <div id="dash-upcoming-changes"></div>
           </div>
         </div>
         <div class="col-md-4">
           <div class="stat-card h-100">
-            <div class="sect-hdr"><h5>🔧 Active Maintenance</h5><a href="#" class="small text-primary" onclick="navigate('maintenance')">View all →</a></div>
+            <div class="sect-hdr"><h5>🔧 Active Maintenance</h5><a href="#" class="small text-primary" data-action="navigate-maintenance">View all →</a></div>
             <div id="dash-maintenance"></div>
           </div>
         </div>
@@ -238,7 +254,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
             <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-lightning"></i> Templates</button>
             <ul class="dropdown-menu" id="inc-template-menu"></ul>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="openIncidentModal()"><i class="bi bi-plus-lg"></i> Log Incident</button>
+          <button class="btn btn-primary btn-sm" data-action="open-incident-modal"><i class="bi bi-plus-lg"></i> Log Incident</button>
         </div>
       </div>
       <div id="inc-bulk-bar" class="d-flex">
@@ -246,25 +262,25 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         <input class="form-control form-control-sm me-2" style="width:160px" id="inc-bulk-assignee" placeholder="Assign to…">
         <select class="form-select form-select-sm me-2" style="width:auto" id="inc-bulk-status"><option value="">— Set Status —</option><option value="in-progress">In Progress</option><option value="pending">Pending</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select>
         <select class="form-select form-select-sm me-2" style="width:auto" id="inc-bulk-priority"><option value="">— Set Priority —</option><option value="P1">P1</option><option value="P2">P2</option><option value="P3">P3</option><option value="P4">P4</option><option value="P5">P5</option></select>
-        <button class="btn btn-sm btn-primary me-2" onclick="applyBulkAction()">Apply</button>
-        <button class="btn btn-sm btn-outline-light" onclick="clearBulkSelection()">Clear</button>
+        <button class="btn btn-sm btn-primary me-2" data-action="apply-bulk-action">Apply</button>
+        <button class="btn btn-sm btn-outline-light" data-action="clear-bulk-selection">Clear</button>
       </div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-status" onchange="renderIncidents()">
+        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-status">
           <option value="">All Statuses</option>
           <option value="new">New</option><option value="in-progress">In Progress</option>
           <option value="pending">Pending</option><option value="resolved">Resolved</option><option value="closed">Closed</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-pri" onchange="renderIncidents()">
+        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-pri">
           <option value="">All Priorities</option>
           <option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-cat" onchange="renderIncidents()">
+        <select class="form-select form-select-sm" style="width:auto" id="inc-filter-cat">
           <option value="">All Categories</option>
           <option>Network</option><option>Server</option><option>Application</option><option>Hardware</option><option>Security</option><option>Access</option><option>Email</option><option>Other</option>
         </select>
-        <input class="form-control form-control-sm" style="width:200px" id="inc-search" placeholder="Search..." oninput="renderIncidents()">
-        <select class="form-select form-select-sm ms-auto" style="width:auto" id="inc-sort" onchange="renderIncidents()">
+        <input class="form-control form-control-sm" style="width:200px" id="inc-search" placeholder="Search...">
+        <select class="form-select form-select-sm ms-auto" style="width:auto" id="inc-sort">
           <option value="created-desc">Newest first</option>
           <option value="created-asc">Oldest first</option>
           <option value="priority">Priority</option>
@@ -272,7 +288,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </select>
       </div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0" id="inc-table">
-        <thead><tr><th style="width:32px"><input type="checkbox" id="inc-select-all" onchange="toggleSelectAllInc(this)"></th><th>ID</th><th>Title</th><th>Priority</th><th>Status</th><th>Category</th><th>Assignee</th><th>SLA</th><th>Created</th><th></th></tr></thead>
+        <thead><tr><th style="width:32px"><input type="checkbox" id="inc-select-all" data-inc-select-all></th><th>ID</th><th>Title</th><th>Priority</th><th>Status</th><th>Category</th><th>Assignee</th><th>SLA</th><th>Created</th><th></th></tr></thead>
         <tbody id="inc-tbody"></tbody>
       </table></div></div>
     </div>
@@ -281,15 +297,15 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-requests">
       <div class="sect-hdr">
         <h5>Service Requests</h5>
-        <button class="btn btn-primary btn-sm" onclick="openRequestModal()"><i class="bi bi-plus-lg"></i> New Request</button>
+        <button class="btn btn-primary btn-sm" data-action="open-request-modal"><i class="bi bi-plus-lg"></i> New Request</button>
       </div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="req-filter-status" onchange="renderRequests()">
+        <select class="form-select form-select-sm" style="width:auto" id="req-filter-status">
           <option value="">All Statuses</option>
           <option value="pending-approval">Pending Approval</option><option value="approved">Approved</option>
           <option value="in-progress">In Progress</option><option value="fulfilled">Fulfilled</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option>
         </select>
-        <input class="form-control form-control-sm" style="width:220px" id="req-search" placeholder="Search..." oninput="renderRequests()">
+        <input class="form-control form-control-sm" style="width:220px" id="req-search" placeholder="Search...">
       </div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
         <thead><tr><th>ID</th><th>Request</th><th>Type</th><th>Requester</th><th>Assignee</th><th>Status</th><th>Approval</th><th>Submitted</th><th></th></tr></thead>
@@ -301,13 +317,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-changes">
       <div class="sect-hdr">
         <h5>Change Enablement</h5>
-        <button class="btn btn-primary btn-sm" onclick="openChangeModal()"><i class="bi bi-plus-lg"></i> New RFC</button>
+        <button class="btn btn-primary btn-sm" data-action="open-change-modal"><i class="bi bi-plus-lg"></i> New RFC</button>
       </div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="chg-filter-type" onchange="renderChanges()">
+        <select class="form-select form-select-sm" style="width:auto" id="chg-filter-type">
           <option value="">All Types</option><option>Standard</option><option>Normal</option><option>Emergency</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="chg-filter-status" onchange="renderChanges()">
+        <select class="form-select form-select-sm" style="width:auto" id="chg-filter-status">
           <option value="">All Statuses</option>
           <option value="draft">Draft</option><option value="submitted">Submitted</option>
           <option value="pending-cab">Pending CAB</option><option value="approved">Approved</option>
@@ -315,8 +331,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
           <option value="implementing">Implementing</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
         </select>
         <div class="btn-group btn-group-sm ms-auto">
-          <button class="btn btn-outline-secondary active" id="chg-view-table" onclick="setChangeView('table',this)"><i class="bi bi-list-ul"></i> List</button>
-          <button class="btn btn-outline-secondary" id="chg-view-pipe" onclick="setChangeView('pipeline',this)"><i class="bi bi-kanban"></i> Pipeline</button>
+          <button class="btn btn-outline-secondary active" id="chg-view-table" data-action="change-view-table"><i class="bi bi-list-ul"></i> List</button>
+          <button class="btn btn-outline-secondary" id="chg-view-pipe" data-action="change-view-pipeline"><i class="bi bi-kanban"></i> Pipeline</button>
         </div>
       </div>
       <div id="chg-table-view">
@@ -334,12 +350,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-problems">
       <div class="sect-hdr">
         <h5>Problem Management</h5>
-        <button class="btn btn-primary btn-sm" onclick="openProblemModal()"><i class="bi bi-plus-lg"></i> New Problem</button>
+        <button class="btn btn-primary btn-sm" data-action="open-problem-modal"><i class="bi bi-plus-lg"></i> New Problem</button>
       </div>
       <ul class="nav nav-tabs mb-3" id="prb-tabs">
-        <li class="nav-item"><a class="nav-link active" href="#" onclick="setPrbTab('all',this)">All Problems</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" onclick="setPrbTab('known-error',this)">Known Error DB</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" onclick="setPrbTab('open',this)">Under Investigation</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#" data-action="prb-tab-all">All Problems</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-action="prb-tab-known-error">Known Error DB</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-action="prb-tab-open">Under Investigation</a></li>
       </ul>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
         <thead><tr><th>PRB#</th><th>Title</th><th>Status</th><th>Priority</th><th>Category</th><th>Related Incidents</th><th>Assignee</th><th>Workaround</th><th></th></tr></thead>
@@ -351,20 +367,20 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-cmdb">
       <div class="sect-hdr">
         <h5>Configuration Management Database</h5>
-        <button class="btn btn-primary btn-sm" onclick="openCIModal()"><i class="bi bi-plus-lg"></i> Add CI</button>
+        <button class="btn btn-primary btn-sm" data-action="open-ci-modal"><i class="bi bi-plus-lg"></i> Add CI</button>
       </div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-type" onchange="renderCMDB()">
+        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-type">
           <option value="">All Types</option>
           <option>Server</option><option>Network</option><option>Workstation</option><option>Software</option><option>Service</option><option>Database</option><option>Storage</option><option>Cloud</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-env" onchange="renderCMDB()">
+        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-env">
           <option value="">All Environments</option><option>Production</option><option>Staging</option><option>Development</option><option>DR</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-status" onchange="renderCMDB()">
+        <select class="form-select form-select-sm" style="width:auto" id="ci-filter-status">
           <option value="">All Statuses</option><option>Active</option><option>Inactive</option><option>Retired</option><option>In Maintenance</option>
         </select>
-        <input class="form-control form-control-sm" style="width:200px" id="ci-search" placeholder="Search CIs..." oninput="renderCMDB()">
+        <input class="form-control form-control-sm" style="width:200px" id="ci-search" placeholder="Search CIs...">
       </div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
         <thead><tr><th>CI</th><th>Name</th><th>Type</th><th>Environment</th><th>Status</th><th>Owner</th><th>IP / Version</th><th>Location</th><th>Open Inc.</th><th></th></tr></thead>
@@ -376,15 +392,15 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-knowledge">
       <div class="sect-hdr">
         <h5>Knowledge Base</h5>
-        <button class="btn btn-primary btn-sm" onclick="openArticleModal()"><i class="bi bi-plus-lg"></i> New Article</button>
+        <button class="btn btn-primary btn-sm" data-action="open-article-modal"><i class="bi bi-plus-lg"></i> New Article</button>
       </div>
       <div class="filter-bar">
-        <input class="form-control form-control-sm" style="width:280px" id="kb-search" placeholder="Search articles..." oninput="renderKnowledge()">
-        <select class="form-select form-select-sm" style="width:auto" id="kb-filter-cat" onchange="renderKnowledge()">
+        <input class="form-control form-control-sm" style="width:280px" id="kb-search" placeholder="Search articles...">
+        <select class="form-select form-select-sm" style="width:auto" id="kb-filter-cat">
           <option value="">All Categories</option>
           <option>Network</option><option>Access &amp; Identity</option><option>Email</option><option>Hardware</option><option>Applications</option><option>Security</option><option>Onboarding</option><option>How-To</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="kb-filter-status" onchange="renderKnowledge()">
+        <select class="form-select form-select-sm" style="width:auto" id="kb-filter-status">
           <option value="">All</option><option value="published">Published</option><option value="draft">Draft</option>
         </select>
       </div>
@@ -395,11 +411,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-catalog">
       <div class="sect-hdr">
         <h5>Service Catalog</h5>
-        <button class="btn btn-outline-secondary btn-sm" onclick="openCatalogModal()"><i class="bi bi-plus-lg"></i> Add Service</button>
+        <button class="btn btn-outline-secondary btn-sm" data-action="open-catalog-modal"><i class="bi bi-plus-lg"></i> Add Service</button>
       </div>
       <div class="filter-bar">
-        <input class="form-control form-control-sm" style="width:250px" id="cat-search" placeholder="Search services..." oninput="renderCatalog()">
-        <select class="form-select form-select-sm" style="width:auto" id="cat-filter-cat" onchange="renderCatalog()">
+        <input class="form-control form-control-sm" style="width:250px" id="cat-search" placeholder="Search services...">
+        <select class="form-select form-select-sm" style="width:auto" id="cat-filter-cat">
           <option value="">All Categories</option>
           <option>IT Infrastructure</option><option>Access &amp; Identity</option><option>Hardware &amp; Devices</option><option>Software</option><option>Communication</option><option>Security</option>
         </select>
@@ -411,7 +427,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-sla">
       <div class="sect-hdr">
         <h5>SLA Management</h5>
-        <button class="btn btn-primary btn-sm" onclick="openSlaModal()"><i class="bi bi-plus-lg"></i> Add SLA</button>
+        <button class="btn btn-primary btn-sm" data-action="open-sla-modal"><i class="bi bi-plus-lg"></i> Add SLA</button>
       </div>
       <div class="row g-3 mb-3" id="sla-compliance-strip"></div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
@@ -435,15 +451,15 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 
     <!-- ── RELEASE MANAGEMENT ── -->
     <div class="module" id="mod-releases">
-      <div class="sect-hdr"><h5>Release Management</h5><button class="btn btn-primary btn-sm" onclick="openReleaseModal()"><i class="bi bi-plus-lg"></i> New Release</button></div>
+      <div class="sect-hdr"><h5>Release Management</h5><button class="btn btn-primary btn-sm" data-action="open-release-modal"><i class="bi bi-plus-lg"></i> New Release</button></div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="rel-filter-status" onchange="renderReleases()">
+        <select class="form-select form-select-sm" style="width:auto" id="rel-filter-status">
           <option value="">All Statuses</option><option>Planning</option><option>In Testing</option><option>Approved</option><option>Deploying</option><option>Live</option><option>Rolled Back</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="rel-filter-type" onchange="renderReleases()">
+        <select class="form-select form-select-sm" style="width:auto" id="rel-filter-type">
           <option value="">All Types</option><option>Major</option><option>Minor</option><option>Patch</option><option>Hotfix</option>
         </select>
-        <input class="form-control form-control-sm" style="width:200px" id="rel-search" placeholder="Search releases..." oninput="renderReleases()">
+        <input class="form-control form-control-sm" style="width:200px" id="rel-search" placeholder="Search releases...">
       </div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
         <thead><tr><th>ID</th><th>Release</th><th>Version</th><th>Type</th><th>Status</th><th>Planned Go-Live</th><th>Actual Go-Live</th><th>Lead</th><th>Linked Changes</th><th></th></tr></thead>
@@ -453,27 +469,27 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 
     <!-- ── MAINTENANCE WINDOWS ── -->
     <div class="module" id="mod-maintenance">
-      <div class="sect-hdr"><h5>Maintenance Windows</h5><button class="btn btn-primary btn-sm" onclick="openMaintenanceModal()"><i class="bi bi-plus-lg"></i> New Window</button></div>
+      <div class="sect-hdr"><h5>Maintenance Windows</h5><button class="btn btn-primary btn-sm" data-action="open-maintenance-modal"><i class="bi bi-plus-lg"></i> New Window</button></div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="mw-filter-status" onchange="renderMaintenance()">
+        <select class="form-select form-select-sm" style="width:auto" id="mw-filter-status">
           <option value="">All</option><option>Scheduled</option><option>In Progress</option><option>Completed</option><option>Cancelled</option>
         </select>
-        <input class="form-control form-control-sm" style="width:200px" id="mw-search" placeholder="Search..." oninput="renderMaintenance()">
+        <input class="form-control form-control-sm" style="width:200px" id="mw-search" placeholder="Search...">
       </div>
       <div class="row g-3" id="mw-grid"></div>
     </div>
 
     <!-- ── TEAMS & ON-CALL ── -->
     <div class="module" id="mod-teams">
-      <div class="sect-hdr"><h5>Teams &amp; On-Call</h5><button class="btn btn-primary btn-sm" onclick="openTeamModal()"><i class="bi bi-plus-lg"></i> New Team</button></div>
+      <div class="sect-hdr"><h5>Teams &amp; On-Call</h5><button class="btn btn-primary btn-sm" data-action="open-team-modal"><i class="bi bi-plus-lg"></i> New Team</button></div>
       <div class="row g-3" id="teams-grid"></div>
     </div>
 
     <!-- ── CAB MEETINGS ── -->
     <div class="module" id="mod-cab">
-      <div class="sect-hdr"><h5>Change Advisory Board (CAB)</h5><button class="btn btn-primary btn-sm" onclick="openCabModal()"><i class="bi bi-plus-lg"></i> New Meeting</button></div>
+      <div class="sect-hdr"><h5>Change Advisory Board (CAB)</h5><button class="btn btn-primary btn-sm" data-action="open-cab-modal"><i class="bi bi-plus-lg"></i> New Meeting</button></div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="cab-filter-status" onchange="renderCab()">
+        <select class="form-select form-select-sm" style="width:auto" id="cab-filter-status">
           <option value="">All</option><option>Scheduled</option><option>In Progress</option><option>Completed</option><option>Cancelled</option>
         </select>
       </div>
@@ -482,7 +498,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 
     <!-- ── CHANGE FREEZE ── -->
     <div class="module" id="mod-freeze">
-      <div class="sect-hdr"><h5>Change Freeze Periods</h5><button class="btn btn-primary btn-sm" onclick="openFreezeModal()"><i class="bi bi-plus-lg"></i> Add Freeze</button></div>
+      <div class="sect-hdr"><h5>Change Freeze Periods</h5><button class="btn btn-primary btn-sm" data-action="open-freeze-modal"><i class="bi bi-plus-lg"></i> Add Freeze</button></div>
       <div class="alert alert-info small mb-3" id="freeze-active-alert" style="display:none"><strong>❄️ Active Freeze:</strong> <span id="freeze-active-name"></span> — Changes of the restricted type require emergency authorization.</div>
       <div class="table-card"><div class="table-responsive"><table class="table table-hover mb-0">
         <thead><tr><th>Name</th><th>Start</th><th>End</th><th>Scope</th><th>Reason</th><th>Status</th><th></th></tr></thead>
@@ -492,15 +508,15 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 
     <!-- ── VENDOR MANAGEMENT ── -->
     <div class="module" id="mod-vendors">
-      <div class="sect-hdr"><h5>Vendor &amp; Contract Management</h5><button class="btn btn-primary btn-sm" onclick="openVendorModal()"><i class="bi bi-plus-lg"></i> Add Vendor</button></div>
+      <div class="sect-hdr"><h5>Vendor &amp; Contract Management</h5><button class="btn btn-primary btn-sm" data-action="open-vendor-modal"><i class="bi bi-plus-lg"></i> Add Vendor</button></div>
       <div class="filter-bar">
-        <select class="form-select form-select-sm" style="width:auto" id="vnd-filter-type" onchange="renderVendors()">
+        <select class="form-select form-select-sm" style="width:auto" id="vnd-filter-type">
           <option value="">All Types</option><option>Software</option><option>Hardware</option><option>Cloud</option><option>Security</option><option>Telecom</option><option>Professional Services</option>
         </select>
-        <select class="form-select form-select-sm" style="width:auto" id="vnd-filter-status" onchange="renderVendors()">
+        <select class="form-select form-select-sm" style="width:auto" id="vnd-filter-status">
           <option value="">All</option><option>Active</option><option>Expiring Soon</option><option>Expired</option><option>Inactive</option>
         </select>
-        <input class="form-control form-control-sm" style="width:200px" id="vnd-search" placeholder="Search vendors..." oninput="renderVendors()">
+        <input class="form-control form-control-sm" style="width:200px" id="vnd-search" placeholder="Search vendors...">
       </div>
       <div class="row g-3" id="vnd-grid"></div>
     </div>
@@ -509,14 +525,14 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
     <div class="module" id="mod-activity">
       <div class="sect-hdr"><h5>Activity Log</h5></div>
       <div class="filter-bar">
-        <input class="form-control form-control-sm" style="width:240px" id="act-search" placeholder="Search log…" oninput="renderActivity()">
-        <select class="form-select form-select-sm" style="width:auto" id="act-filter-mod" onchange="renderActivity()">
+        <input class="form-control form-control-sm" style="width:240px" id="act-search" placeholder="Search log…">
+        <select class="form-select form-select-sm" style="width:auto" id="act-filter-mod">
           <option value="">All Modules</option><option>Incidents</option><option>Requests</option><option>Changes</option><option>Problems</option><option>CMDB</option><option>Releases</option><option>Maintenance</option><option>Teams</option><option>Vendors</option><option>CAB</option><option>Knowledge</option><option>Catalog</option><option>SLA</option>
         </select>
-        <input class="form-control form-control-sm" type="date" id="act-filter-from" onchange="renderActivity()" style="width:auto">
+        <input class="form-control form-control-sm" type="date" id="act-filter-from" style="width:auto">
         <span class="small text-muted">to</span>
-        <input class="form-control form-control-sm" type="date" id="act-filter-to" onchange="renderActivity()" style="width:auto">
-        <button class="btn btn-outline-secondary btn-sm ms-auto" onclick="clearActivityFilters()">Clear</button>
+        <input class="form-control form-control-sm" type="date" id="act-filter-to" style="width:auto">
+        <button class="btn btn-outline-secondary btn-sm ms-auto" data-action="clear-activity-filters">Clear</button>
       </div>
       <div class="table-card"><div class="table-responsive"><table class="table table-sm mb-0">
         <thead><tr><th>Time</th><th>Module</th><th>Action</th></tr></thead>
@@ -535,7 +551,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
               <input class="form-control" id="set-org" value="HelixCorp"></div>
             <div class="mb-3"><label class="form-label small fw-semibold">Default Assignee Group</label>
               <input class="form-control" id="set-group" placeholder="e.g. Service Desk"></div>
-            <button class="btn btn-primary btn-sm" onclick="saveSettings()">Save Settings</button>
+            <button class="btn btn-primary btn-sm" data-action="save-settings">Save Settings</button>
           </div>
         </div>
         <div class="col-md-6">
@@ -543,8 +559,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
             <h6 class="fw-bold mb-3">Data</h6>
             <p class="small text-muted">All data is stored locally in your browser. Export a backup or reset to default seed data.</p>
             <div class="d-flex gap-2">
-              <button class="btn btn-outline-secondary btn-sm" onclick="exportData()"><i class="bi bi-download"></i> Export JSON</button>
-              <button class="btn btn-outline-danger btn-sm" onclick="resetData()"><i class="bi bi-trash"></i> Reset Data</button>
+              <button class="btn btn-outline-secondary btn-sm" data-action="export-data"><i class="bi bi-download"></i> Export JSON</button>
+              <button class="btn btn-outline-danger btn-sm" data-action="reset-data"><i class="bi bi-trash"></i> Reset Data</button>
             </div>
           </div>
         </div>
@@ -556,12 +572,12 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
 
 <!-- ══ SELF-SERVICE PORTAL ══ -->
 <div id="portal-overlay">
-  <div style="background:#1e2139;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10">
+  <div style="background:var(--hx-portal-header);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10">
     <div style="color:#fff;font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:8px">
       <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nxgp" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#0891B2"/><stop offset="1" stop-color="#ff5811"/></linearGradient></defs><path d="M16 1.8L29 9.4V22.6L16 30.2L3 22.6V9.4L16 1.8Z" fill="url(#nxgp)" opacity="0.2" stroke="url(#nxgp)" stroke-width="1.3" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="url(#nxgp)"/><line x1="16" y1="11.5" x2="16" y2="4.5" stroke="url(#nxgp)" stroke-width="1.4" stroke-linecap="round"/><line x1="12" y1="18.5" x2="5.5" y2="22.3" stroke="url(#nxgp)" stroke-width="1.4" stroke-linecap="round"/><line x1="20" y1="18.5" x2="26.5" y2="22.3" stroke="url(#nxgp)" stroke-width="1.4" stroke-linecap="round"/><circle cx="16" cy="3.2" r="2.2" fill="#0891B2"/><circle cx="4.8" cy="22.8" r="2.2" fill="#0891B2" opacity="0.75"/><circle cx="27.2" cy="22.8" r="2.2" fill="#ff5811" opacity="0.85"/></svg>
       HELIX <span style="font-size:.8rem;color:rgba(255,255,255,.4);font-weight:400">Self-Service Portal</span>
     </div>
-    <button class="btn btn-sm btn-outline-light" onclick="closePortal()"><i class="bi bi-x-lg"></i> Exit Portal</button>
+    <button class="btn btn-sm btn-outline-light" data-action="close-portal"><i class="bi bi-x-lg"></i> Exit Portal</button>
   </div>
   <div style="padding:32px;max-width:1100px;margin:0 auto">
     <h4 class="fw-bold mb-1">How can we help you today?</h4>
@@ -651,11 +667,11 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
             <label class="form-label fw-semibold">CSAT Rating (from requester)</label>
             <div class="d-flex align-items-center gap-3">
               <div id="inc-csat-stars">
-                <span class="csat-star" data-v="1" onclick="setCsatStar(1)">★</span>
-                <span class="csat-star" data-v="2" onclick="setCsatStar(2)">★</span>
-                <span class="csat-star" data-v="3" onclick="setCsatStar(3)">★</span>
-                <span class="csat-star" data-v="4" onclick="setCsatStar(4)">★</span>
-                <span class="csat-star" data-v="5" onclick="setCsatStar(5)">★</span>
+                <span class="csat-star" data-v="1" data-action="csat-star" data-star="1">★</span>
+                <span class="csat-star" data-v="2" data-action="csat-star" data-star="2">★</span>
+                <span class="csat-star" data-v="3" data-action="csat-star" data-star="3">★</span>
+                <span class="csat-star" data-v="4" data-action="csat-star" data-star="4">★</span>
+                <span class="csat-star" data-v="5" data-action="csat-star" data-star="5">★</span>
               </div>
               <input type="hidden" id="inc-csat-score" value="0">
               <input class="form-control form-control-sm" id="inc-csat-comment" placeholder="Optional comment" style="max-width:300px">
@@ -666,15 +682,15 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
             <div id="inc-notes-list" class="mb-2"></div>
             <div class="input-group input-group-sm">
               <input class="form-control" id="inc-note-input" placeholder="Add a timestamped work note…">
-              <button class="btn btn-outline-secondary" onclick="addIncidentNote()">Add Note</button>
+              <button class="btn btn-outline-secondary" data-action="add-incident-note">Add Note</button>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="inc-del-btn" onclick="deleteRecord('incident')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="inc-del-btn" data-action="delete-incident" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveIncident()">Save Incident</button>
+        <button class="btn btn-primary" data-action="save-incident">Save Incident</button>
       </div>
     </div>
   </div>
@@ -713,9 +729,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="req-del-btn" onclick="deleteRecord('request')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="req-del-btn" data-action="delete-request" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveRequest()">Save Request</button>
+        <button class="btn btn-primary" data-action="save-request">Save Request</button>
       </div>
     </div>
   </div>
@@ -775,10 +791,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-success btn-sm me-auto" id="chg-approve-btn" onclick="approveChange()" style="display:none"><i class="bi bi-check-lg"></i> Approve</button>
-        <button class="btn btn-outline-danger btn-sm" id="chg-del-btn" onclick="deleteRecord('change')" style="display:none">Delete</button>
+        <button class="btn btn-outline-success btn-sm me-auto" id="chg-approve-btn" data-action="approve-change" style="display:none"><i class="bi bi-check-lg"></i> Approve</button>
+        <button class="btn btn-outline-danger btn-sm" id="chg-del-btn" data-action="delete-change" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveChange()">Save RFC</button>
+        <button class="btn btn-primary" data-action="save-change">Save RFC</button>
       </div>
     </div>
   </div>
@@ -824,10 +840,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-warning btn-sm me-auto" id="prb-ke-btn" onclick="markKnownError()" style="display:none">Mark Known Error</button>
-        <button class="btn btn-outline-danger btn-sm" id="prb-del-btn" onclick="deleteRecord('problem')" style="display:none">Delete</button>
+        <button class="btn btn-outline-warning btn-sm me-auto" id="prb-ke-btn" data-action="mark-known-error" style="display:none">Mark Known Error</button>
+        <button class="btn btn-outline-danger btn-sm" id="prb-del-btn" data-action="delete-problem" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveProblem()">Save Problem</button>
+        <button class="btn btn-primary" data-action="save-problem">Save Problem</button>
       </div>
     </div>
   </div>
@@ -874,9 +890,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="ci-del-btn" onclick="deleteRecord('ci')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="ci-del-btn" data-action="delete-ci" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveCI()">Save CI</button>
+        <button class="btn btn-primary" data-action="save-ci">Save CI</button>
       </div>
     </div>
   </div>
@@ -907,9 +923,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="art-del-btn" onclick="deleteRecord('article')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="art-del-btn" data-action="delete-article" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveArticle()">Save Article</button>
+        <button class="btn btn-primary" data-action="save-article">Save Article</button>
       </div>
     </div>
   </div>
@@ -942,9 +958,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="cat-del-btn" onclick="deleteRecord('catalog')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="cat-del-btn" data-action="delete-catalog" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveCatalog()">Save Service</button>
+        <button class="btn btn-primary" data-action="save-catalog">Save Service</button>
       </div>
     </div>
   </div>
@@ -980,9 +996,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="sla-del-btn" onclick="deleteRecord('sla')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="sla-del-btn" data-action="delete-sla" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveSla()">Save SLA</button>
+        <button class="btn btn-primary" data-action="save-sla">Save SLA</button>
       </div>
     </div>
   </div>
@@ -1017,9 +1033,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="cab-del-btn" onclick="deleteRecord('cab')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="cab-del-btn" data-action="delete-cab" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveCab()">Save Meeting</button>
+        <button class="btn btn-primary" data-action="save-cab">Save Meeting</button>
       </div>
     </div>
   </div>
@@ -1048,9 +1064,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="frz-del-btn" onclick="deleteRecord('freeze')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="frz-del-btn" data-action="delete-freeze" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveFreeze()">Save Freeze</button>
+        <button class="btn btn-primary" data-action="save-freeze">Save Freeze</button>
       </div>
     </div>
   </div>
@@ -1093,9 +1109,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="vnd-del-btn" onclick="deleteRecord('vendor')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="vnd-del-btn" data-action="delete-vendor" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveVendor()">Save Vendor</button>
+        <button class="btn btn-primary" data-action="save-vendor">Save Vendor</button>
       </div>
     </div>
   </div>
@@ -1141,9 +1157,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="rel-del-btn" onclick="deleteRecord('release')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="rel-del-btn" data-action="delete-release" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveRelease()">Save Release</button>
+        <button class="btn btn-primary" data-action="save-release">Save Release</button>
       </div>
     </div>
   </div>
@@ -1186,9 +1202,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="mw-del-btn" onclick="deleteRecord('maintenance')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="mw-del-btn" data-action="delete-maintenance" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveMaintenance()">Save Window</button>
+        <button class="btn btn-primary" data-action="save-maintenance">Save Window</button>
       </div>
     </div>
   </div>
@@ -1227,9 +1243,9 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f8;margin:0;}
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-outline-danger btn-sm me-auto" id="team-del-btn" onclick="deleteRecord('team')" style="display:none">Delete</button>
+        <button class="btn btn-outline-danger btn-sm me-auto" id="team-del-btn" data-action="delete-team" style="display:none">Delete</button>
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button class="btn btn-primary" onclick="saveTeam()">Save Team</button>
+        <button class="btn btn-primary" data-action="save-team">Save Team</button>
       </div>
     </div>
   </div>
@@ -1258,7 +1274,7 @@ function prbId(){return'PRB'+String(_prbNum++).padStart(4,'0');}
 function priBadge(p){const m={P1:'danger',P2:'danger',P3:'warning',P4:'info',P5:'secondary'};const t={P1:'P1 Critical',P2:'P2 High',P3:'P3 Medium',P4:'P4 Low',P5:'P5 Info'};return`<span class="badge bg-${m[p]||'secondary'}">${t[p]||p}</span>`;}
 function statusBadge(s){const m={'new':'primary','in-progress':'info','pending':'warning','resolved':'success','closed':'secondary','draft':'secondary','submitted':'primary','pending-cab':'warning','approved':'success','rejected':'danger','scheduled':'primary','implementing':'info','completed':'success','cancelled':'secondary','open':'danger','under-investigation':'warning','known-error':'warning','fulfilled':'success','pending-approval':'warning','active':'success','inactive':'secondary','retired':'dark','in-maintenance':'warning'};return`<span class="badge bg-${m[s]||'secondary'}">${escHtml(s.replace(/-/g,' '))}</span>`;}
 function riskBadge(r){const m={Low:'success',Medium:'warning',High:'danger',Critical:'danger'};return`<span class="badge bg-${m[r]||'secondary'}">${r||'—'}</span>`;}
-function ciTypeIcon(t){const m={Server:'🖥️',Network:'🌐',Workstation:'💻',Software:'📦',Service:'⚙️',Database:'🗄️',Storage:'💾',Cloud:'☁️'};const c={Server:'#dbeafe',Network:'#d1fae5',Workstation:'#fef3c7',Software:'#ede9fe',Service:'#fee2e2',Database:'#fce7f3',Storage:'#f0fdf4',Cloud:'#e0f2fe'};return`<div class="ci-icon" style="background:${c[t]||'#f3f4f6'}">${m[t]||'📋'}</div>`;}
+function ciTypeIcon(t){const m={Server:'🖥️',Network:'🌐',Workstation:'💻',Software:'📦',Service:'⚙️',Database:'🗄️',Storage:'💾',Cloud:'☁️'};const c={Server:'var(--hx-ci-server)',Network:'var(--hx-ci-network)',Workstation:'var(--hx-ci-ws)',Software:'var(--hx-ci-software)',Service:'var(--hx-ci-service)',Database:'var(--hx-ci-db)',Storage:'var(--hx-ci-storage)',Cloud:'var(--hx-ci-cloud)'};return`<div class="ci-icon" style="background:${c[t]||'var(--hx-ci-other)'}">${m[t]||'📋'}</div>`;}
 
 /* ── SLA calculation ── */
 function getSlaInfo(inc){
@@ -1524,12 +1540,12 @@ function renderDashboard(){
   resolved.forEach(i=>{const s=getSlaInfo(i);if(s&&(s.status==='met'))slamet++;});
   const slaPct=resolved.length?Math.round(slamet/resolved.length*100):100;
   document.getElementById('dash-stats').innerHTML=`
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#fee2e2"><span style="font-size:1.3rem">🚨</span></div><div><div class="stat-val text-danger">${open.length}</div><div class="stat-label">Open Incidents</div></div></div></div>
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#fef3c7"><span style="font-size:1.3rem">🔴</span></div><div><div class="stat-val text-warning">${p1+p2}</div><div class="stat-label">P1 / P2 Open</div></div></div></div>
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#dbeafe"><span style="font-size:1.3rem">🔄</span></div><div><div class="stat-val text-primary">${pendChg}</div><div class="stat-label">Changes Pending</div></div></div></div>
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#fce7f3"><span style="font-size:1.3rem">⏳</span></div><div><div class="stat-val">${pendReq}</div><div class="stat-label">Requests Awaiting</div></div></div></div>
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#d1fae5"><span style="font-size:1.3rem">📊</span></div><div><div class="stat-val text-success">${slaPct}%</div><div class="stat-label">SLA Compliance</div></div></div></div>
-    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:#ede9fe"><span style="font-size:1.3rem">🐛</span></div><div><div class="stat-val text-purple" style="color:#7c3aed">${openPrb}</div><div class="stat-label">Open Problems</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--bs-danger-bg-subtle)"><span style="font-size:1.3rem">🚨</span></div><div><div class="stat-val text-danger">${open.length}</div><div class="stat-label">Open Incidents</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--bs-warning-bg-subtle)"><span style="font-size:1.3rem">🔴</span></div><div><div class="stat-val text-warning">${p1+p2}</div><div class="stat-label">P1 / P2 Open</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--bs-primary-bg-subtle)"><span style="font-size:1.3rem">🔄</span></div><div><div class="stat-val text-primary">${pendChg}</div><div class="stat-label">Changes Pending</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--hx-pink-bg)"><span style="font-size:1.3rem">⏳</span></div><div><div class="stat-val">${pendReq}</div><div class="stat-label">Requests Awaiting</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--bs-success-bg-subtle)"><span style="font-size:1.3rem">📊</span></div><div><div class="stat-val text-success">${slaPct}%</div><div class="stat-label">SLA Compliance</div></div></div></div>
+    <div class="col-6 col-md col-lg"><div class="stat-card h-100 d-flex align-items-center gap-3"><div class="stat-icon" style="background:var(--hx-purple-bg)"><span style="font-size:1.3rem">🐛</span></div><div><div class="stat-val text-purple" style="color:var(--hx-purple-text)">${openPrb}</div><div class="stat-label">Open Problems</div></div></div></div>
   `;
   renderDashCharts();
   renderCriticalInc();
@@ -1557,7 +1573,7 @@ function renderCriticalInc(){
   const inc=(DB.incidents||[]).filter(i=>['P1','P2'].includes(i.priority)&&!['resolved','closed'].includes(i.status));
   if(!inc.length){document.getElementById('dash-critical-inc').innerHTML='<p class="text-muted small py-2">No open P1/P2 incidents. ✅</p>';return;}
   document.getElementById('dash-critical-inc').innerHTML=`<div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>ID</th><th>Title</th><th>Priority</th><th>SLA</th><th>Assignee</th></tr></thead><tbody>`
-    +inc.map(i=>{const sla=getSlaInfo(i);return`<tr style="cursor:pointer" onclick="openIncidentModal('${i.id}')"><td class="fw-semibold">${i.id}</td><td>${escHtml(i.title)}</td><td>${priBadge(i.priority)}</td><td class="${sla?sla.cls:''}">${sla?sla.label:'—'}</td><td>${escHtml(i.assignee||'Unassigned')}</td></tr>`;}).join('')
+    +inc.map(i=>{const sla=getSlaInfo(i);return`<tr style="cursor:pointer" data-open-row="incident" data-id="${i.id}"><td class="fw-semibold">${i.id}</td><td>${escHtml(i.title)}</td><td>${priBadge(i.priority)}</td><td class="${sla?sla.cls:''}">${sla?sla.label:'—'}</td><td>${escHtml(i.assignee||'Unassigned')}</td></tr>`;}).join('')
     +`</tbody></table></div>`;
 }
 function renderDashActivity(){
@@ -1584,7 +1600,7 @@ function renderIncidents(){
   else if(sort==='sla'){items.sort((a,b)=>{const sa=getSlaInfo(a);const sb=getSlaInfo(b);const ord={breached:0,'at-risk':1,ok:2,met:3,'no-sla':4};return(ord[sa?.status]||9)-(ord[sb?.status]||9);});}
   document.getElementById('inc-tbody').innerHTML=items.length?items.map(i=>{
     const sla=getSlaInfo(i);
-    return`<tr style="cursor:pointer" onclick="openIncidentModal('${i.id}')">
+    return`<tr style="cursor:pointer" data-open-row="incident" data-id="${i.id}">
       <td class="fw-semibold text-primary">${i.id}</td>
       <td><div class="fw-semibold">${escHtml(i.title)}</div><div class="text-muted small">${escHtml(i.subcategory||'')}${i.group?` · ${escHtml(i.group)}`:''}</div></td>
       <td>${priBadge(i.priority)}</td>
@@ -1593,7 +1609,7 @@ function renderIncidents(){
       <td>${escHtml(i.assignee||'—')}</td>
       <td class="${sla?sla.cls:''} small">${sla?sla.label:'—'}</td>
       <td class="small text-muted">${fmtDate(i.created)}</td>
-      <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openIncidentModal('${i.id}')">Edit</button></td>
+      <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="incident" data-id="${i.id}">Edit</button></td>
     </tr>`;}).join(''):'<tr><td colspan="9" class="text-center text-muted py-4">No incidents match your filters.</td></tr>';
   updateSidebarBadges();
 }
@@ -1668,7 +1684,7 @@ function renderRequests(){
   if(fs)items=items.filter(r=>r.status===fs);
   if(q)items=items.filter(r=>(r.title+r.type+r.requester).toLowerCase().includes(q));
   items.sort((a,b)=>b.created.localeCompare(a.created));
-  document.getElementById('req-tbody').innerHTML=items.length?items.map(r=>`<tr style="cursor:pointer" onclick="openRequestModal('${r.id}')">
+  document.getElementById('req-tbody').innerHTML=items.length?items.map(r=>`<tr style="cursor:pointer" data-open-row="request" data-id="${r.id}">
     <td class="fw-semibold text-primary">${r.id}</td>
     <td><div class="fw-semibold">${escHtml(r.title)}</div>${r.due?`<div class="text-muted small">Due: ${fmtDate(r.due)}</div>`:''}</td>
     <td>${escHtml(r.type||'—')}</td>
@@ -1677,7 +1693,7 @@ function renderRequests(){
     <td>${statusBadge(r.status)}</td>
     <td><span class="badge bg-${r.approval==='approved'?'success':r.approval==='rejected'?'danger':'secondary'}">${escHtml(r.approval||'pending')}</span></td>
     <td class="small text-muted">${fmtDate(r.created)}</td>
-    <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openRequestModal('${r.id}')">Edit</button></td>
+    <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="request" data-id="${r.id}">Edit</button></td>
   </tr>`).join(''):'<tr><td colspan="9" class="text-center text-muted py-4">No requests found.</td></tr>';
   updateSidebarBadges();
 }
@@ -1732,7 +1748,7 @@ function renderChanges(){
   items.sort((a,b)=>b.created.localeCompare(a.created));
   if(_chgView==='pipeline'){renderChangePipeline(items);return;}
   const typeColor={Standard:'success',Normal:'primary',Emergency:'danger'};
-  document.getElementById('chg-tbody').innerHTML=items.length?items.map(c=>`<tr style="cursor:pointer" onclick="openChangeModal('${c.id}')">
+  document.getElementById('chg-tbody').innerHTML=items.length?items.map(c=>`<tr style="cursor:pointer" data-open-row="change" data-id="${c.id}">
     <td class="fw-semibold text-primary">${c.id}</td>
     <td><div class="fw-semibold">${escHtml(c.title)}</div>${c.planned_start?`<div class="text-muted small">Planned: ${fmtDate(c.planned_start)}</div>`:''}</td>
     <td><span class="badge bg-${typeColor[c.type]||'secondary'}">${c.type||'—'}</span></td>
@@ -1741,14 +1757,14 @@ function renderChanges(){
     <td class="small">${c.planned_start?fmtDate(c.planned_start):'—'}</td>
     <td class="small">${escHtml(c.cab||'—')}</td>
     <td class="small">${escHtml(c.assignee||'—')}</td>
-    <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openChangeModal('${c.id}')">Edit</button></td>
+    <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="change" data-id="${c.id}">Edit</button></td>
   </tr>`).join(''):'<tr><td colspan="9" class="text-center text-muted py-4">No changes found.</td></tr>';
 }
 function renderChangePipeline(items){
   const stages=[{key:'draft',label:'Draft'},{key:'submitted',label:'Submitted'},{key:'pending-cab',label:'Pending CAB'},{key:'approved',label:'Approved'},{key:'scheduled',label:'Scheduled'},{key:'implementing',label:'Implementing'},{key:'completed',label:'Completed'}];
   document.getElementById('chg-pipeline').innerHTML=stages.map(s=>{
     const cols=items.filter(c=>c.status===s.key);
-    return`<div class="col"><div class="pipe-col"><div class="pipe-header">${s.label} <span class="badge bg-secondary">${cols.length}</span></div>${cols.map(c=>`<div class="pipe-item" onclick="openChangeModal('${c.id}')"><div class="small fw-semibold mb-1">${escHtml(c.title)}</div><div class="d-flex gap-1 flex-wrap"><span class="badge bg-${{'Standard':'success','Normal':'primary','Emergency':'danger'}[c.type]||'secondary'} small">${c.type}</span>${riskBadge(c.risk)}</div></div>`).join('')||'<div class="text-muted small px-3 py-2">—</div>'}</div></div>`;
+    return`<div class="col"><div class="pipe-col"><div class="pipe-header">${s.label} <span class="badge bg-secondary">${cols.length}</span></div>${cols.map(c=>`<div class="pipe-item" data-open-row="change" data-id="${c.id}" style="cursor:pointer"><div class="small fw-semibold mb-1">${escHtml(c.title)}</div><div class="d-flex gap-1 flex-wrap"><span class="badge bg-${{'Standard':'success','Normal':'primary','Emergency':'danger'}[c.type]||'secondary'} small">${c.type}</span>${riskBadge(c.risk)}</div></div>`).join('')||'<div class="text-muted small px-3 py-2">—</div>'}</div></div>`;
   }).join('');
 }
 let _chgModalBS=null;
@@ -1815,7 +1831,7 @@ function renderProblems(){
   else if(_prbTab==='open')items=items.filter(p=>['open','under-investigation'].includes(p.status));
   const priOrder={P1:1,P2:2,P3:3,P4:4};
   items.sort((a,b)=>(priOrder[a.priority]||9)-(priOrder[b.priority]||9));
-  document.getElementById('prb-tbody').innerHTML=items.length?items.map(p=>`<tr style="cursor:pointer" onclick="openProblemModal('${p.id}')">
+  document.getElementById('prb-tbody').innerHTML=items.length?items.map(p=>`<tr style="cursor:pointer" data-open-row="problem" data-id="${p.id}">
     <td class="fw-semibold text-primary">${p.id}</td>
     <td><div class="fw-semibold">${escHtml(p.title)}</div><div class="text-muted small">${escHtml(p.description||'').slice(0,60)}…</div></td>
     <td>${statusBadge(p.status)}</td>
@@ -1824,7 +1840,7 @@ function renderProblems(){
     <td class="small">${escHtml(p.related_incidents||'—')}</td>
     <td>${escHtml(p.assignee||'—')}</td>
     <td>${p.workaround?'<span class="badge bg-success">Yes</span>':'<span class="badge bg-secondary">No</span>'}</td>
-    <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openProblemModal('${p.id}')">Edit</button></td>
+    <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="problem" data-id="${p.id}">Edit</button></td>
   </tr>`).join(''):'<tr><td colspan="9" class="text-center text-muted py-4">No problems found.</td></tr>';
 }
 let _prbModalBS=null;
@@ -1880,7 +1896,7 @@ function renderCMDB(){
   if(q)items=items.filter(c=>(c.name+c.owner+c.ip+c.os).toLowerCase().includes(q));
   document.getElementById('ci-tbody').innerHTML=items.length?items.map(c=>{
     const openInc=(DB.incidents||[]).filter(i=>i.ci===c.id&&!['resolved','closed'].includes(i.status)).length;
-    return`<tr style="cursor:pointer" onclick="openCIModal('${c.id}')">
+    return`<tr style="cursor:pointer" data-open-row="ci" data-id="${c.id}">
       <td>${ciTypeIcon(c.type)}</td>
       <td><div class="fw-semibold">${escHtml(c.name)}</div><div class="text-muted small">${escHtml(c.notes||'').slice(0,50)}</div></td>
       <td><span class="badge bg-secondary">${c.type}</span></td>
@@ -1890,7 +1906,7 @@ function renderCMDB(){
       <td class="small">${escHtml(c.ip||'—')}</td>
       <td class="small">${escHtml(c.location||'—')}</td>
       <td>${openInc?`<span class="badge bg-danger">${openInc}</span>`:'<span class="text-muted">—</span>'}</td>
-      <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openCIModal('${c.id}')">Edit</button></td>
+      <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="ci" data-id="${c.id}">Edit</button></td>
     </tr>`;}).join(''):'<tr><td colspan="10" class="text-center text-muted py-4">No CIs found.</td></tr>';
 }
 let _ciModalBS=null;
@@ -1940,9 +1956,9 @@ function renderKnowledge(){
   const catColors={Network:'#dbeafe','Access & Identity':'#fce7f3',Email:'#d1fae5',Hardware:'#fef3c7',Applications:'#ede9fe',Security:'#fee2e2',Onboarding:'#e0f2fe','How-To':'#f0fdf4'};
   document.getElementById('kb-grid').innerHTML=items.length?items.map(a=>`
     <div class="col-md-6 col-lg-4">
-      <div class="kb-card h-100" onclick="viewArticle('${a.id}')">
+      <div class="kb-card h-100" data-view-article="${a.id}" style="cursor:pointer">
         <div class="d-flex align-items-start justify-content-between mb-2">
-          <span class="badge rounded-pill" style="background:${catColors[a.category]||'#f3f4f6'};color:#374151">${escHtml(a.category)}</span>
+          <span class="badge rounded-pill" style="background:${catColors[a.category]||'var(--hx-ci-other)'};color:var(--hx-badge-dark)">${escHtml(a.category)}</span>
           ${a.status==='draft'?'<span class="badge bg-secondary">Draft</span>':''}
         </div>
         <div class="fw-bold mb-1">${escHtml(a.title)}</div>
@@ -2003,13 +2019,13 @@ function renderCatalog(){
   const fc=document.getElementById('cat-filter-cat')?.value;
   if(q)items=items.filter(s=>(s.name+s.desc+s.category).toLowerCase().includes(q));
   if(fc)items=items.filter(s=>s.category===fc);
-  const catColors={'IT Infrastructure':'#dbeafe','Access & Identity':'#fce7f3','Hardware & Devices':'#fef3c7',Software:'#ede9fe',Communication:'#d1fae5',Security:'#fee2e2'};
+  const catColors={'IT Infrastructure':'#dbeafe','Access & Identity':'#fce7f3','Hardware & Devices':'#fef3c7',Software:'var(--hx-ci-software)',Communication:'#d1fae5',Security:'#fee2e2'};
   document.getElementById('cat-grid').innerHTML=items.length?items.map(s=>`
     <div class="col-md-6 col-lg-4 col-xl-3">
       <div class="cat-card h-100 d-flex flex-column">
         <div class="d-flex align-items-center gap-3 mb-2">
           <div style="font-size:2rem">${s.icon||'📋'}</div>
-          <div><div class="fw-bold">${escHtml(s.name)}</div><span class="badge rounded-pill small" style="background:${catColors[s.category]||'#f3f4f6'};color:#374151">${escHtml(s.category)}</span></div>
+          <div><div class="fw-bold">${escHtml(s.name)}</div><span class="badge rounded-pill small" style="background:${catColors[s.category]||'var(--hx-ci-other)'};color:var(--hx-badge-dark)">${escHtml(s.category)}</span></div>
         </div>
         <div class="text-muted small mb-3 flex-grow-1">${escHtml(s.desc||'')}</div>
         <div class="d-flex justify-content-between small text-muted mb-3">
@@ -2017,8 +2033,8 @@ function renderCatalog(){
           <span>👤 ${escHtml(s.owner||'IT')}</span>
         </div>
         <div class="d-flex gap-2">
-          <button class="btn btn-primary btn-sm flex-grow-1" onclick="raiseRequest('${s.id}')">Request Now</button>
-          <button class="btn btn-outline-secondary btn-sm" onclick="openCatalogModal('${s.id}')"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-primary btn-sm flex-grow-1" data-raise-request="${s.id}">Request Now</button>
+          <button class="btn btn-outline-secondary btn-sm" data-open="catalog" data-id="${s.id}"><i class="bi bi-pencil"></i></button>
         </div>
       </div>
     </div>`).join(''):'<div class="col-12 text-center text-muted py-5">No services found.</div>';
@@ -2077,7 +2093,7 @@ function renderSLA(){
     let met=0;resolved.forEach(i=>{const si=getSlaInfo(i);if(si&&si.status==='met')met++;});
     const pct=resolved.length?Math.round(met/resolved.length*100):100;
     const color=pct>=s.target_pct?'success':pct>=s.target_pct-10?'warning':'danger';
-    return`<tr onclick="openSlaModal('${s.id}')" style="cursor:pointer">
+    return`<tr style="cursor:pointer" data-open-row="sla" data-id="${s.id}">
       <td class="fw-semibold">${escHtml(s.name)}</td>
       <td>${priBadge(s.priority)}</td>
       <td>${s.response_hours<1?Math.round(s.response_hours*60)+' min':s.response_hours+'h'}</td>
@@ -2086,7 +2102,7 @@ function renderSLA(){
       <td class="text-${color} fw-bold">${pct}%</td>
       <td><div class="sla-bar" style="width:100px"><div class="sla-bar-fill bg-${color}" style="width:${pct}%"></div></div></td>
       <td><span class="badge bg-${s.active?'success':'secondary'}">${s.active?'Active':'Inactive'}</span></td>
-      <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openSlaModal('${s.id}')">Edit</button></td>
+      <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="sla" data-id="${s.id}">Edit</button></td>
     </tr>`;}).join(''):'<tr><td colspan="9" class="text-center text-muted py-4">No SLAs defined.</td></tr>';
 }
 let _slaModalBS=null;
@@ -2223,7 +2239,7 @@ function renderDashCsat(){
   const el=document.getElementById('dash-csat');if(!el)return;
   const rated=(DB.incidents||[]).filter(i=>i.csat&&i.csat.score);
   const avg=rated.length?rated.reduce((s,i)=>s+i.csat.score,0)/rated.length:null;
-  const stars=n=>Array.from({length:5},(_,i)=>`<span style="color:${i<Math.round(n)?'#f59e0b':'#d1d5db'}">★</span>`).join('');
+  const stars=n=>Array.from({length:5},(_,i)=>`<span style="color:${i<Math.round(n)?'var(--bs-warning)':'var(--hx-stars-muted)'}">★</span>`).join('');
   el.innerHTML=`<div class="text-center mb-3"><div class="fs-2 fw-bold">${avg?avg.toFixed(1):'—'}</div><div>${avg?stars(avg):''}</div><div class="text-muted small">${rated.length} ratings</div></div>`;
   // top teams by incidents resolved
   const teams=DB.teams||[];
@@ -2309,7 +2325,7 @@ function renderReleases(){
   items.sort((a,b)=>(b.planned||'').localeCompare(a.planned||''));
   const typeColor={Major:'danger',Minor:'primary',Patch:'success',Hotfix:'warning'};
   const statusColor={Planning:'secondary','In Testing':'info',Approved:'primary',Deploying:'warning',Live:'success','Rolled Back':'danger'};
-  document.getElementById('rel-tbody').innerHTML=items.length?items.map(r=>`<tr style="cursor:pointer" onclick="openReleaseModal('${r.id}')">
+  document.getElementById('rel-tbody').innerHTML=items.length?items.map(r=>`<tr style="cursor:pointer" data-open-row="release" data-id="${r.id}">
     <td class="fw-semibold text-primary">${r.id}</td>
     <td><div class="fw-semibold">${escHtml(r.title)}</div><div class="text-muted small">${escHtml(r.description||'').slice(0,70)}</div></td>
     <td><span class="rel-version">${escHtml(r.version||'—')}</span></td>
@@ -2319,7 +2335,7 @@ function renderReleases(){
     <td class="small">${r.actual?fmtDate(r.actual):'<span class="text-muted">—</span>'}</td>
     <td class="small">${escHtml(r.lead||'—')}</td>
     <td class="small">${escHtml(r.linked_changes||'—')}</td>
-    <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openReleaseModal('${r.id}')">Edit</button></td>
+    <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="release" data-id="${r.id}">Edit</button></td>
   </tr>`).join(''):'<tr><td colspan="10" class="text-center text-muted py-4">No releases found.</td></tr>';
 }
 let _relModalBS=null;
@@ -2372,7 +2388,7 @@ function renderMaintenance(){
   const statusColor={'In Progress':'danger',Scheduled:'warning',Completed:'success',Cancelled:'secondary'};
   document.getElementById('mw-grid').innerHTML=items.length?items.map(m=>`
     <div class="col-md-6">
-      <div class="team-card" onclick="openMaintenanceModal('${m.id}')" style="cursor:pointer">
+      <div class="team-card" data-open-row="maintenance" data-id="${m.id}" style="cursor:pointer">
         <div class="d-flex justify-content-between align-items-start mb-2">
           <div class="fw-bold">${escHtml(m.title)}</div>
           <span class="badge bg-${statusColor[m.status]||'secondary'}">${m.status}</span>
@@ -2434,7 +2450,7 @@ function renderTeams(){
             <div class="fw-bold fs-6">${escHtml(t.name)}</div>
             <div class="text-muted small">${escHtml(t.specialty||'')}</div>
           </div>
-          <button class="btn btn-outline-secondary btn-sm py-0" onclick="openTeamModal('${t.id}')">Edit</button>
+          <button class="btn btn-outline-secondary btn-sm py-0" data-open="team" data-id="${t.id}">Edit</button>
         </div>
         <div class="d-flex gap-2 align-items-center mb-2">
           <span class="oncall-badge">🟢 On-Call: ${escHtml(t.oncall||'—')}</span>
@@ -2447,7 +2463,7 @@ function renderTeams(){
         <div class="small mb-2"><span class="fw-semibold">Members:</span> ${escHtml(t.members||'—')}</div>
         <div class="small text-muted border-top pt-2 mt-1"><strong>Escalation:</strong> ${escHtml(t.escalation||'—')} · ${escHtml(t.esc_phone||'—')}</div>
         <div class="mt-2">
-          <a href="#" class="small text-primary me-2" onclick="navigate('incidents');document.getElementById('inc-filter-status').value='';document.getElementById('inc-search').value='${escHtml(t.name)}';renderIncidents();return false">View incidents →</a>
+          <a href="#" class="small text-primary me-2" data-view-team-inc="${escHtml(t.name)}">View incidents →</a>
         </div>
       </div>
     </div>`).join(''):'<div class="col-12 text-center text-muted py-5">No teams defined yet.</div>';
@@ -2568,7 +2584,7 @@ function clearBulkSelection(){_selectedIncs.clear();document.querySelectorAll('.
 function buildTemplateMenu(){
   const menu=document.getElementById('inc-template-menu');
   if(!menu)return;
-  menu.innerHTML=(DB.templates||[]).map(t=>`<li><a class="dropdown-item tpl-item" href="#" onclick="applyTemplate('${t.id}');return false">${priBadge(t.priority)} ${escHtml(t.name)}</a></li>`).join('');
+  menu.innerHTML=(DB.templates||[]).map(t=>`<li><a class="dropdown-item tpl-item" href="#" data-apply-template="${t.id}">${priBadge(t.priority)} ${escHtml(t.name)}</a></li>`).join('');
 }
 function applyTemplate(id){
   const t=(DB.templates||[]).find(x=>x.id===id);if(!t)return;
@@ -2599,7 +2615,7 @@ function renderIncidents(){
     if(!idCell)return;
     const id=row.getAttribute('data-inc-id')||idCell.textContent.trim();
     const cb=document.createElement('td');
-    cb.innerHTML=`<input type="checkbox" class="inc-row-cb" data-id="${id}" onchange="toggleIncRow('${id}',this)" onclick="event.stopPropagation()">`;
+    cb.innerHTML=`<input type="checkbox" class="inc-row-cb" data-id="${id}" data-inc-row-id="${id}">`;
     row.insertBefore(cb,row.firstChild);
   });
   buildTemplateMenu();
@@ -2639,7 +2655,7 @@ function renderCab(){
   const statusColor={Scheduled:'primary','In Progress':'warning',Completed:'success',Cancelled:'secondary'};
   document.getElementById('cab-grid').innerHTML=items.length?items.map(c=>{
     const agenda=(c.agenda||'').split(',').map(s=>s.trim()).filter(Boolean);
-    return`<div class="col-md-6"><div class="team-card" style="cursor:pointer" onclick="openCabModal('${c.id}')">
+    return`<div class="col-md-6"><div class="team-card" style="cursor:pointer" data-open-row="cab" data-id="${c.id}">
       <div class="d-flex justify-content-between align-items-start mb-2">
         <div><div class="fw-bold">${escHtml(c.title)}</div><div class="text-muted small">🕐 ${fmtDate(c.datetime)} ${c.datetime.slice(11,16)} · 👤 ${escHtml(c.chair||'')}</div></div>
         <span class="badge bg-${statusColor[c.status]||'secondary'}">${c.status}</span>
@@ -2692,14 +2708,14 @@ function renderFreeze(){
   document.getElementById('freeze-tbody').innerHTML=items.length?[...items].sort((a,b)=>b.start.localeCompare(a.start)).map(f=>{
     const isActive=f.start<=now&&f.end>=now;
     const isPast=f.end<now;
-    return`<tr class="${isActive?'freeze-active':''}" style="cursor:pointer" onclick="openFreezeModal('${f.id}')">
+    return`<tr class="${isActive?'freeze-active':''}" style="cursor:pointer" data-open-row="freeze" data-id="${f.id}">
       <td><span class="${isActive?'freeze-badge':''}">${escHtml(f.name)}</span>${isActive?'<span class="badge bg-danger ms-2">ACTIVE</span>':isPast?'<span class="badge bg-secondary ms-2">Past</span>':'<span class="badge bg-warning text-dark ms-2">Upcoming</span>'}</td>
       <td class="small">${fmtDate(f.start)} ${f.start.slice(11,16)}</td>
       <td class="small">${fmtDate(f.end)} ${f.end.slice(11,16)}</td>
       <td><span class="badge bg-${f.scope==='all'?'danger':'warning'} text-${f.scope==='all'?'white':'dark'}">${f.scope==='all'?'All Changes':f.scope+' blocked'}</span></td>
       <td class="small text-muted">${escHtml(f.reason||'')}</td>
       <td>${isActive?'<span class="badge bg-danger">Active ❄️</span>':isPast?'<span class="badge bg-secondary">Expired</span>':'<span class="badge bg-info">Scheduled</span>'}</td>
-      <td><button class="btn btn-outline-secondary btn-sm py-0" onclick="event.stopPropagation();openFreezeModal('${f.id}')">Edit</button></td>
+      <td><button class="btn btn-outline-secondary btn-sm py-0" data-open="freeze" data-id="${f.id}">Edit</button></td>
     </tr>`;}).join(''):'<tr><td colspan="7" class="text-center text-muted py-4">No freeze periods defined.</td></tr>';
 }
 let _frzModalBS=null;
@@ -2751,16 +2767,16 @@ function renderVendors(){
   else if(fs==='Expired')items=items.filter(v=>v.expiry&&new Date(v.expiry)<Date.now());
   else if(fs==='Active')items=items.filter(v=>v.status==='Active'&&(!v.expiry||new Date(v.expiry)>Date.now()));
   else if(fs==='Inactive')items=items.filter(v=>v.status==='Inactive');
-  const typeColor={Software:'#ede9fe',Hardware:'#dbeafe',Cloud:'#d1fae5',Security:'#fee2e2',Telecom:'#fef3c7','Professional Services':'#f0fdf4'};
+  const typeColor={Software:'var(--hx-ci-software)',Hardware:'#dbeafe',Cloud:'#d1fae5',Security:'#fee2e2',Telecom:'#fef3c7','Professional Services':'#f0fdf4'};
   const typeIcon={Software:'📦',Hardware:'🖥️',Cloud:'☁️',Security:'🛡️',Telecom:'📡','Professional Services':'🤝'};
   document.getElementById('vnd-grid').innerHTML=items.length?items.map(v=>{
     const exp=vendorExpiryStatus(v);
-    return`<div class="col-md-6 col-lg-4"><div class="vendor-card ${exp.cls} h-100" style="cursor:pointer" onclick="openVendorModal('${v.id}')">
+    return`<div class="col-md-6 col-lg-4"><div class="vendor-card ${exp.cls} h-100" style="cursor:pointer" data-open-row="vendor" data-id="${v.id}">
       <div class="d-flex align-items-start gap-3 mb-2">
-        <div style="font-size:1.8rem;background:${typeColor[v.type]||'#f3f4f6'};border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center">${typeIcon[v.type]||'🏢'}</div>
+        <div style="font-size:1.8rem;background:${typeColor[v.type]||'var(--hx-ci-other)'};border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center">${typeIcon[v.type]||'🏢'}</div>
         <div class="flex-grow-1"><div class="fw-bold">${escHtml(v.name)}</div><div class="d-flex gap-1"><span class="badge bg-secondary">${v.type}</span><span class="badge bg-${exp.color} ${exp.color==='warning'?'text-dark':''}">${exp.label}</span></div></div>
       </div>
-      <div class="small mb-1">👤 ${escHtml(v.contact||'—')} · <a href="mailto:${escHtml(v.email||'')}" onclick="event.stopPropagation()">${escHtml(v.email||'—')}</a></div>
+      <div class="small mb-1">👤 ${escHtml(v.contact||'—')} · <a href="mailto:${escHtml(v.email||'')}" data-stop-propagation>${escHtml(v.email||'—')}</a></div>
       <div class="small mb-2">📞 ${escHtml(v.phone||'—')}</div>
       <div class="small mb-2 text-muted">${escHtml((v.services||'').slice(0,120))}${(v.services||'').length>120?'…':''}</div>
       <div class="d-flex justify-content-between small">
@@ -2817,7 +2833,7 @@ function renderPortalCatalog(){
   const items=(DB.catalog||[]).filter(s=>s.status==='active').slice(0,6);
   document.getElementById('portal-catalog').innerHTML=items.map(s=>`
     <div class="col-md-6 col-lg-4">
-      <div class="portal-card" onclick="closePortal();openRequestModal(null,'${escHtml(s.name).replace(/'/g,"\\'")}')">
+      <div class="portal-card" data-portal-service="${escHtml(s.name)}" style="cursor:pointer">
         <div class="d-flex align-items-center gap-3"><div style="font-size:2.2rem">${s.icon||'📋'}</div>
         <div><div class="fw-bold">${escHtml(s.name)}</div><div class="text-muted small">⏱ ${escHtml(s.sla||'')}</div></div></div>
         <div class="text-muted small mt-2">${escHtml(s.desc||'')}</div>
@@ -2870,7 +2886,213 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   buildTemplateMenu();
   navigate('dashboard');
+
+  // CSP-compliant delegation for data-action buttons
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var act = el.dataset.action;
+    var ACT = {
+      'add-incident-note':      addIncidentNote,
+      'apply-bulk-action':      applyBulkAction,
+      'approve-change':         approveChange,
+      'clear-activity-filters': clearActivityFilters,
+      'clear-bulk-selection':   clearBulkSelection,
+      'clear-major-incident':   clearMajorIncident,
+      'close-portal':           closePortal,
+      'delete-article':         () => deleteRecord('article'),
+      'delete-cab':             () => deleteRecord('cab'),
+      'delete-catalog':         () => deleteRecord('catalog'),
+      'delete-change':          () => deleteRecord('change'),
+      'delete-ci':              () => deleteRecord('ci'),
+      'delete-freeze':          () => deleteRecord('freeze'),
+      'delete-incident':        () => deleteRecord('incident'),
+      'delete-maintenance':     () => deleteRecord('maintenance'),
+      'delete-problem':         () => deleteRecord('problem'),
+      'delete-release':         () => deleteRecord('release'),
+      'delete-request':         () => deleteRecord('request'),
+      'delete-sla':             () => deleteRecord('sla'),
+      'delete-team':            () => deleteRecord('team'),
+      'delete-vendor':          () => deleteRecord('vendor'),
+      'export-data':            exportData,
+      'mark-known-error':       markKnownError,
+      'navigate-catalog':       () => navigate('catalog'),
+      'navigate-changes':       () => navigate('changes'),
+      'navigate-incidents':     () => navigate('incidents'),
+      'navigate-maintenance':   () => navigate('maintenance'),
+      'open-article-modal':     openArticleModal,
+      'open-ci-modal':          openCIModal,
+      'open-cab-modal':         openCabModal,
+      'open-catalog-modal':     openCatalogModal,
+      'open-change-modal':      openChangeModal,
+      'open-freeze-modal':      openFreezeModal,
+      'open-incident-modal':    openIncidentModal,
+      'open-maintenance-modal': openMaintenanceModal,
+      'open-portal':            openPortal,
+      'open-problem-modal':     openProblemModal,
+      'open-release-modal':     openReleaseModal,
+      'open-request-modal':     openRequestModal,
+      'open-sla-modal':         openSlaModal,
+      'open-team-modal':        openTeamModal,
+      'open-vendor-modal':      openVendorModal,
+      'reset-data':             resetData,
+      'save-article':           saveArticle,
+      'save-ci':                saveCI,
+      'save-cab':               saveCab,
+      'save-catalog':           saveCatalog,
+      'save-change':            saveChange,
+      'save-freeze':            saveFreeze,
+      'save-incident':          saveIncident,
+      'save-maintenance':       saveMaintenance,
+      'save-problem':           saveProblem,
+      'save-release':           saveRelease,
+      'save-request':           saveRequest,
+      'save-settings':          saveSettings,
+      'save-sla':               saveSla,
+      'save-team':              saveTeam,
+      'save-vendor':            saveVendor,
+      'change-view-pipeline':   () => setChangeView('pipeline', el),
+      'change-view-table':      () => setChangeView('table', el),
+      'csat-star':              () => setCsatStar(Number(el.dataset.star)),
+      'prb-tab-all':            () => setPrbTab('all', el),
+      'prb-tab-known-error':    () => setPrbTab('known-error', el),
+      'prb-tab-open':           () => setPrbTab('open', el),
+    };
+    if (ACT[act]) ACT[act]();
+  });
 });
+
+/* ── CSP-compliant event wiring — static filters + template-literal handlers ── */
+(function(){
+  /* ── Static filter controls wired by ID ── */
+  var byId = document.getElementById.bind(document);
+  var on   = function(id, evt, fn){ var el=byId(id); if(el) el.addEventListener(evt, fn); };
+
+  // Incident filters
+  ['inc-filter-status','inc-filter-pri','inc-filter-cat','inc-sort'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderIncidents==='function') renderIncidents(); });
+  });
+  on('inc-search','input',function(){ if(typeof renderIncidents==='function') renderIncidents(); });
+
+  // inc-select-all checkbox
+  on('inc-select-all','change',function(){ if(typeof toggleSelectAllInc==='function') toggleSelectAllInc(this); });
+
+  // Request filters
+  on('req-filter-status','change',function(){ if(typeof renderRequests==='function') renderRequests(); });
+  on('req-search','input',function(){ if(typeof renderRequests==='function') renderRequests(); });
+
+  // Change filters
+  ['chg-filter-type','chg-filter-status'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderChanges==='function') renderChanges(); });
+  });
+
+  // CMDB filters
+  ['ci-filter-type','ci-filter-env','ci-filter-status'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderCMDB==='function') renderCMDB(); });
+  });
+  on('ci-search','input',function(){ if(typeof renderCMDB==='function') renderCMDB(); });
+
+  // KB filters
+  on('kb-search','input',function(){ if(typeof renderKnowledge==='function') renderKnowledge(); });
+  ['kb-filter-cat','kb-filter-status'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderKnowledge==='function') renderKnowledge(); });
+  });
+
+  // Catalog filters
+  on('cat-search','input',function(){ if(typeof renderCatalog==='function') renderCatalog(); });
+  on('cat-filter-cat','change',function(){ if(typeof renderCatalog==='function') renderCatalog(); });
+
+  // Release filters
+  ['rel-filter-status','rel-filter-type'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderReleases==='function') renderReleases(); });
+  });
+  on('rel-search','input',function(){ if(typeof renderReleases==='function') renderReleases(); });
+
+  // Maintenance filters
+  on('mw-filter-status','change',function(){ if(typeof renderMaintenance==='function') renderMaintenance(); });
+  on('mw-search','input',function(){ if(typeof renderMaintenance==='function') renderMaintenance(); });
+
+  // CAB filter
+  on('cab-filter-status','change',function(){ if(typeof renderCab==='function') renderCab(); });
+
+  // Vendor filters
+  ['vnd-filter-type','vnd-filter-status'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderVendors==='function') renderVendors(); });
+  });
+  on('vnd-search','input',function(){ if(typeof renderVendors==='function') renderVendors(); });
+
+  // Activity filters
+  on('act-search','input',function(){ if(typeof renderActivity==='function') renderActivity(); });
+  ['act-filter-mod','act-filter-from','act-filter-to'].forEach(function(id){
+    on(id,'change',function(){ if(typeof renderActivity==='function') renderActivity(); });
+  });
+
+  /* ── Change delegation for inc-row checkboxes ── */
+  document.addEventListener('change', function(e){
+    var cb=e.target.closest('[data-inc-row-id]');
+    if(cb && typeof toggleIncRow==='function'){ e.stopPropagation(); toggleIncRow(cb.dataset.incRowId,cb); return; }
+    var sa=e.target.closest('[data-inc-select-all]');
+    if(sa && typeof toggleSelectAllInc==='function'){ toggleSelectAllInc(sa); return; }
+  });
+
+  /* ── Click delegation for template-literal buttons and rows ── */
+  var OPEN = {
+    incident:openIncidentModal,request:openRequestModal,change:openChangeModal,
+    problem:openProblemModal,ci:openCIModal,sla:openSlaModal,release:openReleaseModal,
+    freeze:openFreezeModal,team:openTeamModal,maintenance:openMaintenanceModal,
+    cab:openCabModal,vendor:openVendorModal,catalog:openCatalogModal
+  };
+  document.addEventListener('click', function(e){
+    if(e.target.closest('[data-stop-propagation]')){
+      e.stopPropagation();
+    }
+
+    /* Apply template */
+    var tpl=e.target.closest('[data-apply-template]');
+    if(tpl){ if(typeof applyTemplate==='function') applyTemplate(tpl.dataset.applyTemplate); e.preventDefault(); return; }
+
+    /* Raise service request from portal */
+    var ps=e.target.closest('[data-portal-service]');
+    if(ps){
+      if(typeof closePortal==='function') closePortal();
+      if(typeof openRequestModal==='function') openRequestModal(null,ps.dataset.portalService);
+      return;
+    }
+
+    /* View KB article */
+    var ka=e.target.closest('[data-view-article]');
+    if(ka){ if(typeof viewArticle==='function') viewArticle(ka.dataset.viewArticle); return; }
+
+    /* Raise request from catalog */
+    var rr=e.target.closest('[data-raise-request]');
+    if(rr){ if(typeof raiseRequest==='function') raiseRequest(rr.dataset.raiseRequest); return; }
+
+    /* View incidents for team */
+    var vt=e.target.closest('[data-view-team-inc]');
+    if(vt){
+      e.preventDefault();
+      if(typeof navigate==='function') navigate('incidents');
+      var fs=byId('inc-filter-status'); if(fs) fs.value='';
+      var is=byId('inc-search'); if(is) is.value=vt.dataset.viewTeamInc;
+      if(typeof renderIncidents==='function') renderIncidents();
+      return;
+    }
+
+    /* Button data-open (edit buttons, innermost — catches before row) */
+    var btn=e.target.closest('[data-open][data-id]');
+    if(btn){
+      var t=btn.dataset.open, id=btn.dataset.id;
+      if(OPEN[t] && typeof OPEN[t]==='function'){ e.stopPropagation(); OPEN[t](id); return; }
+    }
+
+    /* Row / card data-open-row */
+    var row=e.target.closest('[data-open-row][data-id]');
+    if(row && !e.target.closest('[data-open][data-id]')){
+      var t=row.dataset.openRow, id=row.dataset.id;
+      if(OPEN[t] && typeof OPEN[t]==='function') OPEN[t](id);
+    }
+  });
+})();
 </script>
 </body>
 </html>
