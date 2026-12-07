@@ -117,7 +117,7 @@ Same set as the Linux guide (full descriptions: [SINGLE_LINUX_SERVER.md §5](SIN
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` | Queue in PostgreSQL | ConfigMap |
 | `PAL_BASE_URL` | `https://pal.example.internal` | Public origin; redirect URI = + `/auth/callback`; required by web | ConfigMap |
 | `TRUSTED_HOSTS` | `^pal\.example\.internal$` | Accepted Host regex; required by web | ConfigMap |
-| `TRUSTED_PROXIES` | `10.244.0.0/16` | Exact IP(s)/CIDR of the ingress controller pods (or the load balancer that connects to the pods). Only these may set `X-Forwarded-*`. Image default `private_ranges` is not the production setting. The ingress must **overwrite** `X-Forwarded-For`, or client IPs (rate limits, audit `client_ip`) can be spoofed | ConfigMap |
+| `TRUSTED_PROXIES` | `10.244.0.0/16` | Exact IP(s)/CIDR of the ingress controller pods (or the load balancer that connects to the pods). Only these may set `X-Forwarded-*`. **Required** (the image has no default; `web` exits 64 without it). The ingress must **overwrite** `X-Forwarded-For`, or client IPs (rate limits, audit `client_ip`) can be spoofed | ConfigMap |
 | `DEFAULT_URI` | `https://pal.example.internal` | Router default URI for CLI/worker | ConfigMap |
 | `OIDC_AUTHORITY` | `https://login.microsoftonline.com` | Entra authority (Gov: `https://login.microsoftonline.us`, verify) | ConfigMap |
 | `OIDC_TENANT_ID` | `<tenant-guid>` | Entra tenant | ConfigMap |

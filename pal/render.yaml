@@ -65,7 +65,7 @@ services:
       - key: TRUSTED_HOSTS
         sync: false            # ^<your-service>\.onrender\.com$
       - key: TRUSTED_PROXIES
-        value: private_ranges
+        value: private_ranges  # required by the image; Render's proxy IPs are not fixed, so no narrower value works
       - key: PAL_DEFAULT_TIMEZONE
         value: America/Denver
       - key: PAL_BLOB_DIR

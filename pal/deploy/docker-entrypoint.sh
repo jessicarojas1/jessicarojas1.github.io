@@ -89,7 +89,10 @@ role="${1:-web}"
 
 case "$role" in
     web)
-        require APP_SECRET DATABASE_URL PAL_BASE_URL TRUSTED_HOSTS
+        # TRUSTED_PROXIES has no image default: it decides who may set X-Forwarded-For/-Proto,
+        # which feeds rate-limit keys, audited client IPs and HTTPS detection. The operator
+        # must name the proxy (exact IP/CIDR; private_ranges only where proxy IPs are not fixed).
+        require APP_SECRET DATABASE_URL PAL_BASE_URL TRUSTED_HOSTS TRUSTED_PROXIES
         # For platforms with no pre-deploy step (single instance only: migrations here are not
         # coordinated between containers). Elsewhere run the migrate role separately.
         # The subshell keeps DATABASE_URL_MIGRATIONS out of the web process.

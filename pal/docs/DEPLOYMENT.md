@@ -70,7 +70,7 @@ docker compose -f pal/deploy/compose.yaml build
 
 The multi-stage build compiles the SPA (`node:24-alpine`, `npm ci && npm run build`), installs production Composer dependencies with an authoritative class map, warms the Symfony prod cache, and produces a runtime on `php:8.4-fpm-alpine` with `pdo_pgsql`, `intl` and `opcache`. The final image runs as UID/GID 10001 (`pal`), application code is owned by root (read-only to the app user), and only `var/cache`, `var/log` and `/srv/pal/data` (created for the blob store, owned by uid 10001) are writable. PHP allows `upload_max_filesize` 50M and `post_max_size` 52M; nginx allows 52 MB bodies on `/api/uploads` only and 2 MB elsewhere. Base images are pinned by tag; pin them by digest in your registry mirror.
 
-CI (`.github/workflows/pal-ci.yml`) builds the same image, smoke-tests it (refuses to start without config, `/health/live` answers, runs as UID 10001) and scans it with Trivy (HIGH/CRITICAL, fixed-only, fails the build).
+CI (`.github/workflows/pal-ci.yml`) builds the same image, smoke-tests it (refuses to start without config, and exits 64 when only `TRUSTED_PROXIES` is missing; `/health/live` answers; runs as UID 10001) and scans it with Trivy (HIGH/CRITICAL, fixed-only, fails the build).
 
 ## 4. Configuration and secrets
 
@@ -86,6 +86,7 @@ Every variable below was verified against `%env(...)%` references in `config/`, 
 | `DATABASE_URL` | `postgresql://pal_app:CHANGE_ME@db:5432/pal?serverVersion=17&charset=utf8` | Runtime DB connection (least-privilege app role). Also used by the PDO session handler. **Secret** (contains password). |
 | `PAL_BASE_URL` | `https://pal.example.internal` | Public origin; builds the OIDC redirect URI (`/auth/callback`) and post-logout URI. Must match the Entra registration exactly. Required by the `web` role. |
 | `TRUSTED_HOSTS` | `^pal\.example\.internal$` | Regex allowlist for the `Host` header (Host-header injection protection). Required by the `web` role. |
+| `TRUSTED_PROXIES` | `172.18.0.1` (no image default; `127.0.0.1` in `.env.example`) | IPs/CIDRs allowed to set `X-Forwarded-For/Proto/Port`. **Required by the `web` role** (exit 64 if unset, since 2026-12-06; decision #34). Set the **exact** reverse-proxy IP(s), and configure the proxy to **overwrite** (not append to) `X-Forwarded-For`. Use `private_ranges` only where the proxy's addresses are not fixed (Render): it lets any internal host that reaches the container spoof its client IP (rate-limit keys, audited IPs). See §11.2. |
 | `PAL_CLAMD_ADDRESS` | `clamd:3310` or `tcp://clamd:3310` | Required for uploads, not for start-up. ClamAV daemon address. Empty or unreachable means every upload is refused (503 `scanner_unavailable`). |
 
 For Entra sign-in and directory sync (optional; without them the sign-in page shows Entra as "Not connected" and people use local accounts):
@@ -108,7 +109,6 @@ Until the OIDC variables are valid, `/auth/login` redirects with `auth_error=sig
 | `DATABASE_URL_MIGRATIONS` | `postgresql://pal_owner:CHANGE_ME@db:5432/pal?serverVersion=17&charset=utf8` | Used by the `migrate` role instead of `DATABASE_URL` (schema-owner role). Keep it out of web/worker environments in production. **Secret.** |
 | `PAL_APP_DB_ROLE` | `pal_app` | When set, `migrate` re-applies `REVOKE UPDATE, DELETE, TRUNCATE` on `audit_event` and the write-once tables (`document_template_version`, `template_version_image` and `document_review`) to this role after migrating. Must be a lowercase PostgreSQL identifier. |
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` | Durable queue in PostgreSQL. Tables come from migrations (`auto_setup=0`). |
-| `TRUSTED_PROXIES` | `private_ranges` (image) / `127.0.0.1` (`.env.example`) | IPs/CIDRs allowed to set `X-Forwarded-For/Proto/Port`. In production set the **exact** reverse-proxy IP(s), and configure the proxy to **overwrite** (not append to) `X-Forwarded-For`. The `private_ranges` default lets any internal host that reaches the container spoof its client IP (rate-limit keys, audited IPs). See §11.2. |
 | `PAL_SESSION_COOKIE_NAME` | `__Host-pal_session` (image) / `pal_session` (dev) | Session cookie name. The `__Host-` prefix requires `Secure`. |
 | `PAL_SESSION_COOKIE_SECURE` | `1` (image) / `0` (dev) | `Secure` cookie flag. Must be `1` behind TLS. |
 | `PAL_SESSION_IDLE_SECONDS` | `3600` | Idle timeout (session `gc_maxlifetime`). |
@@ -330,7 +330,7 @@ Conferring `PAL_ADMINISTRATOR`, `PUBLISHER` or `AUTHOR`, or resetting the passwo
 ### 11.2 Transport & exposure
 - [ ] TLS terminates at the reverse proxy; the proxy sends `X-Forwarded-Proto: https` so nginx emits HSTS.
 - [ ] Web container reachable only from the proxy (Compose binds `127.0.0.1:8080`).
-- [ ] `TRUSTED_PROXIES` set to the exact reverse-proxy IP(s), not `private_ranges`, and the proxy **overwrites** `X-Forwarded-For` with the real client address. With `private_ranges`, any host on a private network that can reach port 8080 can spoof its client IP (affects rate-limit keys and client IPs recorded in logs and audit events).
+- [ ] `TRUSTED_PROXIES` (required; the image has no default) set to the exact reverse-proxy IP(s), not `private_ranges`, and the proxy **overwrites** `X-Forwarded-For` with the real client address. With `private_ranges`, any host on a private network that can reach port 8080 can spoof its client IP (affects rate-limit keys and client IPs recorded in logs and audit events).
 - [ ] Upstream proxy strips or overwrites client-supplied `X-Request-Id` if correlation IDs must be trustworthy (PAL accepts a well-formed client value as the correlation ID).
 - [ ] `TRUSTED_HOSTS` matches only the production hostname.
 - [ ] Proxy allows 52 MB bodies and a 120 s timeout on `/api/uploads`.
@@ -403,7 +403,7 @@ Every service is on a paid plan. Check [current prices](https://render.com/prici
 | **25 MiB upload cap** | `PAL_MAX_UPLOAD_BYTES=26214400`, ClamAV's default `StreamMaxLength` |
 | **1 GB disk, 200 MiB per user per day** | `PAL_UPLOAD_DAILY_BYTES=209715200`. Files are never reclaimed |
 | **ClamAV memory** | About 1.5 GB of signatures, more while reloading, hence `2c-4g` (per `render.yaml`; not measured) |
-| **Forwarded headers** | `TRUSTED_PROXIES=private_ranges`, since Render's proxy addresses are not fixed; client IPs are less trustworthy than with an exact proxy address |
+| **Forwarded headers** | `TRUSTED_PROXIES=private_ranges`, set explicitly in `render.yaml` (the image requires it and has no default), since Render's proxy addresses are not fixed; client IPs are less trustworthy than with an exact proxy address |
 | **Backups** | Not configured by the Blueprint. Check Render's database and disk backup features before relying on the demo's data |
 
 ### 12.3 Single Web Service on a shared database (free plan)

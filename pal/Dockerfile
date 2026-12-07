@@ -76,9 +76,10 @@ RUN chown -R root:root /srv/pal/backend \
     && mkdir -p /srv/pal/data/blobs \
     && chown -R pal:pal /srv/pal/data
 
+# TRUSTED_PROXIES is deliberately not defaulted: the web role refuses to start until the
+# operator names the reverse proxy (see deploy/docker-entrypoint.sh, SECURITY.md §3.4).
 ENV APP_ENV=prod \
     APP_DEBUG=0 \
-    TRUSTED_PROXIES=private_ranges \
     PAL_SESSION_COOKIE_NAME=__Host-pal_session \
     PAL_SESSION_COOKIE_SECURE=1 \
     PAL_BLOB_DIR=/srv/pal/data/blobs

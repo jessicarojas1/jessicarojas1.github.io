@@ -215,7 +215,7 @@ Set in `deploy/pal.env` (Compose `env_file`). Values not set fall back to the im
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` | Durable queue in PostgreSQL. Tables come from migrations (`auto_setup=0`). Image default is the same value | web, worker | |
 | `PAL_BASE_URL` | `https://pal.example.internal` | Public origin users reach. Builds the OIDC redirect URI (`/auth/callback`) and post-logout URI. Set it on worker too (it is part of the OIDC configuration check) | web, worker | E (web) |
 | `TRUSTED_HOSTS` | `^pal\.example\.internal$` | Regex of accepted `Host` headers. Anything else gets HTTP 400 | web | E (web) |
-| `TRUSTED_PROXIES` | `172.18.0.1` | Exact IP(s)/CIDR of the TLS proxy as seen by the container (here: the Docker bridge gateway, §6.3). Only these may set `X-Forwarded-For/-Proto/-Port`. Image default `private_ranges` is a convenience, **not** the production setting. The proxy must **overwrite** `X-Forwarded-For`, or client IPs (rate limits, `client_ip` in audit events) can be spoofed | web | |
+| `TRUSTED_PROXIES` | `172.18.0.1` | Exact IP(s)/CIDR of the TLS proxy as seen by the container (here: the Docker bridge gateway, §6.3). Only these may set `X-Forwarded-For/-Proto/-Port`. **Required**: the image has no default and `web` exits 64 without it. `private_ranges` is **not** the production setting. The proxy must **overwrite** `X-Forwarded-For`, or client IPs (rate limits, `client_ip` in audit events) can be spoofed | web | |
 | `OIDC_AUTHORITY` | `https://login.microsoftonline.com` | Entra authority. Issuer = `<authority>/<tenant>/v2.0`; all discovered endpoints must be https on this host. Image default as shown | web, worker | S |
 | `OIDC_TENANT_ID` | `<tenant-guid>` | Entra tenant GUID. Also checked against the ID token `tid` claim. Zero GUID = not configured | web, worker | S |
 | `OIDC_CLIENT_ID` | `<client-guid>` | Application (client) ID. Checked against `aud` | web, worker | S |
@@ -344,7 +344,7 @@ server {
 }
 ```
 
-`TRUSTED_PROXIES`: connections from the host proxy reach the container from the Docker bridge gateway. The image default `private_ranges` would also trust every other container and host on a private network, so set the **exact** address in production:
+`TRUSTED_PROXIES`: connections from the host proxy reach the container from the Docker bridge gateway. The image has no default (`web` refuses to start without it). Do not reach for `private_ranges`: it would also trust every other container and host on a private network, so set the **exact** address:
 
 ```sh
 docker network inspect pal_default --format '{{(index .IPAM.Config 0).Gateway}}'

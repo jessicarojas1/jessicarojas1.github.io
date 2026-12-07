@@ -134,8 +134,14 @@ jobs:
         run: |
           set -eu
           if docker run --rm pal:ci web 2>/dev/null; then echo "expected startup to fail without config" >&2; exit 1; fi
+          # TRUSTED_PROXIES has no image default: web must refuse to start when only it is missing.
+          # Expect the entrypoint's config error (64); the timeout keeps a wrongly started server from hanging CI.
+          rc=0
+          timeout 60 docker run --rm -e APP_SECRET=ci -e PAL_BASE_URL=http://localhost:8080 -e TRUSTED_HOSTS='^localhost$' \
+            -e DATABASE_URL='postgresql://none:none@127.0.0.1:5432/none?serverVersion=17' pal:ci web >/dev/null 2>&1 || rc=$?
+          if [ "$rc" != 64 ]; then echo "expected exit 64 without TRUSTED_PROXIES, got $rc" >&2; exit 1; fi
           docker run -d --name pal-smoke -p 8080:8080 \
-            -e APP_SECRET=ci -e PAL_BASE_URL=http://localhost:8080 -e TRUSTED_HOSTS='^localhost$' \
+            -e APP_SECRET=ci -e PAL_BASE_URL=http://localhost:8080 -e TRUSTED_HOSTS='^localhost$' -e TRUSTED_PROXIES=127.0.0.1 \
             -e DATABASE_URL='postgresql://none:none@127.0.0.1:5432/none?serverVersion=17' pal:ci
           ok=0
           for i in $(seq 1 30); do

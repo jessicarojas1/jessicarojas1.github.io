@@ -26,7 +26,7 @@ Decisions taken while building the foundation, each with its reason.
 Owner role (migrations) vs app role (runtime): `deploy/sql/roles.sql`. The `migrate` container step re-applies the audit-trail REVOKE after every migration. Default privileges would otherwise grant UPDATE/DELETE on a newly created `audit_event` until the roles script re-runs. Triggers block UPDATE/DELETE/TRUNCATE even for the owner, and the hash chain detects anything that bypasses both. Verified against PostgreSQL: as the app role, UPDATE/DELETE/TRUNCATE/ALTER on `audit_event` are denied and INSERT is allowed.
 
 ## 7. One container image, roles selected at start
-`web` (nginx + PHP-FPM under supervisord), `worker`, `migrate`, `console`. The image runs non-root (uid 10001), refuses to start without required configuration (exit 64), and defaults `TRUSTED_PROXIES=private_ranges` so client IPs and HTTPS detection work behind a load balancer.
+`web` (nginx + PHP-FPM under supervisord), `worker`, `migrate`, `console`. The image runs non-root (uid 10001), refuses to start without required configuration (exit 64), and defaults `TRUSTED_PROXIES=private_ranges` so client IPs and HTTPS detection work behind a load balancer. *Superseded 2026-12-06 by decision #34: the image no longer sets a default, and the `web` role refuses to start until `TRUSTED_PROXIES` is set.*
 
 ## 8. Contrast-safe branding
 Organisations choose any accent colour. The UI derives the text colour placed on the accent, and adjusts the accent wherever it is used as text, so WCAG AA (4.5:1) holds in both themes for any accent (`src/branding.ts`, with tests over hostile colours).
