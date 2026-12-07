@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -923,7 +924,7 @@
     if (comp.length) {
       panel.innerHTML += `<div class="p-2 border-top">
         <div class="small fw-semibold mb-1 text-secondary" style="font-size:.65rem;text-transform:uppercase">Compliance Mapping</div>
-        ${comp.map(c=>`<span class="comp-pill" style="border-color:${c.status==='pass'?'#198754':c.status==='partial'?'#ffc107':'#dc3545'};color:${c.status==='pass'?'#198754':c.status==='partial'?'#ffc107':'#dc3545'}">${c.framework}: ${c.status}</span>`).join('')}
+        ${comp.map(c=>`<span class="comp-pill" style="border-color:${c.status==='pass'?'var(--bs-success)':c.status==='partial'?'var(--bs-warning)':'var(--bs-danger)'};color:${c.status==='pass'?'var(--bs-success)':c.status==='partial'?'var(--bs-warning)':'var(--bs-danger)'}">${c.framework}: ${c.status}</span>`).join('')}
       </div>`;
     }
   });

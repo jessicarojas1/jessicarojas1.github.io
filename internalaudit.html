@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; worker-src blob:; object-src 'none'; base-uri 'self';">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){document.documentElement.setAttribute('data-bs-theme',localStorage.getItem('bsTheme')||'dark');})()</script>
   <link rel="icon" href="favicon.ico" />
@@ -67,8 +68,16 @@
     <div id="audit-builder">
 
       <!-- Hero -->
-      <section class="hero-section reveal no-print">
-        <div class="container text-center">
+      <section class="hero-section reveal no-print" style="position:relative;overflow:hidden;">
+        <div class="hud-corners" aria-hidden="true"></div>
+        <div class="hud-corners-inner" aria-hidden="true"></div>
+        <div class="container text-center hero-content">
+          <div class="d-flex justify-content-center mb-3">
+            <span class="cyber-badge">
+              <span class="status-dot online" aria-hidden="true"></span>
+              AUDIT MODULE &nbsp;·&nbsp; ACTIVE
+            </span>
+          </div>
           <h1>Internal Audit Template</h1>
           <p class="lead">Select controls, add findings and evidence, then compile your audit report.</p>
         </div>
@@ -163,7 +172,7 @@
       <div class="d-flex justify-content-between align-items-start mb-4 no-print">
         <button class="btn btn-sm btn-outline-secondary" id="back-btn">← Back to Audit</button>
         <div class="d-flex gap-2">
-          <button class="btn btn-sm btn-outline-primary" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn btn-sm btn-outline-primary" data-action="print-page">Print / Save PDF</button>
           <button class="btn btn-sm btn-primary" id="export-csv-btn">Export CSV</button>
           <a href="grc.html#iaudit" class="btn btn-sm btn-outline-success">View in GRC Pro →</a>
         </div>
@@ -200,11 +209,11 @@
         </div>
         <div class="progress-bar-custom" id="rpt-bar"></div>
         <div class="d-flex gap-3 mt-1 flex-wrap" style="font-size:0.75rem">
-          <span><span style="color:#198754">■</span> Compliant</span>
-          <span><span style="color:#ffc107">■</span> Partial</span>
-          <span><span style="color:#dc3545">■</span> Non-Compliant</span>
-          <span><span style="color:#6c757d">■</span> N/A</span>
-          <span><span style="color:#0dcaf0">■</span> Not Tested</span>
+          <span><span style="color:var(--bs-success)">■</span> Compliant</span>
+          <span><span style="color:var(--bs-warning)">■</span> Partial</span>
+          <span><span style="color:var(--bs-danger)">■</span> Non-Compliant</span>
+          <span><span style="color:var(--bs-secondary-color)">■</span> N/A</span>
+          <span><span style="color:var(--bs-info)">■</span> Not Tested</span>
         </div>
       </div>
 
@@ -874,6 +883,13 @@
       });
     });
   });
-  </script>
+  
+/* ── CSP-compliant action delegation ─────────────────────────────── */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  if (el.dataset.action === 'print-page') window.print();
+});
+</script>
 </body>
 </html>
