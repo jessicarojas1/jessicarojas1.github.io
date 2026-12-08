@@ -2,13 +2,13 @@
   {
     "name": "U.S.-Iran Conflict / Strait of Hormuz",
     "firstDetected": "2026-09-07",
-    "status": "CENTCOM confirmed a SECOND Iranian mine-laying-drone interdiction (3 Dec, announced 4 Dec) within a week of the 29 Nov strike, again stating primary Hormuz transit routes remain clear of mines with 4,000+ vessels transited under US protection. No CENTCOM statement specific to Iran's 1-2 Dec Musandam claim cluster has been identified, and no confirmed Iranian retaliation for either the 29 Nov or 3 Dec strike has surfaced. No further Bahrain-axis (Sheikh Isa) strike identified; that pause now reaches ~20 days.",
+    "status": "IRGC claims (via Tasnim/TASS, 6-7 Dec) a FIFTH intact seizure of a US MQM-170 drone in the Strait, naming neither corroborating details nor drawing any CENTCOM confirmation or denial to date. No CENTCOM statement specific to Iran's 1-2 Dec Musandam mine-claim cluster has been identified, and no confirmed Iranian retaliation for either the 29 Nov or 3 Dec CENTCOM mine-laying-drone strikes has surfaced. No further Bahrain-axis (Sheikh Isa) strike identified; that pause now reaches ~21 days.",
     "importance": "Critical -- two confirmed CENTCOM kinetic interdictions of Iranian mine-laying drones within a single week is the most significant operational-tempo escalation on this axis since the war's current phase began, even as the 1-2 Dec claim cluster remains formally unanswered.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "KNOWN (CENTCOM releases, 29 Nov and 3 Dec): two confirmed mine-laying-drone interdictions. REPORTED (Iranian state media via Reuters/US News, 1-2 Dec): the separate Musandam mine-strike claim cluster, still unaddressed by a claim-specific CENTCOM statement. CLAIMED/unconfirmed: an IRGC 'punishment' threat quoted in some wire coverage, whose attribution to a specific strike is unconfirmed across sources. ASSESSED: continued, not de-escalating, Iranian mine-warfare activity inside a standing U.S. naval-blockade posture.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-03 -- Iran's 1-2 Dec mine-strike claim cluster reiterated via Reuters/US News wire copy; no independent corroboration and no fresh CENTCOM claim-specific statement could be confirmed this cycle (network collection gap to centcom.mil). Bahrain-axis pause extends to ~16 days. fc-2026-11-19-centcom-sheikhisa-corroboration's 14-day window lapses today, graded INCORRECT.\n2026-12-04 -- No new mine-strike claim identified since the 1-2 Dec Musandam cluster; no CENTCOM statement specific to that cluster confirmed this cycle. CENTCOM's 30 Nov general 'routes clear of sea mines' statement stands as the most recent confirmed US position. Bahrain-axis pause extends to ~17 days. fc-2026-11-10-trump-postmidterm-strike-decision and fc-2026-11-02-midterm-iran-decision both graded INCORRECT on their windows' lapse (no major overt strike; no explicit ruling-out statement either).\n2026-12-07 -- CENTCOM confirms (release dated 4 Dec) a SECOND Iranian mine-laying-drone interdiction on 3 Dec, the first new primary-source kinetic fact on this axis since 29 Nov; CENTCOM again states routes remain clear of mines with 4,000+ vessels transited under protection. Still no claim-specific CENTCOM statement on the 1-2 Dec cluster and no confirmed Iranian retaliation for either strike. Confidence raised LOW to MODERATE given the fresh primary-source confirmation; direction held at ESCALATING given the confirmed, repeated mine-laying attempts.",
+    "lastChange": "2026-12-03 -- Iran's 1-2 Dec mine-strike claim cluster reiterated via Reuters/US News wire copy; no independent corroboration and no fresh CENTCOM claim-specific statement could be confirmed this cycle (network collection gap to centcom.mil). Bahrain-axis pause extends to ~16 days. fc-2026-11-19-centcom-sheikhisa-corroboration's 14-day window lapses today, graded INCORRECT.\n2026-12-04 -- No new mine-strike claim identified since the 1-2 Dec Musandam cluster; no CENTCOM statement specific to that cluster confirmed this cycle. CENTCOM's 30 Nov general 'routes clear of sea mines' statement stands as the most recent confirmed US position. Bahrain-axis pause extends to ~17 days. fc-2026-11-10-trump-postmidterm-strike-decision and fc-2026-11-02-midterm-iran-decision both graded INCORRECT on their windows' lapse (no major overt strike; no explicit ruling-out statement either).\n2026-12-07 -- CENTCOM confirms (release dated 4 Dec) a SECOND Iranian mine-laying-drone interdiction on 3 Dec, the first new primary-source kinetic fact on this axis since 29 Nov; CENTCOM again states routes remain clear of mines with 4,000+ vessels transited under protection. Still no claim-specific CENTCOM statement on the 1-2 Dec cluster and no confirmed Iranian retaliation for either strike. Confidence raised LOW to MODERATE given the fresh primary-source confirmation; direction held at ESCALATING given the confirmed, repeated mine-laying attempts.\n2026-12-08 -- NEW CLAIM, UNCONFIRMED: Tasnim/TASS report the IRGC Navy says it seized a fifth intact US MQM-170 drone via electronic-warfare/drone-command assets (6-7 Dec); no vessel/location specifics given and no CENTCOM statement found confirming or denying it. Still no claim-specific CENTCOM response to the 1-2 Dec Musandam mine-claim cluster, and still no confirmed Iranian retaliation for the 29 Nov or 3 Dec US strikes -- the pattern of unanswered US interdictions without a kinetic Iranian response continues. New forecast fc-2026-12-08-mqm170-seizure-centcom-response added.",
     "orgRelevance": "Maintain, not relax, elevated Gulf-adjacent shipping-insurance, logistics, and air-defense exposure assumptions; CENTCOM's 'routes clear' language coexists with two confirmed mine-laying-drone interdictions in a single week, which raises rather than lowers the credibility of continued Iranian mine-warfare intent.",
     "nextIndicator": "A CENTCOM statement specific to the 1-2 Dec cluster; any confirmed Iranian retaliation for either the 29 Nov or 3 Dec strike; any further Bahrain-axis or mine-laying-drone interdiction.",
     "history": [
@@ -289,7 +289,7 @@
   {
     "name": "CMMC Implementation",
     "firstDetected": "2026-09-06",
-    "status": "The 11 Dec CR deadline is now 4 days out; reporting adds a reported ~$350B new-Pentagon-spending ask (atop a ~$1.5T FY27 defense topline request) as a second, widening sticking point alongside the still-unresolved Iran-war-funding restriction. No shell-bill text has been confirmed. The CMMC Reform Task Force's internal determination, due to the DoW CIO ~11-13 Sep, remains entirely non-public roughly three months past that internal deadline -- this program's own forecast testing for a prompt, favorable determination is graded INCORRECT this cycle as overdue backlog.",
+    "status": "The Senate POSTPONED (7 Dec, via Sen. Husted unanimous consent) its first cloture test vote on H.R. 2913 -- the vehicle leaders want to carry a stopgap, the FY27 NDAA, the farm bill, and a FISA extension -- because no funding text had been published; the 11 Dec CR deadline is now 3 days out with no new vote time set. Thune has not ruled out a one-week extension; the White House has sought a stopgap running into March; most senators reportedly favor a March expiration. SASC Chair Wicker (7 Dec) said the Senate should finalize and pass the NDAA this week. The CMMC Reform Task Force's internal determination remains entirely non-public roughly three months past its internal deadline.",
     "importance": "High -- the funding dispute widened rather than narrowed in the final week before the deadline, and the CMMC task force's prolonged silence is now itself a multi-month pattern worth tracking independently of the funding fight.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "RED",
@@ -546,19 +546,23 @@
       {
         "date": "2026-12-07",
         "note": "11 Dec deadline now 4 days out; a reported ~$350B new-Pentagon-spending ask widens the dispute alongside the Iran-funding rider. fc-2026-09-07-cmmc-window graded INCORRECT on backlog review: the task force's determination never surfaced publicly, now ~3 months past its internal deadline. No daily brief ran 12-05/12-06."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Senate postponed (via Sen. Husted UC) Monday's scheduled cloture test vote on the combined H.R. 2913 vehicle (stopgap + NDAA + farm bill + FISA extension) because no text had been published over the weekend; no new vote time set. Thune floated a possible one-week extension; the White House wants a stopgap into March; Duckworth's Iran-offensive-operations funding restriction and the reported ~$350B spending ask remain unresolved. SASC Chair Wicker pushed for NDAA passage this week. Deadline now 3 days out. New forecast fc-2026-12-08-cr-vote-reschedule added."
       }
     ]
   },
   {
     "name": "Critical Minerals / Rare-Earth Magnets",
     "firstDetected": "2026-09-06",
-    "status": "No new PRC rare-earth action identified over the 12-04 to 12-07 gap; the 27 Jan 2027 (military-affiliated-firm licensing) and 10 Jan 2027 (gallium/germanium/antimony) suspension clocks remain unchanged. The 14-15 Dec Miami G20 remains scheduled at Trump National Doral with Xi expected; one analyst (Bloomberg Tax) is cited assessing low odds the administration releases a pending ~$14B Taiwan arms package before that summit.",
+    "status": "NEW, US-side: Bloomberg Government reports the Pentagon is telling defense contractors it will keep offering case-by-case waivers to the Chinese-critical-mineral procurement ban even after the administration's own tightened restrictions take effect ~1 Jan 2027, per authority the July 2026 executive order itself grants; MP Materials and USA Rare Earth shares fell on the report. This is a US policy-easing signal distinct from, and running alongside, PRC's own unchanged 27 Jan 2027 and 10 Jan 2027 suspension clocks. The 14-15 Dec Miami G20 remains scheduled at Trump National Doral with Xi expected.",
     "importance": "High -- the calendar convergence of both suspension clocks and the Miami summit is now inside the next two weeks, raising near-term salience even with no new substantive movement this cycle.",
     "direction": "STABLE",
     "indicatorLevel": "YELLOW",
     "assessment": "KNOWN (MOFCOM Announcement No. 59 of 2026): the 27 Jan 2027 extension; KNOWN (Thomson Reuters regulatory summary): the separate 10 Jan 2027 clock. KNOWN (City of Doral): the 14-15 Dec G20 summit date/venue. REPORTED: Xi's and a specific Trump-Xi bilateral's attendance; a Bloomberg Tax analyst's low-odds read on a pre-summit Taiwan arms release. ASSESSED that this remains a tactical, trade-truce-linked easing; the underlying military-affiliated-firm license denial is unaffected.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-03 -- Multi-sourced reporting (SCMP, Bloomberg Tax) firms up the reported 14-15 Dec Xi-Trump Miami/G20 meeting, upgrading it from single-sourced; no new PRC rare-earth action identified.\n2026-12-04 -- The City of Doral's official event page independently confirms the G20 Summit's 14-15 Dec date/venue, resolving fc-2026-12-03-xitrump-miami-g20-confirmed CORRECT; a specific Trump-Xi bilateral remains REPORTED, not formally confirmed by either government. No new PRC rare-earth action identified.\n2026-12-07 -- No new PRC action identified; both suspension clocks and the Miami summit date remain unchanged. New data point: a Bloomberg Tax-cited analyst assesses low odds of a pre-summit Taiwan arms-package release, suggesting the administration may be sequencing China-sensitive decisions around Miami. Direction eased DEESCALATING to STABLE given the absence of any new movement either way this cycle.",
+    "lastChange": "2026-12-03 -- Multi-sourced reporting (SCMP, Bloomberg Tax) firms up the reported 14-15 Dec Xi-Trump Miami/G20 meeting, upgrading it from single-sourced; no new PRC rare-earth action identified.\n2026-12-04 -- The City of Doral's official event page independently confirms the G20 Summit's 14-15 Dec date/venue, resolving fc-2026-12-03-xitrump-miami-g20-confirmed CORRECT; a specific Trump-Xi bilateral remains REPORTED, not formally confirmed by either government. No new PRC rare-earth action identified.\n2026-12-07 -- No new PRC action identified; both suspension clocks and the Miami summit date remain unchanged. New data point: a Bloomberg Tax-cited analyst assesses low odds of a pre-summit Taiwan arms-package release, suggesting the administration may be sequencing China-sensitive decisions around Miami. Direction eased DEESCALATING to STABLE given the absence of any new movement either way this cycle.\n2026-12-08 -- NEW, US-side: Bloomberg Government reports the Pentagon will keep issuing case-by-case waivers on Chinese critical minerals for defense contractors even after the Jan 1 2027 tightened-restriction deadline, per the July 2026 EO's own waiver authority; MP Materials/USA Rare Earth shares fell on the report. This complicates, without reversing, the domestic mine-to-magnet substitution thesis this thread has tracked -- the policy lever easing is now the US side's own enforcement choice, not a PRC concession. No new PRC action identified. New forecast fc-2026-12-08-rareearth-waiver-formalized added to test whether this is confirmed via a primary DoD document.",
     "orgRelevance": "Continue BOM-exposure mapping and second-sourcing work at moderate, not urgent, priority; the underlying military-affiliated-firm license denial remains unaffected by the tactical suspensions.",
     "nextIndicator": "Confirmation of a specific Trump-Xi bilateral at the Miami summit; whether the 27 Jan or 10 Jan dates become contested as they approach; any Taiwan arms-package release timing relative to the summit.",
     "history": [
@@ -827,7 +831,7 @@
   {
     "name": "Actively Exploited Edge / DevOps / Identity / AI-Infra CVEs",
     "firstDetected": "2026-09-06",
-    "status": "No new CISA KEV addition was independently confirmed across the full 12-04 to 12-07 gap; the most recent confirmed batch remains the ~25 Nov set (Danfoss, HPE/Juniper, Mitel MiCollab, Vates Xen Orchestra; federal deadlines 28 Nov/9 Dec) -- a search-coverage gap, not confirmed quiet. This program's 21-day forecast testing for a named DIB/federal-contractor victim across the Ivanti Connect Secure chain or any of the 18+ tracked CVE families closes today (7 Dec) with no victim found, a fourth formal test of the same pattern.",
+    "status": "The 12-07 'no new KEV' read was a confirmed search-coverage gap, not confirmed quiet: CISA added THREE new KEV entries on 4 Dec -- CVE-2026-80325/80326 (Ping Identity PingIDM, permission/authorization flaws, CVSS 9.3) and CVE-2026-139934 (Microsoft Azure API Management authorization flaw, CVSS 9.8) -- with federal remediation due 7 Dec, now past. These reach into identity-governance and API-management trust-boundary infrastructure, a higher-consequence class consistent with the Rejetto/Check Point and GeoServer/Drupal entries tracked since late Nov. No named DIB/federal-contractor victim identified on any tracked family.",
     "importance": "Critical -- the zero-named-victim pattern now spans more than three months, 18+ CVE families, and four separately dated formal tests without a single break.",
     "direction": "ESCALATING",
     "indicatorLevel": "ORANGE",
@@ -1100,13 +1104,17 @@
       {
         "date": "2026-12-07",
         "note": "No new KEV addition confirmed across the gap (most recent remains ~25 Nov: Danfoss, HPE/Juniper, Mitel, Xen Orchestra). fc-2026-11-16-ivanti-dib-victim-named's 21-day window closes today with no named victim found, graded INCORRECT -- a fourth formal confirmation of the zero-named-DIB-victim pattern."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "CORRECTION to the 12-07 read: CISA in fact added three KEV entries on 4 Dec -- Ping Identity PingIDM CVE-2026-80325/80326 (CVSS 9.3) and Microsoft Azure API Management CVE-2026-139934 (CVSS 9.8), federal remediation due 7 Dec. This was a search-coverage gap in the prior cycle, not a quiet week. No named DIB/federal-contractor victim identified on these or any tracked family. New forecast fc-2026-12-08-pingidentity-azureapim-dib-victim added."
       }
     ]
   },
   {
     "name": "Golden Dome Procurement & FY27 Reconciliation Funding Risk",
     "firstDetected": "2026-09-06",
-    "status": "No full Senate floor vote or House conference action identified this cycle. New data point: the Army air-defense unit earmarked for Golden Dome support (disclosed without a name by Lt. Gen. Rafferty in August) remains unnamed as of this cycle's research, now past the 45-day window this program's own forecast tracked. Section 8127's bar on sole-source/noncompetitive awards over $100M for SB-AMTI/Space Data Network stands unchanged.",
+    "status": "The funding question moved, but did not resolve: the Senate POSTPONED (7 Dec) its first cloture test vote on the H.R. 2913 vehicle that would carry the FY27 defense-appropriations mark (and the Golden Dome Section 8127/SB-AMTI dollar figures) alongside the NDAA and a stopgap, because no text had been published. No full Senate floor vote or House conference action on Section 8127 identified. The Army air-defense unit earmarked for Golden Dome support remains unnamed, now past the 45-day window this program's own forecast tracked.",
     "importance": "Critical -- both the funding and the organizational/operational tracks of Golden Dome remain open simultaneously, four days from the CR deadline that could determine the funding question's near-term resolution.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "RED",
@@ -1367,19 +1375,23 @@
       {
         "date": "2026-12-07",
         "note": "Still no Senate floor vote or House conference action identified. fc-2026-10-21-goldendome-unit-named graded INCORRECT: the Army air-defense support unit remains unnamed past its 45-day window. No daily brief ran 12-05/12-06."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "The Senate postponed Monday's cloture test vote on the combined H.R. 2913 vehicle (stopgap + NDAA + defense appropriations) for lack of published text -- directly deferring, not resolving, the Section 8127/SB-AMTI funding question this thread tracks. No House conference action identified; Army support-unit naming remains unresolved."
       }
     ]
   },
   {
     "name": "Ukraine Ceasefire Diplomacy / Zaporizhzhia",
     "firstDetected": "2026-09-06",
-    "status": "No new confirmed Russian strike on Ukraine's grid, new Polish-airspace incident, or Kerch Bridge reprisal-framing statement identified across the full 12-04 to 12-07 gap -- now a third-plus consecutive blank cycle, most likely a widening search-coverage gap given the established high tempo of such strikes, not confirmed quiet. The Kerch Bridge reprisal question and Kushner's claimed broader US-Russia-Ukraine-Europe negotiating format remain uncorroborated by any Russian government statement.",
+    "status": "The gap broke, with movement toward fragmentation rather than resolution: Witkoff and Kushner gave Senate Foreign Relations their first-ever closed-door briefing (2 Dec); 37 Democrats and one Republican then wrote Trump urging Witkoff's removal from the talks over financial-conflict-of-interest and pro-Moscow-deference concerns. WaPo (6 Dec) reports the envoys touting 'progress' while critics say they are out of their depth. NATO SG Rutte said (7 Dec) Russia currently has no genuine interest in talks; the Kremlin confirms no date is set for a next three-way round before the New Year. Europe is reported to have finalized its own negotiating framework plus a sanctions 'snapback' mechanism, independent of the US-led track. Still no new confirmed Russian grid strike, Polish-airspace incident, or Kerch Bridge reprisal-framing statement identified.",
     "importance": "Critical -- the sustained, multi-cycle absence of any confirmed data point on this front is itself now a notable fact about this program's visibility, separate from the underlying war's trajectory.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "UNKNOWN: no new dated strike/incursion data point identified across three-plus consecutive cycles due to a persistent search-coverage gap. ASSESSED: treat as an information gap, not de-escalation, consistent with this program's documented reporting-lag pattern on this front.",
     "confidence": "LOW",
-    "lastChange": "2026-12-02 -- No new confirmed grid strike, Kerch Bridge reprisal-framing statement, or Poland no-fly-buffer announcement identified this cycle; standing forecasts (fc-2026-12-01-poland-noflyzone, fc-2026-11-25-kerch-bridge-reprisal) remain open. Treated as a reporting gap given this thread's documented lag pattern, not confirmed de-escalation.\n2026-12-03 -- No new confirmed Russian strike or Polish-airspace incident identified this cycle (likely a search-coverage gap, not confirmed quiet); Kerch Bridge reprisal and Kushner's negotiating-format claim remain uncorroborated.\n2026-12-04 -- No new confirmed Russian strike, Polish-airspace incident, or Kerch Bridge reprisal-framing statement identified for a second consecutive cycle; treated as a search-coverage gap given this thread's documented lag pattern, not confirmed de-escalation.\n2026-12-07 -- Gap widens to a third-plus consecutive cycle across the full 12-04/12-07 window (no daily brief ran 12-05/12-06); still no confirmed grid strike, Polish-airspace incident, or Kerch Bridge reprisal statement. This program is flagging the breadth of this gap directly to the recipient as a visibility limitation rather than letting it pass silently.",
+    "lastChange": "2026-12-02 -- No new confirmed grid strike, Kerch Bridge reprisal-framing statement, or Poland no-fly-buffer announcement identified this cycle; standing forecasts (fc-2026-12-01-poland-noflyzone, fc-2026-11-25-kerch-bridge-reprisal) remain open. Treated as a reporting gap given this thread's documented lag pattern, not confirmed de-escalation.\n2026-12-03 -- No new confirmed Russian strike or Polish-airspace incident identified this cycle (likely a search-coverage gap, not confirmed quiet); Kerch Bridge reprisal and Kushner's negotiating-format claim remain uncorroborated.\n2026-12-04 -- No new confirmed Russian strike, Polish-airspace incident, or Kerch Bridge reprisal-framing statement identified for a second consecutive cycle; treated as a search-coverage gap given this thread's documented lag pattern, not confirmed de-escalation.\n2026-12-07 -- Gap widens to a third-plus consecutive cycle across the full 12-04/12-07 window (no daily brief ran 12-05/12-06); still no confirmed grid strike, Polish-airspace incident, or Kerch Bridge reprisal statement. This program is flagging the breadth of this gap directly to the recipient as a visibility limitation rather than letting it pass silently.\n2026-12-08 -- Diplomatic track resumes visibly: Witkoff/Kushner's first closed-door Senate Foreign Relations briefing (2 Dec) drew a 37-Democrat-plus-1-Republican letter urging Trump to remove Witkoff over conflict-of-interest/deference concerns; WaPo (6 Dec) frames the envoys as touting progress while critics call them out of their depth; NATO SG Rutte (7 Dec) says Russia has no genuine current interest in talks; Kremlin confirms no date set for a next three-way round before year-end; Europe reportedly finalized an independent negotiating framework and a sanctions 'snapback' mechanism (Politico via Kyiv Independent). Still no confirmed new grid strike, Polish-airspace incident, or Kerch Bridge reprisal statement. Confidence raised LOW to MODERATE given multiple corroborating primary/press sources this cycle; the thread's story shifts from pure reporting-gap to active diplomatic fragmentation (US envoys vs. Senate oversight vs. European allies).",
     "orgRelevance": "Continue to assume continued attritional strikes through winter rather than a negotiated pause.",
     "nextIndicator": "Any large-scale Russian strike explicitly tied by officials to the bridge strikes; a direct Russian government statement corroborating or denying the Kushner 'broader format'/security-guarantee claims.",
     "history": [
@@ -1648,13 +1660,13 @@
   {
     "name": "China-Taiwan Pressure / Trump-Xi Summit",
     "firstDetected": "2026-09-06",
-    "status": "This program still could not confirm whether Taiwan's Central Election Commission certified the 28 Nov local-election results across the full 12-04 to 12-07 gap -- now a third-plus consecutive blank cycle (search-coverage gap, not confirmed delay); no PLA exercise tied to the election has been announced. The 14-15 Dec Miami G20 remains scheduled; a Bloomberg Tax-cited analyst assesses low odds the administration releases a pending ~$14B Taiwan arms package before that summit.",
+    "status": "Partial resolution of the certification gap: Focus Taiwan (7 Dec) reports the Taichung Election Commission found NO irregularities in the disputed 13-precinct tied-vote question between DPP's Ho Hsin-chun and KMT's Johnny Chiang, and that the margin exceeds the 0.3% statutory threshold for a recount request -- closing that specific integrity question and corroborating, in passing, that the CEC's 4 Dec certification process proceeded. No PLA exercise tied to the election has been announced. The 14-15 Dec Miami G20 remains scheduled; a Bloomberg Tax-cited analyst assesses low odds the administration releases a pending ~$14B Taiwan arms package before that summit.",
     "importance": "High -- a genuine, measurable political shift (the popular-vote result) occurred weeks ago, and whether Beijing responds with a named exercise, and whether Taiwan's own arms package moves before Miami, both remain live near-term tests.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
     "assessment": "REPORTED (Focus Taiwan): the refined 9/22 DPP count and the Yunlin recount (unchanged since 12-04). REPORTED (Bloomberg Tax): low odds of a pre-summit arms release. UNKNOWN: whether certification has occurred. ASSESSED: continued unannounced gray-zone pressure rather than a declared exercise remains the leading read, consistent with the pattern since early November.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-02 -- Still no named PLA exercise in the 4 days since the 29 Nov Taiwan Affairs Office statement; fc-2026-11-25-taiwan-election-pla-response's 7-day window closes today and resolves CORRECT. fc-2026-12-01-taiwan-pla-drill-yearend remains the live tracker through 31 Dec. A reported 14 Dec Xi-Trump meeting at a G20 session (single-sourced, Seoul Economic Daily) surfaced this cycle, unconfirmed.\n2026-12-03 -- Taiwan's Central Election Commission is scheduled to certify the 28 Nov results tomorrow (4 Dec); still no PLA exercise announced tied to the election.\n2026-12-04 -- No confirmation of today's expected certification found (search-coverage gap); vote count refined to DPP 9/22 with a pending Yunlin recount (173-vote margin); still no PLA exercise announced. The 14-15 Dec Xi-Trump Miami summit is now independently dated via the City of Doral's event page (tracked in depth on the Critical Minerals thread).\n2026-12-07 -- Certification confirmation remains unfound across a third-plus consecutive cycle (no daily brief ran 12-05/12-06); still no PLA exercise announced. New data point: a Bloomberg Tax-cited analyst assesses low odds of a pre-summit Taiwan arms-package release, suggesting the administration may be sequencing China-sensitive decisions around Miami.",
+    "lastChange": "2026-12-02 -- Still no named PLA exercise in the 4 days since the 29 Nov Taiwan Affairs Office statement; fc-2026-11-25-taiwan-election-pla-response's 7-day window closes today and resolves CORRECT. fc-2026-12-01-taiwan-pla-drill-yearend remains the live tracker through 31 Dec. A reported 14 Dec Xi-Trump meeting at a G20 session (single-sourced, Seoul Economic Daily) surfaced this cycle, unconfirmed.\n2026-12-03 -- Taiwan's Central Election Commission is scheduled to certify the 28 Nov results tomorrow (4 Dec); still no PLA exercise announced tied to the election.\n2026-12-04 -- No confirmation of today's expected certification found (search-coverage gap); vote count refined to DPP 9/22 with a pending Yunlin recount (173-vote margin); still no PLA exercise announced. The 14-15 Dec Xi-Trump Miami summit is now independently dated via the City of Doral's event page (tracked in depth on the Critical Minerals thread).\n2026-12-07 -- Certification confirmation remains unfound across a third-plus consecutive cycle (no daily brief ran 12-05/12-06); still no PLA exercise announced. New data point: a Bloomberg Tax-cited analyst assesses low odds of a pre-summit Taiwan arms-package release, suggesting the administration may be sequencing China-sensitive decisions around Miami.\n2026-12-08 -- Focus Taiwan (7 Dec) reports the Taichung Election Commission found no irregularities in the 13-precinct tied-vote dispute and that the margin exceeds the 0.3% recount threshold, closing that specific question and indirectly corroborating that CEC certification activity proceeded as scheduled around 4 Dec. Still no PLA exercise tied to the election; Taiwan NSB director Tsai Ming-yen's early-Dec warning of a possible year-end large-scale PLA drill remains untested.",
     "orgRelevance": "Reinforces maritime ISR, undersea, counter-amphibious, and resilient PNT/comms demand context regardless of the election outcome.",
     "nextIndicator": "Certification confirmation; any named PLA exercise; the Yunlin recount outcome; any Taiwan arms-package release timing relative to the Miami summit.",
     "history": [
@@ -1893,6 +1905,10 @@
       {
         "date": "2026-12-07",
         "note": "Still no CEC certification confirmation found (3rd-plus consecutive blank cycle); still no PLA exercise identified. New data point: a Bloomberg Tax-cited analyst assesses low odds of a pre-summit Taiwan arms-package release ahead of the 14-15 Dec Miami G20."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "Taichung Election Commission (7 Dec) finds no irregularities in the 13-precinct tied-vote dispute between Ho Hsin-chun (DPP) and Johnny Chiang (KMT); margin exceeds the 0.3% recount threshold. This closes the specific integrity question and indirectly indicates CEC certification activity proceeded around 4 Dec, though a direct primary-source certification statement remains unconfirmed. Still no PLA exercise named."
       }
     ]
   },
@@ -2156,13 +2172,17 @@
       {
         "date": "2026-12-07",
         "note": "REVERSAL: Senate Banking authorizes a Lutnick subpoena (3 Dec voice vote) tied to a rescheduled 17 Dec hearing; Lutnick commits publicly to appear ('See you on the 17th'); White House denies barring him. Directly contradicts the 12-04 'deferred to 2027' assessment -- corrected here. No daily brief ran 12-05/12-06."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "No material change since the 12-07 reversal: Lutnick's public commitment to the 17 Dec hearing stands and the authorized subpoena remains unused/contingent; press follow-up (Washington Times) elaborates Huang's personal role pushing advanced-chip sales to China but adds no new Hill, SEC, or DOJ action this cycle."
       }
     ]
   },
   {
     "name": "Korean Peninsula Missile-Testing Cadence",
     "firstDetected": "2026-10-14",
-    "status": "No new North Korean missile or weapons test identified across the full 12-04 to 12-07 gap; the pause since the 4 Nov air-defense-missile test now extends to roughly 7 weeks.",
+    "status": "No new North Korean missile or weapons test identified across the full 12-04 to 12-08 gap; the pause since the 4 Nov air-defense-missile test continues uninterrupted.",
     "importance": "Critical -- the pause that had downgraded this thread to UNCERTAIN has ended with new capability demonstrations and a resumed cadence, arriving alongside a fresh multilateral sanctions action and a reported China visit -- a convergence of signaling, diplomacy, and financial-pressure dynamics worth tracking together.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
@@ -2335,13 +2355,17 @@
       {
         "date": "2026-12-07",
         "note": "No new test identified across the gap; pause now extends to roughly 7 weeks since the 4 Nov air-defense-missile test. No daily brief ran 12-05/12-06."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "No new North Korean missile or weapons test identified; the pause since the 4 Nov air-defense-missile test continues with no new data point this cycle."
       }
     ]
   },
   {
     "name": "Black Sea Maritime Attack Campaign",
     "firstDetected": "2026-10-16",
-    "status": "No new named Black Sea incident identified across the full 12-04 to 12-07 gap; no NATO Article 4/5 invocation or debate identified on either the Black Sea or Polish-airspace fronts. The AUKUS ASC-BAE Systems SSN-AUKUS joint venture also remains un-incorporated, per Australia's own Defence Minister's 'it is going to take some time' characterization.",
+    "status": "No new named Black Sea incident identified across the full 12-04 to 12-08 gap; no NATO Article 4/5 invocation or debate identified on either the Black Sea or Polish-airspace fronts. fc-2026-11-17-blacksea-article5-noninvocation's 21-day window closes today with no invocation/debate found at any point, resolving CORRECT. The AUKUS ASC-BAE Systems SSN-AUKUS joint venture also remains un-incorporated, per Australia's own Defence Minister's 'it is going to take some time' characterization.",
     "importance": "Critical -- a strike inside a NATO member's own territorial waters is a geographically and legally closer test of alliance red lines than any prior incident this program has tracked, compounded by the alliance's own acknowledged internal ambiguity on applicability.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
@@ -2510,6 +2534,10 @@
       {
         "date": "2026-12-07",
         "note": "No new named incident identified across the full 12-04/12-07 gap; no Article 4/5 development. AUKUS: the ASC-BAE Systems SSN-AUKUS joint venture remains un-incorporated per Australia's Defence Minister. No daily brief ran 12-05/12-06."
+      },
+      {
+        "date": "2026-12-08",
+        "note": "No new named incident identified; no Article 4/5 development on either the Black Sea or Polish-airspace front. fc-2026-11-17-blacksea-article5-noninvocation's 21-day window closes today with no invocation or explicit debate found at any point since 17 Nov, graded CORRECT. AUKUS JV remains un-incorporated."
       }
     ]
   }

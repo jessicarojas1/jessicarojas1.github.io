@@ -1,14 +1,50 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "summary": {
-    "correct": 76,
+    "correct": 77,
     "incorrect": 85,
     "partial": 16,
-    "pending": 60,
-    "note": "2026-12-07: No daily brief ran 12-05/12-06, so this cycle covers the full 12-04-to-12-07 gap. Headline reversal: Senate Banking authorized a Lutnick subpoena tied to a rescheduled 17 Dec hearing, directly contradicting the 12-04 assessment that his testimony had slipped to 2027 (fc-2026-12-04-lutnick-testimony-slips-2027 left PENDING but flagged as at high risk of resolving INCORRECT). CENTCOM confirmed a second Iranian mine-laying-drone interdiction (3 Dec). A backlog review graded 16 overdue forecasts (4 CORRECT, 11 INCORRECT, 1 PARTIAL), including fc-2026-11-16-ivanti-dib-victim-named's fourth formal zero-named-DIB-victim test (INCORRECT) and several Sep/Oct-dated items missed during the no-brief gap (DMDC attribution, Apple CoreGraphics spyware attribution, Golden Dome unit-naming, FTC third-lab CID, Anthropic en banc ruling, Lipsi/Ocean-Molica/Mocha Hormuz-Yemen items). fc-2026-09-07-cmmc-window was deliberately left PENDING rather than forced to a resolution, consistent with its own standing non-fabrication rationale. Three new PENDING forecasts added (Lutnick appearance, Iran retaliation, CR lapse-avoidance).",
-    "updated": "2026-12-07"
+    "pending": 63,
+    "note": "2026-12-08: fc-2026-11-17-blacksea-article5-noninvocation resolved CORRECT (21-day window closed with no NATO Article 4/5 invocation or debate identified, including through the related Polish-airspace precursor). Material developments this cycle: the Senate postponed its first cloture test vote on the combined stopgap/NDAA vehicle (H.R. 2913) for lack of published text, three days before the 11 Dec funding deadline, with the Iran-war-funding rider and a reported ~$350B spending ask still unresolved; CISA's 12-07 'no new KEV' read was corrected -- CISA in fact added three entries on 4 Dec (Ping Identity PingIDM, Microsoft Azure API Management); the IRGC claimed a fifth intact MQM-170 drone seizure with no CENTCOM response; Bloomberg Government reported the Pentagon will keep issuing case-by-case waivers on Chinese critical minerals for defense contractors even after the Jan 1 2027 tightened rule; and the Ukraine diplomatic track resumed visibly (Witkoff/Kushner Senate briefing backlash, NATO SG Rutte's skepticism, a reported independent European framework) after a multi-cycle reporting gap. Four new PENDING forecasts added (CR vote reschedule, MQM-170/CENTCOM response, PingIdentity/Azure APIM named victim, rare-earth waiver formalization).",
+    "updated": "2026-12-08"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-08-cr-vote-reschedule",
+      "date": "2026-12-08",
+      "forecast": "A rescheduled Senate cloture test vote on the combined stopgap/NDAA vehicle (H.R. 2913), postponed on 7 Dec for lack of published text, will actually occur within 4 days, given the 11 Dec funding deadline.",
+      "horizon": "0-4 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the postponement is a brief tactical delay or a sign negotiators cannot finish text before the deadline forces a different mechanism. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+    },
+    {
+      "id": "fc-2026-12-08-mqm170-seizure-centcom-response",
+      "date": "2026-12-08",
+      "forecast": "CENTCOM or another US official will issue an on-the-record confirmation or denial specifically addressing Iran's 6-7 Dec claim of seizing a fifth intact US MQM-170 drone, within 10 days.",
+      "horizon": "0-10 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest IRGC claim breaks the pattern of CENTCOM silence on prior claimed drone seizures. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+    },
+    {
+      "id": "fc-2026-12-08-pingidentity-azureapim-dib-victim",
+      "date": "2026-12-08",
+      "forecast": "A named DIB/federal-contractor victim of the 4 Dec Ping Identity PingIDM (CVE-2026-80325/80326) or Microsoft Azure API Management (CVE-2026-139934) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether these newest identity/API-management KEV entries break the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-08-rareearth-waiver-formalized",
+      "date": "2026-12-08",
+      "forecast": "The Pentagon's reported case-by-case waiver policy for Chinese critical minerals (per Bloomberg Government sourcing) will be confirmed via a primary DoD policy document or official statement, rather than remaining anonymously sourced, within 21 days.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this reported US-side policy-easing signal is substantiated on the record. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
     {
       "id": "fc-2026-12-03-huang-chip-diversion-fallout",
       "date": "2026-12-03",
@@ -419,9 +455,9 @@
       "date": "2026-11-17",
       "forecast": "NATO or a member government will NOT formally invoke, or explicitly debate invoking, Article 4/5 consultations over the Black Sea tanker-attack campaign within 21 days, despite the 14 Nov strike landing inside Romania's own territorial waters and Reuters reporting the question remains internally unresolved.",
       "horizon": "0-21 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-08",
+      "note": "The 21-day window closes today with no NATO or member-government formal invocation or explicit debate of Article 4/5 consultations identified at any point since 17 Nov, including through the related Polish-airspace precursor incident tracked on the Ukraine thread. Tracked on the Black Sea Maritime Attack Campaign thread."
     },
     {
       "id": "fc-2026-11-17-aukus-jv-established",
