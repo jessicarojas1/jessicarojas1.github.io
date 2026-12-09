@@ -1,14 +1,32 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "summary": {
     "correct": 77,
     "incorrect": 85,
     "partial": 16,
-    "pending": 63,
-    "note": "2026-12-08: fc-2026-11-17-blacksea-article5-noninvocation resolved CORRECT (21-day window closed with no NATO Article 4/5 invocation or debate identified, including through the related Polish-airspace precursor). Material developments this cycle: the Senate postponed its first cloture test vote on the combined stopgap/NDAA vehicle (H.R. 2913) for lack of published text, three days before the 11 Dec funding deadline, with the Iran-war-funding rider and a reported ~$350B spending ask still unresolved; CISA's 12-07 'no new KEV' read was corrected -- CISA in fact added three entries on 4 Dec (Ping Identity PingIDM, Microsoft Azure API Management); the IRGC claimed a fifth intact MQM-170 drone seizure with no CENTCOM response; Bloomberg Government reported the Pentagon will keep issuing case-by-case waivers on Chinese critical minerals for defense contractors even after the Jan 1 2027 tightened rule; and the Ukraine diplomatic track resumed visibly (Witkoff/Kushner Senate briefing backlash, NATO SG Rutte's skepticism, a reported independent European framework) after a multi-cycle reporting gap. Four new PENDING forecasts added (CR vote reschedule, MQM-170/CENTCOM response, PingIdentity/Azure APIM named victim, rare-earth waiver formalization).",
-    "updated": "2026-12-08"
+    "pending": 65,
+    "note": "2026-12-09: No forecast resolved this cycle (all near-term windows -- Taiwan certification/PLA response, Iran NPT floor-vote, Lutnick-slips-2027 -- remain open by 1-4 days and are left PENDING rather than forced). Material developments this cycle: House Speaker Johnson introduced a competing stopgap (to ~March 19, 2027, no Iran-war-funding rider) against the Senate's separate Iran-rider-paired track, with neither chamber having passed a vehicle 2 days before the 11 Dec deadline and Sen. Kennedy floating a real shutdown risk; expanded reporting confirmed the Air Force Cloud One breach reached the platform's control-plane layer (hosting ~171 mission systems); the IRGC claimed a fifth MQM-170 drone seizure with no CENTCOM response; the Pentagon's reported rare-earth waiver policy was detailed further (MP Materials down as much as ~9%, USA Rare Earth ~10%); and Nvidia's SEC scrutiny was clarified to span two distinct tracks (accounting vs. export-control/Megaspeed). Two new PENDING forecasts added (Cloud One attribution, Lutnick Dec 17 public-format test).",
+    "updated": "2026-12-09"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-09-cloudone-attribution",
+      "date": "2026-12-09",
+      "forecast": "The Air Force, Cyber Command, or another US official will publicly attribute the Cloud One control-plane breach to a specific actor or nation-state, or confirm/deny data exfiltration, within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this control-plane-level breach (reaching an environment hosting ~171 mission systems) receives the same public attribution treatment as other major DoD cyber incidents, or remains unattributed like prior tracked CVE-victim patterns. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-09-lutnick-dec17-public-format",
+      "date": "2026-12-09",
+      "forecast": "Lutnick's Dec 17 Senate Banking appearance will occur as a public hearing (not a closed-door, transcribed-only interview), consistent with the Commerce Department's stated position rather than the committee's originally planned closed-door format.",
+      "horizon": "0-10 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests which side's characterization of the format (Commerce: public; original committee plan: closed-door sworn interview) prevails. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
     {
       "id": "fc-2026-12-08-cr-vote-reschedule",
       "date": "2026-12-08",
