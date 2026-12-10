@@ -1,14 +1,32 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "summary": {
-    "correct": 77,
-    "incorrect": 85,
-    "partial": 16,
-    "pending": 65,
-    "note": "2026-12-09: No forecast resolved this cycle (all near-term windows -- Taiwan certification/PLA response, Iran NPT floor-vote, Lutnick-slips-2027 -- remain open by 1-4 days and are left PENDING rather than forced). Material developments this cycle: House Speaker Johnson introduced a competing stopgap (to ~March 19, 2027, no Iran-war-funding rider) against the Senate's separate Iran-rider-paired track, with neither chamber having passed a vehicle 2 days before the 11 Dec deadline and Sen. Kennedy floating a real shutdown risk; expanded reporting confirmed the Air Force Cloud One breach reached the platform's control-plane layer (hosting ~171 mission systems); the IRGC claimed a fifth MQM-170 drone seizure with no CENTCOM response; the Pentagon's reported rare-earth waiver policy was detailed further (MP Materials down as much as ~9%, USA Rare Earth ~10%); and Nvidia's SEC scrutiny was clarified to span two distinct tracks (accounting vs. export-control/Megaspeed). Two new PENDING forecasts added (Cloud One attribution, Lutnick Dec 17 public-format test).",
-    "updated": "2026-12-09"
+    "correct": 78,
+    "incorrect": 86,
+    "partial": 17,
+    "pending": 64,
+    "note": "2026-12-10: Three forecasts graded this cycle. fc-2026-12-08-cr-vote-reschedule CORRECT (the rescheduled Senate cloture vote on the combined funding vehicle occurred on 9 Dec, within its 4-day window, though it then failed 45-50). fc-2026-12-04-shellbill-irandeal-outcome INCORRECT (the vehicle stalled rather than advancing with Iran-funding language intact; the House instead passed a rival clean stopgap). fc-2026-11-20-vulcan-fuelsupply-rootcause PARTIAL (ULA's own account now confirms the substantive root-cause finding, but no FAA-approved final report has been confirmed issued). The dominant development: the House passed a clean stopgap (344-74, to ~19 Mar 2027) while the Senate's own combined NDAA/Iran-rider vehicle failed cloture the same night, leaving the 11 Dec deadline unresolved with ~36 hours remaining. Two new PENDING forecasts added (shutdown-avoidance-by-deadline; NDAA-standalone-path).",
+    "updated": "2026-12-10"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-10-shutdown-avoided-dec11",
+      "date": "2026-12-10",
+      "forecast": "Congress will avoid a funding lapse at the 11 Dec 2026 deadline, via either the Senate taking up the House's clean stopgap, a reconciled vehicle, or another mechanism, rather than a lapse of any length, within 2 days.",
+      "horizon": "0-2 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Direct, time-critical test of the deadline's outcome given the Senate's combined vehicle failed cloture 45-50 on 9 Dec with no alternative yet passed by both chambers. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-10-ndaa-standalone-path",
+      "date": "2026-12-10",
+      "forecast": "The FY27 NDAA will NOT be folded into whichever funding vehicle ultimately passes by the 11 Dec deadline, instead requiring a separate standalone vehicle or further delay, within 21 days.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the House's clean, NDAA-free stopgap becomes the template for the eventual resolution, decoupling NDAA (and Golden Dome's Section 8127 fight) from the CR. Tracked on the Golden Dome Procurement & FY27 Reconciliation Funding Risk thread."
+    },
     {
       "id": "fc-2026-12-09-cloudone-attribution",
       "date": "2026-12-09",
@@ -32,9 +50,9 @@
       "date": "2026-12-08",
       "forecast": "A rescheduled Senate cloture test vote on the combined stopgap/NDAA vehicle (H.R. 2913), postponed on 7 Dec for lack of published text, will actually occur within 4 days, given the 11 Dec funding deadline.",
       "horizon": "0-4 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the postponement is a brief tactical delay or a sign negotiators cannot finish text before the deadline forces a different mechanism. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-10",
+      "note": "The Senate held the rescheduled cloture vote on the combined vehicle on 9 Dec, two days into the 4-day window, satisfying the forecast's test that a vote would occur; the vote itself then failed 45-50, but the forecast tested occurrence, not outcome. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-08-mqm170-seizure-centcom-response",
@@ -347,9 +365,9 @@
       "date": "2026-11-20",
       "forecast": "The FAA-approved final Vulcan mishap report will confirm ULA's preliminary (~18 Nov) finding that the 15 Nov failure stemmed from inadequate first-stage fuel supply, independent of the pre-existing GEM 63XL solid-rocket-motor nozzle issue that triggered the NSSL-eligibility hold since 26 Feb 2026, within 120 days.",
       "horizon": "0-120 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "PARTIAL",
+      "resolvedDate": "2026-12-10",
+      "note": "ULA's own public account now attributes the failure to inadequate first-stage fuel supply, independent of the nozzle issue, matching the forecast's substance -- but no FAA-approved final mishap report has yet been confirmed as issued, so the forecast's specific instrument remains unverified even as its substance is borne out. Graded PARTIAL pending the formal FAA sign-off, well within the 120-day window."
     },
     {
       "id": "fc-2026-11-20-vulcan-no-return-90days",
@@ -383,9 +401,9 @@
       "date": "2026-12-04",
       "forecast": "The shell bill Thune filed cloture on will advance to a Senate floor vote carrying some Iran-war-funding restriction paired with new defense/munitions money, rather than stalling or reverting to a clean CR with no Iran-related provision, within 10 days.",
       "horizon": "0-10 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the first concrete legislative vehicle on this fight actually produces floor action with Iran-funding language before the 11 Dec deadline. Tracked on the CMMC Implementation thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-10",
+      "note": "The vehicle was blocked on a 45-50 cloture vote on 9 Dec, within the window -- it stalled rather than advancing to a floor vote. The House instead passed a separate, rival clean stopgap with no Iran-funding language, confirming the shell bill's Iran-rider approach failed to produce floor action. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-04-ndaa-folded-into-cr",
