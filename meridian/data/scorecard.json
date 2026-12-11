@@ -1,14 +1,50 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "summary": {
-    "correct": 78,
+    "correct": 79,
     "incorrect": 86,
     "partial": 17,
-    "pending": 64,
-    "note": "2026-12-10: Three forecasts graded this cycle. fc-2026-12-08-cr-vote-reschedule CORRECT (the rescheduled Senate cloture vote on the combined funding vehicle occurred on 9 Dec, within its 4-day window, though it then failed 45-50). fc-2026-12-04-shellbill-irandeal-outcome INCORRECT (the vehicle stalled rather than advancing with Iran-funding language intact; the House instead passed a rival clean stopgap). fc-2026-11-20-vulcan-fuelsupply-rootcause PARTIAL (ULA's own account now confirms the substantive root-cause finding, but no FAA-approved final report has been confirmed issued). The dominant development: the House passed a clean stopgap (344-74, to ~19 Mar 2027) while the Senate's own combined NDAA/Iran-rider vehicle failed cloture the same night, leaving the 11 Dec deadline unresolved with ~36 hours remaining. Two new PENDING forecasts added (shutdown-avoidance-by-deadline; NDAA-standalone-path).",
-    "updated": "2026-12-10"
+    "pending": 67,
+    "note": "2026-12-11: One forecast graded this cycle. fc-2026-12-03-taiwan-certification-pla-response CORRECT (its 7-day window, from the 4 Dec Taiwan election certification, closed today with no PLA exercise tied to the election named at any point). The dominant development: the Senate dropped its combined NDAA/farm-bill/healthcare/FISA/Iran-rider vehicle after its 45-50 cloture defeat and scheduled a Friday vote on the House's clean stopgap (to ~19 Mar 2027) with Democratic support signaled; absent unanimous consent, final passage could slip past the midnight deadline into Saturday, risking a brief technical lapse. Separately, North Korea's ~5-week missile-test pause broke (9 Dec SRBM launches), and multiple outlets now describe the 17 Dec Lutnick hearing as a closed-door sworn interview, contradicting Lutnick/Commerce's public-hearing claim. Four new PENDING forecasts added (shutdown-brief-lapse mechanism; Lutnick closed-door format; further NK launch within 30 days; Acronis/Exchange KEV DIB-victim test).",
+    "updated": "2026-12-11"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-11-shutdown-brief-lapse",
+      "date": "2026-12-11",
+      "forecast": "The Senate's final vote on the House-passed clean stopgap will not be completed before the 11 Dec midnight deadline, producing a brief, technical funding lapse that is resolved within 48 hours, rather than funding continuing uninterrupted or a lapse of more than 2 days.",
+      "horizon": "0-2 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests the specific lapse-mechanism reported this cycle: absent unanimous consent, the Senate's final vote could slip past Friday midnight into Saturday. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+    },
+    {
+      "id": "fc-2026-12-11-lutnick-format-closeddoor",
+      "date": "2026-12-11",
+      "forecast": "Commerce Secretary Lutnick's 17 Dec Senate Banking appearance will occur as a sworn, closed-door, transcribed interview consistent with the committee's own reported plan, with its transcript released publicly afterward, rather than an open public hearing as Lutnick/Commerce have publicly claimed, within 7 days.",
+      "horizon": "0-7 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Directly supersedes and tests against fc-2026-12-09-lutnick-dec17-public-format, which this program now assesses as trending INCORRECT given multiple outlets' description of the committee's closed-door plan. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-11-korea-further-launch-30d",
+      "date": "2026-12-11",
+      "forecast": "North Korea will conduct at least one further missile or weapons test within 30 days of the 9 Dec SRBM launches, continuing the resumed cadence rather than reverting to an extended pause, given the test's proximity to Kim's 1 Dec Beijing meeting with Xi and the approaching Miami G20.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the 9 Dec launch (ending a ~36-day pause) begins a renewed cadence or was an isolated event. Tracked on the Korean Peninsula Missile-Testing Cadence thread."
+    },
+    {
+      "id": "fc-2026-12-11-kev-acronis-exchange-dib-victim",
+      "date": "2026-12-11",
+      "forecast": "A named DIB/federal-contractor victim of the Acronis Backup cPanel/Plesk (CVE-2026-87887) or Microsoft Exchange/OWA (CVE-2026-145693) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether these two previously-uncaptured early-December KEV entries break the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
     {
       "id": "fc-2026-12-10-shutdown-avoided-dec11",
       "date": "2026-12-10",
@@ -95,9 +131,9 @@
       "date": "2026-12-03",
       "forecast": "China will NOT announce a PLA exercise explicitly tied to Taiwan's 28 Nov election within 7 days of the 4 Dec formal certification, consistent with the established unannounced-pressure pattern.",
       "horizon": "0-7 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "A certification-anchored refinement of the standing year-end PLA-drill tests. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-11",
+      "note": "The 7-day window (from the 4 Dec certification) closed today with no PLA exercise tied to the election named at any point, consistent with the established unannounced-pressure pattern. A certification-anchored refinement of the standing year-end PLA-drill tests. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
     },
     {
       "id": "fc-2026-12-03-xitrump-miami-g20-confirmed",
