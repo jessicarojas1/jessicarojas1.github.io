@@ -115,7 +115,7 @@ $breadcrumbs = [['Admin', '/admin'], ['Custom Fields', null]];
         <?php foreach ($tabFields as $f): ?>
         <tr>
           <td><strong><?= Security::h($f['label']) ?></strong></td>
-          <td><code style="font-size:13px;background:var(--bg-subtle,var(--surface-alt));padding:2px 6px;border-radius:4px"><?= Security::h($f['field_key']) ?></code></td>
+          <td><code style="font-size:13px;background:var(--bg-subtle,var(--surface-alt));padding:2px 6px;border-radius:4px"><?= Security::h($f['name']) ?></code></td>
           <td><span class="badge" style="background:var(--bg-subtle,var(--neutral-subtle));color:var(--text)"><?= Security::h($f['field_type']) ?></span></td>
           <td>
             <?php if ($f['field_type'] === 'select' && $f['options']): ?>

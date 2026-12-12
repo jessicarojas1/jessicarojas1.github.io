@@ -1207,7 +1207,7 @@ class AdminController {
         }
 
         $existing = Database::fetchOne(
-            "SELECT id FROM custom_field_definitions WHERE entity_type = ? AND field_key = ?",
+            "SELECT id FROM custom_field_definitions WHERE entity_type = ? AND name = ?",
             [$entityType, $fieldKey]
         );
         if ($existing) {
@@ -1217,7 +1217,7 @@ class AdminController {
 
         $fieldId = Database::insert('custom_field_definitions', [
             'entity_type' => $entityType,
-            'field_key'   => $fieldKey,
+            'name'        => $fieldKey,
             'label'       => $label,
             'field_type'  => $fieldType,
             'options'     => $options,
@@ -1249,7 +1249,7 @@ class AdminController {
         }
 
         $valueCount = (int)(Database::fetchOne(
-            "SELECT COUNT(*) as c FROM custom_field_values WHERE field_id = ?", [$id]
+            "SELECT COUNT(*) as c FROM custom_field_values WHERE definition_id = ?", [$id]
         )['c'] ?? 0);
 
         if ($valueCount > 0 && empty($_GET['force']) && empty($_POST['force'])) {
@@ -1260,7 +1260,7 @@ class AdminController {
         Database::query("DELETE FROM custom_field_definitions WHERE id = ?", [$id]);
         Auth::log('delete_custom_field', 'custom_field_definitions', $id, [
             'entity_type' => $field['entity_type'],
-            'field_key'   => $field['field_key'],
+            'field_key'   => $field['name'],
             'had_values'  => $valueCount,
         ]);
         $_SESSION['flash_success'] = "Custom field '{$field['label']}' deleted.";
