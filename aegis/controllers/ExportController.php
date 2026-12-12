@@ -152,8 +152,8 @@ class ExportController {
                  ORDER BY r.inherent_score DESC"
             ),
             'policies' => Database::fetchAll(
-                "SELECT p.title, p.version, p.status, p.effective_date,
-                        p.next_review_date, p.review_frequency, p.document_type,
+                "SELECT p.title, p.version, p.status, p.published_at AS effective_date,
+                        p.next_review_date, p.review_frequency, p.category AS document_type,
                         u.name as owner, p.created_at
                  FROM policies p LEFT JOIN users u ON u.id = p.owner_id
                  ORDER BY p.title"

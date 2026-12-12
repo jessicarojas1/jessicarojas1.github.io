@@ -27,6 +27,16 @@ class Database {
     }
 
     public static function query(string $sql, array $params = []): PDOStatement {
+        // With native prepares (EMULATE_PREPARES=false), PDO binds PHP `false`
+        // as the empty string '', which PostgreSQL rejects for boolean columns
+        // (SQLSTATE 22P02). Normalize booleans to 0/1 — valid for both boolean
+        // and integer params and for boolean WHERE comparisons — so passing a
+        // real `false` (e.g. an unchecked checkbox) no longer 500s.
+        foreach ($params as $k => $v) {
+            if (is_bool($v)) {
+                $params[$k] = (int) $v;
+            }
+        }
         $stmt = self::getInstance()->prepare($sql);
         $stmt->execute($params);
         return $stmt;

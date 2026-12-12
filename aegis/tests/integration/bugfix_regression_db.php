@@ -14,6 +14,11 @@ declare(strict_types=1);
  *  BUG3 RiskController::update — residual_score / target_score persisted.
  *  BUG5 VendorController — vendor_assessments.status accepts 'cancelled'
  *       (previously the code offered 'overdue', which violates the CHECK).
+ *  BUG6 AdminController custom-field CRUD — custom_field_definitions uses the
+ *       'name' column (not 'field_key') and custom_field_values is keyed by
+ *       'definition_id' (not 'field_id'); all three admin statements 500'd.
+ *  BUG7 ExportController::fetchData('policies') — policies has published_at /
+ *       category, not effective_date / document_type; the export query 500'd.
  *
  * Usage: php tests/integration/bugfix_regression_db.php   (requires DATABASE_URL)
  */
@@ -72,6 +77,32 @@ try {
         fail("BUG3: residual/target score not persisted (got " . json_encode($row) . ")");
     }
     ok('BUG3: risk residual_score=16 / target_score=4 persisted');
+
+    // ── BUG6: custom-field admin CRUD column shapes ────────────────────────────
+    $cfid = (int) Database::insert('custom_field_definitions', [
+        'entity_type' => 'risk', 'name' => 'br_ref_id', 'label' => 'BR Ref',
+        'field_type' => 'text', 'options' => null, 'is_required' => false, 'sort_order' => 0,
+    ]);
+    $dup = Database::fetchOne(
+        "SELECT id FROM custom_field_definitions WHERE entity_type = ? AND name = ?",
+        ['risk', 'br_ref_id']
+    );
+    if (!$dup || (int) $dup['id'] !== $cfid) {
+        fail('BUG6: duplicate-check SELECT on custom_field_definitions.name failed');
+    }
+    // delete value-count query is keyed by definition_id, not field_id
+    Database::fetchOne("SELECT COUNT(*) as c FROM custom_field_values WHERE definition_id = ?", [$cfid]);
+    ok('BUG6: custom_field_definitions.name + custom_field_values.definition_id shapes valid');
+
+    // ── BUG7: policies data export query runs against the real columns ─────────
+    Database::fetchAll(
+        "SELECT p.title, p.version, p.status, p.published_at AS effective_date,
+                p.next_review_date, p.review_frequency, p.category AS document_type,
+                u.name as owner, p.created_at
+         FROM policies p LEFT JOIN users u ON u.id = p.owner_id
+         ORDER BY p.title"
+    );
+    ok('BUG7: ExportController policies query (published_at/category aliased) runs');
 
     $pdo->rollBack();
 } catch (\Throwable $e) {
