@@ -353,6 +353,14 @@ updates:
       - "dependencies"
       - "security"
       - "javascript"
+    ignore:
+      # TypeScript majors wait until typescript-eslint and vue-tsc support them (7.0 does not
+      # install: ERESOLVE against typescript-eslint's peer range).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Types follow the Node major the image builds with (Dockerfile NODE_IMAGE=node:24).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-patch:
         update-types:
@@ -372,3 +380,8 @@ updates:
       - "dependencies"
       - "security"
       - "docker"
+    ignore:
+      # A PostgreSQL major needs pg_upgrade or dump/restore of the bundled database
+      # (DISASTER_RECOVERY); PAL targets 17. Majors are planned upgrades, not weekly bumps.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
