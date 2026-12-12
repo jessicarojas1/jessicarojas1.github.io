@@ -7,6 +7,8 @@ import type { PalDialogOptions } from '@/dialogs'
  * Confirmation / prompt dialog opened through Quasar's dialog plugin (`palDialog`). Unlike the
  * plugin's built-in dialog it has an accessible name and description (aria-labelledby /
  * aria-describedby on role="dialog"), a real heading, and explains why OK is unavailable.
+ * `persistent` keeps a stray click outside from dismissing it; Escape still cancels (Cancel is
+ * always the safe choice). A field is validated when the user submits, not on leaving it.
  */
 const props = defineProps<PalDialogOptions>()
 defineEmits([...useDialogPluginComponent.emits])
@@ -38,7 +40,7 @@ function submit(): void {
 <template>
   <q-dialog
     ref="dialogRef"
-    :persistent="persistent === true"
+    :no-backdrop-dismiss="persistent === true"
     :aria-labelledby="titleId"
     :aria-describedby="message ? messageId : undefined"
     @hide="onDialogHide"
@@ -78,7 +80,6 @@ function submit(): void {
             :autogrow="prompt.type === 'textarea'"
             :error="touched && !valid"
             :error-message="prompt.invalidMessage ?? 'Check this field.'"
-            @blur="touched = true"
           />
         </q-card-section>
         <q-card-actions align="right">

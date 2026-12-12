@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api, ApiError } from '@/api/client'
 import BrandMark from '@/components/BrandMark.vue'
 import RichTextView from '@/components/RichTextView.vue'
 import { formatDateTime } from '@/format'
+import { useBrandingStore } from '@/stores/branding'
 import type { RichTextNode } from '@/richText'
 import { useSessionStore } from '@/stores/session'
 
@@ -33,6 +34,8 @@ interface PrintableRevision {
 
 const route = useRoute()
 const session = useSessionStore()
+const branding = useBrandingStore()
+const sheet = ref<HTMLElement | null>(null)
 const revision = ref<PrintableRevision | null>(null)
 const error = ref<string | null>(null)
 const printedAt = ref(new Date().toISOString())
@@ -59,15 +62,52 @@ function onBeforePrint(): void {
   void fetch(`/api/revisions/${encodeURIComponent(revisionId.value)}?print=1`, { credentials: 'same-origin', keepalive: true, headers: { Accept: 'application/json' } }).catch(() => undefined)
 }
 
-function print(): void {
+/**
+ * The button path: stamp the time and let Vue write it before the (blocking) print dialog
+ * opens, and wait for content images so none prints blank.
+ */
+async function print(): Promise<void> {
+  printedAt.value = new Date().toISOString()
+  await nextTick()
+  const images = [...(sheet.value?.querySelectorAll('img') ?? [])]
+  await Promise.all(images.map((img) => img.decode().catch(() => undefined)))
   window.print()
 }
+
+// Tab title, which browsers also use as the default "Save as PDF" file name. Runs after
+// App.vue's generic title (flush: 'post'), including when branding loads later.
+watch(
+  () => [revision.value, branding.branding.displayName] as const,
+  ([r, org]) => {
+    if (r !== null) document.title = `${r.document.documentNumber} rev ${r.label} – ${r.title} · ${org}`
+  },
+  { flush: 'post' },
+)
+
+// Document number and revision on every printed page (top-right page-margin box, where the
+// browser supports it). A constructed stylesheet is CSSOM, not inline style, so the strict
+// CSP (style-src 'self') allows it.
+let running: CSSStyleSheet | null = null
+watch(revision, (r) => {
+  if (r === null || typeof CSSStyleSheet === 'undefined' || !('adoptedStyleSheets' in document)) return
+  const text = `${r.document.documentNumber} · Revision ${r.label}`.replace(/[\\"]/g, '\\$&').replace(/[\r\n]/g, ' ')
+  try {
+    running ??= new CSSStyleSheet()
+    running.replaceSync(`@page pal-sheet { @top-right { content: "${text}"; } }`)
+    if (!document.adoptedStyleSheets.includes(running)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, running]
+  } catch {
+    // Older browsers: the header on page 1 still identifies the document.
+  }
+})
 
 onMounted(() => {
   void load()
   window.addEventListener('beforeprint', onBeforePrint)
 })
-onBeforeUnmount(() => window.removeEventListener('beforeprint', onBeforePrint))
+onBeforeUnmount(() => {
+  window.removeEventListener('beforeprint', onBeforePrint)
+  if (running !== null) document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== running)
+})
 </script>
 
 <template>
@@ -106,15 +146,20 @@ onBeforeUnmount(() => window.removeEventListener('beforeprint', onBeforePrint))
       {{ error }}
     </q-banner>
     <div
-      v-else-if="revision === null"
       role="status"
       class="pal-no-print"
     >
-      <q-spinner size="24px" /> Preparing the printable version…
+      <template v-if="!error && revision === null">
+        <q-spinner
+          size="24px"
+          aria-hidden="true"
+        /> Preparing the printable version…
+      </template>
     </div>
 
     <article
-      v-else
+      v-if="!error && revision !== null"
+      ref="sheet"
       class="pal-print-sheet"
       aria-labelledby="print-title"
     >
@@ -128,16 +173,17 @@ onBeforeUnmount(() => window.removeEventListener('beforeprint', onBeforePrint))
         </div>
       </header>
 
+      <h1 id="print-title">
+        <span class="pal-visually-hidden">{{ revision.document.documentNumber }}, revision {{ revision.label }}: </span>{{ revision.title }}
+      </h1>
+
+      <!-- Right after the title: a screen reader starts at the h1 and must hear this first. -->
       <p
         v-if="!revision.isCurrent"
         class="pal-print-superseded"
       >
         Superseded: not for use. This version was in force from {{ formatDateTime(revision.effectiveFrom, tz) }} to {{ revision.effectiveTo ? formatDateTime(revision.effectiveTo, tz) : 'its replacement' }}.
       </p>
-
-      <h1 id="print-title">
-        {{ revision.title }}
-      </h1>
 
       <dl class="pal-print-meta">
         <div>
@@ -149,8 +195,18 @@ onBeforeUnmount(() => window.removeEventListener('beforeprint', onBeforePrint))
         <div>
           <dt>Owner</dt><dd>{{ revision.document.owner }}</dd>
         </div>
-        <div v-if="revision.approval">
-          <dt>Approved</dt><dd>{{ revision.approval.by }}<span v-if="revision.approval.at">, {{ formatDateTime(revision.approval.at, tz) }}</span></dd>
+        <div>
+          <dt>Approved</dt><dd>
+            <template v-if="revision.approval">
+              {{ revision.approval.by }}<span v-if="revision.approval.at">, {{ formatDateTime(revision.approval.at, tz) }}</span>
+            </template>
+            <template v-else>
+              Not recorded
+            </template>
+          </dd>
+        </div>
+        <div>
+          <dt>Released</dt><dd>{{ formatDateTime(revision.releasedAt, tz) }}</dd>
         </div>
         <div>
           <dt>In force</dt><dd>From {{ formatDateTime(revision.effectiveFrom, tz) }}<span v-if="revision.effectiveTo"> to {{ formatDateTime(revision.effectiveTo, tz) }}</span><span v-else-if="revision.isCurrent"> (current version)</span></dd>
@@ -181,10 +237,10 @@ onBeforeUnmount(() => window.removeEventListener('beforeprint', onBeforePrint))
         eager
       />
       <p
-        v-else-if="revision.file"
+        v-if="revision.file"
         class="pal-print-note"
       >
-        The content of this revision is the attached file <strong>{{ revision.file.filename }}</strong>. Print that file separately.
+        {{ revision.body ? 'This revision also has an attached file:' : 'The content of this revision is the attached file' }} <strong>{{ revision.file.filename }}</strong>. Print that file separately.
       </p>
 
       <footer class="pal-print-footer">

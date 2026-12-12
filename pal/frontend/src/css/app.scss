@@ -43,6 +43,7 @@
   --pal-paper-rule: #d1d5db;
   --pal-paper-alert: #b91c1c;
   --pal-paper-sunken: #f3f4f6;
+  --pal-paper-focus: #1d4ed8;
   color-scheme: light;
 }
 
@@ -807,6 +808,8 @@ body {
 // Print / save-as-PDF view (PrintRevisionPage). On screen it is a paper preview; in print the
 // app controls disappear; the notice repeats in the page margin where the browser supports it.
 .pal-print-page {
+  // Only this page uses the print page setup below (margins, notice, page numbers).
+  page: pal-sheet;
   max-width: 820px;
   margin: 0 auto;
   padding: var(--pal-space-4);
@@ -828,13 +831,15 @@ body {
   --pal-text-muted: var(--pal-paper-muted);
   --pal-primary-text: var(--pal-primary-on-light);
   --pal-danger-text: var(--pal-paper-alert);
+  --pal-focus: var(--pal-paper-focus);
   color-scheme: light;
   background: var(--pal-paper-bg);
   color: var(--pal-paper-text);
   border-radius: var(--pal-radius);
   box-shadow: var(--pal-shadow);
   padding: var(--pal-space-8);
-  h1 { font-size: 1.6rem; line-height: 1.25; margin: var(--pal-space-4) 0; }
+  // Larger than content heading 1 (.pal-rt-h1, 1.6rem), so the title stays the title.
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: var(--pal-space-4) 0; }
   .pal-muted { color: var(--pal-paper-muted); }
 }
 .pal-print-header {
@@ -875,11 +880,12 @@ body {
   color: var(--pal-paper-muted);
 }
 
-@page {
+@page pal-sheet {
   size: auto;
   margin: 18mm 16mm 20mm;
-  // Page-margin boxes: Chrome and Firefox print these on every page; Safari ignores them,
-  // and the footer at the end of the sheet still carries the notice there.
+  // Page-margin boxes (Chromium browsers print them on every page; Safari and some others
+  // ignore them, and the header and footer on the sheet still carry this information there).
+  // The page also adds @top-right with the document number and revision.
   @bottom-left { content: "Uncontrolled when printed"; font-size: 8pt; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; }
 }
@@ -889,6 +895,12 @@ body {
   .pal-no-print, .q-notifications { display: none !important; }
   .pal-print-page { max-width: none; padding: 0; }
   .pal-print-sheet { box-shadow: none; border-radius: 0; padding: 0; }
-  .pal-rt-figure, .pal-rt-image, table, pre, blockquote { break-inside: avoid; }
+  // Rows, not whole tables: a table that does not fit moves no gap-leaving block to the next page.
+  .pal-rt-figure, tr, blockquote { break-inside: avoid; }
+  .pal-print-sheet .pal-rt-image { max-height: 240mm; object-fit: contain; }
+  // Paper cannot be clicked: print where each link goes.
+  .pal-print-sheet .pal-richtext a[href]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; font-size: 0.85em; }
+  // No keyboard focus ring on paper.
+  :focus, :focus-visible { outline: none !important; }
   h1, h2, h3, h4 { break-after: avoid; }
 }
