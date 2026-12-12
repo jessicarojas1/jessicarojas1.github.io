@@ -21,6 +21,8 @@ export const router = createRouter({
   routes: [
     { path: '/sign-in', name: 'sign-in', component: () => import('@/pages/SignInPage.vue'), meta: { public: true, title: 'Sign in' } },
     { path: '/change-password', name: 'change-password', component: () => import('@/pages/ChangePasswordPage.vue'), meta: { title: 'Change password' } },
+    // Outside the main layout: the printable page has no app chrome.
+    { path: '/documents/:id/revisions/:revisionId/print', name: 'revision-print', component: () => import('@/pages/PrintRevisionPage.vue'), meta: { title: 'Print' } },
     { path: '/set-up-mfa', name: 'set-up-mfa', component: () => import('@/pages/SetUpMfaPage.vue'), meta: { title: 'Set up two-step sign-in' } },
     { path: '/unavailable', name: 'unavailable', component: () => import('@/pages/UnavailablePage.vue'), meta: { public: true, title: 'PAL is unavailable' } },
     {
