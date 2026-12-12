@@ -1,14 +1,122 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-11",
   "summary": {
-    "correct": 76,
-    "incorrect": 85,
-    "partial": 16,
-    "pending": 60,
-    "note": "2026-12-07: No daily brief ran 12-05/12-06, so this cycle covers the full 12-04-to-12-07 gap. Headline reversal: Senate Banking authorized a Lutnick subpoena tied to a rescheduled 17 Dec hearing, directly contradicting the 12-04 assessment that his testimony had slipped to 2027 (fc-2026-12-04-lutnick-testimony-slips-2027 left PENDING but flagged as at high risk of resolving INCORRECT). CENTCOM confirmed a second Iranian mine-laying-drone interdiction (3 Dec). A backlog review graded 16 overdue forecasts (4 CORRECT, 11 INCORRECT, 1 PARTIAL), including fc-2026-11-16-ivanti-dib-victim-named's fourth formal zero-named-DIB-victim test (INCORRECT) and several Sep/Oct-dated items missed during the no-brief gap (DMDC attribution, Apple CoreGraphics spyware attribution, Golden Dome unit-naming, FTC third-lab CID, Anthropic en banc ruling, Lipsi/Ocean-Molica/Mocha Hormuz-Yemen items). fc-2026-09-07-cmmc-window was deliberately left PENDING rather than forced to a resolution, consistent with its own standing non-fabrication rationale. Three new PENDING forecasts added (Lutnick appearance, Iran retaliation, CR lapse-avoidance).",
-    "updated": "2026-12-07"
+    "correct": 79,
+    "incorrect": 86,
+    "partial": 17,
+    "pending": 67,
+    "note": "2026-12-11: One forecast graded this cycle. fc-2026-12-03-taiwan-certification-pla-response CORRECT (its 7-day window, from the 4 Dec Taiwan election certification, closed today with no PLA exercise tied to the election named at any point). The dominant development: the Senate dropped its combined NDAA/farm-bill/healthcare/FISA/Iran-rider vehicle after its 45-50 cloture defeat and scheduled a Friday vote on the House's clean stopgap (to ~19 Mar 2027) with Democratic support signaled; absent unanimous consent, final passage could slip past the midnight deadline into Saturday, risking a brief technical lapse. Separately, North Korea's ~5-week missile-test pause broke (9 Dec SRBM launches), and multiple outlets now describe the 17 Dec Lutnick hearing as a closed-door sworn interview, contradicting Lutnick/Commerce's public-hearing claim. Four new PENDING forecasts added (shutdown-brief-lapse mechanism; Lutnick closed-door format; further NK launch within 30 days; Acronis/Exchange KEV DIB-victim test).",
+    "updated": "2026-12-11"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-11-shutdown-brief-lapse",
+      "date": "2026-12-11",
+      "forecast": "The Senate's final vote on the House-passed clean stopgap will not be completed before the 11 Dec midnight deadline, producing a brief, technical funding lapse that is resolved within 48 hours, rather than funding continuing uninterrupted or a lapse of more than 2 days.",
+      "horizon": "0-2 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests the specific lapse-mechanism reported this cycle: absent unanimous consent, the Senate's final vote could slip past Friday midnight into Saturday. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+    },
+    {
+      "id": "fc-2026-12-11-lutnick-format-closeddoor",
+      "date": "2026-12-11",
+      "forecast": "Commerce Secretary Lutnick's 17 Dec Senate Banking appearance will occur as a sworn, closed-door, transcribed interview consistent with the committee's own reported plan, with its transcript released publicly afterward, rather than an open public hearing as Lutnick/Commerce have publicly claimed, within 7 days.",
+      "horizon": "0-7 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Directly supersedes and tests against fc-2026-12-09-lutnick-dec17-public-format, which this program now assesses as trending INCORRECT given multiple outlets' description of the committee's closed-door plan. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-11-korea-further-launch-30d",
+      "date": "2026-12-11",
+      "forecast": "North Korea will conduct at least one further missile or weapons test within 30 days of the 9 Dec SRBM launches, continuing the resumed cadence rather than reverting to an extended pause, given the test's proximity to Kim's 1 Dec Beijing meeting with Xi and the approaching Miami G20.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the 9 Dec launch (ending a ~36-day pause) begins a renewed cadence or was an isolated event. Tracked on the Korean Peninsula Missile-Testing Cadence thread."
+    },
+    {
+      "id": "fc-2026-12-11-kev-acronis-exchange-dib-victim",
+      "date": "2026-12-11",
+      "forecast": "A named DIB/federal-contractor victim of the Acronis Backup cPanel/Plesk (CVE-2026-87887) or Microsoft Exchange/OWA (CVE-2026-145693) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether these two previously-uncaptured early-December KEV entries break the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-10-shutdown-avoided-dec11",
+      "date": "2026-12-10",
+      "forecast": "Congress will avoid a funding lapse at the 11 Dec 2026 deadline, via either the Senate taking up the House's clean stopgap, a reconciled vehicle, or another mechanism, rather than a lapse of any length, within 2 days.",
+      "horizon": "0-2 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Direct, time-critical test of the deadline's outcome given the Senate's combined vehicle failed cloture 45-50 on 9 Dec with no alternative yet passed by both chambers. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-10-ndaa-standalone-path",
+      "date": "2026-12-10",
+      "forecast": "The FY27 NDAA will NOT be folded into whichever funding vehicle ultimately passes by the 11 Dec deadline, instead requiring a separate standalone vehicle or further delay, within 21 days.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the House's clean, NDAA-free stopgap becomes the template for the eventual resolution, decoupling NDAA (and Golden Dome's Section 8127 fight) from the CR. Tracked on the Golden Dome Procurement & FY27 Reconciliation Funding Risk thread."
+    },
+    {
+      "id": "fc-2026-12-09-cloudone-attribution",
+      "date": "2026-12-09",
+      "forecast": "The Air Force, Cyber Command, or another US official will publicly attribute the Cloud One control-plane breach to a specific actor or nation-state, or confirm/deny data exfiltration, within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this control-plane-level breach (reaching an environment hosting ~171 mission systems) receives the same public attribution treatment as other major DoD cyber incidents, or remains unattributed like prior tracked CVE-victim patterns. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-09-lutnick-dec17-public-format",
+      "date": "2026-12-09",
+      "forecast": "Lutnick's Dec 17 Senate Banking appearance will occur as a public hearing (not a closed-door, transcribed-only interview), consistent with the Commerce Department's stated position rather than the committee's originally planned closed-door format.",
+      "horizon": "0-10 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests which side's characterization of the format (Commerce: public; original committee plan: closed-door sworn interview) prevails. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-08-cr-vote-reschedule",
+      "date": "2026-12-08",
+      "forecast": "A rescheduled Senate cloture test vote on the combined stopgap/NDAA vehicle (H.R. 2913), postponed on 7 Dec for lack of published text, will actually occur within 4 days, given the 11 Dec funding deadline.",
+      "horizon": "0-4 days",
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-10",
+      "note": "The Senate held the rescheduled cloture vote on the combined vehicle on 9 Dec, two days into the 4-day window, satisfying the forecast's test that a vote would occur; the vote itself then failed 45-50, but the forecast tested occurrence, not outcome. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-08-mqm170-seizure-centcom-response",
+      "date": "2026-12-08",
+      "forecast": "CENTCOM or another US official will issue an on-the-record confirmation or denial specifically addressing Iran's 6-7 Dec claim of seizing a fifth intact US MQM-170 drone, within 10 days.",
+      "horizon": "0-10 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest IRGC claim breaks the pattern of CENTCOM silence on prior claimed drone seizures. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+    },
+    {
+      "id": "fc-2026-12-08-pingidentity-azureapim-dib-victim",
+      "date": "2026-12-08",
+      "forecast": "A named DIB/federal-contractor victim of the 4 Dec Ping Identity PingIDM (CVE-2026-80325/80326) or Microsoft Azure API Management (CVE-2026-139934) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether these newest identity/API-management KEV entries break the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-08-rareearth-waiver-formalized",
+      "date": "2026-12-08",
+      "forecast": "The Pentagon's reported case-by-case waiver policy for Chinese critical minerals (per Bloomberg Government sourcing) will be confirmed via a primary DoD policy document or official statement, rather than remaining anonymously sourced, within 21 days.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this reported US-side policy-easing signal is substantiated on the record. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
     {
       "id": "fc-2026-12-03-huang-chip-diversion-fallout",
       "date": "2026-12-03",
@@ -23,9 +131,9 @@
       "date": "2026-12-03",
       "forecast": "China will NOT announce a PLA exercise explicitly tied to Taiwan's 28 Nov election within 7 days of the 4 Dec formal certification, consistent with the established unannounced-pressure pattern.",
       "horizon": "0-7 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "A certification-anchored refinement of the standing year-end PLA-drill tests. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-11",
+      "note": "The 7-day window (from the 4 Dec certification) closed today with no PLA exercise tied to the election named at any point, consistent with the established unannounced-pressure pattern. A certification-anchored refinement of the standing year-end PLA-drill tests. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
     },
     {
       "id": "fc-2026-12-03-xitrump-miami-g20-confirmed",
@@ -293,9 +401,9 @@
       "date": "2026-11-20",
       "forecast": "The FAA-approved final Vulcan mishap report will confirm ULA's preliminary (~18 Nov) finding that the 15 Nov failure stemmed from inadequate first-stage fuel supply, independent of the pre-existing GEM 63XL solid-rocket-motor nozzle issue that triggered the NSSL-eligibility hold since 26 Feb 2026, within 120 days.",
       "horizon": "0-120 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "PARTIAL",
+      "resolvedDate": "2026-12-10",
+      "note": "ULA's own public account now attributes the failure to inadequate first-stage fuel supply, independent of the nozzle issue, matching the forecast's substance -- but no FAA-approved final mishap report has yet been confirmed as issued, so the forecast's specific instrument remains unverified even as its substance is borne out. Graded PARTIAL pending the formal FAA sign-off, well within the 120-day window."
     },
     {
       "id": "fc-2026-11-20-vulcan-no-return-90days",
@@ -329,9 +437,9 @@
       "date": "2026-12-04",
       "forecast": "The shell bill Thune filed cloture on will advance to a Senate floor vote carrying some Iran-war-funding restriction paired with new defense/munitions money, rather than stalling or reverting to a clean CR with no Iran-related provision, within 10 days.",
       "horizon": "0-10 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the first concrete legislative vehicle on this fight actually produces floor action with Iran-funding language before the 11 Dec deadline. Tracked on the CMMC Implementation thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-10",
+      "note": "The vehicle was blocked on a 45-50 cloture vote on 9 Dec, within the window -- it stalled rather than advancing to a floor vote. The House instead passed a separate, rival clean stopgap with no Iran-funding language, confirming the shell bill's Iran-rider approach failed to produce floor action. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-04-ndaa-folded-into-cr",
@@ -419,9 +527,9 @@
       "date": "2026-11-17",
       "forecast": "NATO or a member government will NOT formally invoke, or explicitly debate invoking, Article 4/5 consultations over the Black Sea tanker-attack campaign within 21 days, despite the 14 Nov strike landing inside Romania's own territorial waters and Reuters reporting the question remains internally unresolved.",
       "horizon": "0-21 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": ""
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-08",
+      "note": "The 21-day window closes today with no NATO or member-government formal invocation or explicit debate of Article 4/5 consultations identified at any point since 17 Nov, including through the related Polish-airspace precursor incident tracked on the Ukraine thread. Tracked on the Black Sea Maritime Attack Campaign thread."
     },
     {
       "id": "fc-2026-11-17-aukus-jv-established",

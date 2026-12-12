@@ -21,3 +21,7 @@ parameters:
             identifier: symfonyContainer.serviceNotFound
             path: tests/Integration/AuditForwardTest.php
             count: 1
+        -
+            identifier: symfonyContainer.serviceNotFound
+            path: tests/Functional/NativeEditorTest.php
+            count: 1
