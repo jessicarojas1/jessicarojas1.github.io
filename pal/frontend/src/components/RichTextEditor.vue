@@ -8,6 +8,7 @@ import StarterKit from '@tiptap/starter-kit'
 import { TableCell, TableHeader, TableKit } from '@tiptap/extension-table'
 import { ApiError, uploadFile } from '@/api/client'
 import { HEADING_LEVELS, IMAGE_ACCEPT, imageUrl, isImageRef, isSafeHref, normalizeHref, type ImageContext, type RichTextNode } from '@/richText'
+import { palDialog } from '@/dialogs'
 
 /**
  * PAL's in-browser editor (ADR-0009, native editor v1): headings, emphasis, lists, quotes,
@@ -149,10 +150,10 @@ function setBlock(level: number | null): void {
 }
 
 function askImageDescription(current: string, onOk: (alt: string) => void): void {
-  $q.dialog({
+  palDialog($q, {
     title: 'Image description',
     message: 'Describe what the image shows for people who cannot see it. Leave it empty only if the image is purely decorative. (PAL removes hidden photo data such as location; animated GIFs become still images.)',
-    prompt: { model: current, type: 'text', label: 'Description (up to 250 characters)', isValid: (v: string) => v.length <= 250 },
+    prompt: { model: current, type: 'text', label: 'Description (up to 250 characters)', isValid: (v: string) => v.length <= 250, invalidMessage: 'Keep the description to 250 characters.', counter: true, maxlength: 250 },
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
     ok: { color: 'primary', unelevated: true, noCaps: true, label: 'Save description' },
   }).onOk((alt: string) => onOk(alt.trim()))
@@ -189,7 +190,7 @@ function editImageDescription(): void {
 
 function editLink(): void {
   const current = editor.value?.getAttributes('link').href
-  $q.dialog({
+  palDialog($q, {
     title: 'Link',
     message: 'Web address (https://…) or email (mailto:…). Leave empty to remove the link.',
     prompt: {
@@ -197,6 +198,7 @@ function editLink(): void {
       type: 'text',
       label: 'Address',
       isValid: (v: string) => v.trim() === '' || normalizeHref(v) !== null,
+      invalidMessage: 'Use a web address starting with https:// (or http://), or an email address starting with mailto:.',
     },
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
     ok: { color: 'primary', unelevated: true, noCaps: true, label: 'Apply' },

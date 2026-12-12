@@ -1,0 +1,448 @@
+{
+  "version": 2,
+  "date": "2026-12-07",
+  "reportingWindow": "2026-12-04 ~2200Z – 2026-12-07 ~2200Z (covers the gap since the 2026-12-04 daily brief; no daily brief ran 2026-12-05 or 2026-12-06, though a weekly assessment ran 2026-12-04). This cycle emphasizes WHAT CHANGED over the full ~72h+ gap, not only the last 24h.",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": { "generatedBy": "scheduled", "model": "claude-sonnet-5", "generatedAt": "2026-12-07T22:00:00Z", "webSearch": true },
+  "subject": "Executive Intelligence Brief | 2026-12-07 | Lutnick subpoena reverses the “slips to 2027” read + CENTCOM's second mine-drone kill + CR deadline now 4 days out",
+  "preheader": "Senate Banking authorizes a Lutnick subpoena for a rescheduled Dec 17 Nvidia hearing, directly contradicting this program's 12-04 assessment that his testimony had slipped past January; CENTCOM destroys a second Iranian mine-laying drone (3 Dec); the 11 Dec funding deadline is now four days out with the Iran-war-funding rider still unresolved.",
+  "barometer": [
+    { "category": "Global Security", "status": "ELEVATED", "direction": "UP", "confidence": "MODERATE", "reason": "CENTCOM confirmed a second kinetic strike on an Iranian mine-laying drone (3 Dec), the first new, dated, confirmed US-Iran kinetic event since 29 Nov; no confirmed IRGC retaliation yet." },
+    { "category": "Cyber", "status": "ELEVATED", "direction": "FLAT", "confidence": "MODERATE", "reason": "No new CISA KEV addition independently confirmed over the gap (most recent confirmed batch remains the ~25 Nov set); the zero-named-DIB-victim pattern now closes its 21-day Ivanti/18+-family test INCORRECT, reinforcing the pattern rather than breaking it." },
+    { "category": "Aerospace & Defense", "status": "WATCH", "direction": "FLAT", "confidence": "LOW", "reason": "No new dated contract-award sweep performed this cycle; Vulcan remains grounded under FAA mishap oversight with no return-to-flight date, and the Golden Dome air-defense unit remains unnamed past its 45-day forecast window." },
+    { "category": "Defense Industrial Base", "status": "WATCH", "direction": "FLAT", "confidence": "MODERATE", "reason": "No new PRC rare-earth action found; the 27 Jan/10 Jan 2027 clocks and the 14-15 Dec Miami G20 remain the near-term calendar to watch." },
+    { "category": "Supply Chain", "status": "WATCH", "direction": "FLAT", "confidence": "MODERATE", "reason": "Unchanged from 12-04; no new supply-chain action identified beyond the standing rare-earth posture." },
+    { "category": "AI / Emerging Tech", "status": "CRITICAL", "direction": "UP", "confidence": "MODERATE", "reason": "Senate Banking voice-voted to authorize a subpoena for Commerce Secretary Lutnick if he skips a rescheduled 17 Dec hearing — a MATERIAL REVERSAL of this program's 12-04 read that his testimony had slipped past the January 2027 committee handover." },
+    { "category": "Government Contracting", "status": "ELEVATED", "direction": "UP", "confidence": "MODERATE", "reason": "The 11 Dec CR deadline is now 4 days out; reporting adds Trump's reported ~$350B new-Pentagon-spending ask as a second sticking point alongside the Iran-war-funding rider, with no bill text yet confirmed." },
+    { "category": "Regulatory / Compliance", "status": "WATCH", "direction": "FLAT", "confidence": "LOW", "reason": "No CMMC Reform Task Force release found; its determination remains non-public roughly three months past its original ~13 Sep internal deadline." }
+  ],
+  "bigPicture": "Three threads that looked settled on 12-04 moved, and in one case reversed, over the gap. The Nvidia/export-control story did not quietly extend into 2027 as this program assessed four days ago — Senate Banking's authorization of a subpoena against the sitting Commerce Secretary, and his own public commitment to appear on 17 Dec, converts a deferred oversight question back into a live, dated forcing event, and this program is explicit that its prior read understated the near-term pressure. On Hormuz, CENTCOM's confirmed second kinetic interdiction of an Iranian mine-laying drone in a week is the first new, dated, primary-source fact since 29 Nov, and it arrives as the claim/denial pattern on Iran's own tanker-mine claims remains otherwise unresolved. On contracting, the funding fight sharpened rather than resolved: the 11 Dec deadline is inside the next business week, Iran-funding restrictions remain the central dispute, and a reported $350B new-Pentagon-spending demand widens the gap between the parties even as prediction markets still lean against a shutdown. Meanwhil e this program's own collection gaps — Ukraine strike data, Taiwan's certification, a new December CISA KEV batch, Black Sea incidents, a December North Korean test — persisted or widened across the gap and should be read as search-coverage limits, not confirmed calm; four of these are now in their third or later consecutive blank cycle, which is itself a reportable fact about this program's current visibility.",
+  "oneThing": "On 4 December this program assessed that Commerce Secretary Lutnick's testimony had slipped past the January 2027 Senate Banking handover, lowering near-term urgency on the Nvidia chip-diversion story. That assessment was wrong within days: the committee voice-voted to authorize a subpoena if Lutnick skips a rescheduled hearing now set for 17 December, and Lutnick himself posted “See you on the 17th.” Treat chip-export-control oversight as a live, dated, near-term matter again, not a 2027 one — and treat this reversal itself as a reminder that deferred-sounding congressional timelines in this environment can snap back quickly.",
+  "bluf": [
+    { "what": "Senate Banking voice-voted (3 Dec) to authorize Chairman Scott to subpoena Commerce Secretary Lutnick if he fails to appear at a hearing on Nvidia chip exports now rescheduled for 17 Dec; Lutnick publicly committed to appear (“See you on the 17th”) and the White House denied barring him.", "matters": "Directly reverses this program's 12-04 assessment that Lutnick's testimony had slipped past the January 2027 committee handover — the next compounding pressure point on AI-chip export enforcement is back on a December date, not a 2027 one.", "changes": "Raises near-term odds of new chip-tracking/verification requirements or BIS action surfacing around a dated hearing rather than drifting into next year.", "needToKnow": "This program is treating its own prior assessment as INCORRECT-in-progress and correcting the DoD/Federal AI Governance thread accordingly." },
+    { "what": "CENTCOM announced (3 Dec, released 4 Dec) that a US aircraft destroyed a second Iranian IRGC-launched mine-laying sea drone in the Strait of Hormuz within a week, following the confirmed 29 Nov strike; CENTCOM again stated primary transit routes remain clear of mines, with 4,000+ commercial vessels transited under US protection in recent months.", "matters": "The first new, dated, primary-source (CENTCOM) kinetic fact on this axis since 29 Nov, arriving while Iran's own 1-2 Dec tanker-mine claim cluster remains uncorroborated and unaddressed by any CENTCOM claim-specific statement.", "changes": "Confirms continued, not de-escalating, mine-warfare activity by Iran; no confirmed IRGC retaliation for either strike has been identified.", "needToKnow": "Some wire coverage attributes a IRGC “punishment” threat to one of these strikes, but which strike it responds to is unconfirmed across sources — treat the threat language as CLAIMED, not pinned to a specific event." },
+    { "what": "The 11 Dec government-funding deadline is now 4 days out; reporting adds that Trump's reported ~$350B new-Pentagon-spending request, on top of a ~$1.5T FY27 defense topline ask, is now an explicit second sticking point alongside the standing Iran-war-funding restriction dispute; no bill text has been confirmed for any shell-bill vehicle.", "matters": "Widens, rather than narrows, the gap between the parties in the final week before the deadline, even as prediction markets reportedly still lean against an actual lapse.", "changes": "Raises the stakes on whether the Golden Dome/Section 8127 fight and the FY27 NDAA ride the same vehicle, and on what terms.", "needToKnow": "Congress has passed none of its twelve FY27 appropriations bills; a further stopgap, not a full-year deal, remains the most commonly reported likely outcome." },
+    { "what": "This program's scorecard review closed a backlog of forecasts whose windows lapsed, unresolved, during the 12-05/12-06 reporting gap: the 21-day test for any named DIB/federal-contractor victim across 18+ actively-exploited CVE families (closing today, 7 Dec) again found none, and several older overdue items — CMMC task-force determination, DMDC-breach attribution, the Apple CoreGraphics spyware vendor, a Golden Dome unit name, and others — resolved mostly INCORRECT on the same pattern of unresolved public attribution.", "matters": "The zero-named-DIB-victim pattern is now independently reconfirmed at a fourth-plus threshold test; separately, this program is flagging its own backlog-grading lapse as a process gap, not a finding about the world.", "changes": "No change to underlying risk; improves forecast hygiene and flags a scorecard-maintenance gap during the no-daily-brief window.", "needToKnow": "Full grading detail is in forecastReview and the scorecard; nothing here should be read as a new cyber incident." },
+    { "what": "China's rare-earth suspension posture is unchanged (through 27 Jan 2027 on the military-affiliated-firm licensing track; through 10 Jan 2027 on the separate gallium/germanium/antimony track) and no new PRC rare-earth action was identified; the 14-15 Dec Miami G20 remains scheduled at Trump National Doral with Xi expected, though a Bloomberg analyst is cited assessing low odds Trump releases a pending ~$14B Taiwan arms package before that summit.", "matters": "Firms the near-term calendar without changing the structural chokepoint assessment; the Taiwan-arms-timing read adds a new, specific data point on how the administration may be sequencing China-sensitive decisions around the summit.", "changes": "No material change to the rare-earth posture itself.", "needToKnow": "Treat the arms-package timing read as one analyst's assessment (REPORTED), not a confirmed administration decision." },
+    { "what": "No confirmed new Russia-Ukraine grid strike, Taiwan CEC certification, December CISA KEV addition, or new named Black Sea incident was identified across the entire 12-04 to 12-07 gap — now the third-plus consecutive blank cycle on each of these fronts.", "matters": "This program's own documented reporting-lag pattern on several of these fronts means persistent absence should not be read as de-escalation; the breadth of the gap (four separate fronts, multiple cycles each) is itself worth flagging to the recipient as a visibility limitation.", "changes": "No material change identified; a search-coverage/network-access gap, not confirmed calm.", "needToKnow": "See gaps.intelGaps and gaps.confidenceLimits for the specific access constraints behind this." }
+  ],
+  "top3": [
+    {
+      "development": "Senate Banking authorized (3 Dec) a subpoena for Commerce Secretary Lutnick if he skips a hearing on Nvidia chip exports now rescheduled for 17 Dec; Lutnick committed publicly to appear; the White House denied blocking him.",
+      "assessment": "KNOWN: the committee's voice-vote authorization and the 17 Dec hearing date. REPORTED: Lutnick's public commitment and the White House's denial of having barred him. ASSESSED: this directly contradicts and corrects this program's own 12-04 judgment that Lutnick's testimony had slipped past the January 2027 committee handover — that judgment is now INCORRECT-in-progress and is graded as such against its own standing forecast once the 17 Dec date resolves one way or the other.",
+      "whyMatters": "Re-establishes a near-term, dated forcing event on AI-chip export-control enforcement; raises the odds of new BIS guidance, chip-tracking legislation, or a Nvidia-Commerce-specific finding landing before year-end rather than drifting into the new Congress.",
+      "orgImpact": "Industry-level: organizations with any exposure to export-controlled AI accelerators or China-adjacent resale/distribution chains should treat 17 Dec as a concrete near-term date to watch, not a 2027 matter.",
+      "myImpact": "If your organization fields questions on AI-hardware export compliance, update any internal timeline that assumed this story had gone quiet until next year; it has not.",
+      "recommendation": "WATCH the 17 Dec hearing directly; VALIDATE whether any new BIS guidance or chip-tracking proposal references it.",
+      "confidence": "MODERATE"
+    },
+    {
+      "development": "CENTCOM confirmed (3 Dec, announced 4 Dec) a second strike destroying an Iranian IRGC mine-laying sea drone in the Strait of Hormuz within a week, following the confirmed 29 Nov strike; CENTCOM again stated primary transit routes remain clear of mines.",
+      "assessment": "KNOWN: both strikes, via CENTCOM's own releases. REPORTED/CLAIMED: an IRGC vow of “punishment,” whose attribution to a specific strike is unconfirmed across sources. ASSESSED: this is the first new, dated, primary-source fact on the Hormuz axis since 29 Nov, and it confirms continued mine-warfare attempts rather than de-escalation, even as Iran's own 1-2 Dec tanker-mine claim cluster remains separately uncorroborated and unaddressed by CENTCOM.",
+      "whyMatters": "Sustains elevated Gulf-adjacent shipping-insurance, logistics, and regional air-defense demand assumptions regardless of how individual Iranian claims are verified; raises (not lowers) the credibility of continued Iranian mine-laying intent.",
+      "orgImpact": "Industry-level: Gulf-exposure risk assumptions should not be relaxed on the basis of CENTCOM's “routes clear” language — that statement coexists with confirmed, repeated mine-laying attempts.",
+      "myImpact": "No direct enterprise-tech action; relevant as Gulf-risk context for any logistics, shipping-insurance, or regional-operations exposure.",
+      "recommendation": "WATCH for a CENTCOM statement specific to Iran's 1-2 Dec claim cluster, or any confirmed IRGC retaliation for either Nov/Dec strike.",
+      "confidence": "MODERATE"
+    },
+    {
+      "development": "The 11 Dec government-funding deadline is now 4 days out; reporting adds a reported ~$350B new-Pentagon-spending demand atop a ~$1.5T FY27 defense topline ask as a second sticking point alongside the still-unresolved Iran-war-funding restriction; Congress has passed none of its 12 FY27 appropriations bills and no shell-bill text has been confirmed.",
+      "assessment": "REPORTED (multiple outlets, late Nov–early Dec): the deadline, the dollar figures, and the dual dispute. ASSESSED: the gap between the parties widened, not narrowed, over this program's own 12-04-to-12-07 reporting gap, even as a further stopgap (not a full-year deal or a shutdown) remains the most commonly reported likely path.",
+      "whyMatters": "Determines whether Golden Dome's Section 8127 fight, the stalled FY27 NDAA, and broader FY27 compliance/contracting-calendar certainty resolve before year-end, and on what terms.",
+      "orgImpact": "Industry-level: contracting and compliance planning should continue to treat a further stopgap carrying unresolved Iran-funding and defense-topline disputes, not a clean full-year deal, as the leading near-term scenario.",
+      "myImpact": "If FY27 planning assumes a particular defense-topline or compliance-timeline outcome, track the 11 Dec deadline directly over the coming days rather than assuming resolution.",
+      "recommendation": "REVIEW the shell-bill vehicle's text once introduced and any floor action before 11 Dec.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "watchboard": [
+    { "issue": "DoD/Federal AI Governance & Vendor Policy (Nvidia)", "status": "Senate Banking authorizes a Lutnick subpoena ahead of a rescheduled 17 Dec hearing, reversing this program's 12-04 read that his testimony had slipped past January 2027", "direction": "ESCALATING", "risk": "New export-control legislation, BIS action, or an SEC/DOJ step landing on a compressed, dated timeline", "opportunity": "Clarity on export-compliance expectations once any verification framework from the hearing emerges", "confidence": "MODERATE", "nextIndicator": "Whether Lutnick actually appears 17 Dec; any new BIS guidance, bill, or SEC action before then" },
+    { "issue": "U.S.-Iran Conflict / Strait of Hormuz", "status": "CENTCOM confirms a second mine-laying-drone strike (3 Dec) within a week of the 29 Nov strike; Iran's 1-2 Dec tanker-mine claim cluster remains uncorroborated and unaddressed by a claim-specific CENTCOM statement", "direction": "ESCALATING", "risk": "Continued mine-warfare attempts and an unresolved claim/denial cycle inside a standing naval-blockade posture", "opportunity": "None material this cycle", "confidence": "MODERATE", "nextIndicator": "A CENTCOM statement specific to the 1-2 Dec cluster; any confirmed IRGC retaliation for either recent strike" },
+    { "issue": "CMMC Implementation / NDAA / CR Funding Fight", "status": "11 Dec deadline now 4 days out; a reported ~$350B new-Pentagon-spending ask widens the dispute alongside the unresolved Iran-funding restriction; no bill text confirmed; CMMC Reform Task Force determination remains non-public roughly 3 months past its internal deadline", "direction": "UNCERTAIN", "risk": "A shutdown, or a multi-month punt that further delays CMMC/FAR Overhaul guidance and FY27 compliance certainty", "opportunity": "A negotiated deal could still unblock the stalled NDAA and a CMMC reset timeline", "confidence": "MODERATE", "nextIndicator": "Bill text on any funding vehicle; a floor vote before 11 Dec" },
+    { "issue": "Golden Dome Procurement & FY27 Funding Risk", "status": "No Senate floor vote or House conference action identified; the earmarked Army air-defense unit remains unnamed past its 45-day forecast window; Section 8127's >$100M sole-source bar stands", "direction": "UNCERTAIN", "risk": "Continued schedule/funding uncertainty on SB-AMTI and the Space Data Network pending conference", "opportunity": "Second-source/competitive-award opening if the restriction survives conference", "confidence": "MODERATE", "nextIndicator": "A Senate floor vote; House conference position; naming of the Golden Dome-support air-defense unit" },
+    { "issue": "Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs", "status": "No new KEV addition independently confirmed across the full gap (most recent confirmed batch remains ~25 Nov); the 21-day named-victim test across 18+ CVE families closes today (7 Dec) again with no named DIB/federal victim", "direction": "ESCALATING", "risk": "Widening remediation burden with no compliance-framework update to validate posture against it", "opportunity": "Accelerated patch/Zero-Trust maturity ahead of any first named DIB victim", "confidence": "MODERATE", "nextIndicator": "Any named DIB/federal-contractor victim; the next new KEV addition" },
+    { "issue": "Critical Minerals / Rare-Earth Magnets", "status": "No new PRC action identified; the 27 Jan/10 Jan 2027 clocks and the 14-15 Dec Miami G20 remain the near-term calendar; one analyst assesses low odds of a pre-summit Taiwan arms-package release", "direction": "STABLE", "risk": "Military-affiliated-firm license denial remains unaffected by the tactical suspensions", "opportunity": "Continued window to mature second-sourcing before the Jan 2027 clocks", "confidence": "MODERATE", "nextIndicator": "Any new PRC rare-earth action; confirmation of a specific Trump-Xi bilateral outcome at Miami" },
+    { "issue": "China-Taiwan Pressure / Trump-Xi Summit", "status": "No confirmation of the expected CEC certification of the 28 Nov election results was found across the full gap (now a 3rd-plus consecutive blank cycle); no PLA exercise announced; the Miami G20 remains scheduled 14-15 Dec", "direction": "UNCERTAIN", "risk": "Any post-certification PLA signaling once certification is confirmed", "opportunity": "None material this cycle", "confidence": "LOW", "nextIndicator": "Certification confirmation; any named PLA exercise; the Miami summit's actual occurrence" }
+  ],
+  "sections": [
+    {
+      "id": "strategic",
+      "title": "STRATEGIC INTELLIGENCE (GEOPOLITICS)",
+      "items": [
+        {
+          "headline": "No confirmed new Russia-Ukraine grid strike or Zaporizhzhia development identified across the full 12-04–12-07 gap",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "UNKNOWN: this program could not identify a new, dated Russian strike on Ukrainian energy infrastructure, a new Polish-airspace incident, a Kerch Bridge reprisal-framing statement, or any Russian government corroboration/denial of Kushner's claimed negotiating-format statement, across three consecutive reporting cycles (12-03 through 12-07). Given the established high tempo of such strikes through November, this is most likely a continuing search-coverage gap rather than confirmed quiet.",
+          "change": "No change from the prior two cycles' blank result; the gap has now persisted long enough to be a notable fact about this program's own visibility, not about the war.",
+          "significance": "Absence of confirmation should not be read as de-escalation given this program's own documented reporting-lag pattern on this front.",
+          "indicators": { "level": "ORANGE", "list": [ "Any new confirmed Russian strike on Ukrainian energy infrastructure", "Russian government corroboration or denial of Kushner's claimed negotiating-format statement", "Zaporizhzhia NPP external-power status" ] },
+          "orgImpact": "Industry-level; no organization-specific implication asserted.",
+          "takeaway": "Treat this as a widening collection gap, not evidence of de-escalation; flag internally if this persists past another cycle.",
+          "sources": []
+        },
+        {
+          "headline": "Taiwan: no CEC certification confirmation found; Miami G20 (14-15 Dec) remains scheduled with one analyst assessing low odds of a pre-summit Taiwan arms release",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "UNKNOWN: whether Taiwan's Central Election Commission certified the 28 Nov local-election results (expected ~4 Dec) remains unconfirmed after a third-plus consecutive cycle; no PLA exercise tied to the election has been announced. REPORTED: a Bloomberg Tax analyst is cited assessing that prospects remain low for the administration releasing a pending ~$14B Taiwan arms package before the 14-15 Dec Miami G20 session where Xi is expected.",
+          "change": "The arms-package timing read is new context; the certification gap itself is unchanged.",
+          "significance": "Suggests the administration may be sequencing China-sensitive decisions to avoid complicating the Miami summit, consistent with its broader G20-agenda-narrowing posture reported earlier.",
+          "indicators": { "level": "YELLOW", "list": [ "CEC certification confirmation", "Any PLA exercise announcement tied to the election", "Any Taiwan arms-package release timing relative to the Miami summit" ] },
+          "orgImpact": "Industry-level; reinforces Indo-Pacific deterrence-posture and FMS-timing context.",
+          "takeaway": "Treat the certification's status as a collection gap; treat the arms-package timing as one analyst's assessment, not a confirmed decision.",
+          "sources": [ { "title": "Bloomberg Tax — Xi Seizes Trump Truce to Seek Lasting Gains on Trade, Taiwan", "url": "https://news.bloombergtax.com/international-trade/xi-seizes-trump-detente-to-seek-lasting-gains-on-trade-taiwan" } ]
+        }
+      ]
+    },
+    {
+      "id": "usdefense",
+      "title": "U.S. DEFENSE & NATIONAL SECURITY",
+      "items": [
+        {
+          "headline": "No material change in Army Secretary succession; this thread is being retired from active tracking",
+          "priority": "LOW",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: Adam Telle continues as acting Army Secretary with no new nomination identified across four consecutive cycles (12-01 through 12-07).",
+          "change": "No material change since early November; this program is rolling the dedicated DoD Leadership Continuity thread off its active ~10-thread list given the sustained absence of movement, while continuing to track any nomination or Sylvia-matter development within this section going forward.",
+          "significance": "Continuity risk remains latent, not active.",
+          "takeaway": "No material change — a nomination announcement or a DOJ charging decision on the Sylvia matter would immediately warrant re-establishing dedicated tracking.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "aerospace",
+      "title": "AEROSPACE & DEFENSE INDUSTRY",
+      "items": [
+        {
+          "headline": "No new dated contract-award sweep conducted; Vulcan remains grounded with no return-to-flight date; Golden Dome's earmarked air-defense unit remains unnamed",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "UNKNOWN: this cycle's search did not surface new Dec 1-7, 2026-dated DoD contract announcements. KNOWN (background): ULA's Vulcan remains grounded following the 15 Nov in-flight failure that destroyed an Amazon Leo payload; the FAA-ordered mishap investigation (opened 16 Nov) remains open with no return-to-flight date; ULA's preliminary finding points to first-stage/core-stage underperformance, with solid boosters and Centaur assessed nominal. Separately, the Army air-defense unit 'earmarked' for Golden Dome support (disclosed by Lt. Gen. Rafferty, Aug/Oct 2026) remains unnamed as of this cycle's research, now past the 45-day window this program's own forecast tracked.",
+          "change": "The Golden Dome unit-naming forecast (fc-2026-10-21-goldendome-unit-named) lapses this cycle with no name identified, resolved INCORRECT; no new Vulcan or contract-award data point identified.",
+          "significance": "Absence of fresh award data is a collection gap, not a demand signal; the unit's continued anonymity is a minor but real transparency data point on Golden Dome's build-out pace.",
+          "indicators": { "level": "YELLOW", "list": [ "Any new DoD daily contract announcement", "FAA mishap-report findings or a return-to-flight date", "Formal naming of the Golden Dome-support air-defense unit" ] },
+          "orgImpact": "Industry-level; no organization-specific implication asserted.",
+          "takeaway": "Treat the absence of new award data as a search-coverage gap; Vulcan's grounding and the unit's anonymity are both still open, unresolved items.",
+          "sources": [ { "title": "Military Times — US Army support for Golden Dome missile shield takes shape", "url": "https://www.militarytimes.com/air-warfare/2026/10/20/us-army-support-for-golden-dome-missile-shield-takes-shape/" } ]
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "title": "CYBER THREAT INTELLIGENCE",
+      "items": [
+        {
+          "headline": "No new KEV addition independently confirmed across the full gap; the 18+-CVE-family named-victim test lapses again with no victim found",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "threat": "Continued active exploitation across edge, CI/CD, CMS, OT/ICS, and security-management infrastructure, now tracked across 18+ CVE families since September with no named defense-sector victim ever identified.",
+          "observedActivity": "UNKNOWN: no CISA KEV addition beyond the already-tracked ~25 Nov batch (Danfoss controllers, HPE/Juniper networking products, Mitel MiCollab, Vates Xen Orchestra — federal deadlines 28 Nov and 9 Dec) was independently confirmed across this cycle's search, a search-coverage gap rather than confirmed quiet. This program's 21-day forecast testing for a named DIB/federal-contractor victim tied to the Ivanti Connect Secure chain or any of the 18+ tracked CVE families (fc-2026-11-16-ivanti-dib-victim-named) closes today, 7 Dec, with no such victim identified in any cycle's research.",
+          "affected": "The broader 18+ tracked vendor families, most recently including Danfoss, HPE/Juniper, Mitel, Vates Xen Orchestra, GeoServer, Drupal Core, Rejetto HFS, Check Point Security Management Server, and TYPO3 CMS.",
+          "exploitation": "Actively exploited (in KEV / named campaigns), with no change in named-victim status this cycle.",
+          "observation": "ASSESSED: the persistent absence of a named DIB/federal-contractor victim across this many independently tracked CVE families, now reconfirmed at a fourth-plus formal test threshold, most likely reflects under-disclosure rather than under-exploitation.",
+          "change": "fc-2026-11-16-ivanti-dib-victim-named resolves INCORRECT (no victim named within its 21-day window); no new KEV entry confirmed.",
+          "significance": "Reinforces this program's standing assessment of the pattern; contractors continue absorbing remediation burden without compliance-framework validation given the still-non-public CMMC Reform Task Force determination.",
+          "actorIntent": "ASSESSED: unchanged — financially or espionage-motivated intrusion into high-value infrastructure, not attributed to a single actor across the full pattern.",
+          "indicators": { "level": "ORANGE", "list": [ "Any named DIB/federal-contractor victim across the 18+ tracked vendor families", "Further KEV additions in security-management, OT/ICS, or CI/CD product classes" ] },
+          "defenseRelevance": "High — the affected product classes are common in DIB environments and reach into DFARS 7012 safeguarding control stacks.",
+          "posture": "Continue patching on federal timelines for the already-tracked ~25 Nov batch (Danfoss, HPE/Juniper, Mitel, Xen Orchestra; deadlines 28 Nov / 9 Dec); no new posture change indicated this cycle.",
+          "orgImpact": "Continue the existing patch/hunt cycle; no new urgent entry identified.",
+          "myImpact": "No new action beyond maintaining current remediation cadence and being ready to discuss the zero-named-victim pattern if asked.",
+          "takeaway": "A fourth formal test of the zero-named-victim pattern again found nothing — patch on schedule regardless of the absence of a named incident.",
+          "status": "ESCALATING", "region": "Global / enterprise", "category": "Cyber", "timeHorizon": "IMMEDIATE",
+          "impactProbability": { "impact": "HIGH", "probability": "MODERATE" },
+          "owner": "Cybersecurity", "actionThreshold": "WATCH",
+          "impactChain": [ "18+ CVE families actively exploited since September with no named DIB victim", "A fourth formal 21-day test again finds no victim", "Pattern most likely reflects under-disclosure rather than under-exploitation", "Contractors absorb remediation burden without compliance-framework validation (CMMC pause)", "A first named victim would sharply re-rate sector-wide risk pricing", "WATCH for the first break in the pattern" ],
+          "thirtySeconds": "Nothing new was added to the federal exploited-vulnerability list this cycle, and the specific question we've now asked four separate times — has any defense contractor ever been named as a victim across these exploited products — again came back no. That absence is itself the finding; we keep patching the already-known list on schedule either way.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & EMERGING TECHNOLOGY",
+      "items": [
+        {
+          "headline": "Senate Banking authorizes a Lutnick subpoena ahead of a rescheduled 17 Dec hearing — reversing this program's 12-04 assessment that his testimony had slipped to 2027",
+          "priority": "CRITICAL",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: the Senate Banking Committee voted by voice (3 Dec) to authorize Chairman Scott to subpoena Commerce Secretary Howard Lutnick, without further committee approval, if Lutnick fails to appear at a hearing on Nvidia's advanced chips reaching China now rescheduled for 17 Dec. REPORTED: Scott said Lutnick had initially agreed to testify and then backed out; a White House official said Lutnick 'will agree to a rescheduled hearing' and denied reports the White House had barred him; Lutnick posted 'See you on the 17th.' Separately, Huang's own 3 Dec testimony is further detailed: he characterized the issue as supply-chain 'leakage' and argued computers carrying chips, not the chips themselves, were smuggled; Ranking Member Warren said his 'credibility is on the line' and that he should be prosecuted to the full extent of the law if he committed crimes; Chairman Scott said 'our national security was jeopardized.'",
+          "context": "On 12-04 this program assessed that Lutnick's testimony timing had been 'reported deferred until after Senate Banking's gavel changes hands in January 2027' — a REPORTED claim from hearing-coverage aggregation at the time, carried at MODERATE confidence.",
+          "change": "That 12-04 assessment is now contradicted by primary committee action: a dated, authorized subpoena mechanism and a specific 17 Dec hearing date, not a post-January 2027 deferral. This program is treating its own prior judgment as having moved from PENDING toward INCORRECT and is correcting course rather than carrying the error forward silently.",
+          "significance": "Converts the AI-export-control oversight story back into a live, near-term, dated matter with real institutional teeth (an authorized subpoena against a sitting cabinet officer), materially raising near-term legislative/enforcement risk relative to this program's prior read.",
+          "causation": "Sustained bipartisan committee pressure (Scott, Warren, Banks, Kennedy) following Huang's own public testimony and reported earlier scheduling friction with the White House.",
+          "actorIntent": "ASSESSED: the committee is using the subpoena authorization as leverage to force Lutnick's appearance rather than expecting to actually issue it; the administration's public commitment to appear suggests it is choosing cooperation over a confrontation it would likely lose procedurally.",
+          "implications": "Raises near-term odds of new BIS guidance, chip-tracking/verification legislative language, or a Commerce-specific finding landing before year-end; keeps AI-hardware export compliance a live congressional question through at least 17 Dec.",
+          "secondOrder": "A Lutnick appearance that contradicts or corroborates Huang's own account would sharpen (in either direction) the SEC-adjacent and counterintelligence-adjacent scrutiny already in motion.",
+          "thirdOrder": "A durable, verification-heavy export-control regime for AI accelerators remains a plausible multi-year outcome, now with a nearer-term forcing date restored to the timeline.",
+          "indicators": { "level": "RED", "list": [ "Whether Lutnick actually appears 17 Dec", "Any new BIS licensing guidance or Congressional bill introduced before then", "Any SEC inquiry step beyond Huang's confirmed 'discussions'" ] },
+          "alt": { "leading": "Lutnick appears 17 Dec as committed, testimony adds detail but no immediate statutory change.", "alternative": "Lutnick again fails to appear and the committee actually issues the subpoena, escalating an executive-legislative confrontation.", "wildcard": "Lutnick's testimony materially contradicts Huang's account, converting the episode into a direct intra-administration credibility dispute." },
+          "orgImpact": "Industry-level: heightens near-term scrutiny of AI-hardware export compliance, reseller/distributor due diligence, and any China-adjacent AI-hardware exposure; do not treat this story as dormant until 2027.",
+          "myImpact": "If your organization touches export-controlled AI accelerators, revisit any internal timeline or briefing that assumed this story had gone quiet — 17 Dec is a concrete near-term date.",
+          "takeaway": "This program's own four-day-old assessment was wrong on timing, and it is correcting that in the open: Lutnick's testimony is a December matter again, not a 2027 one.",
+          "recommendation": "WATCH the 17 Dec hearing directly; VALIDATE AI-hardware supply-chain exposure to any flagged intermediary ahead of it.",
+          "owner": "Executive Leadership", "actionThreshold": "WATCH", "timeHorizon": "IMMEDIATE",
+          "impactProbability": { "impact": "HIGH", "probability": "MODERATE" },
+          "impactChain": [ "Senate Banking authorizes a Lutnick subpoena and sets a 17 Dec hearing date", "This reverses the prior 'deferred to 2027' read, restoring a near-term forcing event", "Lutnick's appearance (or further non-appearance) becomes the next concrete test", "AI-hardware export-compliance scrutiny stays live through year-end rather than cooling", "Reseller/distributor due-diligence expectations remain elevated", "WATCH 17 Dec directly" ],
+          "thirtySeconds": "Four days ago we told you Nvidia's export-control story had quieted down until next year because the Commerce Secretary's testimony had slipped past the committee handover. That was wrong: the Senate just authorized a subpoena to force him to show up on December 17th, and he's publicly said he will. Treat this as live again, not dormant.",
+          "sources": [
+            { "title": "Axios — Senate panel authorizes Lutnick subpoena if he skips hearing", "url": "https://axios.com/2026/12/03/lutnick-subpoena-nvidia-jensen-huang" },
+            { "title": "Fox News — Kennedy says Lutnick backed out of public Nvidia testimony, raising prospect of subpoena", "url": "https://foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat" },
+            { "title": "Axios — Jensen Huang testimony: 'Possible' chips were diverted to China", "url": "https://axios.com/2026/12/03/jensen-huang-hearing" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "title": "SPACE & STRATEGIC SYSTEMS",
+      "items": [
+        {
+          "headline": "Golden Dome: no Senate floor vote or House conference action identified; earmarked air-defense unit remains unnamed past its forecast window",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "UNKNOWN/KNOWN (background unchanged from 12-04): Senate appropriators' draft funds SB-AMTI at roughly $2B against a $7.7B reconciliation ask, with the Space Data Network largely preserved and Section 8127's >$100M sole-source bar standing; no full Senate floor vote or House conference action was identified this cycle. Separately, the Army air-defense unit earmarked for Golden Dome support, disclosed without a name by Lt. Gen. Rafferty in August and still unnamed as of October reporting, remains unnamed as of this cycle's research — past the 45-day window this program had set to test for its formal naming.",
+          "change": "No new procedural movement on the appropriations fight; the unit-naming forecast (fc-2026-10-21-goldendome-unit-named) lapses INCORRECT this cycle.",
+          "significance": "Golden Dome's funding trajectory and the identity of its first dedicated operational unit both remain open questions simultaneously, underscoring that the program's architecture is still being negotiated on multiple tracks at once.",
+          "actorIntent": "ASSESSED: unchanged — Senate appropriators continue using both the dollar figure and the sole-source bar to force competitive re-architecture; the Army's continued non-disclosure of the unit is most likely administrative/operational-security caution rather than a signal of program trouble.",
+          "implications": "Continued schedule/execution-risk exposure on SB-AMTI if enacted at the lower figure; continued opacity on the Army's Golden Dome operational build-out.",
+          "indicators": { "level": "RED", "list": [ "A full Senate floor vote on the FY27 defense appropriations bill", "House conference position on Section 8127 and the AMTI dollar figure", "Formal naming of the Golden Dome-support air-defense unit" ] },
+          "orgImpact": "Firms positioned as potential second sources on SB-AMTI/SDN-adjacent capability should continue tracking the appropriations figure; firms pursuing Army-side Golden Dome integration work should watch for the unit's eventual naming as a signal of program maturity.",
+          "myImpact": "If your organization has, or is pursuing, space-sensing or Army air-defense-integration work adjacent to Golden Dome, both open questions (funding level, unit identity) remain live planning variables.",
+          "takeaway": "No resolution on either the funding or organizational side of Golden Dome this cycle — both remain concrete items to track rather than assume.",
+          "status": "ESCALATING", "region": "U.S.", "category": "Space", "timeHorizon": "NEAR",
+          "impactProbability": { "impact": "HIGH", "probability": "MODERATE" },
+          "owner": "Business Development", "actionThreshold": "REVIEW",
+          "sources": [ { "title": "Military Times — US Army support for Golden Dome missile shield takes shape", "url": "https://www.militarytimes.com/air-warfare/2026/10/20/us-army-support-for-golden-dome-missile-shield-takes-shape/" }, { "title": "Cato Institute — Senate decreases Golden Dome funds in recent appropriations", "url": "https://www.cato.org/blog/senate-decreases-golden-dome-funds-recent-appropriations" } ]
+        }
+      ]
+    },
+    {
+      "id": "dib",
+      "title": "DEFENSE INDUSTRIAL BASE",
+      "items": [
+        {
+          "headline": "Rare-earth posture unchanged; no new PRC action identified ahead of the Jan 2027 clocks and the Miami G20",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: China's gallium/germanium/antimony/superhard-materials suspension remains in force through 10 Jan 2027 and the separate military-affiliated-firm licensing suspension through 27 Jan 2027; no new PRC rare-earth action was identified this cycle. The 14-15 Dec Miami G20 at Trump National Doral remains officially scheduled with Xi expected to attend.",
+          "change": "No change to the underlying posture; confirms continuity rather than new movement.",
+          "significance": "The calendar around which both clocks and the summit converge is now inside the next two weeks, raising the near-term salience of whatever happens at Miami even though no outcome is yet confirmed.",
+          "actorIntent": "ASSESSED: unchanged — tactical, truce-linked easing on narrow mineral baskets, not a strategic relaxation of rare-earth leverage.",
+          "implications": "Continued, moderate-urgency pressure to pursue second-sourcing and BOM-exposure mapping ahead of the Jan 2027 clocks.",
+          "indicators": { "level": "YELLOW", "list": [ "A specific Trump-Xi bilateral confirmation at the Miami summit", "Any new PRC rare-earth action before the Jan 2027 dates" ] },
+          "orgImpact": "Continue BOM-exposure mapping and second-sourcing work at moderate, not urgent, priority.",
+          "takeaway": "No new information this cycle; the Jan 2027 clocks and the Miami summit remain the concrete near-term tests to watch.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "contracting",
+      "title": "CONTRACTING / REGULATORY INTELLIGENCE",
+      "items": [
+        {
+          "headline": "11 Dec funding deadline now 4 days out; a reported ~$350B new-Pentagon-spending ask widens the dispute alongside the Iran-funding rider; CMMC Reform Task Force determination remains non-public",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "REPORTED (multiple outlets, late Nov–early Dec): the current CR funds the government through 11 Dec 2026 at FY26 levels; Congress has passed none of its 12 FY27 appropriations bills; the central dispute remains whether any deal restricts Iran-war funding, now reportedly compounded by a ~$350B new-Pentagon-spending request on top of a ~$1.5T FY27 defense topline ask; no shell-bill text has been confirmed. KNOWN (background, unchanged): the CMMC Reform Task Force's internal determination was due to the DoW CIO around 11-13 Sep 2026 and has still not been made public, roughly three months past that internal deadline; Phase II third-party/government-led assessment mandates remain suspended while Phase I self-assessment and DFARS 7012/7021/SPRS obligations remain active.",
+          "change": "The dollar-figure dispute (the $350B ask) is new, specific detail added to the standing Iran-rider fight; no new CMMC development identified. This program is grading its 09-07 forecast testing for a prompt, positive CMMC task-force determination as INCORRECT given the task force's continued silence long past its original window.",
+          "significance": "A widening, not narrowing, gap between the parties this close to the deadline sustains near-term uncertainty for FY27 compliance/contracting-calendar planning; the CMMC task force's prolonged non-public status is itself now a multi-month pattern worth flagging on its own.",
+          "causation": "Sustained Democratic leverage on Iran-war funding combined with a reportedly larger-than-previously-tracked defense-spending ask from the administration.",
+          "actorIntent": "ASSESSED: both sides still prefer a negotiated deal over a shutdown, but the specific terms remain genuinely contested with four days left.",
+          "implications": "Sustains near-term uncertainty for FY27 compliance/contracting-calendar planning; a further stopgap carrying both disputes unresolved remains the most commonly reported likely path.",
+          "indicators": { "level": "RED", "list": [ "Text of any funding vehicle once introduced", "Whether NDAA language is folded into the same vehicle", "A Senate floor vote before 11 Dec", "Any CMMC Reform Task Force public release" ] },
+          "alt": { "leading": "A further continuing resolution, with the Iran-funding and topline disputes still unresolved, passes at or near 11 Dec.", "alternative": "A negotiated deal with explicit Iran-funding-restriction language and a defense-spending compromise passes before the deadline.", "wildcard": "Talks collapse over the widened dollar-figure gap and a shutdown occurs." },
+          "orgImpact": "Do not assume a clean CR, a finalized NDAA, or a released CMMC determination by 11 Dec; track the shell-bill vehicle's actual text over the coming days.",
+          "myImpact": "Treat a further stopgap with both disputes still open as the leading scenario in any FY27 defense-funding or compliance-timeline planning; continue SPRS/800-171 readiness regardless of the CMMC task force's continued silence.",
+          "takeaway": "Four days from the deadline, the dispute is wider, not narrower, than it was on 12-04 — plan for continued uncertainty, not resolution.",
+          "sources": [ { "title": "ibtimes.co.uk — Congress Faces Dec 11 Shutdown Deadline With Iran War Funding Limits Still in Dispute", "url": "https://www.ibtimes.co.uk/congress-shutdown-deadline-iran-war-funding-dispute-1836057" }, { "title": "Al-Monitor — Democrats split on using shutdown deadline to curb Iran war funding", "url": "https://www.al-monitor.com/originals/2026/11/democrats-split-using-shutdown-deadline-curb-iran-war-funding" } ]
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "title": "STRATEGIC COMPETITOR WATCH",
+      "items": [
+        {
+          "headline": "Iran: CENTCOM confirms a second mine-laying-drone strike within a week; no confirmed retaliation; 1-2 Dec tanker-mine claim cluster remains unaddressed",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observedAction": "KNOWN: CENTCOM announced (3 Dec, released 4 Dec) that a US aircraft destroyed an IRGC-launched mine-laying sea drone, the second such interdiction within a week following the confirmed 29 Nov strike; CENTCOM again stated primary Hormuz transit routes remain clear of mines, with 4,000+ commercial vessels transited under US protection. CLAIMED/unconfirmed: wire coverage attributes an IRGC vow of 'punishment' and characterization of the strike as a 'fatal mistake' to one of these events, but sources differ on which strike it responds to.",
+          "likelyObjective": "ASSESSED: continued Iranian mine-warfare attempts to sustain leverage and contest the US blockade posture, inside a standing conflict this program has tracked since September; no confirmed kinetic Iranian retaliation for either the 29 Nov or 3 Dec strike has been identified.",
+          "capability": "Demonstrated: two separate, CENTCOM-confirmed Iranian mine-laying-drone attempts within roughly a week, both successfully interdicted before laying mines.",
+          "intentAssessment": "ASSESSED: sustained coercive/denial intent via mine warfare, not de-escalation; the claim/denial pattern on Iran's own 1-2 Dec tanker-mine claims remains separately unresolved and is tracked independently from these two confirmed drone interdictions.",
+          "observation": "KNOWN via CENTCOM's own releases, corroborated by multiple wire and trade outlets.",
+          "change": "The first new, dated, primary-source kinetic fact on this axis since 29 Nov.",
+          "significance": "Confirms continued operational tempo on both sides of the mine-warfare contest even as the broader claim/denial dispute over Iran's specific tanker-mine claims stays open.",
+          "indicators": { "level": "RED", "list": [ "A CENTCOM statement specific to the 1-2 Dec claim cluster", "Any confirmed IRGC retaliation for either the 29 Nov or 3 Dec strike", "Any further mine-laying-drone interdiction" ] },
+          "orgImpact": "Industry-level; sustains elevated Gulf-adjacent shipping, insurance, and logistics risk assumptions — do not relax these on the basis of CENTCOM's 'routes clear' language alone.",
+          "takeaway": "Two confirmed mine-laying-drone kills in a week is an escalatory operational-tempo signal, not a resolution of the broader claim/denial cycle.",
+          "sources": [ { "title": "Stars and Stripes — US forces destroy mine-laying drone", "url": "https://www.stripes.com/theaters/middle_east/2026-12-04/us-forces-destroy-mine-laying-drone-23662328.html" }, { "title": "The Maritime Executive — U.S. Destroys Second Iranian Mine-Laying Sea Drone This Week", "url": "https://maritime-executive.com/article/u-s-destroys-second-iranian-mine-laying-sea-drone-this-week" } ]
+        },
+        {
+          "headline": "North Korea: no new missile or weapons test identified; pause since the early-November cluster extends further",
+          "priority": "LOW",
+          "confidence": "MODERATE",
+          "observedAction": "KNOWN: no new North Korean missile or weapons test was identified in this cycle's search; the most recent confirmed test remains the 4 Nov air-defense-missile-system test reported by state media.",
+          "likelyObjective": "UNKNOWN — no new signaling activity to assess.",
+          "capability": "Demonstrated SRBM/cruise-missile/air-defense-testing capability from the 2026 cadence; unchanged by this continued pause.",
+          "intentAssessment": "ASSESSED: a continued testing lull consistent with prior cadence variability, not a deliberate de-escalation signal.",
+          "change": "No material change; the pause extends by the length of this reporting gap.",
+          "significance": "No material change to the missile-warning/regional missile-defense demand picture.",
+          "takeaway": "No material change — continue monitoring for any resumption.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "allies",
+      "title": "ALLIES & PARTNERS",
+      "items": [
+        {
+          "headline": "AUKUS: ASC-BAE Systems SSN-AUKUS joint venture still not formally established; no new Pillar II project identified",
+          "priority": "LOW",
+          "confidence": "LOW",
+          "observation": "UNKNOWN/KNOWN (background): Australia's Submarine Agency, ASC, and BAE Systems signed a mobilisation deed supporting their planned SSN-AUKUS joint venture, with Australia's Defence Minister stating the full incorporated joint venture 'is going to take some time'; no confirmation that the joint venture has since been formally established was found this cycle, and no new AUKUS Pillar II project beyond the 30 May 2026 uncrewed-undersea-vehicle signature project was identified.",
+          "change": "No material change from prior cycles; the JV-establishment forecast (fc-2026-11-17-aukus-jv-established, 90-day window) remains open.",
+          "significance": "Confirms the JV's formation is proceeding on the slower, interim-arrangement track Australia's own Defence Minister described, rather than hitting an early milestone.",
+          "indicators": { "level": "GREEN", "list": [ "Formal incorporation of the ASC-BAE Systems joint venture", "Any additional Pillar II signature project" ] },
+          "orgImpact": "Industry-level; firms pursuing AUKUS submarine-construction or Pillar II work should continue treating the JV's formal establishment as a pending, not completed, milestone.",
+          "takeaway": "No new AUKUS movement this cycle; the interim mobilisation-deed arrangement remains the operative structure pending full incorporation.",
+          "sources": [ { "title": "Janes — Australia's AUKUS partners sign submarine mobilisation accord", "url": "https://www.janes.com/defence-intelligence-insights/defence-news/industry/australias-aukus-partners-sign-submarine-mobilisation-accord" } ]
+        }
+      ]
+    }
+  ],
+  "crossDomain": [
+    { "a": "Senate Banking's authorized Lutnick subpoena and 17 Dec hearing", "b": "This program's own 12-04 assessment that his testimony had slipped to 2027", "implication": "Congressional oversight timelines in this environment can snap back from 'deferred' to 'dated and urgent' within days; this program is treating the correction itself as a standing lesson for how it should weight REPORTED timing claims going forward, not only as a one-off fact update." },
+    { "a": "CENTCOM's second confirmed Iranian mine-laying-drone interdiction within a week", "b": "The unresolved CR/Iran-war-funding dispute four days from the 11 Dec deadline", "implication": "Continued, confirmed Iranian mine-warfare activity strengthens the political case for the Iran-funding restriction Democrats are seeking, making that rider more, not less, likely to survive onto whatever funding vehicle emerges." },
+    { "a": "The fourth formal zero-named-DIB-victim test closing with no victim found", "b": "The still-non-public CMMC Reform Task Force determination, three months past its internal deadline", "implication": "Contractors continue absorbing a persistent, pattern-level cyber-remediation burden with no updated compliance framework to validate posture against it — a gap this program expects to keep widening until either a named victim surfaces or CMMC guidance is released." }
+  ],
+  "weakSignals": [
+    { "signal": "This program's own four-day-old assessment of the Lutnick timeline was reversed by subsequent committee action.", "whyUnusual": "A REPORTED timing claim carried at MODERATE confidence moved to being materially contradicted within a single reporting gap, faster than this program's typical cadence of change on congressional-scheduling items.", "potentialTrend": "Congressional oversight of the Nvidia/export-control matter may continue to move in rapid, reversible bursts rather than settling into a predictable cadence.", "evidence": "The 12-04 'deferred to January 2027' read vs. the 12-07 authorized-subpoena/17-Dec-hearing fact.", "confirm": "A further rapid reversal on this or an adjacent AI-governance timeline.", "disconfirm": "The 17 Dec hearing proceeds as now scheduled with no further schedule disruption.", "confidence": "LOW" }
+  ],
+  "adImpact": "The gap since 12-04 sharpened two threads into renewed urgency rather than letting them settle. AI-hardware export-control oversight, which this program had assessed as cooling into a 2027 matter, is back on a dated December track via an authorized Senate subpoena — a reminder that congressional pressure on this issue is volatile, not monotonic. On Hormuz, CENTCOM's second confirmed mine-laying-drone interdiction in a week confirms continued, not de-escalating, Iranian mine-warfare activity, reinforcing elevated Gulf-exposure assumptions even as the specific tanker-mine claim cluster from 1-2 Dec remains unaddressed. The funding fight widened rather than narrowed four days from the 11 Dec deadline, adding a reported $350B new-Pentagon-spending dispute to the standing Iran-rider fight. Against that, this program's own collection gaps on Ukraine, Taiwan's certification, new December CISA KEV additions, and Black Sea incidents all persisted or widened across the gap — a visibility limitation worth naming directly rather than letting silence read as calm. Net: AI-governance and Gulf-conflict risk both moved up this cycle; contracting/regulatory uncertainty widened; the DIB cyber-exploitation picture held at its established pattern; and this program's own forecasting discipline, including a self-correction on the Lutnick timeline, is itself part of this cycle's honest accounting.",
+  "orgImpact": {
+    "immediate": [ "Update any internal briefing or timeline that assumed the Nvidia/Lutnick export-control story had gone quiet until 2027 — 17 Dec is a live near-term date.", "Continue the existing federal-deadline patch cadence for the already-tracked ~25 Nov KEV batch (Danfoss, HPE/Juniper, Mitel, Xen Orchestra); no new urgent CVE identified this cycle." ],
+    "nearTerm": [ "Track the 11 Dec funding-vehicle deadline directly over the coming days rather than assuming resolution; do not finalize FY27 compliance/contracting-calendar assumptions on a clean-CR premise.", "Maintain Gulf-adjacent shipping/logistics risk assumptions at an elevated level given CENTCOM's confirmed second mine-laying-drone interdiction." ],
+    "strategic": [ "Continue rare-earth BOM-exposure mapping and second-sourcing ahead of the 10/27 Jan 2027 clocks and the 14-15 Dec Miami summit.", "Continue monitoring for the CMMC Reform Task Force's eventual public release, now roughly three months overdue against its own original internal deadline." ],
+    "none": [ "Taiwan's certification status, North Korea's continued test pause, and the absence of new Ukraine-strike or Black Sea data are macro context with no direct organizational action at this time." ]
+  },
+  "appliesToMe": [
+    { "topic": "Lutnick subpoena / 17 Dec hearing", "understand": "A four-day-old assessment that this story had gone quiet until 2027 was wrong; it is a live, dated matter again.", "care": "Raises near-term odds of new export-verification requirements or enforcement findings landing before year-end.", "couldBeAsked": "Why did the brief say this had slipped to 2027, and what changed?", "investigate": "Current AI-accelerator sourcing/resale chain and any China-adjacent exposure, ahead of 17 Dec.", "discuss": "Treat 17 Dec as a concrete date to revisit this topic with leadership, not an open-ended 2027 matter.", "monitor": "Whether Lutnick actually appears; any new BIS guidance or bill introduced before then.", "consider": "Documenting end-use verification practices now rather than waiting for a mandate." },
+    { "topic": "CR/funding-deadline widening", "understand": "The dispute got wider, not narrower, with four days left before 11 Dec, adding a reported $350B spending ask to the Iran-funding fight.", "care": "Directly affects FY27 compliance and contracting-calendar certainty.", "couldBeAsked": "Does our FY27 planning assume a particular outcome this widening dispute could upend?", "investigate": "Current FY27 planning assumptions against a further-stopgap scenario.", "discuss": "Contingency planning for both a further stopgap and a negotiated Iran-rider/defense-spending deal.", "monitor": "Any funding-vehicle text and floor action before 11 Dec.", "consider": "Avoiding firm commitments premised on a specific CR/NDAA outcome until text exists." }
+  ],
+  "recommendations": [
+    { "priority": 1, "category": "WATCH", "recommendation": "Track the 17 Dec Senate Banking hearing directly, including whether Lutnick appears and any new detail on BIS/export-verification policy.", "rationale": "Directly reverses this program's own prior lower-urgency read on this topic.", "evidence": "Senate Banking's 3 Dec subpoena authorization and the rescheduled 17 Dec hearing date.", "timing": "Near-term (through 17 Dec).", "owner": "Executive leadership / government affairs", "trigger": "Any new BIS guidance, bill introduction, or SEC step before or at the hearing.", "riskOfAction": "Minimal.", "riskOfInaction": "Being caught unprepared by a fast-moving requirement after assuming the story had gone quiet.", "confidence": "MODERATE" },
+    { "priority": 2, "category": "REVIEW", "recommendation": "Monitor the funding-vehicle's text and floor trajectory through the 11 Dec deadline, treating a further stopgap with both the Iran-rider and the $350B spending dispute unresolved as the leading scenario.", "rationale": "The dispute widened, not narrowed, over this reporting gap.", "evidence": "ibtimes.co.uk / Al-Monitor reporting, late Nov–early Dec 2026.", "timing": "Near-term (through 11 Dec).", "owner": "Strategy / GRC / contracts", "trigger": "Bill text, a floor vote, or a shutdown.", "riskOfAction": "Minimal.", "riskOfInaction": "Misplanning around an assumed clean CR.", "confidence": "MODERATE" },
+    { "priority": 3, "category": "WATCH", "recommendation": "Maintain, rather than relax, elevated Gulf-adjacent shipping and logistics risk assumptions given CENTCOM's confirmed second mine-laying-drone interdiction this week.", "rationale": "Confirms continued, not de-escalating, Iranian mine-warfare activity.", "evidence": "CENTCOM releases, 29 Nov and 3 Dec 2026.", "timing": "Ongoing.", "owner": "Strategy / Gulf watch", "trigger": "A CENTCOM statement specific to the 1-2 Dec claim cluster, or any confirmed retaliation.", "riskOfAction": "Minimal.", "riskOfInaction": "Underestimating a live, active mine-warfare contest.", "confidence": "MODERATE" },
+    { "priority": 4, "category": "VALIDATE", "recommendation": "Continue rare-earth BOM-exposure mapping and second-sourcing ahead of the Jan 2027 clocks and the 14-15 Dec Miami summit.", "rationale": "Confirmed tactical relief does not change the underlying structural chokepoint.", "evidence": "MOFCOM suspension status; City of Doral summit-date confirmation.", "timing": "Strategic (this quarter).", "owner": "Supply chain / procurement", "trigger": "Any new PRC rare-earth action or a confirmed Trump-Xi bilateral outcome.", "riskOfAction": "Sourcing/qualification effort.", "riskOfInaction": "Production/lead-time exposure if relief lapses or narrows.", "confidence": "MODERATE" },
+    { "priority": 5, "category": "INFORM", "recommendation": "Note internally that this program's Ukraine, Taiwan-certification, Black Sea, and new-KEV collection gaps are now in a third-plus consecutive blank cycle, and treat that as a visibility limitation, not confirmed calm, when briefing leadership.", "rationale": "A persistent multi-front collection gap is itself a reportable limitation on this product's coverage.", "evidence": "This cycle's and the prior two cycles' search results.", "timing": "Ongoing.", "owner": "Strategy / GRC", "trigger": "Any single one of these gaps closing with fresh primary-source data.", "riskOfAction": "Minimal.", "riskOfInaction": "Leadership mistaking silence on these fronts for de-escalation.", "confidence": "MODERATE" }
+  ],
+  "decisionMemos": [],
+  "questionsToAsk": [
+    { "audience": "Executives", "question": "Why did the 12-04 brief say the Lutnick testimony had slipped to 2027, and what does the subpoena authorization change about our near-term posture?" },
+    { "audience": "Finance", "question": "Does our FY27 planning assume a particular CR/NDAA outcome the widened Iran-rider/$350B spending dispute could upend?" },
+    { "audience": "BD", "question": "Are we tracking the Golden Dome air-defense unit's eventual naming as a signal of the program's Army-side maturity?" }
+  ],
+  "questionsAsked": [
+    { "question": "Did we get the Lutnick timeline wrong on 12-04?", "answer": "Yes, in effect. We reported a REPORTED claim at MODERATE confidence that his testimony had slipped past January 2027; Senate Banking's authorized subpoena and the rescheduled 17 Dec hearing materially contradict that read within days. We're correcting it now rather than carrying it forward.", "evidence": "Axios, Fox News reporting, 3 Dec 2026.", "caveat": "Whether Lutnick actually appears 17 Dec, and what he says, remains to be seen." },
+    { "question": "Does CENTCOM's 'routes clear of mines' language mean the Hormuz threat is subsiding?", "answer": "No — that statement coexists with two confirmed Iranian mine-laying-drone interdictions in the same week. Routes are clear because the US is actively intercepting mine-laying attempts, not because Iran has stopped trying.", "evidence": "CENTCOM releases, 29 Nov and 3 Dec 2026.", "caveat": "No confirmed Iranian retaliation for either strike has been identified; Iran's separate 1-2 Dec tanker-mine claims remain unaddressed by CENTCOM." }
+  ],
+  "watch2472h": [
+    "Any CENTCOM statement specific to Iran's 1-2 Dec mine-claim cluster, or confirmed retaliation for the 29 Nov/3 Dec strikes.",
+    "Any further movement on the funding-vehicle text ahead of 11 Dec.",
+    "Confirmation of Taiwan's CEC certification and any PRC response.",
+    "Any new CISA KEV addition beyond the already-tracked ~25 Nov batch."
+  ],
+  "watch730d": [
+    "Whether Lutnick appears at the 17 Dec Senate Banking hearing as committed.",
+    "Whether the funding vehicle produces a floor vote before the 11 Dec deadline, and on what Iran-funding/topline terms.",
+    "A Senate floor vote on the FY27 defense appropriations bill (Section 8127 / Golden Dome topline).",
+    "Formal naming of the Golden Dome-support Army air-defense unit."
+  ],
+  "watch312mo": [
+    "Whether a chip-tracking/verification mandate attaches to a funding vehicle, a standalone bill, or emerges from the 17 Dec hearing.",
+    "CMMC Reform Task Force report release, now roughly three months past its internal deadline, and any revised phased timeline.",
+    "Trajectory of rare-earth relief through the 10/27 Jan 2027 clocks and the 14-15 Dec Miami summit's actual outcome.",
+    "Golden Dome Section 8127 and the SB-AMTI dollar figure's survival through conference and enactment."
+  ],
+  "strategicSurprise": [
+    { "development": "Lutnick fails to appear 17 Dec and the committee actually issues the subpoena.", "why": "Would escalate an executive-legislative confrontation beyond anything this program has tracked on the Nvidia matter to date.", "impact": "Would convert a policy and oversight dispute into a direct separation-of-powers confrontation with uncertain near-term resolution." },
+    { "development": "Iran conducts a confirmed kinetic retaliation for the 29 Nov or 3 Dec CENTCOM strikes.", "why": "Both strikes destroyed Iranian assets without (as yet) a confirmed Iranian response; a retaliation would break the current pattern of unanswered US interdictions.", "impact": "Would materially raise near-term Gulf-conflict risk pricing across shipping, insurance, and regional operations." },
+    { "development": "A government shutdown begins at 11 Dec despite reported shutdown-skeptical prediction-market pricing.", "why": "The widened $350B/Iran-rider dispute leaves genuine room for a collapse in the final days.", "impact": "Would halt new contract actions and create acute near-term uncertainty across the defense-contracting calendar." }
+  ],
+  "wrongAbout": [
+    "We assessed on 12-04 that the Lutnick testimony had slipped past January 2027, lowering near-term urgency — that assessment is now contradicted by the authorized subpoena and the 17 Dec hearing date, and we are revising it in the open rather than defending it.",
+    "We treat CENTCOM's two confirmed mine-drone interdictions as escalatory, but if no further Iranian mine-laying attempt occurs in the coming days, that read could overstate near-term Gulf-conflict risk relative to a reading that emphasizes the interdictions' success."
+  ],
+  "redTeam": [
+    { "issue": "AI-export-control oversight / Lutnick subpoena", "objection": "A subpoena authorization is a procedural lever, not a substantive policy outcome; Congress has authorized similar leverage before without it producing durable statutory change, and Lutnick's public commitment to appear may simply defuse the confrontation without new information emerging.", "response": "Valid as a check on overstating the subpoena's own significance — but the material fact this cycle is not the subpoena itself, it is that this program's own assessment of the timeline was wrong, and that correction holds regardless of whether the 17 Dec hearing itself produces new substance. Confidence in the timeline correction is HIGH; confidence in what the hearing will actually produce remains MODERATE at best." }
+  ],
+  "sources": [
+    { "claim": "Senate Banking authorized a subpoena for Commerce Secretary Lutnick if he skips a hearing on Nvidia chip exports now rescheduled for 17 Dec.", "source": "Axios", "pubDate": "2026-12-03", "eventDate": "2026-12-03", "type": "original", "corroborating": [ "https://foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat" ], "reliability": "High", "confidence": "HIGH" },
+    { "claim": "CENTCOM destroyed a second Iranian IRGC mine-laying sea drone in the Strait of Hormuz on 3 Dec, following the confirmed 29 Nov strike.", "source": "Stars and Stripes / CENTCOM", "pubDate": "2026-12-04", "eventDate": "2026-12-03", "type": "original", "corroborating": [ "https://maritime-executive.com/article/u-s-destroys-second-iranian-mine-laying-sea-drone-this-week" ], "reliability": "High (primary, CENTCOM release)", "confidence": "HIGH" },
+    { "claim": "The 11 Dec funding deadline is unresolved with a reported $350B new-Pentagon-spending ask compounding the Iran-war-funding dispute.", "source": "ibtimes.co.uk / Al-Monitor", "pubDate": "2026-11 to 2026-12", "eventDate": "2026-12", "type": "secondary", "corroborating": [], "reliability": "Moderate-High", "confidence": "MODERATE" },
+    { "claim": "No December 2026 CISA KEV addition was found; the most recent confirmed batch remains ~25 Nov 2026 (Danfoss, HPE/Juniper, Mitel, Xen Orchestra).", "source": "CISA bulletin aggregation (search)", "pubDate": "2026-11-25", "eventDate": "2026-11-25", "type": "secondary", "corroborating": [], "reliability": "Moderate (aggregator-sourced; primary CISA catalog not directly reachable this cycle)", "confidence": "MODERATE" },
+    { "claim": "The Golden Dome-earmarked Army air-defense unit remains unnamed as of the most recent available reporting.", "source": "Military Times", "pubDate": "2026-10-20", "eventDate": "2026-10-20", "type": "secondary", "corroborating": [], "reliability": "High", "confidence": "MODERATE" }
+  ],
+  "gaps": {
+    "confirmedFacts": [
+      "Senate Banking voice-voted on 3 Dec 2026 to authorize a subpoena for Commerce Secretary Lutnick tied to a 17 Dec hearing.",
+      "CENTCOM confirmed destroying a second Iranian mine-laying sea drone on 3 Dec 2026, following the confirmed 29 Nov strike.",
+      "The current continuing resolution funds the government through 11 Dec 2026 at FY26 levels, with none of the 12 FY27 appropriations bills passed."
+    ],
+    "assumptions": [
+      { "assumption": "No confirmed new Russia-Ukraine grid strike, Black Sea incident, or Taiwan CEC certification occurred during 12-05/12-06 (the no-daily-brief gap).", "whyRequired": "No dated reporting was found for any of the three across the full gap.", "impactIfWrong": "Could materially understate developments on any of these fronts during the two days this program did not publish." },
+      { "assumption": "The IRGC 'punishment' threat quoted in some wire coverage responds to one of the two recent CENTCOM strikes rather than an earlier, unrelated event.", "whyRequired": "Sources differ on which strike the quoted threat follows.", "impactIfWrong": "Could overstate or misattribute the immediacy of any Iranian retaliatory intent." }
+    ],
+    "intelGaps": [
+      "A confirmed, dated CENTCOM statement specific to Iran's 1-2 Dec Musandam mine-claim cluster.",
+      "Confirmation of Taiwan's Central Election Commission certification and any PRC response, now unconfirmed across a third-plus consecutive cycle.",
+      "Any December 2026 CISA KEV addition beyond the already-tracked ~25 Nov batch.",
+      "NATO/Five Eyes/Japan/Korea/Australia developments across the full 12-04 to 12-07 window.",
+      "Text of any funding vehicle for the 11 Dec deadline."
+    ],
+    "competing": [
+      "Whether the Lutnick subpoena authorization will actually force new substantive testimony, or will instead be mooted by his stated commitment to simply appear without new disclosures."
+    ],
+    "confidenceLimits": [
+      "This cycle's web-research tooling could not directly reach several primary official domains (centcom.mil, cisa.gov's live catalog) and relied on secondary/aggregator sourcing for several items, materially limiting same-day primary-source confirmation.",
+      "No dedicated research was conducted during the 12-05/12-06 gap itself; this brief's 'what changed since 12-04' framing relies on reconstructing that gap from today's research rather than day-by-day tracking."
+    ],
+    "whatWouldChange": [
+      "A primary CENTCOM statement specific to the 1-2 Dec Iran mine-strike claims.",
+      "Confirmation of Taiwan's CEC certification date and outcome.",
+      "Lutnick's actual appearance or non-appearance on 17 Dec."
+    ],
+    "collectionPriorities": [
+      "Lawful, passive monitoring of CISA's KEV catalog directly once network access allows.",
+      "Lawful, passive monitoring of banking.senate.gov for the 17 Dec hearing's outcome.",
+      "Lawful, passive monitoring of congress.gov for the funding-vehicle's text once introduced.",
+      "Lawful, passive monitoring of centcom.mil press releases once network access allows."
+    ]
+  },
+  "forecastReview": [
+    { "priorForecast": "A named DIB or federal-contractor victim tied to the Ivanti Connect Secure chain, or any of the 18+ tracked CVE vendor families since September, will be publicly identified within 21 days (fc-2026-11-16-ivanti-dib-victim-named).", "date": "2026-11-16", "outcome": "INCORRECT", "note": "The 21-day window closes today (7 Dec) with no named DIB/federal-contractor victim identified in any cycle's research, consistent with the three-month zero-named-victim pattern." },
+    { "priorForecast": "The DoW CIO's internal CMMC Reform Task Force determination (~13 Sep) will recommend resuming assessment scaling on a revised timeline rather than a further indefinite pause or repeal (fc-2026-09-07-cmmc-window).", "date": "2026-09-07", "outcome": "INCORRECT", "note": "The 14-day window (closing ~21 Sep) lapsed with no public determination; the task force's report has remained entirely non-public through this cycle, roughly three months past its internal deadline — this is an overdue grading caught in this cycle's backlog review." },
+    { "priorForecast": "Following the 22 Sep Witkoff/Kushner-Araghchi session, a follow-on US-Iran meeting will occur within 14 days, but a publicly announced comprehensive framework will NOT be finalized within that window (fc-2026-09-23-hormuz-framework).", "date": "2026-09-23", "outcome": "CORRECT", "note": "A follow-on, Qatari-mediated indirect exchange occurred by 29-30 Sep (within the 14-day window), and no comprehensive framework was ever finalized — both halves of this compound forecast held." },
+    { "priorForecast": "Given Araghchi's domestic backlash, no further Iran-US session (direct or indirect) will be confirmed within 14 days of 24 Sep (fc-2026-09-24-hormuz-indirect-followon).", "date": "2026-09-24", "outcome": "INCORRECT", "note": "Contradicted by the 29-30 Sep Qatari-mediated indirect exchanges, which occurred within this forecast's own 14-day window." },
+    { "priorForecast": "DoD or an independent investigation will publicly attribute the DMDC breach to either a criminal or a nation-state actor within 30 days (fc-2026-09-29-dmdc-attribution).", "date": "2026-09-29", "outcome": "INCORRECT", "note": "No attribution was ever made public within the window; DoD declined to say how intruders accessed the system or who was responsible." },
+    { "priorForecast": "The 29 Sep SASC hearing testimony will not resolve the Golden Dome cost dispute, and DoD will continue to decline a full CBO methodology briefing, within 30 days (fc-2026-09-29-goldendome-cost-dispute).", "date": "2026-09-29", "outcome": "CORRECT", "note": "The cost dispute remained unresolved well beyond the window, continuing through the Nov Senate appropriations fight over the $9.4B/$2B figures." },
+    { "priorForecast": "The spyware vendor or campaign behind exploitation of Apple's CoreGraphics 0-day (CVE-2026-86950) will be publicly identified within 60 days (fc-2026-09-29-apple-spyware-attribution).", "date": "2026-09-29", "outcome": "INCORRECT", "note": "No vendor or campaign has been publicly identified; coverage remains limited to speculation (e.g., a possible Pegasus-class tool) rather than confirmed attribution." },
+    { "priorForecast": "The 4 Oct strike on the tanker 'Lipsi' will be attributed to a specific actor by a government or recognized maritime-security source within 30 days (fc-2026-10-05-lipsi-attribution).", "date": "2026-10-05", "outcome": "INCORRECT", "note": "No specific-actor attribution for the Lipsi strike was ever identified in this program's subsequent tracking of the Hormuz thread." },
+    { "priorForecast": "A fourth independently disclosed autonomous/agentic-AI-security incident will be publicly reported within 30 days (fc-2026-10-06-agentic-ai-fourth-incident).", "date": "2026-10-06", "outcome": "INCORRECT", "note": "Consistent with the related, already-resolved fc-2026-10-28-agentic-ai-exploitation-spread (also INCORRECT), no clearly confirmed fourth incident was identified within the window." },
+    { "priorForecast": "Given the walked-back FlyDubai-Iran linkage, no formal US strike action against Iran will be publicly justified by citing that incident within 30 days (fc-2026-10-06-flydubai-reversal-effect).", "date": "2026-10-06", "outcome": "CORRECT", "note": "No US strike action has ever been publicly justified by citing the FlyDubai incident." },
+    { "priorForecast": "A formal international reaction specifically citing CENTCOM's 10 Oct strike on the Ocean Molica/Arika Sun will be publicly reported within 14 days (fc-2026-10-13-blockade-vessel-strike-reaction).", "date": "2026-10-13", "outcome": "INCORRECT", "note": "No flag-state protest, UNSC session, or G7/EU statement specifically citing this strike was identified; only an unconfirmed, more general flag-state inquiry reference surfaced later." },
+    { "priorForecast": "Independent confirmation of Mocha's actual territorial control status will be publicly reported within 14 days (fc-2026-10-13-mocha-independent-confirm).", "date": "2026-10-13", "outcome": "PARTIAL", "note": "Reuters reported the recapture claim as split even among government-linked sources within the window, independently surfacing the dispute without establishing definitive control either way." },
+    { "priorForecast": "The D.C. Circuit will rule (grant or deny) on Anthropic's 13 Oct petition for panel rehearing/rehearing en banc within 45 days (fc-2026-10-16-anthropic-rehearing-ruling).", "date": "2026-10-16", "outcome": "INCORRECT", "note": "No ruling on the rehearing petition was identified within the 45-day window (closing ~30 Nov); the most recent confirmed status remains the 25 Sep panel decision." },
+    { "priorForecast": "The FTC will issue a civil investigative demand to a third AI lab (e.g., METR) within 30 days (fc-2026-10-21-ftc-third-lab-cid).", "date": "2026-10-21", "outcome": "INCORRECT", "note": "Reporting through the window confirms demands to OpenAI and Anthropic but no confirmation that a CID was actually served on METR or another third lab." },
+    { "priorForecast": "China will NOT officially confirm general-license rare-earth streamlining within 30 days (fc-2026-10-21-rareearth-general-licenses).", "date": "2026-10-21", "outcome": "CORRECT", "note": "No new general-license-streamlining confirmation specific to this window was identified; the only confirmed development in the period was the suspension extension to 10 Jan 2027, a distinct matter." },
+    { "priorForecast": "The Army air-defense unit 'earmarked' for Golden Dome support will be formally named within 45 days (fc-2026-10-21-goldendome-unit-named).", "date": "2026-10-21", "outcome": "INCORRECT", "note": "The window closed ~5 Dec with the unit still unnamed in all available reporting." },
+    { "priorForecast": "Golden Dome award tempo will accelerate through late 2026 into early 2027 (fc-2026-09-06-goldendome).", "date": "2026-09-06", "outcome": "PENDING", "note": "Mixed this cycle: appropriations activity continues but at a reduced topline (~$2B vs. $7.7B ask) with no floor vote yet; window extends to 6 months (~March 2027), not yet closed." },
+    { "priorForecast": "Commerce Secretary Lutnick's Senate Banking testimony will not occur before the committee changes hands in January 2027 (fc-2026-12-04-lutnick-testimony-slips-2027).", "date": "2026-12-04", "outcome": "PENDING", "note": "Window not yet closed, but newly authorized subpoena and a confirmed 17 Dec hearing date substantially undercut this forecast; flagged as at high risk of resolving INCORRECT once 17 Dec passes." }
+  ]
+}

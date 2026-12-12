@@ -4,6 +4,7 @@ import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
 import type { ReferenceItem } from '@/api/documents'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 const $q = useQuasar()
 const session = useSessionStore()
@@ -58,7 +59,7 @@ function toggle(kind: 'departments' | 'document-types', item: ReferenceItem): vo
     void applyToggle(kind, item)
     return
   }
-  $q.dialog({
+  palDialog($q, {
     title: `Deactivate ${item.name}?`,
     message: 'It can no longer be chosen for new documents. Existing documents keep their numbers. You can reactivate it later.',
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
