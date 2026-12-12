@@ -47,7 +47,8 @@ One document can now go through its whole life, thinly: create, upload, submit, 
 - **Past versions and what was in force**: every released version opens read-only from the document's history, marked current or superseded with its effective dates. Holders of `document.read_all` (e.g. quality or audit staff) can ask the library what was in force on any past date and time.
 - **Periodic review**: document types can carry a review interval; each published document then has a next-review date. Owners and authors confirm "still correct" in one step (kept as a write-once record), and the dashboard lists what is due within 30 days or overdue.
 - **Session warning**: two minutes before a session would end, a dialog counts down and offers "Stay signed in" (or, at the hard limit, asks you to save).
-- **Not yet**: PDF export. See [OPEN_ITEMS.md](OPEN_ITEMS.md).
+- **Print or save as PDF**: any released version prints with the organisation's logo, its approval and in-force details, and an "uncontrolled when printed" notice (each print is logged). PDFs come from the browser's print dialog ("Save as PDF").
+- **Not yet**: server-generated PDF files. See [OPEN_ITEMS.md](OPEN_ITEMS.md).
 
 
 ## Supported deployment models
