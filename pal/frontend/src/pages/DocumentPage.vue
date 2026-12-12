@@ -13,6 +13,7 @@ import RichTextView from '@/components/RichTextView.vue'
 import { isEmptyDocument, type RichTextNode } from '@/richText'
 import { formatDateTime, plural } from '@/format'
 import { useSessionStore } from '@/stores/session'
+import { palDialog } from '@/dialogs'
 
 // The editor is large; only people editing a draft download it.
 const RichTextEditor = defineAsyncComponent(() => import('@/components/RichTextEditor.vue'))
@@ -340,10 +341,10 @@ function reopen(rev: RevisionView): Promise<void> {
 }
 
 function withdraw(rev: RevisionView): void {
-  $q.dialog({
+  palDialog($q, {
     title: 'Withdraw this revision?',
     message: `It will be closed and kept in the record. The published version (if any) is not affected.${bodyUnsaved.value ? ' Content you typed in the last few seconds has not been saved and will be discarded.' : ''}`,
-    prompt: { model: '', type: 'text', label: 'Reason (required)', isValid: (v: string) => v.trim().length > 0 },
+    prompt: { model: '', type: 'text', label: 'Reason (required)', isValid: (v: string) => v.trim().length > 0, invalidMessage: 'Give a reason for withdrawing this revision.' },
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
     ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Withdraw' },
     focus: 'cancel',
@@ -359,7 +360,7 @@ function decide(rev: RevisionView): Promise<void> {
 }
 
 function release(rev: RevisionView): void {
-  $q.dialog({
+  palDialog($q, {
     title: `Release revision ${rev.label}?`,
     message: 'It becomes the current version for everyone with access, immediately. The previous version is superseded and kept in the history.',
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
@@ -377,10 +378,10 @@ function newRevision(): Promise<void> {
 
 /** Periodic review: confirm the version in force is still correct (decision #32). */
 function confirmReview(): void {
-  $q.dialog({
+  palDialog($q, {
     title: 'Confirm this version is still correct?',
     message: 'Record that you reviewed the current version and it needs no change. The next review date moves forward by the review interval. If it does need changes, start a new revision instead.',
-    prompt: { model: '', type: 'textarea', label: 'Note for the record (optional)', counter: true, maxlength: 1000, isValid: (v: string) => v.length <= 1000 },
+    prompt: { model: '', type: 'textarea', label: 'Note for the record (optional)', counter: true, maxlength: 1000, isValid: (v: string) => v.length <= 1000, invalidMessage: 'Keep the note to 1,000 characters.' },
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
     ok: { color: 'primary', unelevated: true, noCaps: true, label: 'Confirm review' },
     focus: 'cancel',
@@ -400,7 +401,7 @@ function addGrant(): Promise<void> {
 }
 
 function revokeGrant(grant: Grant): void {
-  $q.dialog({
+  palDialog($q, {
     title: `Remove access for ${grant.principal.displayName}?`,
     message: `They lose the ${GRANT_ROLE_LABELS[grant.role]} access on this document. The change is recorded and can be granted again.`,
     cancel: { flat: true, noCaps: true, label: 'Cancel' },
@@ -555,6 +556,15 @@ watch(id, () => {
             :href="`/api/revisions/${doc.current.id}/file`"
             :label="`Download ${doc.current.file.filename} (${formatBytes(doc.current.file.sizeBytes)})`"
           />
+          <div class="q-mt-sm">
+            <q-btn
+              flat
+              no-caps
+              icon="print"
+              label="Print or save as PDF"
+              :to="`/documents/${doc.id}/revisions/${doc.current.id}/print`"
+            />
+          </div>
         </template>
         <q-banner
           v-if="sectionError.current"
