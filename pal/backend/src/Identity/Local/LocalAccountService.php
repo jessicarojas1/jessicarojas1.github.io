@@ -72,7 +72,10 @@ final class LocalAccountService
             WHERE u.username = ?
             SQL, [$username]);
         if (false === $row) {
-            password_verify($password, self::DUMMY_HASH);
+            // Spend the same hashing time as a real check so response timing does not reveal
+            // whether the username exists. The result is deliberately discarded.
+            $discarded = password_verify($password, self::DUMMY_HASH);
+            unset($discarded);
 
             return null;
         }
