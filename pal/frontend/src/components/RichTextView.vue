@@ -24,6 +24,8 @@ export default defineComponent({
     levelOffset: { type: Number, default: 2 },
     /** Where the content is shown, so its images load through the right access check. */
     imageContext: { type: Object as PropType<ImageContext>, default: undefined },
+    /** Load images at once (print view: a lazy image not yet loaded would print blank). */
+    eager: { type: Boolean, default: false },
   },
   setup(props) {
     const children = (node: RichTextNode): VNodeArrayChildren => (node.content ?? []).map(render)
@@ -71,7 +73,7 @@ export default defineComponent({
           if (!isImageRef(sha)) return null
           const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : ''
           return h('figure', { class: 'pal-rt-figure' }, [
-            h('img', { src: imageUrl(sha, props.imageContext), alt, loading: 'lazy', decoding: 'async', class: 'pal-rt-image' }),
+            h('img', { src: imageUrl(sha, props.imageContext), alt, loading: props.eager ? 'eager' : 'lazy', decoding: 'async', class: 'pal-rt-image' }),
           ])
         }
         case 'hardBreak': return h('br')
