@@ -238,6 +238,40 @@ final class LocalSignInTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    /**
+     * Decision #36: with an offline corpus configured, a breached new password is refused with
+     * a clear reason; a configured but unreadable corpus refuses the change (503), never skips it.
+     */
+    public function testBreachedNewPasswordsAreRefused(): void
+    {
+        $corpus = tempnam(sys_get_temp_dir(), 'pal-pwned');
+        file_put_contents($corpus, strtoupper(sha1('a breached passphrase')).":120\n");
+        // The browser reboots the kernel per request, so configure it the way operators do.
+        $_SERVER['PAL_BREACHED_PASSWORDS_FILE'] = $_ENV['PAL_BREACHED_PASSWORDS_FILE'] = $corpus;
+        try {
+            $this->account('bea', mustChange: true);
+            self::assertSame(200, $this->signIn('bea', self::PASSWORD));
+            $csrf = $this->apiCsrf();
+            $change = fn (string $new) => $this->client->request('POST', '/api/me/password', server: ['CONTENT_TYPE' => 'application/json', 'HTTP_X_CSRF_TOKEN' => $csrf], content: json_encode(['currentPassword' => self::PASSWORD, 'newPassword' => $new]));
+
+            $change('a breached passphrase');
+            self::assertResponseStatusCodeSame(422);
+            self::assertStringContainsString('data breach', (string) $this->client->getResponse()->getContent());
+
+            unlink($corpus);
+            $change('another fresh passphrase');
+            self::assertResponseStatusCodeSame(503);
+            self::assertSame('breached_check_unavailable', $this->json()['error']);
+
+            file_put_contents($corpus, strtoupper(sha1('a breached passphrase')).":120\n");
+            $change('another fresh passphrase');
+            self::assertResponseIsSuccessful();
+        } finally {
+            unset($_SERVER['PAL_BREACHED_PASSWORDS_FILE'], $_ENV['PAL_BREACHED_PASSWORDS_FILE']);
+            @unlink($corpus);
+        }
+    }
+
     /** Age a credential so a temporary password is older than the 24h test window. */
     private function ageCredential(string $userId, string $interval, bool $mustChange = true): void
     {
@@ -375,8 +409,17 @@ final class LocalSignInTest extends WebTestCase
             return $tester;
         };
 
+        $corpus = tempnam(sys_get_temp_dir(), 'pal-pwned');
+        file_put_contents($corpus, strtoupper(sha1('a breached bootstrap passphrase')).":9\n");
         try {
             self::assertSame(1, $run('weak')->getStatusCode(), 'weak bootstrap passwords are refused');
+            $_ENV['PAL_BREACHED_PASSWORDS_FILE'] = $_SERVER['PAL_BREACHED_PASSWORDS_FILE'] = $corpus;
+            $breached = $run('a breached bootstrap passphrase');
+            self::assertSame(1, $breached->getStatusCode(), 'breached bootstrap passwords are refused');
+            self::assertStringContainsString('data breach', $breached->getDisplay());
+            $_ENV['PAL_BREACHED_PASSWORDS_FILE'] = $_SERVER['PAL_BREACHED_PASSWORDS_FILE'] = $corpus.'.missing';
+            self::assertStringContainsString('cannot be read', $run('a strong bootstrap passphrase')->getDisplay());
+            unset($_ENV['PAL_BREACHED_PASSWORDS_FILE'], $_SERVER['PAL_BREACHED_PASSWORDS_FILE']);
             self::assertSame(0, $run('a strong bootstrap passphrase')->getStatusCode());
             self::assertStringContainsString('already exists', $run('another strong passphrase')->getDisplay());
             $db = self::getContainer()->get(Connection::class);
@@ -385,7 +428,8 @@ final class LocalSignInTest extends WebTestCase
             // The bootstrap account is the Owner (superuser): the account's root of trust.
             self::assertEqualsCanonicalizing(['OWNER'], $db->fetchFirstColumn('SELECT role FROM user_role'));
         } finally {
-            unset($_ENV['PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME'], $_SERVER['PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME'], $_ENV['PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD'], $_SERVER['PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD']);
+            unset($_ENV['PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME'], $_SERVER['PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME'], $_ENV['PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD'], $_SERVER['PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD'], $_ENV['PAL_BREACHED_PASSWORDS_FILE'], $_SERVER['PAL_BREACHED_PASSWORDS_FILE']);
+            @unlink($corpus);
         }
     }
 }

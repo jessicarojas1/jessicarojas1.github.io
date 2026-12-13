@@ -27,6 +27,21 @@ final class LocalAccountService
     public const LOCKOUT_MINUTES = 15;
 
     /**
+     * The breached-corpus rule (decision #36), checked last because it may read a large file or
+     * call the range API. A configured but unreadable file refuses the change (fail closed).
+     */
+    public function breachedReason(string $password): ?string
+    {
+        try {
+            return $this->breached->isBreached($password)
+                ? 'This password has appeared in a data breach, so attackers try it first. Choose a different one.'
+                : null;
+        } catch (BreachedPasswordCheckUnavailable) {
+            throw new ApiProblem(503, 'breached_check_unavailable', 'Passwords cannot be changed right now. Please try again later or contact your administrator.');
+        }
+    }
+
+    /**
      * A real hash of a random value: verified when the user does not exist, to equalise timing.
      * It must use the same algorithm and cost as PasswordPolicy::hash() (guarded by
      * UnknownUsernameTimingTest); a cheaper hash would make unknown usernames answer faster.
@@ -39,6 +54,7 @@ final class LocalAccountService
         private readonly ClockInterface $clock,
         #[Autowire(service: 'limiter.login_username')]
         private readonly RateLimiterFactory $usernameLimiter,
+        private readonly BreachedPasswordCheck $breached,
         #[Autowire(env: 'int:default:pal.temp_password_max_age_hours_default:PAL_TEMP_PASSWORD_MAX_AGE_HOURS')]
         private readonly int $tempPasswordMaxAgeHours = 0,
     ) {
@@ -304,6 +320,9 @@ final class LocalAccountService
         $reason = PasswordPolicy::rejectionReason($new, $user->username);
         if (null === $reason && password_verify($new, $hash)) {
             $reason = 'Choose a password different from your current one.';
+        }
+        if (null === $reason) {
+            $reason = $this->breachedReason($new);
         }
         if (null !== $reason) {
             throw ApiProblem::validation(['newPassword' => $reason]);

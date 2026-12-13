@@ -7,8 +7,8 @@ namespace App\Identity\Local;
 /**
  * Password rules aligned with OWASP ASVS 4 (V2.1) / NIST SP 800-63B: length over
  * composition, long passphrases allowed, no character-class rules, and no passwords that
- * contain the username or are well-known weak choices. (A breached-password corpus check is
- * an open item: see OPEN_ITEMS.md.)
+ * contain the username or are well-known weak choices. The breached-corpus rule needs I/O, so it
+ * lives in BreachedPasswordCheck and is applied by LocalAccountService::breachedReason().
  */
 final class PasswordPolicy
 {

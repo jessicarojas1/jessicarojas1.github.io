@@ -118,6 +118,7 @@ All variables from [SINGLE_LINUX_SERVER.md §5](SINGLE_LINUX_SERVER.md#5-environ
 | `PAL_CLAMD_ADDRESS` | `clamd:3310` | Local clamd. Uploads are refused without it unless `PAL_ALLOW_UNSCANNED_UPLOADS=1` is set as an explicit opt-out (honoured in any environment; logged as error and recorded `none (unscanned)` in prod). Keep clamd in an air-gapped install — never store real documents unscanned |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` / `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | `admin` / 12+ characters, one-off | First local administrator (required in Situation B); temporary password. Delete after first sign-in |
 | `PAL_MFA_ENCRYPTION_KEY` (+ `_PREVIOUS` during rotation) | 44-character random value from the offline secret store | Encrypts local accounts' authenticator-app (TOTP) secrets (AES-256-GCM, HKDF-derived). **Required whenever local accounts exist** (every local account must use MFA): without it local sign-in answers 503 and `/health/ready` reports `mfa_key: fail`. ≥ 32 characters (`openssl rand -base64 32`). **Secret**, kept out of the database and its backups; back it up separately (losing it means every local account re-enrols). Rotation: old value to `PAL_MFA_ENCRYPTION_KEY_PREVIOUS`, new value here, run `pal:mfa:reencrypt`, then remove the previous key. `*_FILE` variants supported. Air-gapped: generate it on the enclave host (no external service involved; TOTP works offline) |
+| `PAL_BREACHED_PASSWORDS_FILE` | `/srv/pal/data/pwned-passwords-sha1.txt` | The air-gapped breached-password check (decision #36): the Pwned Passwords SHA-1 list, downloaded outside and transferred in (§8.7). Leave `PAL_BREACHED_PASSWORDS_ONLINE` unset (`false`) in an enclave |
 | `OIDC_*`, `GRAPH_BASE_URL` | *(leave `OIDC_TENANT_ID`/`OIDC_CLIENT_ID` at placeholders, credentials blank)* | Situation B: SSO shows as "Not connected" |
 
 ## 6. Configuration references
@@ -271,6 +272,17 @@ Record the signature date with each release of the mirror, and alert when it exc
 ### 8.6 Secret and certificate rotation
 
 As in [SINGLE_LINUX_SERVER.md §8.5](SINGLE_LINUX_SERVER.md#85-rotating-secrets-and-certificates). New keys are generated inside the enclave; only the public certificate is handed to the Entra administrator. Track the certificate expiry: an expired certificate stops sign-in and directory sync together.
+
+### 8.7 Offline breached-password list
+
+New local passwords can be checked against the Pwned Passwords corpus without network access (decision #36).
+
+1. Outside the enclave, download the SHA-1 list with Have I Been Pwned's official downloader (`haveibeenpwned-downloader`, a .NET tool). It writes one `HASH:COUNT` line per hash, sorted by hash: the format PAL expects. The full list is tens of gigabytes; PAL searches it on disk by binary search, so it needs disk space, not memory.
+2. Verify the transfer (checksum on both sides) and place it on the data volume, readable by uid 10001, for example `/srv/pal/data/pwned-passwords-sha1.txt`.
+3. Set `PAL_BREACHED_PASSWORDS_FILE` to that path and restart `web`. `/health/ready` reports `breached_passwords: ok`; it reports `fail` (and password changes answer 503 `breached_check_unavailable`) while the path is set but unreadable.
+4. Refresh it a few times a year; replace the file atomically (write a new file, then rename).
+
+A smaller list (for example only hashes seen 10 or more times, filtered with standard tools while keeping the sort order) also works and is the trade-off for limited disk.
 
 ## 9. Troubleshooting
 

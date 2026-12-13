@@ -110,6 +110,8 @@ Mode A reads `backend/.env` (copy of `.env.example`) then `backend/.env.local` (
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_USERNAME` | `admin` | First local administrator; used by `pal:users:bootstrap-admin` |
 | `PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD` | 12+ characters | Temporary; forced change at first sign-in |
 | `PAL_MFA_ENCRYPTION_KEY` | `openssl rand -base64 32` (put it in `backend/.env.local`) | Required to sign in with a local account: every local account sets up an authenticator app at first sign-in. Losing it locally only means re-enrolling (`php bin/console pal:users:reset-mfa <username>`) |
+| `PAL_BREACHED_PASSWORDS_FILE` | `/srv/pal/data/pwned-passwords-sha1.txt` | Optional (decision #36): sorted Pwned Passwords SHA-1 list; new passwords found in it are refused. Searched on disk (no memory or network). A set but unreadable path fails `/health/ready` and refuses password changes |
+| `PAL_BREACHED_PASSWORDS_ONLINE` | `false` (default) | Optional: also ask the Have I Been Pwned range API (only the first 5 hex characters of the password's SHA-1 leave the server; padded responses). An outage is logged and the change is allowed on the other rules |
 
 For Mode B, the variable set is the production one ([SINGLE_LINUX_SERVER.md §5](SINGLE_LINUX_SERVER.md#5-environment-variables)) with the local values in §6.
 

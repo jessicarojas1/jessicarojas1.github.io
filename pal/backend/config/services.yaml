@@ -4,6 +4,10 @@ parameters:
     # Temporary (must-change) password lifetime in hours. 0 disables expiry (the default, so an
     # upgrade never starts locking anyone out); operators opt in per policy. See SECURITY.md.
     pal.temp_password_max_age_hours_default: 0
+    # Breached-password check (decision #36), both off by default. FILE: path to the sorted
+    # Pwned Passwords SHA-1 list (offline, air-gapped). ONLINE: HIBP range API (k-anonymity).
+    pal.breached_passwords_file_default: ''
+    pal.breached_passwords_online_default: false
     # Optional passphrase for an encrypted Entra client private key. Empty = the key is unencrypted.
     pal.oidc_client_key_passphrase_default: ''
     # Optional comma-separated Entra object IDs granted Owner (god mode) until an Owner is granted

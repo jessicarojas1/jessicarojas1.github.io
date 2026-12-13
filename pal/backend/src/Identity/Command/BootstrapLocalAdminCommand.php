@@ -8,6 +8,7 @@ use App\Audit\AuditActor;
 use App\Identity\Authorization\GlobalRole;
 use App\Identity\Local\LocalAccountService;
 use App\Identity\Local\PasswordPolicy;
+use App\Platform\Http\ApiProblem;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -58,6 +59,13 @@ final class BootstrapLocalAdminCommand extends Command
             return Command::FAILURE;
         }
         $reason = PasswordPolicy::rejectionReason($this->password, LocalAccountService::normalizeUsername($this->username));
+        try {
+            $reason ??= $this->accounts->breachedReason($this->password);
+        } catch (ApiProblem) {
+            $io->error('PAL_BREACHED_PASSWORDS_FILE is set but cannot be read; fix it or unset it.');
+
+            return Command::FAILURE;
+        }
         if (null !== $reason) {
             $io->error('PAL_BOOTSTRAP_LOCAL_ADMIN_PASSWORD rejected: '.$reason);
 

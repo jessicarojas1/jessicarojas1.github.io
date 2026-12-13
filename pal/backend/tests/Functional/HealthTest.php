@@ -18,7 +18,7 @@ final class HealthTest extends WebTestCase
 
         $client->request('GET', '/health/ready');
         self::assertResponseIsSuccessful();
-        self::assertSame(['status' => 'ready', 'checks' => ['database' => 'ok', 'migrations' => 'ok', 'schema_version' => 'ok', 'mfa_key' => 'ok', 'storage' => 'ok']], json_decode((string) $client->getResponse()->getContent(), true));
+        self::assertSame(['status' => 'ready', 'checks' => ['database' => 'ok', 'migrations' => 'ok', 'schema_version' => 'ok', 'breached_passwords' => 'ok', 'mfa_key' => 'ok', 'storage' => 'ok']], json_decode((string) $client->getResponse()->getContent(), true));
     }
 
     public function testReadinessFailsWhenTheDatabaseSchemaIsNewerThanTheImage(): void
@@ -38,6 +38,19 @@ final class HealthTest extends WebTestCase
             self::assertSame('ok', $body['checks']['migrations'], 'no migration is pending; only the image is behind');
         } finally {
             $db->executeStatement('DELETE FROM doctrine_migration_versions WHERE version = ?', [$ghost]);
+        }
+    }
+
+    public function testReadinessFailsWhenTheBreachedPasswordFileIsConfiguredButMissing(): void
+    {
+        $_SERVER['PAL_BREACHED_PASSWORDS_FILE'] = $_ENV['PAL_BREACHED_PASSWORDS_FILE'] = sys_get_temp_dir().'/pal-no-such-corpus.txt';
+        try {
+            $client = self::createClient();
+            $client->request('GET', '/health/ready');
+            self::assertResponseStatusCodeSame(503);
+            self::assertSame('fail', json_decode((string) $client->getResponse()->getContent(), true)['checks']['breached_passwords']);
+        } finally {
+            unset($_SERVER['PAL_BREACHED_PASSWORDS_FILE'], $_ENV['PAL_BREACHED_PASSWORDS_FILE']);
         }
     }
 
