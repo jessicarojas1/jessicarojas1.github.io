@@ -1,5 +1,9 @@
 .build/
 dist/PowerMac.app
+# Only the zip + .sha256 are release artifacts; ignore any other bundle or
+# iCloud conflict copy ("PowerMac 2.app", "PowerMac-macOS 2.zip") in dist/.
+dist/*.app/
+dist/* [0-9]*
 *.xcodeproj
 .swiftpm/
 .DS_Store

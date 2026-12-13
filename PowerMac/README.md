@@ -85,8 +85,8 @@ open dist/PowerMac.app
 ## Build status
 - `swift build` (macOS, CLT + 26.5 SDK): **passes**, 0 errors.
 - `PowerMacSelfTest`: **693 passed, 0 failed**.
-- `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; the zip itself is unpacked and re-verified during the build, and version 1.0.1 launched from it starts all 14 default-on utilities with no errors or crash reports.
-- Interactive GUI behaviour of each utility has **not** yet been exercised by a person — see [OPEN_ITEMS.md](OPEN_ITEMS.md).
+- `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; the zip itself is unpacked and re-verified during the build, and the app launched from it starts all 14 default-on utilities with no errors or crash reports.
+- Hands-on GUI pass (1.0.2): every utility that works without extra permissions passed; the permission-gated paths (window snapping, OCR, Workspaces, remaps, hosts install) are still untested by hand — results and gaps in [OPEN_ITEMS.md](OPEN_ITEMS.md).
 - Docker image: not built locally (no Docker on the build Mac).
 
 ## Package dependencies & extensions

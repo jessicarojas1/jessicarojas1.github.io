@@ -124,6 +124,10 @@ private struct ShortcutGuideView: View {
             .foregroundStyle(.white)
             .padding(48)
             .frame(maxWidth: 1200)
+            // "Click to close" must work anywhere, including the gaps between
+            // cards; previously only the dim strip outside the content did.
+            .contentShape(Rectangle())
+            .onTapGesture(perform: dismiss)
         }
     }
 }

@@ -25,7 +25,7 @@ None for development. Ad-hoc signing (`codesign -s -`) is automatic. macOS ties 
 | Variable | Example | Purpose |
 |---|---|---|
 | `SDKROOT` | `/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` | Force an SDK (needed for manual `swift build` with CLT only) |
-| `VERSION` / `BUILD` | `1.0.0` / `1` | Bundle version strings |
+| `VERSION` / `BUILD` | `1.0.2` / `1` | Bundle version strings (`VERSION` defaults to the `VERSION` file) |
 | `UNIVERSAL` | `0` | Faster host-arch-only builds |
 | `SIGN_IDENTITY` | `-` | Signing identity |
 

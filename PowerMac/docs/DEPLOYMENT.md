@@ -40,7 +40,7 @@ Produces `dist/PowerMac.app`, `dist/PowerMac-macOS.zip`, `dist/PowerMac-macOS.zi
 
 | Variable | Example | Purpose |
 |---|---|---|
-| `VERSION` | `1.0.0` | `CFBundleShortVersionString` |
+| `VERSION` | `1.0.2` | `CFBundleShortVersionString`; defaults to the `PowerMac/VERSION` file (bump it per release) |
 | `BUILD` | `412` | `CFBundleVersion` (default: git commit count) |
 | `SIGN_IDENTITY` | `Developer ID Application: Acme (TEAMID)` | Code-signing identity; default `-` (ad-hoc) |
 | `UNIVERSAL` | `1` | `1` = arm64+x86_64, `0` = host arch only |

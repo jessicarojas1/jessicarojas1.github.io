@@ -363,7 +363,6 @@ private struct RunView: View {
                             ForEach(Array(model.results.enumerated()), id: \.element.id) { i, r in
                                 RunRow(result: r, icon: model.icon(for: r), selected: i == model.selection,
                                        accent: branding.accentColor, onAccentText: onAccentText)
-                                    .id(i)
                                     .contentShape(Rectangle())
                                     .onTapGesture {
                                         model.selection = i
@@ -374,7 +373,12 @@ private struct RunView: View {
                         .padding(.horizontal, 6)
                         .padding(.vertical, 6)
                     }
-                    .onChange(of: model.selection) { _, new in proxy.scrollTo(new) }
+                    .onChange(of: model.selection) { _, new in
+                        // Scroll by the row's own identity: an index-based .id()
+                        // overrode the ForEach identity and could leave a stale row
+                        // on screen when the result list changed shape.
+                        if model.results.indices.contains(new) { proxy.scrollTo(model.results[new].id) }
+                    }
                 }
             } else if let hint = model.hint {
                 Text(hint).font(.callout).foregroundStyle(.secondary)

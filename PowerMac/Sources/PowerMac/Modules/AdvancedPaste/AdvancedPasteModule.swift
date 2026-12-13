@@ -12,8 +12,10 @@ final class AdvancedPasteModule: ObservableObject, PowerModule {
     let symbol = "doc.on.clipboard"
     let summary = "Paste clipboard text as plain text, Markdown, JSON, changed case, encoded or decoded — or transform it with a local Ollama model."
     let category = ModuleCategory.productivity
-    /// Only needed for "Paste automatically" (synthesizing ⌘V).
-    let permissions: [PermissionKind] = [.accessibility]
+    /// Accessibility is only needed for "Paste automatically" (synthesizing ⌘V),
+    /// so the settings page shows that banner next to the toggle instead of
+    /// declaring it module-wide (which showed it twice, or when not needed).
+    let permissions: [PermissionKind] = []
 
     struct Config: Codable, Equatable {
         var hotkey: Hotkey? = Hotkey(keyCode: kVK_ANSI_V, [.control, .option])

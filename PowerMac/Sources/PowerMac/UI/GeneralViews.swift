@@ -122,7 +122,7 @@ struct BrandingSettingsView: View {
                             branding.setAccentHex(RGBAColor(r: Double(ns.redComponent), g: Double(ns.greenComponent), b: Double(ns.blueComponent)).hex)
                         }
                 }
-                Button("Restore defaults") { branding.resetToDefaults(); syncFields() }
+                Button("Restore defaults") { branding.resetToDefaults(); urlError = nil; syncFields() }
             }
             .padding(24).frame(maxWidth: 820, alignment: .leading)
         }

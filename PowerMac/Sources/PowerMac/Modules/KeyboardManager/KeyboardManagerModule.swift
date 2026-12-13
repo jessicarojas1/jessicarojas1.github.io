@@ -12,7 +12,10 @@ final class KeyboardManagerModule: ObservableObject, PowerModule {
     let symbol = "keyboard"
     let summary = "Remap keys (e.g. Caps Lock → Escape) and shortcuts (e.g. ⌃C → ⌘C), globally or for one app, with an emergency pause shortcut."
     let category = ModuleCategory.input
-    let permissions: [PermissionKind] = [.accessibility]
+    /// Key remaps use hidutil (no permission); only shortcut remaps need
+    /// Accessibility, so that banner is shown in the Shortcuts section when
+    /// shortcut remaps exist rather than module-wide.
+    let permissions: [PermissionKind] = []
     let defaultEnabled = false
 
     struct Config: Codable, Equatable {

@@ -285,7 +285,6 @@ private struct TextExtractorSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            PermissionBanner(kind: .screenRecording)
             SettingsSection(title: "Activation") {
                 SettingRow(label: "Shortcut", detail: "Drag to select a region (Space toggles window selection, Esc cancels).") {
                     HotkeyRecorder(hotkey: $module.config.hotkey)

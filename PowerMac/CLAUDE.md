@@ -36,7 +36,7 @@ scripts/build-app.sh              # dist/PowerMac.app + PowerMac-macOS.zip + .sh
 ## Releasing (download button)
 The Projects page card and `PowerMac/index.html` link to `PowerMac/dist/PowerMac-macOS.zip`.
 After any app change: run `scripts/build-app.sh`, commit `dist/PowerMac-macOS.zip` + `.sha256`
-(the `.app` folder is git-ignored), bump `VERSION` and the version on `index.html`.
+(the `.app` folder is git-ignored), bump the `VERSION` file (the build script reads it) and the version on `index.html`.
 
 ## Standing rule: keep the doc set current
 Every feature, permission, hotkey or packaging change updates, in the same change:

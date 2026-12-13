@@ -1,6 +1,6 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-11-29, version 1.0.1. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-13, version 1.0.2. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
@@ -8,7 +8,8 @@ Status as of 2026-11-29, version 1.0.1. "Verified" means actually executed; ever
 | Full package builds (macOS, CLT + 26.5 SDK) | `swift build` — 0 errors |
 | Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 693 passed, 0 failed |
 | Universal release bundle | `lipo`: x86_64 + arm64; `codesign --verify --strict` passes; ad-hoc + hardened runtime |
-| App starts from the downloaded zip | 1.0.1 unpacked from its zip, signature re-verified, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
+| App starts from the downloaded zip | Unpacked from its zip, signature re-verified, installed to /Applications, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
+| Website download is intact | Zip downloaded through the Projects page Download button: binary byte-identical to the installed build, signature verifies |
 | Text Extractor image bounds | Headless test: 256×256 unchanged; 12000×9000 downscaled to 8192×6144; non-image rejected |
 | Hardened hosts install | Staging + SHA-256 check + atomic move simulated unprivileged: good hash installs, tampered file rejected and staging removed |
 | Security audit (static) | 17 findings; fixes listed below |
@@ -33,6 +34,39 @@ Status as of 2026-11-29, version 1.0.1. "Verified" means actually executed; ever
 | 16 | Portal broke when served from Docker | `site/theme.css` copy; absolute link to Projects |
 | 17 | Docker base images pinned by tag only | Pinned by multi-arch index digest |
 
+## Hands-on GUI test pass (2026-12-13, macOS 27.2, one built-in display, Apple Silicon)
+Driven with desktop automation on the real app. Accessibility and Screen Recording were **not** granted to PowerMac during this pass.
+
+| Area | Result | Evidence |
+|---|---|---|
+| Settings window, Dashboard, all 15 utility pages, Branding, About | Pass | Every page rendered; Dashboard “14 of 15 utilities enabled” matches defaults; reopening the app shows Settings |
+| Branding | Pass | Display name applied live to sidebar, window title and preview; `javascript:` logo URL rejected with an error; Restore defaults reverts |
+| Awake | Pass | “Keep Awake for 1 Hour” created `PreventUserIdleDisplaySleep "PowerMac Awake"` (`pmset -g assertions`) with the right end time; Turn off released it |
+| Color Picker | Pass | ⌃⌥C opened the system sampler; picked color stored in history as #1D1E1E; editor HEX/RGB/HSL/HSV/CMYK/SwiftUI values consistent |
+| Run | Pass | ⌥Space opens it; `=2+3*4` → 14; `txtedt` fuzzy-matches TextEdit; Return launched TextEdit; usage remembered |
+| Shortcut Guide | Pass (after fix) | Hotkey opens it; Esc closes; click between cards now closes |
+| FancyZones zone editor | Pass | Rows/columns, splitter drag, Canvas mode, add/move zone with snap, Save & Apply; 7-zone layout persisted to preferences |
+| FancyZones snapping without permission | Pass | Clear “needs Accessibility permission” HUD, no crash |
+| Screen Ruler | Pass | 400×200 drag measured 504 × 252 pt = 1008 × 504 px on a 2× display; units toggle; Close |
+| Mouse Utilities | Pass | Find My Mouse spotlight auto-dismissed after 5 s; crosshairs on/off |
+| PowerRename | Pass | Live preview; renamed 3 files on disk; Undo restored the names |
+| Image Resizer | Pass | 2000×1500 PNG → `landscape (Small).png` 640×480 (Fit within 854×480); original untouched |
+| File Locksmith | Pass | Found both processes holding a test file (PIDs matched `lsof`); Quit asked for confirmation (Cancel default) and ended the process; list refreshed |
+| Hosts File Editor | Pass (read) | Listed /etc/hosts (3 entries, system entries locked); install/password flow not exercised |
+| Finder Services | Pass (registration) | `pbs -dump` lists “Resize with PowerMac” / “Rename with PowerMac” for the installed app; not invoked from a Finder menu |
+
+## Fixed in 1.0.2 (found by the GUI pass)
+| Item | Change |
+|---|---|
+| Shortcut Guide “click to close” only worked on the thin dim border | Whole overlay is now a tap target |
+| Text Extractor showed the Screen Recording banner twice | Page-level duplicate removed |
+| Advanced Paste / Keyboard Manager declared Accessibility module-wide (banner shown when not needed, twice when needed) | Banner only when auto-paste / shortcut remaps are on |
+| Run once left a stale row after the result list changed (seen once, not reproducible) | Rows keep their own identity (index-based `.id()` removed); scroll by result id |
+| Hotkey recorder showed keypad keys as “Key75” | Keypad keys and F13–F20 have names |
+| Branding URL error stayed visible after Restore defaults | Cleared on restore |
+| Build script defaulted to version 1.0.0 | Version read from `PowerMac/VERSION` (validated `MAJOR.MINOR.PATCH`) |
+| iCloud conflict copies in `dist/` (“PowerMac 2.app”) were not git-ignored | `.gitignore` ignores every bundle and numbered copy in `dist/` |
+
 ## Follow-ups completed in 1.0.1
 | Item | Change |
 |---|---|
@@ -47,7 +81,7 @@ Status as of 2026-11-29, version 1.0.1. "Verified" means actually executed; ever
 |---|---|---|---|
 | Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
-| QA | No interactive GUI test pass | Window snapping, zone editor, overlays, panels, Services menu, hosts password flow, hidutil/event tap, Ollama call are compiled but not exercised by a person | Run the smoke test in `deployments/LOCAL_DEVELOPMENT.md` §7 on a clean account, on one and two monitors, Apple Silicon and Intel |
+| QA | Permission-gated paths not exercised hands-on | Window snapping (Shift-drag, ⌃⌥⌘1–9), Workspaces capture/restore, Text Extractor OCR, Advanced Paste (not opened, to avoid reading the clipboard), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | QA | Docker image not built locally | Linux compile of PowerMacCore unproven | `docker build` in CI (stage 1 runs the self-test) |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |

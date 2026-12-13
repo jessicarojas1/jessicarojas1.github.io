@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds dist/PowerMac.app (+ a zip and its SHA-256) from source.
 #
-#   scripts/build-app.sh            # release build, ad-hoc signed
+#   scripts/build-app.sh            # release build (version from ./VERSION), ad-hoc signed
 #   VERSION=1.2.0 scripts/build-app.sh
 #   SIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh   # real signing
 #
@@ -13,7 +13,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
-VERSION="${VERSION:-1.0.0}"
+# The release version lives in the VERSION file (bump it for every release);
+# the VERSION env var still overrides it for one-off builds.
+VERSION="${VERSION:-$(tr -d '[:space:]' < "$ROOT/VERSION" 2>/dev/null || true)}"
+if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "error: VERSION must be MAJOR.MINOR.PATCH (got '${VERSION}'); set it in PowerMac/VERSION" >&2
+    exit 1
+fi
 BUILD="${BUILD:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"   # "-" = ad-hoc
 DIST="$ROOT/dist"
