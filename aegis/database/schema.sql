@@ -566,7 +566,7 @@ CREATE TABLE IF NOT EXISTS vendors (
     name             VARCHAR(255) NOT NULL,
     category         VARCHAR(100),
     status           VARCHAR(20) NOT NULL DEFAULT 'active'
-                     CHECK (status IN ('active','inactive','under_review')),
+                     CHECK (status IN ('active','inactive','under_review','terminated')),
     risk_rating      VARCHAR(20) DEFAULT 'medium'
                      CHECK (risk_rating IN ('critical','high','medium','low')),
     contact_name     VARCHAR(255),

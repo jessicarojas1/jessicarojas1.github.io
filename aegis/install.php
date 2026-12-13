@@ -355,6 +355,7 @@ function runMigrations(PDO $pdo): void {
         '037_widen_kri_columns.sql',
         '038_promote_runtime_schema.sql',
         '039_promote_runtime_columns.sql',
+        '040_widen_vendors_status.sql',
     ];
     foreach ($migrationFiles as $file) {
         $path = AEGIS_ROOT . '/database/migrations/' . $file;
