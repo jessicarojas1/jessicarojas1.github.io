@@ -99,15 +99,25 @@ Legend: **P1** address soon · **P2** opportunistic · **P3** polish · **DONE**
 
 A DB-backed audit (every static query `EXPLAIN`-checked against the live schema;
 every `Database::insert/update` array cross-checked against real columns) found
-three shipping defects — all fixed, all verified against a live PostgreSQL 16,
-and guarded by `tests/integration/bugfix_regression_db.php` (BUG6/BUG7 + the
-boolean case):
+**six** shipping defects — all fixed, all verified against a live PostgreSQL 16.
+The whole class is now permanently guarded in CI by
+**`scripts/verify_sql_columns.php`** (runs after a fresh `install.php` in the
+DB-integration job: EXPLAINs every static query against the real schema and
+fails the build on any missing column/table), plus
+`tests/integration/bugfix_regression_db.php` (BUG6/BUG7 + the boolean case):
 
 | ID | Defect | Fix |
 |---|---|---|
 | BUG6 (✅) | **Custom Fields admin was fully broken.** `AdminController` CRUD used columns that don't exist — `custom_field_definitions.field_key` (real column: `name`, `UNIQUE(entity_type,name)`) in the duplicate-check `SELECT` and the `INSERT`, and `custom_field_values.field_id` (real FK: `definition_id`) in the delete value-count. Each hard-500'd under `EMULATE_PREPARES=false`; the list view also rendered a blank key column. The working consumer `src/CustomFields.php` already used the correct columns | Aligned the admin CRUD + `views/admin/custom_fields.php` to `name` / `definition_id` (code-side; no risky rename migration) |
 | BUG7 (✅) | **Full-data / policy CSV export 500'd.** `ExportController::fetchData('policies')` selected `p.effective_date` and `p.document_type`, neither of which exists on `policies` (it has `published_at`, `category`) | Aliased the real columns — `published_at AS effective_date`, `category AS document_type` — preserving the CSV header contract |
 | BUG8 (✅, core) | **Latent app-wide: binding PHP `false` to a boolean column 500'd.** With native prepares, PDO binds `false` as `''`, which PostgreSQL rejects (SQLSTATE 22P02). Any `Database::insert/query` passing a real `false` (an unchecked checkbox — custom-field "required", user "is_active", etc.) crashed; `true` worked, so it hid in half-filled forms | `Database::query()` now normalizes booleans to `0/1` at the single bind chokepoint (valid for boolean and integer params and boolean `WHERE`), so `false` no longer crashes |
+| BUG9 (✅) | **Editing an alert config 500'd.** `AdminController::saveAlertConfig` ran `UPDATE alert_configs SET … updated_at=NOW()`, but `alert_configs` has no `updated_at` column (only `created_at`) | Dropped the stray `updated_at=NOW()` from the UPDATE (nothing reads it; the list orders by `created_at`) |
+| BUG10 (✅) | **AI Advisor gap-analysis & narrative 500'd.** `src/AIAdvisor.php` (two queries) joined `compliance_standards cs` — a table that exists nowhere in the schema — for `cs.name AS standard_name` | Removed the dead join; the existing `$package['standard_name'] ?? $package['name']` fallback already resolves the label from the package name |
+| BUG11 (✅) | **AI Advisor gap-analysis 500'd.** Same method selected `ci.notes` from `control_implementations`, whose real column is `implementation_notes` | Selected `ci.implementation_notes AS notes` (preserves the downstream `notes` key) |
+
+> BUG9–BUG11 were found by the new `scripts/verify_sql_columns.php` guard after
+> it was wired in — i.e. the guard immediately earned its keep, surfacing three
+> more latent hard-500s that the initial pass missed.
 
 ## 10. Validation Residuals (non-blocking)
 

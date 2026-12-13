@@ -124,10 +124,8 @@ class AIAdvisor {
 
         // Load package info
         $package = Database::fetchOne(
-            "SELECT cp.id, cp.name,
-                    cs.name AS standard_name
+            "SELECT cp.id, cp.name
              FROM compliance_packages cp
-             LEFT JOIN compliance_standards cs ON cs.id = cp.standard_id
              WHERE cp.id = ?",
             [$packageId]
         );
@@ -137,7 +135,7 @@ class AIAdvisor {
 
         // Load non-compliant / not-started controls
         $gaps = Database::fetchAll(
-            "SELECT co.code, co.title, co.description, ci.status, ci.notes
+            "SELECT co.code, co.title, co.description, ci.status, ci.implementation_notes AS notes
              FROM control_implementations ci
              JOIN compliance_objectives co ON co.id = ci.objective_id
              WHERE co.package_id = ?
@@ -201,17 +199,15 @@ class AIAdvisor {
 
         $package = Database::fetchOne(
             "SELECT cp.id, cp.name, cp.objectives_count,
-                    cs.name AS standard_name,
                     COUNT(ci.id) FILTER (WHERE ci.status = 'compliant')      AS compliant,
                     COUNT(ci.id) FILTER (WHERE ci.status = 'non_compliant')  AS non_compliant,
                     COUNT(ci.id) FILTER (WHERE ci.status = 'partial')        AS partial,
                     COUNT(ci.id) FILTER (WHERE ci.status = 'not_started')    AS not_started
              FROM compliance_packages cp
-             LEFT JOIN compliance_standards cs ON cs.id = cp.standard_id
              LEFT JOIN compliance_objectives co ON co.package_id = cp.id AND co.level = 3
              LEFT JOIN control_implementations ci ON ci.objective_id = co.id
              WHERE cp.id = ?
-             GROUP BY cp.id, cp.name, cp.objectives_count, cs.name",
+             GROUP BY cp.id, cp.name, cp.objectives_count",
             [$packageId]
         );
 

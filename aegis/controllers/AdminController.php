@@ -1596,7 +1596,7 @@ class AdminController {
 
         if ($id) {
             Database::query(
-                "UPDATE alert_configs SET name=?, type=?, trigger_config=?::jsonb, recipients=?::jsonb, channels=?::jsonb, is_active=?, updated_at=NOW() WHERE id=?",
+                "UPDATE alert_configs SET name=?, type=?, trigger_config=?::jsonb, recipients=?::jsonb, channels=?::jsonb, is_active=? WHERE id=?",
                 [$name, $type, json_encode($triggerCfg), json_encode(array_values($recipients)), json_encode(array_values($channels)), $isActive, $id]
             );
             Auth::log('update_alert_config', 'alert_configs', $id);
