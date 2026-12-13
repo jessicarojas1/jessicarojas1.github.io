@@ -19,6 +19,9 @@ declare(strict_types=1);
  *       'definition_id' (not 'field_id'); all three admin statements 500'd.
  *  BUG7 ExportController::fetchData('policies') — policies has published_at /
  *       category, not effective_date / document_type; the export query 500'd.
+ *  BUG12 vendors.status — the create/edit form + VendorController $validStatuses
+ *       offer 'terminated', but vendors_status_check rejected it (500 on save).
+ *       Migration 040 widened the CHECK to include 'terminated'.
  *
  * Usage: php tests/integration/bugfix_regression_db.php   (requires DATABASE_URL)
  */
@@ -103,6 +106,13 @@ try {
          ORDER BY p.title"
     );
     ok('BUG7: ExportController policies query (published_at/category aliased) runs');
+
+    // ── BUG12: vendors.status accepts 'terminated' (form + validation offer it) ─
+    $tvid = (int) Database::insert('vendors', ['name' => 'BR Terminated', 'status' => 'terminated']);
+    if ($tvid <= 0) {
+        fail('BUG12: inserting a vendor with status=terminated did not return an id');
+    }
+    ok('BUG12: vendors.status=\'terminated\' satisfies the widened CHECK (migration 040)');
 
     $pdo->rollBack();
 } catch (\Throwable $e) {

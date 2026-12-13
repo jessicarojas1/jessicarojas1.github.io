@@ -125,6 +125,16 @@ allowlist-validated, and interval counts are `(int)`-cast:
 > it was wired in — i.e. the guard immediately earned its keep, surfacing three
 > more latent hard-500s that the initial pass missed.
 
+| BUG12 (✅) | **Saving a vendor as "Terminated" 500'd.** The vendor create/edit form, the status filter, and `VendorController`'s `$validStatuses` all offer `terminated`, but `vendors_status_check` only allowed `active/inactive/under_review` — so the write violated the CHECK (SQLSTATE 23514). Found by a `CHECK`-constraint consistency audit (every enumerated CHECK set compared against the code's validation allowlists) | Migration **040** widens `vendors_status_check` to include `terminated` (the code's clear intent; `schema.sql` + `schema.full.sql` updated to match); guarded by `bugfix_regression_db.php` |
+
+> A full `CHECK`-constraint audit (42 enumerated constraints vs. every code
+> validation allowlist and literal write) found **only** BUG12 — all other
+> near-matches were the audit matching an allowlist to a different table's CHECK
+> (the real column, e.g. `audits.status`, `audit_findings.status`,
+> `poam_items.status`, has no CHECK), or read-side filters. No `CHECK` guard was
+> added to CI: a sound one needs an allowlist→column mapping that can't be
+> inferred without false positives, so this stays a documented one-off audit.
+
 ## 10. Validation Residuals (non-blocking)
 
 From `docs/VALIDATION_REPORT.md` — all confirmed defects were fixed; these remain as documented residuals:

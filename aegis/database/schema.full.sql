@@ -5035,7 +5035,7 @@ CREATE TABLE IF NOT EXISTS aegis.vendors (
     tenant_id bigint DEFAULT 1 NOT NULL,
     CONSTRAINT vendors_risk_rating_check CHECK (((risk_rating)::text = ANY ((ARRAY['critical'::character varying, 'high'::character varying, 'medium'::character varying, 'low'::character varying])::text[]))),
     CONSTRAINT vendors_risk_tier_check CHECK (((risk_tier)::text = ANY ((ARRAY['critical'::character varying, 'high'::character varying, 'medium'::character varying, 'low'::character varying])::text[]))),
-    CONSTRAINT vendors_status_check CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying, 'under_review'::character varying])::text[])))
+    CONSTRAINT vendors_status_check CHECK (((status)::text = ANY ((ARRAY['active'::character varying, 'inactive'::character varying, 'under_review'::character varying, 'terminated'::character varying])::text[])))
 );
 
 ALTER TABLE ONLY aegis.vendors FORCE ROW LEVEL SECURITY;
