@@ -86,9 +86,10 @@ function balanced(string $s, int $start): int {
 }
 
 /**
- * Read a single/double-quoted string literal starting at the quote char at $i.
- * Returns [literal, endIndexAfterClosingQuote] or [null, i] when the literal is
- * interpolated (double-quoted containing a PHP variable) and so not static.
+ * Read the quoted string literal starting at the quote char at $i. Returns
+ * [literal, endIndexAfterClosingQuote, hadInterpolation]. The literal text is
+ * returned verbatim including any `{$…}` / `$…` interpolation markers (for a
+ * double-quoted string); hadInterpolation is true when such a marker is present.
  */
 function readString(string $s, int $i): array {
     $q = $s[$i]; $n = strlen($s); $buf = '';
@@ -96,15 +97,46 @@ function readString(string $s, int $i): array {
         $c = $s[$j];
         if ($c === '\\') { $buf .= $s[$j + 1] ?? ''; $j++; continue; }
         if ($c === $q) {
-            if ($q === '"' && str_contains($buf, '$')) return [null, $j + 1]; // interpolated
-            return [$buf, $j + 1];
+            $interp = ($q === '"' && str_contains($buf, '$'));
+            return [$buf, $j + 1, $interp];
         }
         $buf .= $c;
     }
-    return [null, $n];
+    return [null, $n, false];
 }
 
-// ── 2. Collect static SQL strings from Database::fetchOne/fetchAll/query ──────
+/**
+ * Turn a (possibly interpolated) SQL literal into a list of candidate SQL
+ * strings to EXPLAIN, substituting ONLY well-known safe tokens:
+ *   {$whereSQL|whereStr|where} → a WHERE predicate placeholder (tried both as
+ *       "1=1" and as empty, since the token may or may not include the keyword)
+ *   {$placeholders|ph}         → NULL        (an IN (?, …) list)
+ *   {$col}                     → value_text  (CustomFields fixed column)
+ *   {$sql}                     → a trivial subquery (apiList COUNT wrapper)
+ *   INTERVAL '{$n} days'       → INTERVAL '1 days'  (int-cast day/minute counts)
+ * Any OTHER leftover interpolation (a table/column identifier spliced in) is
+ * unresolvable statically, so the query is skipped — never guessed at.
+ * Returns null to skip, or a non-empty array of candidate SQL strings.
+ */
+function sqlCandidates(string $lit, bool $hadInterp): ?array {
+    $sql = $lit;
+    if ($hadInterp) {
+        $sql = preg_replace('/\{\$(?:whereSQL|whereStr|where)\}/', '@WHERE@', $sql);
+        $sql = preg_replace('/\{\$(?:placeholders|ph)\}/', 'NULL', $sql);
+        $sql = str_replace('{$col}', 'value_text', $sql);
+        $sql = str_replace('{$sql}', '(SELECT 1 AS x) q0', $sql);
+        $sql = preg_replace("/INTERVAL\s*'\{\\\$\w+\}\s*(day|days|minute|minutes|hour|hours)'/", "INTERVAL '1 \$1'", $sql);
+        // Any remaining interpolation = an identifier we won't guess → skip.
+        if (preg_match('/\{?\$[A-Za-z_]/', $sql)) return null;
+    }
+    $sql = str_replace('?', 'NULL', $sql);
+    $variants = str_contains($sql, '@WHERE@')
+        ? [str_replace('@WHERE@', '1=1', $sql), str_replace('@WHERE@', '', $sql)]
+        : [$sql];
+    return $variants;
+}
+
+// ── 2. Collect SQL from Database::fetchOne/fetchAll/query ─────────────────────
 $targets = array_merge(
     glob(AEGIS_ROOT . '/controllers/*.php') ?: [],
     glob(AEGIS_ROOT . '/src/*.php') ?: [],
@@ -112,7 +144,7 @@ $targets = array_merge(
     glob(AEGIS_ROOT . '/scripts/*.php') ?: []
 );
 
-$checked = 0; $skipped = 0; $findings = [];
+$checkedStatic = 0; $checkedDynamic = 0; $skipped = 0; $findings = [];
 $callRe = '/Database::(?:fetchOne|fetchAll|query)\s*\(\s*/';
 
 foreach ($targets as $file) {
@@ -125,36 +157,46 @@ foreach ($targets as $file) {
         $pos = $match[1] + strlen($match[0]);
         if ($pos >= strlen($src) || ($src[$pos] !== "'" && $src[$pos] !== '"')) { $skipped++; continue; }
 
-        [$lit, $end] = readString($src, $pos);
+        [$lit, $end, $hadInterp] = readString($src, $pos);
         if ($lit === null) { $skipped++; continue; }
 
-        // Dynamic if concatenated with something after the literal.
+        // Concatenated (e.g. "…" . implode(…) . "…") → can't resolve statically.
         $k = $end;
         while ($k < strlen($src) && ctype_space($src[$k])) $k++;
         if ($k < strlen($src) && $src[$k] === '.') { $skipped++; continue; }
 
-        $sql = trim($lit);
-        if (!preg_match('/^\s*(SELECT|INSERT|UPDATE|DELETE|WITH)\b/i', $sql)) { $skipped++; continue; }
-        if (str_contains($sql, '{')) { $skipped++; continue; } // leftover interpolation marker
+        $trimmed = trim($lit);
+        if (!preg_match('/^\s*(SELECT|INSERT|UPDATE|DELETE|WITH)\b/i', $trimmed)) { $skipped++; continue; }
 
-        $checked++;
-        $explain = 'EXPLAIN ' . str_replace('?', 'NULL', $sql);
-        try {
-            $pdo->query($explain);
-        } catch (\Throwable $e) {
-            $msg = $e->getMessage();
-            if (stripos($msg, 'does not exist') !== false) {
-                $line = substr_count(substr($src, 0, $match[1]), "\n") + 1;
-                $first = trim(explode("\n", $msg)[0]);
-                // strip the leading "SQLSTATE[...]: ... 7 " noise to the ERROR
-                if (($p = stripos($first, 'ERROR:')) !== false) $first = substr($first, $p);
-                $findings[] = [
-                    'loc'  => "{$rel}:{$line}",
-                    'err'  => $first,
-                    'sql'  => preg_replace('/\s+/', ' ', substr($sql, 0, 100)),
-                ];
+        $candidates = sqlCandidates($trimmed, $hadInterp);
+        if ($candidates === null) { $skipped++; continue; }
+        $hadInterp ? $checkedDynamic++ : $checkedStatic++;
+
+        // A query is valid if ANY candidate plans cleanly. It is flagged only
+        // when NO candidate plans AND at least one failed with "does not exist"
+        // (an undefined column/table/function) — other errors (e.g. a syntax
+        // error left by token substitution) mean "can't validate", not a defect.
+        $parsedOk = false; $colErr = null;
+        foreach ($candidates as $cand) {
+            try {
+                $pdo->query('EXPLAIN ' . $cand);
+                $parsedOk = true;
+                break;
+            } catch (\Throwable $e) {
+                if ($colErr === null && stripos($e->getMessage(), 'does not exist') !== false) {
+                    $colErr = $e->getMessage();
+                }
             }
-            // any other error = cannot validate statically → ignore (no false positive)
+        }
+        if (!$parsedOk && $colErr !== null) {
+            $line  = substr_count(substr($src, 0, $match[1]), "\n") + 1;
+            $first = trim(explode("\n", $colErr)[0]);
+            if (($p = stripos($first, 'ERROR:')) !== false) $first = substr($first, $p);
+            $findings[] = [
+                'loc' => "{$rel}:{$line}",
+                'err' => $first,
+                'sql' => preg_replace('/\s+/', ' ', substr($trimmed, 0, 100)),
+            ];
         }
     }
 }
@@ -170,6 +212,6 @@ if ($findings) {
     exit(1);
 }
 
-say("[verify_sql_columns] ok: {$checked} static queries plan cleanly against the live schema ({$skipped} dynamic/non-DML skipped)");
+say("[verify_sql_columns] ok: {$checkedStatic} static + {$checkedDynamic} interpolated queries plan cleanly against the live schema ({$skipped} unresolvable/non-DML skipped)");
 say('[verify_sql_columns] PASS');
 exit(0);
