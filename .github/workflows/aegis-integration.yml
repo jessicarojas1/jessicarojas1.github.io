@@ -64,6 +64,10 @@ jobs:
           ADMIN_PASSWORD: CIpassw0rd-long-enough-123
         run: php scripts/verify_fresh_schema.php
 
+      - name: Static SQL column/table drift guard (no query names a missing column)
+        working-directory: aegis
+        run: php scripts/verify_sql_columns.php
+
       - name: Audit chain — seed a real keyed chain
         working-directory: aegis
         run: php tests/integration/audit_db.php
