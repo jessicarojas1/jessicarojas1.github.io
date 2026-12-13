@@ -26,8 +26,12 @@ final class LocalAccountService
     public const MAX_FAILED_ATTEMPTS = 5;
     public const LOCKOUT_MINUTES = 15;
 
-    /** A real hash of a random value: verified when the user does not exist, to equalise timing. */
-    private const DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$RnNWc1hIQXFkeDJSNmNpWg$rcZszA0PEE7acISDiloJOHaCYKz8RIkuXKK9oNrq108';
+    /**
+     * A real hash of a random value: verified when the user does not exist, to equalise timing.
+     * It must use the same algorithm and cost as PasswordPolicy::hash() (guarded by
+     * UnknownUsernameTimingTest); a cheaper hash would make unknown usernames answer faster.
+     */
+    public const DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$RnNWc1hIQXFkeDJSNmNpWg$rcZszA0PEE7acISDiloJOHaCYKz8RIkuXKK9oNrq108';
 
     public function __construct(
         private readonly Connection $connection,
