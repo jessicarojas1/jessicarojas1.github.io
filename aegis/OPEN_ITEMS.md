@@ -102,9 +102,15 @@ every `Database::insert/update` array cross-checked against real columns) found
 **six** shipping defects — all fixed, all verified against a live PostgreSQL 16.
 The whole class is now permanently guarded in CI by
 **`scripts/verify_sql_columns.php`** (runs after a fresh `install.php` in the
-DB-integration job: EXPLAINs every static query against the real schema and
-fails the build on any missing column/table), plus
-`tests/integration/bugfix_regression_db.php` (BUG6/BUG7 + the boolean case):
+DB-integration job: EXPLAINs every static **and resolvable-interpolated** query
+against the real schema — ~1000 queries — and fails the build on any missing
+column/table; it also substitutes safe tokens like `{$whereSQL}`/`{$placeholders}`
+so the list/filter queries are covered, skipping only genuinely dynamic
+identifiers), plus `tests/integration/bugfix_regression_db.php` (BUG6/BUG7 + the
+boolean case). A one-off SQL-injection review of all 45 interpolated query calls
+found **no injection** — every WHERE fragment uses hardcoded column names with
+bound parameters, identifiers come from fixed `match`/maps, the API sort is
+allowlist-validated, and interval counts are `(int)`-cast:
 
 | ID | Defect | Fix |
 |---|---|---|
