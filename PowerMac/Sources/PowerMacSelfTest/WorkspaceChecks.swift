@@ -42,6 +42,9 @@ func runWorkspaceChecks(_ t: inout Checker) {
     t.expect(snaps[0].isPlausible, "normal frame plausible")
     t.expect(!WindowSnapshot(title: "", x: 0, y: 0, w: 5, h: 600, index: 0).isPlausible, "tiny frame rejected")
     t.expect(!WindowSnapshot(title: "", x: .infinity, y: 0, w: 500, h: 600, index: 0).isPlausible, "infinite frame rejected")
+    t.expect(WindowSnapshot(title: "", x: 837, y: 66, w: 53, h: 48, index: 0).isTransientHelper, "small untitled helper window skipped")
+    t.expect(!WindowSnapshot(title: "Notes", x: 0, y: 0, w: 53, h: 48, index: 0).isTransientHelper, "small titled window kept")
+    t.expect(!WindowSnapshot(title: " ", x: 0, y: 0, w: 400, h: 300, index: 0).isTransientHelper, "normal untitled window kept")
     let ws = Workspace(name: " \n ", apps: [
         WorkspaceApp(bundleID: "  ", appName: "Ghost", appPath: "", windows: []),
         WorkspaceApp(bundleID: "com.example.a", appName: "", appPath: "/Applications/A.app",

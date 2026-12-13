@@ -19,13 +19,13 @@ Build and run the native app on your own Mac from source. No services, container
 | SDK | With CLT only: a macOS 26.x SDK must be installed (the build script picks it automatically) |
 
 ## 4. Identity & credentials
-None for development. Ad-hoc signing (`codesign -s -`) is automatic. macOS ties TCC grants to the code signature, so **each ad-hoc rebuild may require re-granting Accessibility** (remove the old entry with “–”, add again). A stable personal “Apple Development” certificate avoids this: `SIGN_IDENTITY="Apple Development: you@… (TEAMID)" scripts/build-app.sh`.
+None for development. Ad-hoc signing (`codesign -s -`) is automatic. macOS ties TCC grants to the code signature, so **each ad-hoc rebuild requires re-granting Accessibility and Screen Recording** (verified: TCC logs “Failed to match existing code requirement”) (remove the old entry with “–”, add again). A stable personal “Apple Development” certificate avoids this: `SIGN_IDENTITY="Apple Development: you@… (TEAMID)" scripts/build-app.sh`.
 
 ## 5. Environment variables
 | Variable | Example | Purpose |
 |---|---|---|
 | `SDKROOT` | `/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` | Force an SDK (needed for manual `swift build` with CLT only) |
-| `VERSION` / `BUILD` | `1.0.2` / `1` | Bundle version strings (`VERSION` defaults to the `VERSION` file) |
+| `VERSION` / `BUILD` | `1.0.3` / `1` | Bundle version strings (`VERSION` defaults to the `VERSION` file) |
 | `UNIVERSAL` | `0` | Faster host-arch-only builds |
 | `SIGN_IDENTITY` | `-` | Signing identity |
 

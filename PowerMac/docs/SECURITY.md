@@ -61,6 +61,7 @@ PowerMac performs no cryptography of its own (no TLS termination, no key storage
 - Zero third-party dependencies (Apple frameworks only).
 - Builds are reproducible from source with `scripts/build-app.sh`; the zip's SHA-256 is published beside it.
 - Every build, including ad-hoc, is signed with the **hardened runtime** (blocks `DYLD_INSERT_LIBRARIES` / unsigned dylib injection that would inherit PowerMac's TCC grants).
+- The only entitlement is `com.apple.security.automation.apple-events` (`Resources/PowerMac.entitlements`), required under the hardened runtime for the two `osascript` features (Run → Empty Trash, Hosts editor admin prompt). Each target app is still approved by the user under Privacy & Security → Automation. No sandbox exceptions, JIT or library-validation exemptions are granted.
 - Ad-hoc–signed builds are **not notarized**; users must approve them in Privacy & Security. The SHA-256 published next to the zip detects corruption but not tampering by whoever controls the host; compare it with the hash in git history, and prefer Developer ID + notarization. For organizational distribution, sign with Developer ID + notarize (see [DEPLOYMENT.md](DEPLOYMENT.md#10-production-checklist)).
 
 ## 11. Operator responsibilities

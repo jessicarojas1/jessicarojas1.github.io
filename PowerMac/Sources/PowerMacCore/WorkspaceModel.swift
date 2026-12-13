@@ -24,6 +24,14 @@ public struct WindowSnapshot: Codable, Equatable, Hashable {
             && w <= WorkspaceRules.maxCoordinate && h <= WorkspaceRules.maxCoordinate
             && abs(x) <= WorkspaceRules.maxCoordinate && abs(y) <= WorkspaceRules.maxCoordinate
     }
+
+    /// Untitled and small: a drag image, popover or other helper window an app
+    /// briefly exposes as an AXWindow. Restoring one is impossible (it is gone by
+    /// launch time) and only produces a "window not open" warning, so capture skips it.
+    public var isTransientHelper: Bool {
+        title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && (w < WorkspaceRules.minUntitledWindowSide || h < WorkspaceRules.minUntitledWindowSide)
+    }
 }
 
 public struct WorkspaceApp: Codable, Equatable, Hashable {
@@ -96,6 +104,8 @@ public enum WorkspaceRules {
     public static let maxWindowsPerApp = 50
     public static let maxTitleLength = 512
     public static let minWindowSide = 20.0
+    /// Untitled windows smaller than this (either side) are treated as transient helpers.
+    public static let minUntitledWindowSide = 100.0
     public static let maxCoordinate = 100_000.0
     public static let maxLaunchWait = 10.0
 

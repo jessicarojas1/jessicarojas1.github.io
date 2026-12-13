@@ -1,6 +1,6 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-12-13, version 1.0.2. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-13, version 1.0.3. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
@@ -55,6 +55,23 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Hosts File Editor | Pass (read) | Listed /etc/hosts (3 entries, system entries locked); install/password flow not exercised |
 | Finder Services | Pass (registration) | `pbs -dump` lists “Resize with PowerMac” / “Rename with PowerMac” for the installed app; not invoked from a Finder menu |
 
+## Permission-gated test pass (1.0.3, 2026-12-13, Accessibility + Screen Recording granted)
+| Area | Result | Evidence |
+|---|---|---|
+| Permissions | Pass | TCC log shows no code-requirement mismatch after re-adding PowerMac; FancyZones/Text Extractor banners gone |
+| FancyZones ⌃⌥⌘1 / ⌃⌥⌘2 / ⌃⌥⌘→ | Pass | TextEdit window snapped to the left zone, then the right zone (x 868, w 852 on a 1728-pt display) |
+| FancyZones Shift-drag | Not tested | The automation tool cannot hold the physical Shift key (snap engine reads `NSEvent.modifierFlags`); needs a manual check |
+| Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
+| Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
+| Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
+
+## Fixed in 1.0.3
+| Item | Change |
+|---|---|
+| Text Extractor stalled for minutes (spinner, nothing copied) | Vision's synchronous `perform()` deadlocks/starves when called from a Swift-concurrency task on macOS 26+ (reproduced standalone: `Task.detached` timed out at 40 s, GCD finished in ~1 s). OCR now runs on a GCD queue, with a 45 s watchdog so the extractor can never stay busy |
+| Workspaces captured transient helper windows | Untitled windows under 100 pt on either side are skipped (`WindowSnapshot.isTransientHelper`, 3 self-test checks) |
+| Run → Empty Trash / Hosts admin prompt blocked by hardened runtime | Signed with `com.apple.security.automation.apple-events` (`Resources/PowerMac.entitlements`); the build fails if the entitlement is missing |
+
 ## Fixed in 1.0.2 (found by the GUI pass)
 | Item | Change |
 |---|---|
@@ -79,9 +96,9 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 ## Outstanding
 | Theme | Item | Impact | Suggested action |
 |---|---|---|---|
-| Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
+| Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
-| QA | Permission-gated paths not exercised hands-on | Window snapping (Shift-drag, ⌃⌥⌘1–9), Workspaces capture/restore, Text Extractor OCR, Advanced Paste (not opened, to avoid reading the clipboard), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
+| QA | Remaining paths not exercised hands-on | Shift-drag snapping (tool limitation), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | QA | Docker image not built locally | Linux compile of PowerMacCore unproven | `docker build` in CI (stage 1 runs the self-test) |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |

@@ -169,7 +169,7 @@ final class WorkspacesModule: ObservableObject, PowerModule {
                 let sub = WindowAX.subrole(w)
                 guard sub == nil || sub == kAXStandardWindowSubrole as String || sub == kAXDialogSubrole as String else { continue }
                 let s = WindowSnapshot(title: WindowAX.title(w), x: f.minX, y: f.minY, w: f.width, h: f.height, index: i)
-                if s.isPlausible { snaps.append(s) }
+                if s.isPlausible && !s.isTransientHelper { snaps.append(s) }
             }
             r.apps.append(WorkspaceApp(bundleID: app.bundleID, appName: app.name, appPath: app.path, windows: snaps))
         }

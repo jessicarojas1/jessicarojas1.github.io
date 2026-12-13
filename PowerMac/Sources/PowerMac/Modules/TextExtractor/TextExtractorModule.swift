@@ -134,8 +134,14 @@ final class TextExtractorModule: ObservableObject, PowerModule {
     private func recognize(_ file: URL, deleteAfter: Bool) {
         busy = true
         lastError = nil
+        recognitionID &+= 1
+        let id = recognitionID
         let cfg = config
-        Task.detached(priority: .userInitiated) {
+        // Vision's synchronous perform() must run on a GCD queue, not a Swift
+        // concurrency task: on macOS 26+ its text recognizer waits on work that
+        // needs the cooperative thread pool, so calling it from Task.detached
+        // blocks forever (reproduced; the same call on GCD finishes in ~1 s).
+        DispatchQueue.global(qos: .userInitiated).async {
             let result: Result<String, OCRError>
             do {
                 defer { if deleteAfter { try? FileManager.default.removeItem(at: file) } }
@@ -145,11 +151,25 @@ final class TextExtractorModule: ObservableObject, PowerModule {
             } catch {
                 result = .failure(.vision(error.localizedDescription))
             }
-            await MainActor.run { self.deliver(result) }
+            DispatchQueue.main.async { MainActor.assumeIsolated { self.deliver(result, id: id) } }
+        }
+        // Watchdog: never leave the extractor stuck "busy" if Vision stalls.
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.recognitionTimeout) { [weak self] in
+            MainActor.assumeIsolated { self?.deliver(.failure(.timedOut), id: id) }
         }
     }
 
-    private func deliver(_ result: Result<String, OCRError>) {
+    /// Generous: a full-screen Retina capture recognises in a few seconds.
+    static let recognitionTimeout: TimeInterval = 45
+    /// Identifies the in-flight recognition so a late result (or the watchdog)
+    /// for an older run is ignored.
+    private var recognitionID = 0
+    private var deliveredID = 0
+
+    private func deliver(_ result: Result<String, OCRError>, id: Int) {
+        // First of {result, watchdog} for the current run wins; the rest are dropped.
+        guard id == recognitionID, id != deliveredID else { return }
+        deliveredID = id
         busy = false
         switch result {
         case .failure(let e):
@@ -185,12 +205,14 @@ final class TextExtractorModule: ObservableObject, PowerModule {
         case unreadableImage
         case tooLarge
         case vision(String)
+        case timedOut
 
         var userMessage: String {
             switch self {
             case .unreadableImage: return "That image couldn’t be read"
             case .tooLarge: return "That file is larger than 200 MB"
             case .vision: return "Text recognition failed"
+            case .timedOut: return "Text recognition took too long"
             }
         }
         var logMessage: String {
@@ -198,6 +220,7 @@ final class TextExtractorModule: ObservableObject, PowerModule {
             case .unreadableImage: return "unreadable image"
             case .tooLarge: return "image file too large"
             case .vision(let s): return s
+            case .timedOut: return "recognition timed out"
             }
         }
     }

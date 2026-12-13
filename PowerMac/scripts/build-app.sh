@@ -23,6 +23,8 @@ fi
 BUILD="${BUILD:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"   # "-" = ad-hoc
 DIST="$ROOT/dist"
+# Hardened-runtime entitlements (Apple Events for osascript-based features).
+ENTITLEMENTS="$ROOT/Resources/PowerMac.entitlements"
 # Assemble + sign in a temp folder OUTSIDE the repo: when the repo lives in an
 # iCloud-synced folder (e.g. Desktop), File Provider keeps re-attaching
 # com.apple.FinderInfo to bundles there, which codesign rejects.
@@ -81,11 +83,13 @@ xattr -cr "$APP"
 if [[ "$SIGN_IDENTITY" == "-" ]]; then
   # Hardened runtime even for ad-hoc builds: blocks DYLD_INSERT_LIBRARIES / unsigned dylib injection,
   # which would otherwise inherit PowerMac's Accessibility and Screen Recording grants.
-  codesign --force --options runtime --sign - --timestamp=none "$APP"
+  codesign --force --options runtime --entitlements "$ENTITLEMENTS" --sign - --timestamp=none "$APP"
 else
-  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$APP"
+  codesign --force --options runtime --entitlements "$ENTITLEMENTS" --timestamp --sign "$SIGN_IDENTITY" "$APP"
 fi
 codesign --verify --strict --verbose=1 "$APP"
+codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "com.apple.security.automation.apple-events" \
+  || { echo "error: Apple Events entitlement missing from the signature" >&2; exit 1; }
 
 echo "==> Packaging"
 mkdir -p "$DIST"
