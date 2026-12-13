@@ -122,6 +122,49 @@ final class BreachedPasswordCheckTest extends TestCase
         $check->isBreached('anything at all here');
     }
 
+    public function testReadinessAcceptsAWellFormedSortedFile(): void
+    {
+        $this->corpus(['hunter2hunter2'], "\r\n");
+
+        self::assertTrue($this->fileCheck()->isFileValid());
+        self::assertTrue((new BreachedPasswordCheck(new MockHttpClient(), new NullLogger()))->isFileValid(), 'not configured is not a failure');
+    }
+
+    /**
+     * The usual operator mistakes would otherwise make the check pass every password silently:
+     * an empty file, an archive or other format, a list sorted by count, a missing file.
+     */
+    public function testReadinessRejectsFilesThatAreNotASortedSha1List(): void
+    {
+        $cases = [
+            'empty' => '',
+            'archive' => "7z\xBC\xAF\x27\x1C".random_bytes(600),
+            'ntlm' => str_repeat('A', 32).":5\n".str_repeat('B', 32).":3\n",
+            'count ordered' => str_repeat('F', 40).":9\n".str_repeat('0', 40).":1\n",
+        ];
+        foreach ($cases as $name => $content) {
+            file_put_contents($this->dir.'/pwned.txt', $content);
+            self::assertFalse($this->fileCheck()->isFileValid(), $name);
+        }
+        unlink($this->dir.'/pwned.txt');
+        self::assertFalse($this->fileCheck()->isFileValid(), 'missing');
+    }
+
+    public function testAMalformedLineMetDuringTheSearchFailsClosed(): void
+    {
+        $hashes = $this->corpus([]);
+        $lines = explode("\n", trim((string) file_get_contents($this->dir.'/pwned.txt')));
+        $lines[intdiv(\count($lines), 2)] = 'not a hash line at all';
+        file_put_contents($this->dir.'/pwned.txt', implode("\n", $lines)."\n");
+
+        $reflection = new \ReflectionMethod(BreachedPasswordCheck::class, 'fileContains');
+        $this->expectException(BreachedPasswordCheckUnavailable::class);
+        // Search for every entry: one of them must cross the bad line.
+        foreach ($hashes as $hash) {
+            $reflection->invoke($this->fileCheck(), $hash);
+        }
+    }
+
     public function testOnlineSendsOnlyTheHashPrefixAndIgnoresPadding(): void
     {
         $sha1 = strtoupper(sha1('hunter2hunter2'));

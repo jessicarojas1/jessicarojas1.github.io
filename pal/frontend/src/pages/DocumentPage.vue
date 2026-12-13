@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLeaveGuard } from '@/composables/useLeaveGuard'
-import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { api, ApiError } from '@/api/client'
@@ -74,8 +74,9 @@ const grantGroupId = ref('')
 
 const id = computed(() => String(route.params.id))
 const open = computed(() => doc.value?.openRevision ?? null)
-const heading = computed(() => doc.value?.current?.title ?? open.value?.title ?? doc.value?.awaitingRelease?.title ?? '')
+const heading = computed(() => doc.value?.current?.title ?? open.value?.title ?? doc.value?.awaitingRelease?.title ?? doc.value?.title ?? '')
 const tz = computed(() => session.effectiveTimezone)
+const pageHeading = ref<HTMLElement | null>(null)
 
 function setError(section: string, e: unknown, fallback: string): void {
   if (e instanceof ApiError) {
@@ -391,6 +392,34 @@ function confirmReview(): void {
   })
 }
 
+/** Retire (decision #37): no longer in force, no replacement. Not reversible in this version. */
+function retire(): void {
+  const d = doc.value
+  if (d === null) return
+  const effects = [
+    d.current ? `Revision ${d.current.label} stops being in force now and the document leaves the library.` : 'It will never be published.',
+    d.openRevision ? `The revision in progress (${d.openRevision.label}) is withdrawn: its status becomes Withdrawn.` : null,
+    d.awaitingRelease ? `The approved revision ${d.awaitingRelease.label} can no longer be released.` : null,
+    'Its history is kept for the record. PAL cannot reinstate a retired document.',
+  ].filter((s): s is string => s !== null)
+  palDialog($q, {
+    title: `Retire ${d.documentNumber}?`,
+    message: effects.join(' '),
+    prompt: { model: '', type: 'textarea', label: 'Reason (recorded and shown on the document)', counter: true, maxlength: 2000, isValid: (v: string) => v.trim().length >= 10 && v.length <= 2000, invalidMessage: 'Give a reason of at least 10 characters.' },
+    cancel: { flat: true, noCaps: true, label: 'Cancel' },
+    ok: { color: 'negative', unelevated: true, noCaps: true, label: 'Retire document' },
+    // The reason box takes focus (the dialog always focuses its prompt); Escape cancels.
+    persistent: true,
+  }).onOk((reason: string) => {
+    void run('current', () => api(`/api/documents/${d.id}/retire`, { method: 'POST', body: { reason } }), 'Document retired.').then(async () => {
+      // The Retire button is gone once retired: keep keyboard focus on the page (WCAG 2.4.3).
+      if (doc.value?.retired == null) return
+      await nextTick()
+      pageHeading.value?.focus()
+    })
+  })
+}
+
 function addGrant(): Promise<void> {
   const body = grantKind.value === 'user' ? { role: grantRole.value, userId: grantUserId.value } : { role: grantRole.value, groupObjectId: grantGroupId.value.trim() }
   return run('access', async () => {
@@ -484,12 +513,32 @@ watch(id, () => {
         <p class="pal-doc-number q-mb-xs">
           {{ doc.documentNumber }}
         </p>
-        <h1>{{ heading }}</h1>
+        <h1
+          ref="pageHeading"
+          tabindex="-1"
+        >
+          {{ heading }}
+        </h1>
         <p>
           {{ doc.type.name }} · {{ doc.department.name }} · Owner: {{ doc.owner.displayName }}
           <span v-if="doc.audience === 'RESTRICTED'"> · Restricted</span>
         </p>
       </header>
+
+      <q-banner
+        v-if="doc.retired"
+        class="pal-editing-banner q-mb-md"
+        rounded
+      >
+        <template #avatar>
+          <q-icon
+            name="block"
+            aria-hidden="true"
+          />
+        </template>
+        <strong>Retired</strong><span v-if="doc.retired.at"> on {{ formatDateTime(doc.retired.at, tz) }}</span><span v-if="doc.retired.by"> by {{ doc.retired.by }}</span>. This document is no longer in force and has no replacement; its versions stay in the history for the record.
+        <span v-if="doc.retired.reason">Reason: {{ doc.retired.reason }}</span>
+      </q-banner>
 
       <!-- Current published version -->
       <section
@@ -506,7 +555,7 @@ watch(id, () => {
           v-if="doc.current === null"
           class="pal-muted q-mb-none"
         >
-          Not published yet.
+          {{ doc.retired ? 'None: the document is retired.' : 'Not published yet.' }}
         </p>
         <template v-else>
           <p class="q-mb-sm">
@@ -588,7 +637,7 @@ watch(id, () => {
           <span class="pal-muted">(every {{ plural(doc.review.intervalMonths, 'month') }}<span v-if="doc.review.lastReviewedAt">; last confirmed {{ formatDateTime(doc.review.lastReviewedAt, tz) }}</span>)</span>
         </p>
         <div
-          v-if="doc.actions.includes('createRevision') || doc.actions.includes('confirmReview')"
+          v-if="doc.actions.includes('createRevision') || doc.actions.includes('confirmReview') || doc.actions.includes('retire')"
           class="q-mt-md row q-gutter-sm"
         >
           <q-btn
@@ -608,6 +657,16 @@ watch(id, () => {
             label="Confirm still correct"
             :disable="busy"
             @click="confirmReview"
+          />
+          <q-btn
+            v-if="doc.actions.includes('retire')"
+            outline
+            no-caps
+            class="pal-text-danger"
+            icon="block"
+            label="Retire document"
+            :disable="busy"
+            @click="retire"
           />
         </div>
       </section>
@@ -1151,7 +1210,7 @@ watch(id, () => {
           Access
         </h2>
         <p class="pal-muted">
-          {{ doc.audience === 'RESTRICTED' ? 'Restricted: only the people and groups below can read the published version.' : 'Every employee can read the published version. Grants below add authors and approvers.' }}
+          {{ doc.retired ? 'Retired: no version is published. The people below keep their recorded access.' : doc.audience === 'RESTRICTED' ? 'Restricted: only the people and groups below can read the published version.' : 'Every employee can read the published version. Grants below add authors and approvers.' }}
         </p>
         <q-banner
           v-if="sectionError.access"
@@ -1188,7 +1247,14 @@ watch(id, () => {
         >
           No one has been given access yet.
         </p>
+        <p
+          v-if="doc.retired"
+          class="pal-muted q-mb-none"
+        >
+          The document is retired, so no new access can be granted. Existing access can still be removed.
+        </p>
         <form
+          v-else
           class="row q-col-gutter-sm items-start"
           novalidate
           @submit.prevent="addGrant"

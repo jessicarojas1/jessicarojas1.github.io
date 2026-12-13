@@ -552,6 +552,76 @@ final class LifecycleService
     }
 
     /**
+     * Retires a document (decision #37, proposal §9 ACTIVE → OBSOLETE): it leaves the library and
+     * is no longer in force, with no replacement. The current release's visible and effective
+     * periods close now, so "what was in force on a date" still shows it for earlier dates. Work in
+     * progress is withdrawn with the same reason (an approved but unreleased revision stays
+     * APPROVED; release already refuses an inactive document). Not reversible in v1.
+     *
+     * @return array{closedRevisionIds: list<string>, withdrawnRevisionIds: list<string>}
+     */
+    public function retire(PalUser $user, string $documentId, ?string $reason): array
+    {
+        if (!DocumentAccess::can($user, Permission::DOCUMENT_OBSOLETE)) {
+            throw new ApiProblem(403, 'forbidden', 'Only PAL administrators can retire documents.');
+        }
+        $reason = $this->cleanComment($reason);
+        if (null === $reason || mb_strlen($reason) < 10) {
+            throw ApiProblem::validation(['reason' => 'Say why this document is being retired (at least 10 characters).']);
+        }
+
+        return $this->connection->transactional(function () use ($user, $documentId, $reason): array {
+            $document = $this->documents->findDocument($documentId, true);
+            if (null === $document) {
+                throw new ApiProblem(404, 'not_found', 'Document not found.');
+            }
+            if ('ACTIVE' !== $document['disposition']) {
+                throw new ApiProblem(409, 'document_not_active', 'This document is already retired.');
+            }
+            $actor = $this->actor($user);
+            $now = $this->clock->now()->format('Y-m-d H:i:s.uP');
+
+            $withdrawn = Row::strings($this->connection->fetchFirstColumn(
+                'SELECT id FROM revision WHERE document_id = ? AND state IN (?, ?, ?, ?) FOR UPDATE',
+                [$documentId, ...self::OPEN_STATES],
+            ));
+            foreach ($withdrawn as $revisionId) {
+                $fromState = Row::scalarString($this->connection->fetchOne('SELECT state FROM revision WHERE id = ?', [$revisionId]));
+                $this->connection->executeStatement(<<<'SQL'
+                    UPDATE workflow_task SET status = 'CANCELLED', completed_at = now()
+                    WHERE status = 'OPEN' AND instance_id IN (SELECT id FROM workflow_instance WHERE revision_id = ? AND status = 'ACTIVE')
+                    SQL, [$revisionId]);
+                $this->connection->executeStatement("UPDATE workflow_instance SET status = 'CANCELLED', completed_at = now() WHERE revision_id = ? AND status = 'ACTIVE'", [$revisionId]);
+                $this->connection->executeStatement("UPDATE revision SET state = 'WITHDRAWN', updated_at = now(), row_version = row_version + 1 WHERE id = ?", [$revisionId]);
+                $this->connection->executeStatement('DELETE FROM revision_editing WHERE revision_id = ?', [$revisionId]);
+                $this->audit->record(new AuditEntry('REVISION_WITHDRAWN', $actor, 'revision', $revisionId, ['document_id' => $documentId, 'cause' => 'document_retired'], $reason, $fromState, 'WITHDRAWN'));
+            }
+
+            // Only a release still in force is closed; a future-dated lower bound cannot exist
+            // while release is immediate, and the range check would reject an inverted range.
+            $closed = Row::strings($this->connection->fetchFirstColumn(<<<'SQL'
+                UPDATE publication
+                SET visible_period = tstzrange(lower(visible_period), :now::timestamptz),
+                    effective_period = tstzrange(lower(effective_period), :now::timestamptz)
+                WHERE document_id = :doc AND status = 'RELEASED' AND upper_inf(effective_period)
+                RETURNING revision_id
+                SQL, ['now' => $now, 'doc' => $documentId]));
+
+            $this->connection->executeStatement(<<<'SQL'
+                UPDATE document SET disposition = 'OBSOLETE', obsoleted_at = :now::timestamptz, obsoleted_by = :user,
+                    obsolete_reason = :reason, updated_at = now(), row_version = row_version + 1
+                WHERE id = :doc
+                SQL, ['now' => $now, 'user' => $user->id, 'reason' => $reason, 'doc' => $documentId]);
+            $this->audit->record(new AuditEntry('DOCUMENT_OBSOLETED', $actor, 'document', $documentId, [
+                'document_number' => Row::string($document, 'document_number'),
+                'closed_revision_ids' => $closed, 'withdrawn_revision_ids' => $withdrawn,
+            ], $reason, 'ACTIVE', 'OBSOLETE'));
+
+            return ['closedRevisionIds' => $closed, 'withdrawnRevisionIds' => $withdrawn];
+        });
+    }
+
+    /**
      * Release proceeds only if an APPROVE decision exists for exactly this content: decision
      * hash = revision hash = hash recomputed from current metadata and files, and every
      * stored file's bytes still hash to their recorded SHA-256.

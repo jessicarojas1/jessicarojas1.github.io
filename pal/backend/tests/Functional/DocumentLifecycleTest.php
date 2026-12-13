@@ -206,12 +206,20 @@ final class DocumentLifecycleTest extends WebTestCase
         $next = $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/revisions');
         self::assertResponseStatusCodeSame(201);
         $draftId = (string) $next['revisionId'];
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        $rowVersion = (int) $this->json()['openRevision']['rowVersion'];
+        $this->call($csrf, 'PATCH', '/api/revisions/'.$draftId, ['title' => 'Confidential reorganisation draft', 'keywords' => [], 'rowVersion' => $rowVersion]);
+        self::assertResponseIsSuccessful();
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        self::assertSame('Confidential reorganisation draft', $this->json()['title'], 'editors see the working title');
 
         $this->as('reader');
         $this->client->request('GET', '/api/documents/'.$documentId);
         $view = $this->json();
         self::assertSame('1.0', $view['current']['label']);
         self::assertNull($view['openRevision'], 'readers never see the working draft');
+        self::assertSame('Calibration of torque tools', $view['title'], 'nor its title');
+        self::assertStringNotContainsString('Confidential', (string) $this->client->getResponse()->getContent());
         $this->client->request('GET', '/api/revisions/'.$draftId.'/file');
         self::assertResponseStatusCodeSame(404);
     }
@@ -245,6 +253,101 @@ final class DocumentLifecycleTest extends WebTestCase
         $this->as('reader');
         $this->client->request('GET', '/api/revisions/'.$first.'/file');
         self::assertResponseStatusCodeSame(404);
+    }
+
+    /**
+     * Decision #37: a PAL administrator retires a document with a reason. It leaves the library
+     * and is no longer current for anyone, work in progress is withdrawn, "in force on a date"
+     * still finds it for earlier dates, and nothing can revive or release it.
+     */
+    public function testRetiringADocumentWithdrawsItWithoutLosingHistory(): void
+    {
+        $this->users['admin'] = self::createUser($this->db, 'a0000000-0000-4000-8000-000000000009', 'Ana Admin');
+        self::grantRole($this->db, $this->users['admin'], 'PAL_ADMINISTRATOR');
+        [$documentId, $first] = $this->draftDocument();
+        $this->submitAndApprove($first);
+        $this->call($this->as('publisher'), 'POST', '/api/revisions/'.$first.'/release');
+        $releasedAt = (string) $this->db->fetchOne('SELECT released_at FROM publication WHERE revision_id = ?', [$first]);
+        $second = (string) $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/revisions')['revisionId'];
+
+        // Only document.obsolete holders may retire; a reason is required.
+        $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/retire', ['reason' => 'Replaced by the new metrology handbook']);
+        self::assertResponseStatusCodeSame(403);
+        $csrf = $this->as('admin');
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        self::assertContains('retire', $this->json()['actions']);
+        $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/retire', ['reason' => 'old']);
+        self::assertResponseStatusCodeSame(422);
+        $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/retire');
+        self::assertResponseStatusCodeSame(422);
+        $this->call($csrf, 'POST', '/api/documents/00000000-0000-4000-8000-000000000000/retire', ['reason' => 'Replaced by the new metrology handbook']);
+        self::assertResponseStatusCodeSame(404);
+
+        $result = $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/retire', ['reason' => 'Replaced by the new metrology handbook']);
+        self::assertResponseIsSuccessful();
+        self::assertSame([$first], $result['closedRevisionIds']);
+        self::assertSame([$second], $result['withdrawnRevisionIds']);
+
+        self::assertSame('OBSOLETE', $this->db->fetchOne('SELECT disposition FROM document WHERE id = ?', [$documentId]));
+        self::assertSame('WITHDRAWN', $this->db->fetchOne('SELECT state FROM revision WHERE id = ?', [$second]));
+        self::assertFalse((bool) $this->db->fetchOne("SELECT upper_inf(effective_period) OR upper_inf(visible_period) FROM publication WHERE revision_id = ? AND status = 'RELEASED'", [$first]));
+        self::assertSame('Replaced by the new metrology handbook', $this->db->fetchOne("SELECT reason FROM audit_event WHERE event_type = 'DOCUMENT_OBSOLETED' AND subject_id = ?", [$documentId]));
+        self::assertSame(1, (int) $this->db->fetchOne("SELECT count(*) FROM audit_event WHERE event_type = 'REVISION_WITHDRAWN' AND subject_id = ?", [$second]));
+
+        // Twice is refused, not repeated.
+        $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/retire', ['reason' => 'Replaced by the new metrology handbook']);
+        self::assertResponseStatusCodeSame(409);
+
+        // Administrators still see the record, with who, when and why, and no further actions.
+        $this->client->request('GET', '/api/documents/'.$documentId);
+        $view = $this->json();
+        self::assertSame('OBSOLETE', $view['disposition']);
+        self::assertSame('Replaced by the new metrology handbook', $view['retired']['reason']);
+        self::assertSame('Ana Admin', $view['retired']['by']);
+        self::assertSame('Calibration of torque tools', $view['title'], 'the page keeps a title with nothing in force');
+        self::assertNull($view['current']);
+        // No new access on a retired document.
+        $this->call($csrf, 'POST', '/api/documents/'.$documentId.'/grants', ['role' => 'READER', 'userId' => $this->users['reader']]);
+        self::assertResponseStatusCodeSame(409);
+        self::assertNotContains('retire', $view['actions']);
+        $this->client->request('GET', '/api/revisions/'.$first);
+        self::assertFalse($this->json()['isCurrent']);
+        self::assertSame('retired', $this->json()['endedBy'], 'its period ended at the retirement, not at a replacement');
+        self::assertSame('Replaced by the new metrology handbook', $this->json()['document']['retired']['reason']);
+
+        // "In force on a date" still finds it for a moment while it was in force.
+        $this->client->request('GET', '/api/library?asOf='.rawurlencode((new \DateTimeImmutable($releasedAt))->modify('+1 millisecond')->format('Y-m-d\TH:i:s.vP')));
+        self::assertSame([$documentId], array_column($this->json()['items'], 'id'));
+
+        // Readers: gone from the library, the document, the revision and its file.
+        $this->as('reader');
+        $this->client->request('GET', '/api/library');
+        self::assertSame(0, $this->json()['total']);
+        foreach (['/api/documents/'.$documentId, '/api/revisions/'.$first, '/api/revisions/'.$first.'/file'] as $uri) {
+            $this->client->request('GET', $uri);
+            self::assertResponseStatusCodeSame(404, $uri);
+        }
+
+        // The author cannot start a new revision of a retired document.
+        $this->call($this->as('author'), 'POST', '/api/documents/'.$documentId.'/revisions');
+        self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testAnApprovedButUnreleasedRevisionCannotBeReleasedOnceRetired(): void
+    {
+        $this->users['admin'] = self::createUser($this->db, 'a0000000-0000-4000-8000-000000000009', 'Ana Admin');
+        self::grantRole($this->db, $this->users['admin'], 'PAL_ADMINISTRATOR');
+        [$documentId, $first] = $this->draftDocument();
+        $this->submitAndApprove($first);
+
+        $result = $this->call($this->as('admin'), 'POST', '/api/documents/'.$documentId.'/retire', ['reason' => 'Never needed after the process change']);
+        self::assertResponseIsSuccessful();
+        self::assertSame([], $result['closedRevisionIds'], 'never released, so nothing to close');
+        self::assertSame([], $result['withdrawnRevisionIds'], 'an approved revision is not work in progress');
+
+        $this->call($this->as('publisher'), 'POST', '/api/revisions/'.$first.'/release');
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame(0, (int) $this->db->fetchOne('SELECT count(*) FROM publication WHERE document_id = ?', [$documentId]));
     }
 
     public function testReleaseIsIdempotent(): void

@@ -17,7 +17,7 @@ import { useSessionStore } from '@/stores/session'
  */
 interface PrintableRevision {
   id: string
-  document: { id: string; documentNumber: string; type: string; department: string; owner: string }
+  document: { id: string; documentNumber: string; type: string; department: string; owner: string; retired: { at: string | null; reason: string | null } | null }
   label: string
   title: string
   description: string | null
@@ -28,6 +28,7 @@ interface PrintableRevision {
   effectiveFrom: string
   effectiveTo: string | null
   isCurrent: boolean
+  endedBy: 'superseded' | 'retired' | null
   manifestHash: string | null
   approval: { by: string; at: string | null } | null
 }
@@ -182,7 +183,7 @@ onBeforeUnmount(() => {
         v-if="!revision.isCurrent"
         class="pal-print-superseded"
       >
-        Superseded: not for use. This version was in force from {{ formatDateTime(revision.effectiveFrom, tz) }} to {{ revision.effectiveTo ? formatDateTime(revision.effectiveTo, tz) : 'its replacement' }}.
+        {{ revision.endedBy === 'retired' ? 'Retired' : 'Superseded' }}: not for use. This version was in force from {{ formatDateTime(revision.effectiveFrom, tz) }} to {{ revision.effectiveTo ? formatDateTime(revision.effectiveTo, tz) : 'its replacement' }}<span v-if="revision.document.retired">; the document has been retired<span v-if="revision.document.retired.reason"> ({{ revision.document.retired.reason }})</span></span>.
       </p>
 
       <dl class="pal-print-meta">

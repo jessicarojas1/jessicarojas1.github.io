@@ -279,7 +279,7 @@ New local passwords can be checked against the Pwned Passwords corpus without ne
 
 1. Outside the enclave, download the SHA-1 list with Have I Been Pwned's official downloader (`haveibeenpwned-downloader`, a .NET tool). It writes one `HASH:COUNT` line per hash, sorted by hash: the format PAL expects. The full list is tens of gigabytes; PAL searches it on disk by binary search, so it needs disk space, not memory.
 2. Verify the transfer (checksum on both sides) and place it on the data volume, readable by uid 10001, for example `/srv/pal/data/pwned-passwords-sha1.txt`.
-3. Set `PAL_BREACHED_PASSWORDS_FILE` to that path and restart `web`. `/health/ready` reports `breached_passwords: ok`; it reports `fail` (and password changes answer 503 `breached_check_unavailable`) while the path is set but unreadable.
+3. Set `PAL_BREACHED_PASSWORDS_FILE` to that path and restart `web`. `/health/ready` reports `breached_passwords: ok`; it reports `fail` while the path is set but unreadable, empty, or not a hash-sorted SHA-1 list (for example the compressed archive, the NTLM list, or a list ordered by count), and password changes then answer 503 `breached_check_unavailable`.
 4. Refresh it a few times a year; replace the file atomically (write a new file, then rename).
 
 A smaller list (for example only hashes seen 10 or more times, filtered with standard tools while keeping the sort order) also works and is the trade-off for limited disk.

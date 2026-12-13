@@ -7,8 +7,9 @@ namespace App\Identity\Local;
 use App\Platform\Health\ReadinessProbe;
 
 /**
- * Fails readiness when PAL_BREACHED_PASSWORDS_FILE is set but the file cannot be read, so a
- * broken mount is seen at deploy time instead of at the first password change.
+ * Fails readiness when PAL_BREACHED_PASSWORDS_FILE is set but the file cannot be read or is not a
+ * sorted SHA-1 list, so a broken mount or a wrong file is seen at deploy time instead of
+ * silently passing every password.
  */
 final class BreachedPasswordReadinessProbe implements ReadinessProbe
 {
@@ -23,6 +24,6 @@ final class BreachedPasswordReadinessProbe implements ReadinessProbe
 
     public function isReady(): bool
     {
-        return $this->check->isFileUsable();
+        return $this->check->isFileValid();
     }
 }

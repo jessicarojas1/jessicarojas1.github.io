@@ -71,7 +71,12 @@ final class GrantService
         $actor = $user->auditActor();
         // Authorize before the directory lookup: tracking a group is a lasting side effect
         // (the worker syncs its members), so unauthorized callers must not reach it.
-        $this->requireManageable($user, $documentId, false);
+        $document = $this->requireManageable($user, $documentId, false);
+        // A retired document (decision #37) gains no new access; existing grants can still be
+        // removed, which only narrows who sees its history.
+        if ('ACTIVE' !== $document['disposition']) {
+            throw new ApiProblem(409, 'document_not_active', 'This document is retired, so no new access can be granted.');
+        }
         $groupId = null;
         $groupName = null;
         if (!Ids::isUuid($userId) && \is_string($groupObjectId)) {
@@ -86,6 +91,9 @@ final class GrantService
 
         return $this->connection->transactional(function () use ($user, $documentId, $role, $userId, $groupId, $groupName, $groupObjectId, $actor): string {
             $document = $this->requireManageable($user, $documentId);
+            if ('ACTIVE' !== $document['disposition']) { // re-checked under the row lock: a retire may have committed since
+                throw new ApiProblem(409, 'document_not_active', 'This document is retired, so no new access can be granted.');
+            }
             if (Ids::isUuid($userId)) {
                 if (false === $this->connection->fetchOne('SELECT 1 FROM app_user WHERE id = ? AND is_active', [$userId])) {
                     throw ApiProblem::validation(['principal' => 'That person was not found.']);

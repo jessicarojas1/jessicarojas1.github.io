@@ -76,11 +76,12 @@ final class DocumentRepository
         }
         $row = $this->connection->fetchAssociative(<<<'SQL'
             SELECT d.*, dt.code AS type_code, dt.name AS type_name, ou.code AS dept_code, ou.name AS dept_name,
-                   owner.display_name AS owner_name
+                   owner.display_name AS owner_name, retirer.display_name AS obsoleted_by_name
             FROM document d
             JOIN document_type dt ON dt.id = d.document_type_id
             JOIN org_unit ou ON ou.id = d.org_unit_id
             JOIN app_user owner ON owner.id = d.owner_user_id
+            LEFT JOIN app_user retirer ON retirer.id = d.obsoleted_by
             WHERE d.id = ?
             SQL.($forUpdate ? ' FOR UPDATE OF d' : ''), [$id]);
 
@@ -98,6 +99,24 @@ final class DocumentRepository
         $row = $this->connection->fetchAssociative('SELECT * FROM revision WHERE id = ?'.($forUpdate ? ' FOR UPDATE' : ''), [$id]);
 
         return false === $row ? null : $row;
+    }
+
+    public function latestReleasedTitle(string $documentId): ?string
+    {
+        $title = $this->connection->fetchOne(<<<'SQL'
+            SELECT r.title FROM publication p JOIN revision r ON r.id = p.revision_id
+            WHERE p.document_id = ? AND p.status = 'RELEASED' ORDER BY p.released_at DESC LIMIT 1
+            SQL, [$documentId]);
+
+        return \is_string($title) ? $title : null;
+    }
+
+    /** Latest revision's title in any state: only for callers allowed to read work in progress. */
+    public function latestTitle(string $documentId): ?string
+    {
+        $title = $this->connection->fetchOne('SELECT title FROM revision WHERE document_id = ? ORDER BY major DESC, minor DESC LIMIT 1', [$documentId]);
+
+        return \is_string($title) ? $title : null;
     }
 
     /**

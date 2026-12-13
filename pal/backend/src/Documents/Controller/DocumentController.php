@@ -117,6 +117,15 @@ final class DocumentController
         return new JsonResponse(['revisionId' => $this->lifecycle->newRevision($user, $id)], 201);
     }
 
+    /** Retires the document: no longer in force, no replacement (decision #37). */
+    #[Route('/api/documents/{id}/retire', name: 'api_document_retire', methods: ['POST'])]
+    public function retire(#[CurrentUser] PalUser $user, string $id, Request $request): JsonResponse
+    {
+        $body = JsonBody::decode($request);
+
+        return new JsonResponse(['ok' => true, ...$this->lifecycle->retire($user, $id, \is_string($body['reason'] ?? null) ? $body['reason'] : null)]);
+    }
+
     /** Confirms the version in force is still correct (periodic review, decision #32). */
     #[Route('/api/documents/{id}/reviews', name: 'api_document_review', methods: ['POST'])]
     public function confirmReview(#[CurrentUser] PalUser $user, string $id, Request $request): JsonResponse

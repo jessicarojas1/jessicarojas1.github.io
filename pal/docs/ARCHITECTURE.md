@@ -152,6 +152,7 @@ Allowed dependencies (`deptrac.yaml`): Platform → Audit, Identity (only so the
 | POST | `/api/documents` | `document.create` + CSRF | Creates a document and its first draft; optional `templateId` (an active template of the chosen type) seeds the draft body |
 | GET | `/api/documents/{id}` | Visibility check, else 404 | Document, revisions, available actions |
 | POST | `/api/documents/{id}/reviews` | Owner or author + CSRF, `ACTIVE` with a current publication, else 404/409 | Confirms the current version is still correct (`note` ≤ 1,000 chars); write-once `document_review` row, audited `DOCUMENT_REVIEWED` (decision #32) |
+| POST | `/api/documents/{id}/retire` | `document.obsolete` (PAL Administrator, Owner) + CSRF, else 403; 404 unknown; 409 `document_not_active` when already retired | Retires the document (decision #37): `reason` 10–2000 characters (422 otherwise). Closes the current release's visible and effective periods now, withdraws any revision in progress (audited `REVISION_WITHDRAWN`, cause `document_retired`), records `obsoleted_at/by/reason`, audits `DOCUMENT_OBSOLETED`. Afterwards the library, readers and new revisions/releases/grants exclude it; `asOf` still finds it for dates it was in force. Not reversible |
 | GET | `/api/reviews/due` | Authenticated | Documents due for periodic review within 30 days or overdue: own/authored, or all with `document.read_all` (max 200) |
 | GET | `/api/documents/{id}/approvers` | Owner or author, else 404 | Eligible approvers (excludes the owner and anyone who contributed to the draft) |
 | POST | `/api/documents/{id}/revisions` | Owner or author + CSRF, else 404 | Starts the next revision of a published document |
@@ -351,7 +352,7 @@ The selected production target is **on-premises Linux with Docker Compose** (`de
 | Images in editor content (scanned, metadata stripped, access-checked) | Implemented (decision #29) |
 | Editor callouts, cross-references, PDF rendition, configurable numbering, minor versions, rollback, category grants | *Planned — Phase 3* |
 | Multi-stage workflow engine, delegation, escalation, re-authentication for approvals | *Planned — Phase 4* |
-| Scheduled publication, separate effective dates, emergency publish, obsolete/archive, legal hold | *Planned — Phase 5* |
+| Scheduled publication, separate effective dates, emergency publish, archive, legal hold | *Planned — Phase 5* (retire / obsolete is built: decision #37) |
 | Previews (PDF.js, Gotenberg), notifications (SMTP), reports, audit export, as-of view, `/admin/audit/verify` UI | *Planned — Phase 6* |
 | Confluence importer | *Planned — Phase 6b* |
 | Metrics / OpenTelemetry | Not implemented (in Phase 1 scope, outstanding) |

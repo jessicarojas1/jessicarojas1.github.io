@@ -249,14 +249,27 @@ CREATE TABLE IF NOT EXISTS document (
     owner_user_id    uuid NOT NULL REFERENCES app_user (id),
     audience         text NOT NULL DEFAULT 'ALL_EMPLOYEES',
     disposition      text NOT NULL DEFAULT 'ACTIVE',
+    obsoleted_at     timestamptz NULL,
+    obsoleted_by     uuid NULL REFERENCES app_user (id),
+    obsolete_reason  text NULL,
     created_by       uuid NOT NULL REFERENCES app_user (id),
     created_at       timestamptz NOT NULL DEFAULT now(),
     updated_at       timestamptz NOT NULL DEFAULT now(),
     row_version      integer NOT NULL DEFAULT 1,
     CONSTRAINT uq_document_number UNIQUE (document_number),
     CONSTRAINT ck_document_audience CHECK (audience IN ('ALL_EMPLOYEES', 'RESTRICTED')),
-    CONSTRAINT ck_document_disposition CHECK (disposition IN ('ACTIVE', 'OBSOLETE', 'ARCHIVED'))
+    CONSTRAINT ck_document_disposition CHECK (disposition IN ('ACTIVE', 'OBSOLETE', 'ARCHIVED')),
+    CONSTRAINT ck_document_obsolete_record CHECK (disposition <> 'OBSOLETE' OR (obsoleted_at IS NOT NULL AND obsoleted_by IS NOT NULL AND obsolete_reason IS NOT NULL))
 );
+
+-- Retirement record (decision #37): columns added to existing installations.
+ALTER TABLE document ADD COLUMN IF NOT EXISTS obsoleted_at timestamptz NULL;
+ALTER TABLE document ADD COLUMN IF NOT EXISTS obsoleted_by uuid NULL REFERENCES app_user (id);
+ALTER TABLE document ADD COLUMN IF NOT EXISTS obsolete_reason text NULL;
+DO $$ BEGIN
+    ALTER TABLE document ADD CONSTRAINT ck_document_obsolete_record CHECK (disposition <> 'OBSOLETE' OR (obsoleted_at IS NOT NULL AND obsoleted_by IS NOT NULL AND obsolete_reason IS NOT NULL));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE INDEX IF NOT EXISTS ix_document_owner ON document (owner_user_id);
 

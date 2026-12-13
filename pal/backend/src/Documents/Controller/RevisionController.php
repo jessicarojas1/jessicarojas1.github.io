@@ -165,6 +165,11 @@ final class RevisionController
                 'type' => Row::string($document, 'type_name'),
                 'department' => Row::string($document, 'dept_name'),
                 'owner' => Row::string($document, 'owner_name'),
+                // Retired (decision #37): the last version was withdrawn with no replacement.
+                'retired' => 'OBSOLETE' === $document['disposition'] ? [
+                    'at' => Row::nullableString($document, 'obsoleted_at'),
+                    'reason' => Row::nullableString($document, 'obsolete_reason'),
+                ] : null,
             ],
             'label' => Row::int($revision, 'major').'.'.Row::int($revision, 'minor'),
             'title' => Row::string($revision, 'title'),
@@ -181,6 +186,12 @@ final class RevisionController
             'effectiveFrom' => Row::string($release, 'effective_from'),
             'effectiveTo' => Row::nullableString($release, 'effective_to'),
             'isCurrent' => $isCurrent,
+            // Why it stopped being in force: replaced by a newer revision, or the document retired.
+            'endedBy' => match (true) {
+                $isCurrent => null,
+                null !== $document['obsoleted_at'] && Row::nullableString($release, 'effective_to') === Row::nullableString($document, 'obsoleted_at') => 'retired',
+                default => 'superseded',
+            },
             'manifestHash' => Row::nullableString($revision, 'content_manifest_hash'),
             'approval' => $approved ? [
                 'by' => Row::string($workflow, 'assignee_name'),

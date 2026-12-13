@@ -31,6 +31,9 @@ final class BreachedPasswordCheck
     public const API = 'https://api.pwnedpasswords.com/range/';
     /** Below this many bytes the binary search hands over to a short linear scan. */
     private const SCAN_WINDOW = 4096;
+    /** Longest line read; real lines are 40 hex characters plus an optional count. */
+    private const MAX_LINE = 256;
+    private const LINE = '/^[0-9A-Fa-f]{40}(:\d+)?\r?\n?$/';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,
@@ -47,10 +50,41 @@ final class BreachedPasswordCheck
         return '' !== $this->file || $this->online;
     }
 
-    /** False only when the offline file is configured but cannot be read (for /health/ready). */
+    /** False only when the offline file is configured but cannot be read (cheap; per check). */
     public function isFileUsable(): bool
     {
         return '' === $this->file || (is_file($this->file) && is_readable($this->file));
+    }
+
+    /**
+     * For /health/ready: the configured file is readable, not empty, and its first and last
+     * lines are SHA-1 entries in ascending order. Catches the common operator mistakes (an
+     * archive, an NTLM or count-ordered list, an empty file) that would otherwise make the
+     * check silently pass every password.
+     */
+    public function isFileValid(): bool
+    {
+        if ('' === $this->file) {
+            return true;
+        }
+        $handle = $this->isFileUsable() ? @fopen($this->file, 'r') : false;
+        if (false === $handle) {
+            return false;
+        }
+        try {
+            $first = fgets($handle, self::MAX_LINE);
+            $size = fstat($handle)['size'] ?? 0;
+            fseek($handle, max(0, $size - self::MAX_LINE));
+            $tail = (string) fread($handle, self::MAX_LINE);
+            $lines = preg_split('/\R/', trim($tail)) ?: [];
+            $last = end($lines);
+
+            return \is_string($first) && 1 === preg_match(self::LINE, $first)
+                && \is_string($last) && 1 === preg_match(self::LINE, $last)
+                && strcmp(self::lineHash($first), self::lineHash($last)) <= 0;
+        } finally {
+            fclose($handle);
+        }
     }
 
     /**
@@ -85,9 +119,9 @@ final class BreachedPasswordCheck
             while ($high - $low > self::SCAN_WINDOW) {
                 $mid = intdiv($low + $high, 2);
                 fseek($handle, $mid);
-                fgets($handle); // skip to the start of the next full line
-                $line = fgets($handle);
-                if (false === $line) {
+                self::skipLine($handle); // to the start of the next full line
+                $line = fgets($handle, self::MAX_LINE);
+                if (false === $line || '' === trim($line)) { // past the last entry
                     $high = $mid;
                     continue;
                 }
@@ -103,9 +137,12 @@ final class BreachedPasswordCheck
             }
             fseek($handle, $low);
             if ($low > 0) {
-                fgets($handle);
+                self::skipLine($handle);
             }
-            while (false !== ($line = fgets($handle))) {
+            while (false !== ($line = fgets($handle, self::MAX_LINE))) {
+                if ('' === trim($line)) {
+                    continue;
+                }
                 $cmp = strcmp(self::lineHash($line), $sha1);
                 if (0 === $cmp) {
                     return true;
@@ -121,9 +158,26 @@ final class BreachedPasswordCheck
         }
     }
 
+    /** Reads to the end of the current line in bounded chunks (no unbounded fgets). */
+    private static function skipLine(mixed $handle): void
+    {
+        \assert(\is_resource($handle));
+        while (false !== ($chunk = fgets($handle, self::MAX_LINE)) && !str_ends_with($chunk, "\n")) {
+        }
+    }
+
+    /**
+     * @throws BreachedPasswordCheckUnavailable on a line that is not a SHA-1 entry: the file is
+     *                                          not the expected list, so fail closed rather than
+     *                                          silently accept every password
+     */
     private static function lineHash(string $line): string
     {
-        return strtoupper(substr(trim($line), 0, 40));
+        if (1 !== preg_match(self::LINE, $line)) {
+            throw new BreachedPasswordCheckUnavailable('The breached-password file is not a sorted SHA-1 list.');
+        }
+
+        return strtoupper(substr($line, 0, 40));
     }
 
     private function onlineContains(string $sha1): bool

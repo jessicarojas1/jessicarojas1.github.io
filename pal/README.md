@@ -48,7 +48,9 @@ One document can now go through its whole life, thinly: create, upload, submit, 
 - **Periodic review**: document types can carry a review interval; each published document then has a next-review date. Owners and authors confirm "still correct" in one step (kept as a write-once record), and the dashboard lists what is due within 30 days or overdue.
 - **Session warning**: two minutes before a session would end, a dialog counts down and offers "Stay signed in" (or, at the hard limit, asks you to save).
 - **Print or save as PDF**: any released version prints with the organisation's logo, its approval and in-force details, and an "uncontrolled when printed" notice (each print is logged). PDFs come from the browser's print dialog ("Save as PDF").
-- **Not yet**: server-generated PDF files. See [OPEN_ITEMS.md](OPEN_ITEMS.md).
+- **Retire a document**: PAL administrators withdraw a document that has no replacement, with a recorded reason. It leaves the library at once and any work in progress is withdrawn; its history stays available, and "what was in force" still finds it for earlier dates.
+- **Breached-password check** (optional): new local passwords can be checked against the Pwned Passwords list, offline from a file (works air-gapped) or online with k-anonymity.
+- **Not yet**: server-generated PDF files; un-retiring, archive and legal hold. See [OPEN_ITEMS.md](OPEN_ITEMS.md).
 
 
 ## Supported deployment models

@@ -79,11 +79,15 @@ export interface HistoryEntry {
 export interface DocumentDetail {
   id: string
   documentNumber: string
+  /** Latest revision's title in any state (the only title a retired, never-released document has). */
+  title: string | null
   type: Named
   department: Named
   owner: { id: string; displayName: string }
   audience: 'ALL_EMPLOYEES' | 'RESTRICTED'
   disposition: string
+  /** Set once a PAL administrator retired the document (decision #37). */
+  retired: { at: string | null; by: string | null; reason: string | null } | null
   relations: string[]
   current: RevisionView | null
   openRevision: RevisionView | null

@@ -48,6 +48,9 @@ final class DocumentPresenter
         if ($canManage) {
             $actions[] = 'manageAccess';
         }
+        if ($active && DocumentAccess::can($user, Permission::DOCUMENT_OBSOLETE)) {
+            $actions[] = 'retire';
+        }
         // Periodic review (decision #32): shown to anyone who sees the current version; owners
         // and authors may confirm it is still correct.
         $review = null !== $visible && $canReadPublished ? $this->reviews->status($documentId) : null;
@@ -69,11 +72,19 @@ final class DocumentPresenter
         return [
             'id' => $documentId,
             'documentNumber' => Row::string($document, 'document_number'),
+            // Page title when nothing is in force (e.g. a retired document). Work-in-progress
+            // titles only for those who may read work in progress; others get the last released one.
+            'title' => $showHistory ? $this->documents->latestTitle($documentId) : $this->documents->latestReleasedTitle($documentId),
             'type' => ['code' => Row::string($document, 'type_code'), 'name' => Row::string($document, 'type_name')],
             'department' => ['code' => Row::string($document, 'dept_code'), 'name' => Row::string($document, 'dept_name')],
             'owner' => ['id' => Row::string($document, 'owner_user_id'), 'displayName' => Row::string($document, 'owner_name')],
             'audience' => Row::string($document, 'audience'),
             'disposition' => Row::string($document, 'disposition'),
+            'retired' => $active ? null : [
+                'at' => Row::nullableString($document, 'obsoleted_at'),
+                'by' => Row::nullableString($document, 'obsoleted_by_name'),
+                'reason' => Row::nullableString($document, 'obsolete_reason'),
+            ],
             'relations' => $this->access->relations($user, $document),
             'current' => null !== $visible && $canReadPublished ? [
                 ...$this->revision($visible, $user, false),

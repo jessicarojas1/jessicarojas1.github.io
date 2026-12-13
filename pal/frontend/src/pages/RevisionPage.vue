@@ -15,7 +15,7 @@ import { useSessionStore } from '@/stores/session'
  */
 interface RevisionDetail {
   id: string
-  document: { id: string; documentNumber: string }
+  document: { id: string; documentNumber: string; retired: { at: string | null; reason: string | null } | null }
   label: string
   title: string
   description: string | null
@@ -27,6 +27,7 @@ interface RevisionDetail {
   effectiveFrom: string
   effectiveTo: string | null
   isCurrent: boolean
+  endedBy: 'superseded' | 'retired' | null
   manifestHash: string | null
 }
 
@@ -114,9 +115,9 @@ watch(() => route.params.revisionId, () => void load(), { immediate: true })
         <div>
           <q-chip
             dense
-            :icon="revision.isCurrent ? 'check_circle' : 'history'"
+            :icon="revision.isCurrent ? 'check_circle' : revision.endedBy === 'retired' ? 'block' : 'history'"
           >
-            {{ revision.isCurrent ? 'Current version' : 'Superseded' }}
+            {{ revision.isCurrent ? 'Current version' : revision.endedBy === 'retired' ? 'Retired' : 'Superseded' }}
           </q-chip>
           In force from {{ formatDateTime(revision.effectiveFrom, session.effectiveTimezone) }}
           {{ revision.effectiveTo ? `to ${formatDateTime(revision.effectiveTo, session.effectiveTimezone)}` : 'until now' }}.
@@ -128,12 +129,18 @@ watch(() => route.params.revisionId, () => void load(), { immediate: true })
         class="pal-editing-banner q-mb-md"
         rounded
       >
-        This is an earlier version kept for the record. It is not in force now.
+        <template v-if="revision.document.retired">
+          This document was retired{{ revision.document.retired.at ? ` on ${formatDateTime(revision.document.retired.at, session.effectiveTimezone)}` : '' }} and is no longer in force. This version is kept for the record.
+          <span v-if="revision.document.retired.reason">Reason: {{ revision.document.retired.reason }}</span>
+        </template>
+        <template v-else>
+          This is an earlier version kept for the record. It is not in force now.
+        </template>
         <template #action>
           <q-btn
             flat
             no-caps
-            label="Open the current document"
+            :label="revision.document.retired ? 'Open the document record' : 'Open the current document'"
             :to="`/documents/${revision.document.id}`"
           />
         </template>
