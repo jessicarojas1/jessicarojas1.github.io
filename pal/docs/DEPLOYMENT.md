@@ -340,7 +340,7 @@ Conferring `PAL_ADMINISTRATOR`, `PUBLISHER` or `AUTHOR`, or resetting the passwo
 
 ### 11.3 Hardening
 - [ ] Containers run read-only, `cap_drop: [ALL]`, `no-new-privileges` (as in `compose.yaml`).
-- [ ] Base images pinned by digest in your registry; Trivy scan clean for HIGH/CRITICAL.
+- [ ] Base images pinned by digest (the Dockerfile's defaults are; keep your mirror's references pinned too when overriding `PHP_IMAGE`/`NODE_IMAGE`/`COMPOSER_IMAGE`); Trivy scan clean for HIGH/CRITICAL.
 - [ ] `APP_ENV=prod`, `APP_DEBUG=0`.
 - [ ] Blob storage: writable by uid 10001 only, encrypted, deletion denied to the app user where the storage supports it.
 - [ ] `PAL_MAX_UPLOAD_BYTES` ≤ clamd `StreamMaxLength`; `PAL_UPLOAD_DAILY_BYTES` sized against the volume.

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Scoped to PAL's Dockerfile base images only. Everything else in this repo is updated by Dependabot (.github/dependabot.yml). Takes effect only once the Renovate GitHub App is installed on the repository.",
+  "enabledManagers": ["dockerfile"],
+  "includePaths": ["pal/Dockerfile"],
+  "pinDigests": true,
+  "dependencyDashboard": false,
+  "schedule": ["before 6am on the first day of the month"],
+  "timezone": "UTC",
+  "prConcurrentLimit": 1,
+  "packageRules": [
+    {
+      "description": "Only refresh the digest of the tag already chosen (security patches in the same PHP 8.4 / Node 24 / Composer 2 line). Moving to a new version line is a reviewed change made by hand.",
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
+    },
+    {
+      "description": "One PR for all base-image digest refreshes.",
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "groupName": "PAL base image digests",
+      "commitMessagePrefix": "PAL:"
+    }
+  ]
+}

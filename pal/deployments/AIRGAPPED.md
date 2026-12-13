@@ -158,16 +158,16 @@ The Dockerfile downloads at build time:
 
 | Stage | Downloads | Offline option |
 |---|---|---|
-| Base images | `php:8.4-fpm-alpine`, `node:24-alpine`, `composer:2` | Override with build args `PHP_IMAGE`, `NODE_IMAGE`, `COMPOSER_IMAGE` (declared in the Dockerfile) pointing at the internal registry |
+| Base images | `php:8.4-fpm-alpine`, `node:24-alpine`, `composer:2`, each pinned by digest in the Dockerfile | Override with build args `PHP_IMAGE`, `NODE_IMAGE`, `COMPOSER_IMAGE` (declared in the Dockerfile) pointing at the internal registry. Mirror the exact digests (`crane copy`/`skopeo copy --all` keep the multi-arch index digest) and reference them as `name:tag@sha256:<digest>` |
 | `runtime` | Alpine packages via `apk add` (`postgresql-dev`, `icu-dev`, build deps, `nginx`, `supervisor`, `tini`, …) | No build arg for the Alpine repository. Needs an internal Alpine mirror reachable as the default repositories (DNS/proxy), or a Dockerfile change |
 | `frontend` | `npm ci` from the public npm registry (versions and integrity hashes pinned by `frontend/package-lock.json`) | Internal npm mirror (Verdaccio/Nexus/Artifactory) via the `HTTP_PROXY`/`HTTPS_PROXY` predefined build args, or a Dockerfile change to set the registry |
 | `backend` | `composer install` from Packagist (pinned by `backend/composer.lock`) | Internal Composer repository (Satis/Nexus/Artifactory) or a proxying mirror; a Dockerfile change is needed to point Composer at it |
 
 ```sh
 docker build \
-  --build-arg PHP_IMAGE=registry.example.internal/php:8.4-fpm-alpine \
-  --build-arg NODE_IMAGE=registry.example.internal/node:24-alpine \
-  --build-arg COMPOSER_IMAGE=registry.example.internal/composer:2 \
+  --build-arg PHP_IMAGE=registry.example.internal/php:8.4-fpm-alpine@sha256:<digest> \
+  --build-arg NODE_IMAGE=registry.example.internal/node:24-alpine@sha256:<digest> \
+  --build-arg COMPOSER_IMAGE=registry.example.internal/composer:2@sha256:<digest> \
   --build-arg HTTPS_PROXY=http://mirror-proxy.example.internal:3128 \
   -t pal:1.0.0 .
 ```

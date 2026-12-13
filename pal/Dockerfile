@@ -7,12 +7,15 @@
 #   docker run pal console …  any bin/console command
 #
 # Build context: this directory (pal/).
-# Base images are pinned by version tag; pin by digest in your registry mirror
-# (see OPEN_ITEMS.md). Runs as an unprivileged user; no process needs root.
+# Base images are pinned by tag *and* digest (multi-arch index digest), so a rebuild
+# uses exactly the bytes that were reviewed. Renovate (/renovate.json) proposes
+# digest bumps monthly; air-gapped builds override these ARGs with mirror
+# references (deployments/AIRGAPPED.md). Runs as an unprivileged user; no process
+# needs root.
 
-ARG PHP_IMAGE=php:8.4-fpm-alpine
-ARG NODE_IMAGE=node:24-alpine
-ARG COMPOSER_IMAGE=composer:2
+ARG PHP_IMAGE=php:8.4-fpm-alpine@sha256:57e11f3282d8978c74629518f5cce25014e8bd9e82f5d3544ca331950b5573c5
+ARG NODE_IMAGE=node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+ARG COMPOSER_IMAGE=composer:2@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
 
 # --- Frontend build -----------------------------------------------------------
 FROM ${NODE_IMAGE} AS frontend

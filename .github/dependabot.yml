@@ -367,9 +367,10 @@ updates:
           - "minor"
           - "patch"
 
-  # pal/Dockerfile takes its base images from ARG defaults (FROM ${PHP_IMAGE}), which
-  # Dependabot's docker updater does not resolve, so base-image updates are not automated
-  # (OPEN_ITEMS: digest pinning / Renovate). The Compose stack's images (ClamAV, PostgreSQL) are.
+  # pal/Dockerfile takes its base images from ARG defaults (FROM ${PHP_IMAGE}), pinned by
+  # digest. Dependabot's docker updater does not resolve ARG defaults, so those digests are
+  # refreshed by Renovate (/renovate.json, scoped to that one file). The Compose stack's
+  # images (ClamAV, PostgreSQL) stay here.
   - package-ecosystem: "docker-compose"
     directory: "/pal/deploy"
     schedule:

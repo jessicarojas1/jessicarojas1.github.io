@@ -37,7 +37,7 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DEPLOYMENT.md](DEPLOYMENT.md) ·
 | Input handling | Strict JSON decoding, field validation, branding sanitizer, upload pipeline (libmagic allow-list, ClamAV fail-closed, write-once storage) | Editor JSON schema validation — Phase 3 |
 | Transport / headers | HSTS (when proxied over HTTPS), strict CSPs, frame denial, nosniff | — |
 | Rate limiting | `/auth/login`, `/auth/callback`, `/auth/password` 20/min per client IP; password attempts 10 per 15 min per username; uploads 30/hour per user plus a daily byte quota; `/api` 600/min per user or IP (per replica) | Conversion limits — Phase 6 |
-| Supply chain | Lockfiles, `composer audit`, `npm audit`, Trivy image scan, gitleaks, SHA-pinned GitHub Actions, weekly Dependabot PRs (Composer, npm, Docker) | SBOM (CycloneDX), base-image digest pinning ([Proposal T12](PHASE0_ARCHITECTURE_PROPOSAL.md#15-threat-model)) |
+| Supply chain | Lockfiles, `composer audit`, `npm audit`, Trivy image scan, gitleaks, SHA-pinned GitHub Actions, weekly Dependabot PRs (Composer, npm, Docker), Dockerfile base images pinned by tag + digest with monthly Renovate digest refreshes (`/renovate.json`, active once the Renovate app is installed) | SBOM (CycloneDX) ([Proposal T12](PHASE0_ARCHITECTURE_PROPOSAL.md#15-threat-model)) |
 
 ## 2. Identity and authentication
 
