@@ -1,22 +1,58 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "summary": {
-    "correct": 79,
-    "incorrect": 86,
+    "correct": 83,
+    "incorrect": 88,
     "partial": 17,
-    "pending": 67,
-    "note": "2026-12-11: One forecast graded this cycle. fc-2026-12-03-taiwan-certification-pla-response CORRECT (its 7-day window, from the 4 Dec Taiwan election certification, closed today with no PLA exercise tied to the election named at any point). The dominant development: the Senate dropped its combined NDAA/farm-bill/healthcare/FISA/Iran-rider vehicle after its 45-50 cloture defeat and scheduled a Friday vote on the House's clean stopgap (to ~19 Mar 2027) with Democratic support signaled; absent unanimous consent, final passage could slip past the midnight deadline into Saturday, risking a brief technical lapse. Separately, North Korea's ~5-week missile-test pause broke (9 Dec SRBM launches), and multiple outlets now describe the 17 Dec Lutnick hearing as a closed-door sworn interview, contradicting Lutnick/Commerce's public-hearing claim. Four new PENDING forecasts added (shutdown-brief-lapse mechanism; Lutnick closed-door format; further NK launch within 30 days; Acronis/Exchange KEV DIB-victim test).",
-    "updated": "2026-12-11"
+    "pending": 65,
+    "note": "2026-12-14: Six forecasts graded this cycle. CORRECT: fc-2026-12-10-shutdown-avoided-dec11 (clean stopgap passed 82-14 before the deadline, no lapse); fc-2026-12-10-ndaa-standalone-path (the passed vehicle carried no NDAA language); fc-2026-12-04-xitrump-summit-holds (Miami G20 proceeding with Xi's attendance confirmed by PRC MFA); fc-2026-12-11-korea-further-launch-30d (a second consecutive NK launch day on 10 Dec confirmed the resumed cadence). INCORRECT: fc-2026-12-11-shutdown-brief-lapse (the Senate completed passage with hours to spare -- no lapse occurred, contrary to the forecast); fc-2026-12-04-ndaa-folded-into-cr (the NDAA was excluded entirely from the passed vehicle, not combined with it). The dominant development: the shutdown threat resolved cleanly, but the FY27 NDAA remains stalled in the Senate facing a new, harder 31 Dec deadline when military pay/contracting authorities expire; separately, F5/Fortinet/Palo Alto each confirmed active exploitation of their own products in a dense new KEV wave, and Nvidia disclosed to the SEC a board investigation into Huang's conduct and potentially 'material' export-control fines. Four new PENDING forecasts added (NDAA Dec 31 deadline; F5/Cisco/.NET KEV-wave DIB-victim test; Hormuz 5-tanker/MQ-9 claim corroboration; Nvidia formal SEC/DOJ action test).",
+    "updated": "2026-12-14"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-14-ndaa-dec31-deadline",
+      "date": "2026-12-14",
+      "forecast": "The FY27 NDAA will NOT pass both chambers before 31 Dec 2026, when military pay and contracting authorities expire, requiring either a further delay or a separate standalone authorities-patch mechanism, within 17 days.",
+      "horizon": "0-17 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the Senate breaks its NDAA cloture blockade before the newly-flagged, harder 31 Dec authorities deadline. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-14-f5-cisco-dib-victim",
+      "date": "2026-12-14",
+      "forecast": "A named DIB/federal-contractor victim of the Dec 9-11 KEV wave (F5 BIG-IP APM CVE-2026-145717, NemesIIS .NET Framework/IIS CVE-2026-142748, Cisco Secure Email Gateway, or Fortinet FortiAnalyzer/FortiManager CVE-2026-147577) will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether vendor-confirmed exploitation (a new pattern this cycle) breaks the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-14-hormuz-fivetanker-corroboration",
+      "date": "2026-12-14",
+      "forecast": "Independent (non-US-government, non-Iranian-government) corroboration of Iran's 13 Dec five-tanker mine claim or its claimed MQ-9 drone downing will emerge within 14 days.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest, escalated claim pair breaks the standing pattern of unverified Iranian claims. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+    },
+    {
+      "id": "fc-2026-12-14-nvidia-sec-formal-action",
+      "date": "2026-12-14",
+      "forecast": "Nvidia's disclosed board investigation and 10-Q-delay/material-weakness filing will produce at least one additional formal SEC or DOJ step (a subpoena, Wells notice, or charge) within 45 days.",
+      "horizon": "0-45 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this primary-source disclosure escalates into formal enforcement action. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
     {
       "id": "fc-2026-12-11-shutdown-brief-lapse",
       "date": "2026-12-11",
       "forecast": "The Senate's final vote on the House-passed clean stopgap will not be completed before the 11 Dec midnight deadline, producing a brief, technical funding lapse that is resolved within 48 hours, rather than funding continuing uninterrupted or a lapse of more than 2 days.",
       "horizon": "0-2 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests the specific lapse-mechanism reported this cycle: absent unanimous consent, the Senate's final vote could slip past Friday midnight into Saturday. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "The Senate completed passage 82-14 with hours to spare before the midnight deadline (Sen. Rick Scott's unrelated daylight-saving-time hold delayed but did not block it); Trump signed it the next day. No lapse of any length occurred. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-11-lutnick-format-closeddoor",
@@ -32,9 +68,9 @@
       "date": "2026-12-11",
       "forecast": "North Korea will conduct at least one further missile or weapons test within 30 days of the 9 Dec SRBM launches, continuing the resumed cadence rather than reverting to an extended pause, given the test's proximity to Kim's 1 Dec Beijing meeting with Xi and the approaching Miami G20.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the 9 Dec launch (ending a ~36-day pause) begins a renewed cadence or was an isolated event. Tracked on the Korean Peninsula Missile-Testing Cadence thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "North Korea fired additional SRBMs on 10 Dec, a second consecutive launch day, confirming a resumed cadence just one day into the 30-day window. Tracked on the Korean Peninsula Missile-Testing Cadence thread."
     },
     {
       "id": "fc-2026-12-11-kev-acronis-exchange-dib-victim",
@@ -50,18 +86,18 @@
       "date": "2026-12-10",
       "forecast": "Congress will avoid a funding lapse at the 11 Dec 2026 deadline, via either the Senate taking up the House's clean stopgap, a reconciled vehicle, or another mechanism, rather than a lapse of any length, within 2 days.",
       "horizon": "0-2 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Direct, time-critical test of the deadline's outcome given the Senate's combined vehicle failed cloture 45-50 on 9 Dec with no alternative yet passed by both chambers. Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "The Senate passed the House's clean stopgap 82-14 before the midnight deadline; Trump signed it with no lapse of any length. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-10-ndaa-standalone-path",
       "date": "2026-12-10",
       "forecast": "The FY27 NDAA will NOT be folded into whichever funding vehicle ultimately passes by the 11 Dec deadline, instead requiring a separate standalone vehicle or further delay, within 21 days.",
       "horizon": "0-21 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the House's clean, NDAA-free stopgap becomes the template for the eventual resolution, decoupling NDAA (and Golden Dome's Section 8127 fight) from the CR. Tracked on the Golden Dome Procurement & FY27 Reconciliation Funding Risk thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "The vehicle that passed by the 11 Dec deadline (the clean stopgap) carried no NDAA language; the NDAA remains separately stalled in the Senate facing its own 31 Dec authorities deadline. Tracked on the Golden Dome Procurement & FY27 Reconciliation Funding Risk thread."
     },
     {
       "id": "fc-2026-12-09-cloudone-attribution",
@@ -446,9 +482,9 @@
       "date": "2026-12-04",
       "forecast": "The FY27 NDAA will be folded into the same CR/funding vehicle (per Sen. Kaine's suggestion) rather than passed as a standalone bill, within 14 days, despite Rep. DeLauro's opposition.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the NDAA-CR combination floated this cycle actually occurs. Tracked on the CMMC Implementation thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "The vehicle that passed (the clean stopgap) excluded the NDAA entirely, confirming decoupling rather than combination. Tracked on the CMMC Implementation thread."
     },
     {
       "id": "fc-2026-12-04-lutnick-testimony-slips-2027",
@@ -473,9 +509,9 @@
       "date": "2026-12-04",
       "forecast": "The 14-15 Dec Miami G20 summit will proceed as scheduled with Xi in attendance, rather than being postponed or downgraded, despite reported US efforts to narrow the G20 agenda.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the now officially dated summit (City of Doral) actually proceeds with Xi's attendance as reported. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-14",
+      "note": "The summit is proceeding as scheduled at Trump National Doral Miami; China's own Foreign Ministry confirmed Xi's attendance. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
     },
     {
       "id": "fc-2026-12-07-lutnick-appears-dec17",
