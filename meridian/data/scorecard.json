@@ -1,14 +1,41 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "summary": {
-    "correct": 83,
-    "incorrect": 88,
+    "correct": 86,
+    "incorrect": 89,
     "partial": 17,
-    "pending": 65,
-    "note": "2026-12-14: Six forecasts graded this cycle. CORRECT: fc-2026-12-10-shutdown-avoided-dec11 (clean stopgap passed 82-14 before the deadline, no lapse); fc-2026-12-10-ndaa-standalone-path (the passed vehicle carried no NDAA language); fc-2026-12-04-xitrump-summit-holds (Miami G20 proceeding with Xi's attendance confirmed by PRC MFA); fc-2026-12-11-korea-further-launch-30d (a second consecutive NK launch day on 10 Dec confirmed the resumed cadence). INCORRECT: fc-2026-12-11-shutdown-brief-lapse (the Senate completed passage with hours to spare -- no lapse occurred, contrary to the forecast); fc-2026-12-04-ndaa-folded-into-cr (the NDAA was excluded entirely from the passed vehicle, not combined with it). The dominant development: the shutdown threat resolved cleanly, but the FY27 NDAA remains stalled in the Senate facing a new, harder 31 Dec deadline when military pay/contracting authorities expire; separately, F5/Fortinet/Palo Alto each confirmed active exploitation of their own products in a dense new KEV wave, and Nvidia disclosed to the SEC a board investigation into Huang's conduct and potentially 'material' export-control fines. Four new PENDING forecasts added (NDAA Dec 31 deadline; F5/Cisco/.NET KEV-wave DIB-victim test; Hormuz 5-tanker/MQ-9 claim corroboration; Nvidia formal SEC/DOJ action test).",
-    "updated": "2026-12-14"
+    "pending": 64,
+    "note": "2026-12-15: Four backlog forecasts graded this cycle (continuity/consistency fixes identified while reconciling the funding-fight resolution against previously ungraded near-duplicates): CORRECT: fc-2026-12-07-cr-nolapse-by-dec11 (the clean stopgap satisfied this near-duplicate of the already-graded avoided-shutdown forecast); fc-2026-12-02-cr-february-punt (a further multi-month CR punt did occur, though not specifically to February); fc-2026-11-30-ndaa-senate-floor-vote (the 9 Dec Senate cloture vote satisfies the floor-vote test even though it failed). INCORRECT: fc-2026-12-03-cr-iran-rider-dealshape (the passed stopgap was explicitly clean, with no Iran-funding rider). The dominant new development this cycle: the NDAA's own House path failed independently of the Senate's Iran-funding dispute -- a 10 Dec rule vote bundling the bill with a FISA Section 702 renewal failed 197-224, leaving both chambers blocked by unrelated obstacles ahead of the 31 Dec authorities deadline. Separately, Nvidia's Megaspeed matter gained a reported criminal-charging dimension alongside the prior SEC disclosure, and the Miami G20 opened with a public Xi-Trump tariff split and no Chinese commitment on the trade truce (which shares a 10 Jan 2027 expiry with China's rare-earth suspension). Three new PENDING forecasts added (NDAA FISA-decouple test; Megaspeed indictment test; G20 trade-truce-extension test).",
+    "updated": "2026-12-15"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-15-ndaa-fisa-decouple",
+      "date": "2026-12-15",
+      "forecast": "Congressional leadership will bring the FY27 NDAA back to a House floor vote with the FISA Section 702 renewal decoupled from the bill (rather than re-bundling the two, or leaving both stalled with no new vote) within 16 days, i.e. before the 31 Dec military-pay/contracting-authority deadline.",
+      "horizon": "0-16 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the bipartisan pressure to decouple FISA from the NDAA (46-member letter, 6 Dec) produces an actual decoupled retry before the hard deadline, versus re-bundling or continued stalemate. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-15-megaspeed-indictment",
+      "date": "2026-12-15",
+      "forecast": "DOJ will file at least one actual criminal charge or indictment against an individual connected to the Megaspeed chip-diversion matter (e.g. Alice Huang or another) within 30 days, converting reported prosecutorial intent into a formal charging document.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether CNN's 2 Dec reporting that prosecutors are 'working toward' charges produces an actual indictment, given officials' own public contradictions about the investigation's scope. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-15-g20-truce-extension",
+      "date": "2026-12-15",
+      "forecast": "The US and China will publicly confirm (jointly or via a unilateral but mutually acknowledged statement) an extension of the trade truce beyond its 10 Jan 2027 expiry within 14 days of the Miami G20's close, despite Beijing's avoidance of a committing statement during the summit's opening session.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the summit's public tariff-rhetoric split and China's non-commitment resolve into a confirmed extension, a lapse, or continued ambiguity. Tracked on the Critical Minerals / Rare-Earth Magnets and China-Taiwan Pressure / Trump-Xi Summit threads given the coincident 10 Jan 2027 rare-earth-suspension deadline."
+    },
     {
       "id": "fc-2026-12-14-ndaa-dec31-deadline",
       "date": "2026-12-14",
@@ -185,9 +212,9 @@
       "date": "2026-12-03",
       "forecast": "The eventual CR/funding resolution (whether by 11 Dec or a further punt) will include some explicit Iran-war-funding restriction language, rather than a clean CR/deal with no Iran-related provision, given Jeffries' and negotiators' reported move to pair new defense spending with Iran-war funding limits.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the Duckworth/Bennet funding-restriction demand survives into the final package. Tracked on the CMMC Implementation thread given its coverage of the broader funding calendar."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-15",
+      "note": "The passed stopgap was explicitly reported as 'clean,' excluding emergency defense money and other contested riders including any Iran-war-funding restriction language. Caught in this cycle's backlog review."
     },
     {
       "id": "fc-2026-12-02-hormuz-mine-claim-surge-corroboration",
@@ -212,9 +239,9 @@
       "date": "2026-12-02",
       "forecast": "Congress will pass a further continuing resolution extending past 11 Dec (rather than a full-year deal, a clean short stopgap, or a shutdown) within 9 days, consistent with Rep. DeLauro's floated February-dated CR to defer the Iran-funding fight.",
       "horizon": "0-9 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "A mechanism-specific refinement of fc-2026-11-26-cr-stopgap-mechanism and fc-2026-11-23-cr-shutdown-avoided, testing specifically for a multi-month punt. Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-15",
+      "note": "A further continuing resolution extending past 11 Dec (to ~19 Mar 2027) did pass within the 9-day window, consistent with the core multi-month-punt mechanism predicted, though the specific February date DeLauro floated did not materialize. Graded on substance per this program's established convention. Caught in this cycle's backlog review."
     },
     {
       "id": "fc-2026-12-02-typo3-checkpoint-dib-victim",
@@ -284,9 +311,9 @@
       "date": "2026-11-30",
       "forecast": "The Senate will hold a floor vote on its FY27 NDAA (S.4784) within 30 days, breaking the current blockade reportedly driven by Democratic opposition to the Iran war and concerns about defense-spending growth.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the year-end legislative calendar (CR deadline, ITAR omnibus) forces movement on the stalled NDAA. Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-15",
+      "note": "The Senate's 9 Dec cloture vote (45-50) on the combined vehicle carrying its NDAA language satisfies the test of a floor vote occurring within 30 days, even though the vote itself failed to advance the bill -- the same event already used to grade fc-2026-12-08-cr-vote-reschedule CORRECT. Caught in this cycle's backlog review."
     },
     {
       "id": "fc-2026-11-27-nvidia-payforaccess-followup",
@@ -536,9 +563,9 @@
       "date": "2026-12-07",
       "forecast": "Congress will avoid a funding lapse at the 11 Dec 2026 deadline via a further continuing resolution (not a full-year deal), despite the widened Iran-rider/$350B-spending dispute, consistent with reported shutdown-skeptical prediction-market pricing.",
       "horizon": "0-5 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the widened dispute nonetheless resolves into a further stopgap rather than a lapse, given reported prediction-market skepticism of an actual shutdown. Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-15",
+      "note": "Backlog grading: the clean stopgap to ~19 Mar 2027 passed without a lapse (Senate 82-14, 11 Dec), satisfying this near-duplicate of the already-graded fc-2026-12-10-shutdown-avoided-dec11. Caught in this cycle's backlog review."
     },
     {
       "id": "fc-2026-11-19-centcom-sheikhisa-corroboration",
@@ -781,7 +808,7 @@
       "horizon": "0-14 days",
       "outcome": "PARTIAL",
       "resolvedDate": "2026-09-11",
-      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range — but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range \u2014 but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-10-kev-networkedge",
@@ -790,7 +817,7 @@
       "horizon": "0-30 days",
       "outcome": "CORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate — well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
+      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate \u2014 well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
     },
     {
       "id": "fc-2026-09-11-bahrain-basing",
@@ -808,7 +835,7 @@
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "The meeting was postponed entirely rather than held — it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "The meeting was postponed entirely rather than held \u2014 it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-11-pipeline",
@@ -1344,11 +1371,11 @@
     {
       "id": "fc-2026-10-06-moldova-nato-commitment",
       "date": "2026-10-06",
-      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chișinau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
+      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chi\u0219inau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-10-14",
-      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~€50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~\u20ac50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     },
     {
       "id": "fc-2026-10-06-flydubai-reversal-effect",
