@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "summary": {
-    "correct": 86,
+    "correct": 88,
     "incorrect": 89,
     "partial": 17,
-    "pending": 64,
-    "note": "2026-12-15: Four backlog forecasts graded this cycle (continuity/consistency fixes identified while reconciling the funding-fight resolution against previously ungraded near-duplicates): CORRECT: fc-2026-12-07-cr-nolapse-by-dec11 (the clean stopgap satisfied this near-duplicate of the already-graded avoided-shutdown forecast); fc-2026-12-02-cr-february-punt (a further multi-month CR punt did occur, though not specifically to February); fc-2026-11-30-ndaa-senate-floor-vote (the 9 Dec Senate cloture vote satisfies the floor-vote test even though it failed). INCORRECT: fc-2026-12-03-cr-iran-rider-dealshape (the passed stopgap was explicitly clean, with no Iran-funding rider). The dominant new development this cycle: the NDAA's own House path failed independently of the Senate's Iran-funding dispute -- a 10 Dec rule vote bundling the bill with a FISA Section 702 renewal failed 197-224, leaving both chambers blocked by unrelated obstacles ahead of the 31 Dec authorities deadline. Separately, Nvidia's Megaspeed matter gained a reported criminal-charging dimension alongside the prior SEC disclosure, and the Miami G20 opened with a public Xi-Trump tariff split and no Chinese commitment on the trade truce (which shares a 10 Jan 2027 expiry with China's rare-earth suspension). Three new PENDING forecasts added (NDAA FISA-decouple test; Megaspeed indictment test; G20 trade-truce-extension test).",
-    "updated": "2026-12-15"
+    "pending": 66,
+    "note": "2026-12-16: Two forecasts graded this cycle, both via a corrected research gap/outcome: CORRECT: fc-2026-12-15-megaspeed-indictment (an 8 Dec DOJ superseding indictment charging Shuwei 'Sam' Shao, missed by the 14-15 Dec cycles, already satisfied this forecast's test a week before it was written); CORRECT: fc-2026-12-15-ndaa-fisa-decouple (the House actually brought a decoupled NDAA rule to a floor vote on 15 Dec, satisfying the forecast's occurrence test even though that vote then failed 212-216 over Iran-funding language). The dominant development this cycle: the House's own NDAA obstacle shifted from FISA-bundling to the same Iran-war-funding dispute blocking the Senate, converging both chambers' blockage just as both prepare to leave for year-end recess (House 17 Dec, Senate 18 Dec), materially raising the odds of an actual 31 Dec authorities lapse. Separately, NBC News and Reuters reported a foreign intrusion into two internal US Cyber Command networks and Chinese-origin code found in the Air Force's Platform One, prompting a DoD-wide software-factory shutdown -- officially characterized by DoD as routine, unofficially a third reported incident in the same risk class as the already-tracked Cloud One breach. The Miami G20 closed with a Trump-Xi dinner producing no confirmed trade-truce extension. Four new PENDING forecasts added (NDAA recess-slip test; Cyber Command attribution test; Platform One Chinese-code confirmation test; Megaspeed Alice Huang naming test).",
+    "updated": "2026-12-16"
   },
   "forecasts": [
     {
@@ -14,18 +14,18 @@
       "date": "2026-12-15",
       "forecast": "Congressional leadership will bring the FY27 NDAA back to a House floor vote with the FISA Section 702 renewal decoupled from the bill (rather than re-bundling the two, or leaving both stalled with no new vote) within 16 days, i.e. before the 31 Dec military-pay/contracting-authority deadline.",
       "horizon": "0-16 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the bipartisan pressure to decouple FISA from the NDAA (46-member letter, 6 Dec) produces an actual decoupled retry before the hard deadline, versus re-bundling or continued stalemate. Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-16",
+      "note": "The House Rules Committee decoupled a shortened (9-month) FISA Section 702 extension from the NDAA on 14 Dec (NDAA rule 8-3, FISA rule 7-4 in committee), and the decoupled NDAA rule was brought to an actual House floor vote on 15 Dec, satisfying this forecast's specific test well within its 16-day window -- even though that vote itself then failed 212-216, this time over Iran-war-funding-restriction language rather than FISA."
     },
     {
       "id": "fc-2026-12-15-megaspeed-indictment",
       "date": "2026-12-15",
       "forecast": "DOJ will file at least one actual criminal charge or indictment against an individual connected to the Megaspeed chip-diversion matter (e.g. Alice Huang or another) within 30 days, converting reported prosecutorial intent into a formal charging document.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether CNN's 2 Dec reporting that prosecutors are 'working toward' charges produces an actual indictment, given officials' own public contradictions about the investigation's scope. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-16",
+      "note": "A DOJ superseding indictment (SDNY) charging a third individual, Shuwei 'Sam' Shao, was actually unsealed on 8 Dec 2026 -- a week before this forecast was written, which this program's 14-15 Dec research cycles missed while describing the matter as merely reported prosecutorial intent. The forecast's substantive test (a formal charging document against an individual connected to Megaspeed) is satisfied, though the specific defendant was not Alice Huang, who remains unnamed ('Owner-1') in the indictment. Graded CORRECT with a collection-gap correction logged in the 16 Dec brief's gaps/resurfaced sections."
     },
     {
       "id": "fc-2026-12-15-g20-truce-extension",
@@ -808,7 +808,7 @@
       "horizon": "0-14 days",
       "outcome": "PARTIAL",
       "resolvedDate": "2026-09-11",
-      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range \u2014 but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range — but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-10-kev-networkedge",
@@ -817,7 +817,7 @@
       "horizon": "0-30 days",
       "outcome": "CORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate \u2014 well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
+      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate — well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
     },
     {
       "id": "fc-2026-09-11-bahrain-basing",
@@ -835,7 +835,7 @@
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "The meeting was postponed entirely rather than held \u2014 it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "The meeting was postponed entirely rather than held — it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-11-pipeline",
@@ -1371,11 +1371,11 @@
     {
       "id": "fc-2026-10-06-moldova-nato-commitment",
       "date": "2026-10-06",
-      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chi\u0219inau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
+      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chișinau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-10-14",
-      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~\u20ac50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~€50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     },
     {
       "id": "fc-2026-10-06-flydubai-reversal-effect",
@@ -2312,6 +2312,42 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether independent attribution (e.g., a named maritime-tracking firm, NATO statement, or allied government beyond Romania) corroborates Romania's own attribution. Tracked on the Black Sea Maritime Attack Campaign thread."
+    },
+    {
+      "id": "fc-2026-12-16-ndaa-recess-slip",
+      "date": "2026-12-16",
+      "forecast": "Congress will adjourn for year-end recess (House ~17 Dec, Senate ~18 Dec) without final passage of the FY27 NDAA in either chamber, pushing any resolution into January 2027, rather than a last-minute pre-recess passage or a standalone authorities patch being enacted before recess.",
+      "horizon": "0-3 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the House's and Senate's now-converged Iran-funding obstacle is resolved before recess, given the decoupled NDAA rule's second floor failure (212-216, 15 Dec). Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-16-cybercom-attribution",
+      "date": "2026-12-16",
+      "forecast": "US officials (DoD, Cyber Command, or another USG source) will publicly attribute the reported foreign intrusion into two internal US Cyber Command networks to a specific nation-state actor (most likely China, per anonymously sourced reporting), or issue an on-the-record denial that any intrusion occurred, within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the anonymously-sourced NBC/Nextgov-FCW reporting (10-13 Dec) is resolved toward official confirmation/attribution or toward DoD's on-record routine-upgrade denial. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-16-platformone-chinese-code",
+      "date": "2026-12-16",
+      "forecast": "DoD or the Air Force will issue an official, on-the-record confirmation or formal denial of the reported discovery of Chinese-origin code inside Platform One's Iron Bank repository, beyond anonymous sourcing, within 21 days.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the reported 22-image Chinese-linked-code finding (Reuters-sourced) is officially substantiated or denied. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-16-megaspeed-alicehuang-named",
+      "date": "2026-12-16",
+      "forecast": "DOJ will file a formal criminal charge specifically naming Alice Huang (as opposed to the unnamed 'Owner-1' reference in the 8 Dec superseding indictment) in the Megaspeed matter within 45 days.",
+      "horizon": "0-45 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the 'Owner-1' reference converts into a formal charge against Alice Huang by name, now that charges against three other individuals already exist. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
     }
   ]
 }
