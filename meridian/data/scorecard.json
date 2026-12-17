@@ -1,14 +1,50 @@
 {
   "updated": "2026-12-16",
   "summary": {
-    "correct": 88,
-    "incorrect": 89,
+    "correct": 90,
+    "incorrect": 90,
     "partial": 17,
-    "pending": 66,
-    "note": "2026-12-16: Two forecasts graded this cycle, both via a corrected research gap/outcome: CORRECT: fc-2026-12-15-megaspeed-indictment (an 8 Dec DOJ superseding indictment charging Shuwei 'Sam' Shao, missed by the 14-15 Dec cycles, already satisfied this forecast's test a week before it was written); CORRECT: fc-2026-12-15-ndaa-fisa-decouple (the House actually brought a decoupled NDAA rule to a floor vote on 15 Dec, satisfying the forecast's occurrence test even though that vote then failed 212-216 over Iran-funding language). The dominant development this cycle: the House's own NDAA obstacle shifted from FISA-bundling to the same Iran-war-funding dispute blocking the Senate, converging both chambers' blockage just as both prepare to leave for year-end recess (House 17 Dec, Senate 18 Dec), materially raising the odds of an actual 31 Dec authorities lapse. Separately, NBC News and Reuters reported a foreign intrusion into two internal US Cyber Command networks and Chinese-origin code found in the Air Force's Platform One, prompting a DoD-wide software-factory shutdown -- officially characterized by DoD as routine, unofficially a third reported incident in the same risk class as the already-tracked Cloud One breach. The Miami G20 closed with a Trump-Xi dinner producing no confirmed trade-truce extension. Four new PENDING forecasts added (NDAA recess-slip test; Cyber Command attribution test; Platform One Chinese-code confirmation test; Megaspeed Alice Huang naming test).",
-    "updated": "2026-12-16"
+    "pending": 67,
+    "note": "2026-12-17: Three forecasts graded this cycle: CORRECT: fc-2026-12-14-nvidia-sec-formal-action (Nvidia's own delayed 10-Q, filed 9 Dec, discloses a previously undisclosed Dec 2025 federal grand jury subpoena tied to Megaspeed -- a second consecutive collection-gap correction on this topic, following the 8 Dec indictment missed in 14-15 Dec cycles); CORRECT: fc-2026-12-09-lutnick-dec17-public-format and INCORRECT: fc-2026-12-11-lutnick-format-closeddoor (the Senate Banking Committee's own hearing page confirms today's Lutnick hearing as open/hybrid, resolving two directly competing forecasts in the public-format direction). The dominant development this cycle: the House's NDAA failed a THIRD consecutive floor vote on 16 Dec -- this time a suspension-of-the-rules vote (needing two-thirds) that got only 205-216 -- making 2026 non-enactment (the first since 1961) a real, primary-source-confirmed risk rather than a single converged dispute. Separately, Nvidia's 10-Q also discloses an open board investigation into Jensen Huang's personal conduct, internal-control material weaknesses, and 8 shareholder suits, materially broadening AI-compute vendor-risk exposure beyond the already-charged intermediaries. Russia and Ukraine conducted the war's largest prisoner exchange (500-for-500, 15-16 Dec) alongside announced but unconfirmed holiday ceasefires. The Miami G20 closed with a 'Doral Declaration' (US + most members, not Brazil) using only general trade language, leaving the coincident 10 Jan 2027 trade-truce/rare-earth-suspension expiry unresolved. Four new PENDING forecasts added (NDAA 2026 non-enactment test; skinny-bill introduction test; Nvidia board-probe conclusion test; Ukraine Christmas-ceasefire-holds test).",
+    "updated": "2026-12-17"
   },
   "forecasts": [
+    {
+      "id": "fc-2026-12-17-ndaa-nonenactment-2026",
+      "date": "2026-12-17",
+      "forecast": "The FY27 NDAA will NOT be enacted into law in calendar year 2026 (no version reaching the President's desk and signed by 31 Dec), given three consecutive House floor-vote failures by three different procedural mechanisms within one week (10/15/16 Dec) and imminent recess in both chambers with no new vote confirmed.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether 2026 becomes the first year since 1961 without an enacted NDAA. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-17-ndaa-skinny-bill",
+      "date": "2026-12-17",
+      "forecast": "A narrower 'skinny' NDAA covering only essential authorities and troop pay raises (as floated by incoming House Armed Services Chair Adam Smith) will be formally introduced in the House within 30 days, as a fallback to the full $1.15T bill's three consecutive floor-vote failures.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the floated fallback becomes an actual introduced bill rather than remaining a talking point. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-17-nvidia-huang-board-probe-outcome",
+      "date": "2026-12-17",
+      "forecast": "Nvidia's board investigation (opened 8 Nov 2026) into Jensen Huang's personal relationship with a former Megaspeed executive will conclude with a disclosed public finding (clearing or faulting Huang and/or the board's own oversight decisions) within 60 days.",
+      "horizon": "0-60 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this open board-level investigation, disclosed via the 9 Dec 10-Q, reaches a public conclusion rather than remaining open-ended. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-17-ukraine-christmas-ceasefire-holds",
+      "date": "2026-12-17",
+      "forecast": "The announced 24-26 Dec holiday ceasefire between Russia and Ukraine will actually take effect and hold for its full term without an independently reported, contested violation claim from either side.",
+      "horizon": "0-9 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this specific, narrower holiday-ceasefire proposal -- distinct from the broader stalled negotiating framework -- is actually implemented and holds. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+    },
     {
       "id": "fc-2026-12-15-ndaa-fisa-decouple",
       "date": "2026-12-15",
@@ -68,9 +104,9 @@
       "date": "2026-12-14",
       "forecast": "Nvidia's disclosed board investigation and 10-Q-delay/material-weakness filing will produce at least one additional formal SEC or DOJ step (a subpoena, Wells notice, or charge) within 45 days.",
       "horizon": "0-45 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether this primary-source disclosure escalates into formal enforcement action. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-17",
+      "note": "Nvidia's own delayed 10-Q (filed 9 Dec 2026, days before this forecast was written) discloses a previously undisclosed Dec 2025 federal grand jury subpoena from the US Attorney's Office, Northern District of California, tied to Megaspeed -- satisfying the forecast's test via primary-source confirmation of a formal DOJ step. The subpoena itself predates both this forecast and the board investigation that prompted the 10-Q's delay; this program's research cycle surfaced it only this cycle, a second consecutive collection gap on this topic following the 8 Dec indictment missed in 14-15 Dec cycles."
     },
     {
       "id": "fc-2026-12-11-shutdown-brief-lapse",
@@ -86,9 +122,9 @@
       "date": "2026-12-11",
       "forecast": "Commerce Secretary Lutnick's 17 Dec Senate Banking appearance will occur as a sworn, closed-door, transcribed interview consistent with the committee's own reported plan, with its transcript released publicly afterward, rather than an open public hearing as Lutnick/Commerce have publicly claimed, within 7 days.",
       "horizon": "0-7 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Directly supersedes and tests against fc-2026-12-09-lutnick-dec17-public-format, which this program now assesses as trending INCORRECT given multiple outlets' description of the committee's closed-door plan. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-17",
+      "note": "Directly contradicted: the Senate Banking Committee's own hearing page confirms the 17 Dec hearing as an open, hybrid full-committee session, not a sworn closed-door transcribed interview. This forecast is superseded by fc-2026-12-09-lutnick-dec17-public-format, now graded CORRECT on the same evidence."
     },
     {
       "id": "fc-2026-12-11-korea-further-launch-30d",
@@ -140,9 +176,9 @@
       "date": "2026-12-09",
       "forecast": "Lutnick's Dec 17 Senate Banking appearance will occur as a public hearing (not a closed-door, transcribed-only interview), consistent with the Commerce Department's stated position rather than the committee's originally planned closed-door format.",
       "horizon": "0-10 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests which side's characterization of the format (Commerce: public; original committee plan: closed-door sworn interview) prevails. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-17",
+      "note": "The Senate Banking Committee's own hearing page confirms the 17 Dec 'Oversight of U.S. Export Controls' hearing as an open, hybrid full-committee session with Lutnick as sole witness -- matching Commerce's stated public-hearing position rather than the committee's originally reported closed-door plan."
     },
     {
       "id": "fc-2026-12-08-cr-vote-reschedule",
