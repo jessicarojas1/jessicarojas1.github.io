@@ -1,12 +1,12 @@
 {
   "updated": "2026-12-16",
   "summary": {
-    "correct": 90,
-    "incorrect": 90,
+    "correct": 92,
+    "incorrect": 91,
     "partial": 17,
-    "pending": 67,
-    "note": "2026-12-17: Three forecasts graded this cycle: CORRECT: fc-2026-12-14-nvidia-sec-formal-action (Nvidia's own delayed 10-Q, filed 9 Dec, discloses a previously undisclosed Dec 2025 federal grand jury subpoena tied to Megaspeed -- a second consecutive collection-gap correction on this topic, following the 8 Dec indictment missed in 14-15 Dec cycles); CORRECT: fc-2026-12-09-lutnick-dec17-public-format and INCORRECT: fc-2026-12-11-lutnick-format-closeddoor (the Senate Banking Committee's own hearing page confirms today's Lutnick hearing as open/hybrid, resolving two directly competing forecasts in the public-format direction). The dominant development this cycle: the House's NDAA failed a THIRD consecutive floor vote on 16 Dec -- this time a suspension-of-the-rules vote (needing two-thirds) that got only 205-216 -- making 2026 non-enactment (the first since 1961) a real, primary-source-confirmed risk rather than a single converged dispute. Separately, Nvidia's 10-Q also discloses an open board investigation into Jensen Huang's personal conduct, internal-control material weaknesses, and 8 shareholder suits, materially broadening AI-compute vendor-risk exposure beyond the already-charged intermediaries. Russia and Ukraine conducted the war's largest prisoner exchange (500-for-500, 15-16 Dec) alongside announced but unconfirmed holiday ceasefires. The Miami G20 closed with a 'Doral Declaration' (US + most members, not Brazil) using only general trade language, leaving the coincident 10 Jan 2027 trade-truce/rare-earth-suspension expiry unresolved. Four new PENDING forecasts added (NDAA 2026 non-enactment test; skinny-bill introduction test; Nvidia board-probe conclusion test; Ukraine Christmas-ceasefire-holds test).",
-    "updated": "2026-12-17"
+    "pending": 68,
+    "note": "2026-12-18: Three forecasts graded this cycle: CORRECT: fc-2026-12-07-lutnick-appears-dec17 (Lutnick testified in person at the open 17 Dec hearing as committed); CORRECT: fc-2026-12-16-ndaa-recess-slip (recess passed with no fourth House vote and no skinny-bill introduction, and coverage now frames January 2027 as the resolution window); INCORRECT: fc-2026-12-04-lutnick-testimony-slips-2027 (directly contradicted -- Lutnick testified well before any January 2027 committee transition). The dominant developments this cycle: the House recessed without a fourth NDAA vote or a 'skinny' authorities-bill fallback, converting prior uncertainty into a strengthening January-2027-resolution assessment; Secretary Lutnick's combative Senate Banking testimony shifted blame to Biden-era chip approvals and his own trade staff, disclosed Jensen Huang's $40B complaint text, and predicted an imminent Alice Huang charge; CISA added a new critical, AI-exploited VMware vCenter zero-day (CVE-2026-123903) and an ONLYOFFICE flaw to KEV with a same-day federal deadline; and North Korea ended its brief pause with a 16 Dec West Sea launch ahead of a fourth Lee-Trump summit at Mar-a-Lago carrying a South Korean nuclear-submarine-fuel agenda. Four new PENDING forecasts added (vCenter/ONLYOFFICE DIB-victim test; North Korea further-test-14d; Lee-Trump nuclear-fuel-outcome test; Lutnick's Alice Huang prediction test).",
+    "updated": "2026-12-18"
   },
   "forecasts": [
     {
@@ -554,9 +554,9 @@
       "date": "2026-12-04",
       "forecast": "Commerce Secretary Lutnick's Senate Banking testimony will not occur before the committee changes hands in January 2027, confirming this cycle's reported deferral.",
       "horizon": "0-45 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the reported timing deferral holds or a hearing is still scheduled before year-end. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-18",
+      "note": "Directly contradicted: Lutnick testified on 17 Dec 2026, well before any January 2027 committee transition, resolving the earlier reported-deferral framing in the opposite direction from this forecast."
     },
     {
       "id": "fc-2026-12-04-huang-sec-action",
@@ -581,9 +581,9 @@
       "date": "2026-12-07",
       "forecast": "Commerce Secretary Lutnick will appear at the rescheduled 17 Dec Senate Banking hearing as he has publicly committed ('See you on the 17th'), rather than requiring the authorized subpoena to actually be issued, within 10 days.",
       "horizon": "0-10 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the authorized subpoena mechanism is actually needed, or whether Lutnick's public commitment holds. Directly supersedes and tests against fc-2026-12-04-lutnick-testimony-slips-2027, which this program now assesses as likely INCORRECT. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-18",
+      "note": "Lutnick testified in person at the open, hybrid 17 Dec Senate Banking hearing as scheduled, in a combative roughly three-hour session, without the authorized subpoena being invoked."
     },
     {
       "id": "fc-2026-12-07-hormuz-no-iran-retaliation",
@@ -2354,9 +2354,9 @@
       "date": "2026-12-16",
       "forecast": "Congress will adjourn for year-end recess (House ~17 Dec, Senate ~18 Dec) without final passage of the FY27 NDAA in either chamber, pushing any resolution into January 2027, rather than a last-minute pre-recess passage or a standalone authorities patch being enacted before recess.",
       "horizon": "0-3 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the House's and Senate's now-converged Iran-funding obstacle is resolved before recess, given the decoupled NDAA rule's second floor failure (212-216, 15 Dec). Tracked on the CMMC Implementation thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-18",
+      "note": "No further House vote occurred after 16 Dec, no standalone authorities patch was enacted, and multiple outlets (Roll Call, Deseret News, MeriTalk) now explicitly frame January 2027 as the resolution window."
     },
     {
       "id": "fc-2026-12-16-cybercom-attribution",
@@ -2384,6 +2384,30 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the 'Owner-1' reference converts into a formal charge against Alice Huang by name, now that charges against three other individuals already exist. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-18-vcenter-dib-victim",
+      "date": "2026-12-18",
+      "forecast": "A named DIB/federal-contractor victim of the 15 Dec VMware vCenter (CVE-2026-123903) or ONLYOFFICE (CVE-2026-142119) KEV entries will be publicly identified within 30 days.",
+      "outcome": "PENDING"
+    },
+    {
+      "id": "fc-2026-12-18-nk-further-test-14d",
+      "date": "2026-12-18",
+      "forecast": "North Korea will conduct at least one further confirmed missile or weapons test within 14 days of the 16 Dec West Sea launch, continuing its resumed testing cadence rather than reverting to a multi-week pause.",
+      "outcome": "PENDING"
+    },
+    {
+      "id": "fc-2026-12-18-lee-trump-nuclear-fuel-outcome",
+      "date": "2026-12-18",
+      "forecast": "The 18-19 Dec Lee-Trump Mar-a-Lago summit will produce a specific, named agreement or announced pathway on South Korean nuclear-submarine fuel supply or enrichment authority (not merely a general statement of support) within the summit's own readout or within 7 days.",
+      "outcome": "PENDING"
+    },
+    {
+      "id": "fc-2026-12-18-alicehuang-lutnick-prediction",
+      "date": "2026-12-18",
+      "forecast": "Secretary Lutnick's 17 Dec prediction that DOJ will indict Alice Huang 'very soon' will be borne out by an actual formal charge naming her within 30 days -- a narrower test than the existing 45-day window tracked since 16 Dec.",
+      "outcome": "PENDING"
     }
   ]
 }
