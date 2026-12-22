@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "summary": {
     "correct": 94,
     "incorrect": 94,
     "partial": 17,
-    "pending": 67,
-    "note": "2026-12-21: Five forecasts graded this cycle: CORRECT: fc-2026-12-17-ndaa-nonenactment-2026 and fc-2026-12-14-ndaa-dec31-deadline (the Senate's 56-42 cloture failure on 20 Dec, with no further scheduled session before the 119th Congress convenes 3 Jan 2027, confirms 2026 as the first calendar year without an enacted NDAA since 1961); INCORRECT: fc-2026-12-18-lee-trump-nuclear-fuel-outcome (the summit produced no joint statement and only an agreement to 'resume' consultations, no concrete agreement); INCORRECT (backlog): fc-2026-12-08-mqm170-seizure-centcom-response and fc-2026-12-02-hormuz-mine-claim-surge-corroboration (both windows lapsed with no CENTCOM response or independent corroboration found). The dominant developments this cycle: the Senate's cloture failure makes the NDAA's non-enactment a confirmed historical fact rather than a strengthening risk, deferring Golden Dome funding/reorganization and AI-chip export riders to the 119th Congress with a live 31 Dec authorities-lapse question; Hormuz tanker attacks sustained a record, wartime-high tempo through 21 Dec; CISA's 16 Dec KEV batch (a record 22 entries) was anchored by a CVSS-10 Cisco ASA/FTD VPN flaw Cisco confirms was exploited six-plus weeks before disclosure, with no workaround; and the Lee-Trump summit under-delivered on South Korea's nuclear-submarine-fuel ask. Four new PENDING forecasts added (120th-Congress NDAA reintroduction; Cisco ASA/FTD DIB-victim test; Korea submarine-consultations-restart test; China trade-truce formal-text test).",
-    "updated": "2026-12-21"
+    "pending": 69,
+    "note": "2026-12-22: No forecasts graded this cycle (nothing newly resolved with sufficient evidence); two new PENDING forecasts added: fc-2026-12-22-blacksea-article4 (tests whether Romania or another NATO member invokes Article 4 over the 18 Dec drone strikes inside Romanian territorial waters -- a collection gap from the 21 Dec cycle, corrected today) and fc-2026-12-22-magnet-upstream-waiver (tests whether DoW bridges the stricter 1 Jan 2027 upstream rare-earth-magnet sourcing rule via waivers, as industry analysts expect). The dominant developments this cycle: a materially significant Black Sea incident (drones striking three ships inside NATO-member Romanian waters, 18 Dec, captain missing) was missed in the 21 Dec cycle and is corrected here; reporting clarifies the NDAA's 31 Dec lapse risk is narrower than previously framed (specific bonus/special-pay authorities and procurement provisions, not regular troop pay), with a 'skinny NDAA' now floated for January; and the DFARS rare-earth-magnet rule becomes categorically stricter on 1 Jan 2027 (upstream mining/refining/separation restriction), independent of the China trade-truce talks, with waivers the likely near-term bridge per industry analysts.",
+    "updated": "2026-12-22"
   },
   "forecasts": [
     {
@@ -2446,6 +2446,24 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether Beijing's 17 Dec 'work toward extending' statement converts into settled, published terms before the coincident truce/rare-earth-suspension expiry. Tracked on the Critical Minerals / Rare-Earth Magnets and China-Taiwan Pressure / Trump-Xi Summit threads."
+    },
+    {
+      "id": "fc-2026-12-22-blacksea-article4",
+      "date": "2026-12-22",
+      "forecast": "Romania or another NATO member will NOT formally invoke Article 4 consultations over the 18 Dec Black Sea drone strikes on three ships in Romanian territorial waters within 14 days, consistent with the established pattern of condemnation without Article 4/5 invocation.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether a strike landing squarely inside NATO sovereign waters (a different category than prior international-water shadow-fleet strikes) changes the alliance's practical response threshold. Tracked on the Black Sea Maritime Attack Campaign thread."
+    },
+    {
+      "id": "fc-2026-12-22-magnet-upstream-waiver",
+      "date": "2026-12-22",
+      "forecast": "The Department of War will issue at least one case-by-case waiver, or publish a waiver-process framework, for the 1 Jan 2027 DFARS upstream (mining/refining/separation) rare-earth-magnet restriction within 30 days of its effective date, given industry assessments that domestic/allied separation capacity is not ready to meet the new standard.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the statutorily stricter upstream sourcing rule (Section 854, FY2024 NDAA) that supersedes the melt-or-pour-only rule on 1 Jan 2027 is bridged via waivers as analysts (S&P Global) expect, rather than strict enforcement or a blanket delay. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
     }
   ]
 }
