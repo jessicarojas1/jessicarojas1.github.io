@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "summary": {
     "correct": 94,
     "incorrect": 94,
-    "partial": 17,
-    "pending": 69,
-    "note": "2026-12-22: No forecasts graded this cycle (nothing newly resolved with sufficient evidence); two new PENDING forecasts added: fc-2026-12-22-blacksea-article4 (tests whether Romania or another NATO member invokes Article 4 over the 18 Dec drone strikes inside Romanian territorial waters -- a collection gap from the 21 Dec cycle, corrected today) and fc-2026-12-22-magnet-upstream-waiver (tests whether DoW bridges the stricter 1 Jan 2027 upstream rare-earth-magnet sourcing rule via waivers, as industry analysts expect). The dominant developments this cycle: a materially significant Black Sea incident (drones striking three ships inside NATO-member Romanian waters, 18 Dec, captain missing) was missed in the 21 Dec cycle and is corrected here; reporting clarifies the NDAA's 31 Dec lapse risk is narrower than previously framed (specific bonus/special-pay authorities and procurement provisions, not regular troop pay), with a 'skinny NDAA' now floated for January; and the DFARS rare-earth-magnet rule becomes categorically stricter on 1 Jan 2027 (upstream mining/refining/separation restriction), independent of the China trade-truce talks, with waivers the likely near-term bridge per industry analysts.",
-    "updated": "2026-12-22"
+    "partial": 18,
+    "pending": 71,
+    "note": "2026-12-23: One forecast graded PARTIAL (fc-2026-12-08-rareearth-waiver-formalized) -- a primary document (EO 14415) does confirm the waiver mechanism's governing policy, but its substance is the reverse of the reported 'case-by-case waiver' framing: it narrows routine waivers rather than formalizing them. Three new PENDING forecasts added: fc-2026-12-23-magnet-mitigation-plan-criteria (tests whether DoW publishes mitigation-plan criteria before the 1 Jan 2027 deadline), fc-2026-12-23-nato-counterdrone-operational (tests whether the reported Romania counter-drone deployment is corroborated and reaches operational status by 31 Jan 2027), and fc-2026-12-23-ndaa-duckworth-iranrider-vote (tests whether Senate leadership grants Duckworth's Iran-rider vote condition for skinny-NDAA support). The dominant development this cycle: Executive Order 14415 turns out to narrow, not formalize, routine rare-earth-magnet waivers from 1 Jan 2027, materially sharpening the DIB materials-compliance risk this program had assessed as more manageable on 22 Dec; NATO fielded (not just discussed) counter-drone capability in Romania without invoking Article 4; CENTCOM broke its apparent silence on the Hormuz attack tempo only to minimize it, against an independent 'severe' threat rating; and Japan's 18 Dec National Security Strategy revision confirmed a major, quietly-covered allied defense-spending increase.",
+    "updated": "2026-12-23"
   },
   "forecasts": [
     {
@@ -212,9 +212,9 @@
       "date": "2026-12-08",
       "forecast": "The Pentagon's reported case-by-case waiver policy for Chinese critical minerals (per Bloomberg Government sourcing) will be confirmed via a primary DoD policy document or official statement, rather than remaining anonymously sourced, within 21 days.",
       "horizon": "0-21 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether this reported US-side policy-easing signal is substantiated on the record. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+      "outcome": "PARTIAL",
+      "resolvedDate": "2026-12-23",
+      "note": "A primary document -- Executive Order 14415 (20 Jul 2026) -- does govern the waiver mechanism, confirmed via law-firm analyses (Orrick, Steptoe, Holland & Knight) citing its text. But it confirms the opposite of the reported 'case-by-case waiver policy' framing: rather than formalizing routine waivers, the EO directs DoW to cease issuing them from 1 Jan 2027, replacing them with a narrower DoW-approved mitigation-plan process. Graded PARTIAL: the underlying policy mechanism is now confirmed on the record, but its substance is the reverse of what the reported framing anticipated. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
     },
     {
       "id": "fc-2026-12-03-huang-chip-diversion-fallout",
@@ -844,7 +844,7 @@
       "horizon": "0-14 days",
       "outcome": "PARTIAL",
       "resolvedDate": "2026-09-11",
-      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range — but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range \u2014 but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-10-kev-networkedge",
@@ -853,7 +853,7 @@
       "horizon": "0-30 days",
       "outcome": "CORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate — well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
+      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate \u2014 well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
     },
     {
       "id": "fc-2026-09-11-bahrain-basing",
@@ -871,7 +871,7 @@
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "The meeting was postponed entirely rather than held — it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "The meeting was postponed entirely rather than held \u2014 it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-11-pipeline",
@@ -1407,11 +1407,11 @@
     {
       "id": "fc-2026-10-06-moldova-nato-commitment",
       "date": "2026-10-06",
-      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chișinau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
+      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chi\u0219inau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-10-14",
-      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~€50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~\u20ac50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     },
     {
       "id": "fc-2026-10-06-flydubai-reversal-effect",
@@ -2464,6 +2464,33 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the statutorily stricter upstream sourcing rule (Section 854, FY2024 NDAA) that supersedes the melt-or-pour-only rule on 1 Jan 2027 is bridged via waivers as analysts (S&P Global) expect, rather than strict enforcement or a blanket delay. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
+    {
+      "id": "fc-2026-12-23-magnet-mitigation-plan-criteria",
+      "date": "2026-12-23",
+      "forecast": "The Department of War will NOT publish formal mitigation-plan approval criteria for the EO 14415 critical-minerals waiver-cessation regime before the 1 Jan 2027 DFARS upstream magnet rule takes effect, leaving contractors to file against incomplete guidance.",
+      "horizon": "0-9 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether DoW provides operational clarity before the deadline it is enforcing. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
+    {
+      "id": "fc-2026-12-23-nato-counterdrone-operational",
+      "date": "2026-12-23",
+      "forecast": "The NATO counter-drone jamming/interception systems reportedly fielded in Romania will be confirmed (via an on-record NATO, allied government, or Romanian MoD statement) as operational by 31 Jan 2027, consistent with the single-sourced Reuters timeline.",
+      "horizon": "0-39 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the single-sourced equipment-deployment report is corroborated on the record and whether the stated January timeline holds. Tracked on the Black Sea Maritime Attack Campaign thread."
+    },
+    {
+      "id": "fc-2026-12-23-ndaa-duckworth-iranrider-vote",
+      "date": "2026-12-23",
+      "forecast": "Senate leadership will NOT grant Sen. Duckworth a floor vote on her Iran-war-funding-restriction amendment as a condition of skinny-NDAA consideration within 30 days, consistent with the same leadership reluctance that avoided scheduling it before the full bill's 20 Dec cloture failure.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the precondition Duckworth has set for her support is met, which would determine whether the skinny NDAA reproduces the full bill's deadlock. Tracked on the CMMC Implementation thread."
     }
   ]
 }
