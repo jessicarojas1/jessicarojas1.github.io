@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": {
     "correct": 94,
     "incorrect": 94,
     "partial": 18,
-    "pending": 71,
-    "note": "2026-12-23: One forecast graded PARTIAL (fc-2026-12-08-rareearth-waiver-formalized) -- a primary document (EO 14415) does confirm the waiver mechanism's governing policy, but its substance is the reverse of the reported 'case-by-case waiver' framing: it narrows routine waivers rather than formalizing them. Three new PENDING forecasts added: fc-2026-12-23-magnet-mitigation-plan-criteria (tests whether DoW publishes mitigation-plan criteria before the 1 Jan 2027 deadline), fc-2026-12-23-nato-counterdrone-operational (tests whether the reported Romania counter-drone deployment is corroborated and reaches operational status by 31 Jan 2027), and fc-2026-12-23-ndaa-duckworth-iranrider-vote (tests whether Senate leadership grants Duckworth's Iran-rider vote condition for skinny-NDAA support). The dominant development this cycle: Executive Order 14415 turns out to narrow, not formalize, routine rare-earth-magnet waivers from 1 Jan 2027, materially sharpening the DIB materials-compliance risk this program had assessed as more manageable on 22 Dec; NATO fielded (not just discussed) counter-drone capability in Romania without invoking Article 4; CENTCOM broke its apparent silence on the Hormuz attack tempo only to minimize it, against an independent 'severe' threat rating; and Japan's 18 Dec National Security Strategy revision confirmed a major, quietly-covered allied defense-spending increase.",
-    "updated": "2026-12-23"
+    "pending": 74,
+    "note": "2026-12-24: No forecast resolution forced this cycle (holiday-week news lull; the Christmas-ceasefire forecast window has only just opened). Three new PENDING forecasts added: fc-2026-12-24-s6088-signature (tests whether Trump signs the newly passed Export Controls Modernization Act within 14 days), fc-2026-12-24-magnet-fca-referral (tests whether a False Claims Act referral tied to a magnet mitigation-plan filing emerges within 45 days of the 1 Jan 2027 deadline), and fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim (tests whether a contested violation claim emerges before the 26 Dec close of the Christmas ceasefire window). The dominant development this cycle: Congress passed the Export Controls Modernization Act (S.6088) -- combining the AI Overwatch Act, Chip Security Act, and MATCH Act -- by unanimous Senate consent and a 331-0 House vote, sending it to an uncertain presidential signature; and new law-firm/trade-press analysis specified that the DoW rare-earth-magnet mitigation-plan path carries False Claims Act exposure, sharpening the 1 Jan 2027 compliance picture.",
+    "updated": "2026-12-24"
   },
   "forecasts": [
     {
@@ -844,7 +844,7 @@
       "horizon": "0-14 days",
       "outcome": "PARTIAL",
       "resolvedDate": "2026-09-11",
-      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range \u2014 but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "Kpler (10-day average ~13/day) and Lloyd's List Intelligence (~12/day, 26 Aug-1 Sep) converge closely with each other on day 1 of the window, meaningfully narrowing the range — but a lower single-day operational figure (7 transits on 9 Sep) and the war-risk-insurance-based 'effectively closed' framing remain unreconciled with the AIS-tracker consensus, so this is a partial rather than full reconciliation. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-10-kev-networkedge",
@@ -853,7 +853,7 @@
       "horizon": "0-30 days",
       "outcome": "CORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate \u2014 well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
+      "note": "Cisco Talos publicly attributed active FMC exploitation to three clusters, including one assessed high-confidence to overlap with Russian GRU-linked Sandworm tooling and one assessed high-confidence as a Qilin ransomware affiliate — well within the 30-day window. Tracked on the Actively Exploited Edge / DevOps / AI-Infra CVEs thread."
     },
     {
       "id": "fc-2026-09-11-bahrain-basing",
@@ -871,7 +871,7 @@
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-09-14",
-      "note": "The meeting was postponed entirely rather than held \u2014 it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "note": "The meeting was postponed entirely rather than held — it produced no arrangement of any kind, informal or otherwise. A narrower bilateral Iran-Oman shipping-lane track and a newly opened Iran-UAE channel (BRICS summit, 13 Sep) continue separately. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     },
     {
       "id": "fc-2026-09-11-pipeline",
@@ -1407,11 +1407,11 @@
     {
       "id": "fc-2026-10-06-moldova-nato-commitment",
       "date": "2026-10-06",
-      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chi\u0219inau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
+      "forecast": "NATO Deputy Secretary General Shekerinska's visit to Chișinau (10/8-9) will produce a concrete new support commitment to Moldova (funding, air-defense assets, or a formal statement beyond reaffirming solidarity) within 14 days.",
       "horizon": "0-14 days",
       "outcome": "INCORRECT",
       "resolvedDate": "2026-10-14",
-      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~\u20ac50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "note": "The visit occurred as scheduled 8-9 Oct and, per available reporting (NATO's own release, Brussels Times), produced reaffirmation of the existing ~€50M Defence Capacity Building package and cyber-defense cooperation rather than any new, concrete commitment. Graded on the triggering event's own already-decided outcome rather than waiting out the remainder of the 14-day window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     },
     {
       "id": "fc-2026-10-06-flydubai-reversal-effect",
@@ -2491,6 +2491,33 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the precondition Duckworth has set for her support is met, which would determine whether the skinny NDAA reproduces the full bill's deadlock. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-24-s6088-signature",
+      "date": "2026-12-24",
+      "forecast": "President Trump will sign the Export Controls Modernization Act (S.6088) into law, rather than veto it or allow it to lapse, within 14 days, given its unanimous Senate consent and 331-0 House margin making a veto politically costly.",
+      "horizon": "0-14 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the near-unanimous congressional margin translates into a signature despite reported administration ambivalence and Japanese/EU/Chinese objections. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-24-magnet-fca-referral",
+      "date": "2026-12-24",
+      "forecast": "No publicly reported False Claims Act referral or enforcement action tied to a rare-earth-magnet mitigation-plan filing will emerge within 45 days of the 1 Jan 2027 deadline taking effect, given the newness of the mechanism and DoW's likely initial focus on processing rather than enforcement.",
+      "horizon": "0-45 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests how quickly the newly specified mitigation-plan FCA exposure translates into an actual enforcement action versus remaining a latent risk. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+    },
+    {
+      "id": "fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim",
+      "date": "2026-12-24",
+      "forecast": "At least one contested-violation claim from either Russia or Ukraine will emerge before the 24-26 Dec Christmas ceasefire window closes, consistent with the base rate established by prior holiday/energy-infrastructure pauses this year.",
+      "horizon": "0-2 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "A same-window refinement of fc-2026-12-17-ukraine-christmas-ceasefire-holds, written as the ceasefire window itself opens. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     }
   ]
 }
