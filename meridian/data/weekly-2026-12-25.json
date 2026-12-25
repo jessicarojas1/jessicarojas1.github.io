@@ -1,0 +1,289 @@
+{
+  "kind": "weekly",
+  "weekOf": "2026-12-19 to 2026-12-25",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": {
+    "generatedBy": "scheduled",
+    "model": "claude-sonnet-5",
+    "generatedAt": "2026-12-25T11:05:00Z",
+    "webSearch": true
+  },
+  "executiveSummary": "The week converted two of the year's largest running risks from pending to resolved, while opening or sharpening three others that remain genuinely undecided. The FY27 NDAA's Senate cloture failure (56-42, 20 Dec) made 2026 the first calendar year without an enacted defense authorization bill since 1961, deferring Golden Dome's funding/reorganization, AI-chip export riders, and a swath of program authorizations into a more Democratic-leaning 120th Congress, with a narrow but real 31 Dec lapse in bonus/special-pay authorities (not blanket military pay, as initially framed). In its place, Congress passed the Export Controls Modernization Act (S.6088) by near-unanimous vote, but President Trump's signature is a live, contested decision -- not the formality near-unanimous passage implied -- amid formal Japanese and EU objections to its MATCH Act provisions, a Chinese retaliation threat, and reported congressional preparation to override a veto. The US-China trade truce was formally extended six months to 10 July 2027, removing a near-term tariff cliff without resolving the underlying rare-earth-export dispute. Two threats accelerated sharply: the Strait of Hormuz tanker-attack campaign roughly doubled its prior eight-month pace in nine days even as CENTCOM publicly minimized its significance, and the Black Sea maritime-attack campaign crossed into a NATO member's own territorial waters (Romania, 18 Dec) without triggering Article 4/5 consultation -- NATO's chosen response is quiet capability-building, not procedural escalation. The defense-industrial-base rare-earth-magnet compliance picture whipsawed within the week itself, from a narrowing, FCA-exposed waiver regime under Executive Order 14415 (23-24 Dec) to softer signals of flexible DoW administration (25 Dec), leaving firms with Chinese-origin magnet inputs a genuinely unresolved compliance posture seven days before the 1 Jan 2027 deadline. Leadership should treat this week as net-destabilizing on process (legislative paralysis, contested export-control enactment) even as two acute financial/trade risks (NDAA-linked funding cliffs, the China tariff truce) were pushed out rather than resolved.",
+  "whatChanged": [
+    "FY27 NDAA formally failed to enact in calendar 2026 (Senate 56-42 cloture failure, 20 Dec) -- the first non-enactment since 1961 -- deferring Golden Dome funding/reorganization, AI-chip export riders, and program authorizations to the 120th Congress, with lapsed bonus/special-pay (not blanket pay) authorities at 31 Dec.",
+    "Congress passed the Export Controls Modernization Act (S.6088) near-unanimously (Senate by unanimous consent; House 331-0, 21 Dec), folding in the AI Overwatch, Chip Security, and MATCH Acts, but Trump remains publicly noncommittal ('We'll see') with a ~1 Jan 2027 deadline to sign, veto, or let it lapse via pocket veto.",
+    "Japan's Trade Minister and the EU's Trade Commissioner formally objected to S.6088's extraterritorial MATCH Act provisions; China's Commerce Ministry threatened 'resolute measures'; reporting indicates Congress may have override votes and could reconvene to use them.",
+    "The US-China trade truce (Busan Agreement) was formally extended six months, from 10 Jan 2027 to 10 July 2027, confirmed jointly by Treasury Secretary Bessent and USTR Greer -- but without a Chinese commitment to resume rare-earth exports at a normal pace.",
+    "Drones struck three commercial ships inside Romanian territorial waters (18 Dec, surfaced as a corrected collection gap on 22 Dec) -- the first Black Sea incident of this campaign to land inside a NATO member's own waters rather than international waters or a third country's coast.",
+    "The Strait of Hormuz tanker-attack campaign reached a new record tempo (~10 vessels struck in the 9 days since 15 Dec vs. ~5 in the prior 8 months combined), while CENTCOM's first substantive public comment on the tempo (19 Dec, surfaced 23 Dec) explicitly minimized its strategic effect.",
+    "The rare-earth-magnet DIB compliance outlook reversed direction twice within the week: 23-24 Dec reporting (EO 14415 text, law-firm analysis) showed DoW narrowing routine waivers to an FCA-exposed mitigation-plan path from 1 Jan 2027; 25 Dec reporting (S&P Global/Oregon Group) suggested DoW may instead administer renewable, up-to-two-year waivers for critical systems.",
+    "Russia and Ukraine's 24-26 Dec Christmas ceasefire took effect but both sides immediately traded violation accusations, confirming (for a third holiday pause this year) that contested claims, not a clean hold, is this war's pattern."
+  ],
+  "trendsEmerging": [
+    {
+      "trend": "A persistent gap between US official messaging (minimizing) and independent ground-truth indicators (severe/record) is becoming the defining analytic fact on multiple fronts, not a one-off framing dispute.",
+      "evidence": "CENTCOM calling the record Hormuz tempo of 'little strategic effect' while JMIC holds the region at 'severe' with traffic ~80% below pre-conflict levels; the same minimize-vs.-independent-monitor pattern now visible on two separate threads in one week.",
+      "soWhat": "Leadership should weight independent trackers (JMIC, UKMTO, Lloyd's List) over official USG characterizations when calibrating Gulf-adjacent operational and insurance risk.",
+      "confidence": "HIGH"
+    },
+    {
+      "trend": "Major defense/tech policy is increasingly being resolved through recess-timing and procedural brinkmanship (pocket vetoes, cloture failures, override threats) rather than ordinary floor process.",
+      "evidence": "The NDAA's death by three separate procedural-mechanism failures in one week; S.6088 now facing a possible pocket veto because Congress is in recess, with lawmakers reportedly weighing reconvening specifically to override.",
+      "soWhat": "Treat enactment timelines for any pending defense-adjacent legislation as contingent on calendar mechanics, not stated legislative intent.",
+      "confidence": "HIGH"
+    },
+    {
+      "trend": "Unilateral US export-control extraterritoriality is now drawing simultaneous formal objections from close allies (Japan, EU), not just the traditional US-China axis.",
+      "evidence": "Japan's Akazawa and the EU's Sefcovic both formally objected to S.6088's MATCH Act provision compelling foreign firms to apply US controls within 150 days.",
+      "soWhat": "AI-hardware and semiconductor-equipment supply chains should prepare for a three-way friction point (US-China, US-Japan, US-EU) regardless of how Trump resolves the signature decision.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "NATO's practical doctrine for responding to gray-zone/hybrid attacks, even inside a member's own territorial waters, is quiet capability-building rather than Article 4/5 invocation.",
+      "evidence": "No Article 4/5 consultation was invoked after the 18 Dec Romanian-waters strikes; NATO's visible response was fielding jamming/interception equipment and patrol aircraft, expected operational only in January.",
+      "soWhat": "A materially higher-severity trigger than previously assumed may be required before NATO escalates procedurally; firms should not assume a Black Sea incident automatically produces an alliance-level response.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "DIB rare-earth-magnet compliance guidance is unstable week to week, swinging between 'hard narrowing' and 'flexible administration' readings of the same Executive Order just before it takes effect.",
+      "evidence": "23-24 Dec law-firm analysis of EO 14415 stressed FCA exposure and a narrowed waiver path; 25 Dec industry/DoW-sourced reporting described likely renewable relief for critical systems.",
+      "soWhat": "DoW itself may not have settled its own implementation approach one week out -- firms should prepare documentation for the stricter reading while monitoring for the softer one.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "gotWorse": [
+    "FY27 NDAA: moved from 'stalled, at risk' to a confirmed historic non-enactment -- the first since 1961.",
+    "Strait of Hormuz: attack tempo hit a new war-record pace, roughly doubling the prior eight-month rate in nine days.",
+    "Black Sea: escalated from international-waters shadow-fleet incidents to a direct strike inside NATO member Romania's own territorial waters.",
+    "S.6088 chip-export bill: moved from a presumed signature formality to a genuinely contested outcome with a live pocket-veto/override scenario and simultaneous Japan/EU/China objections.",
+    "Rare-earth-magnet DIB compliance: the administration directing the 1 Jan 2027 waiver mechanism is itself narrowing the escape valve the deadline's compliance burden depends on (per the 23-24 Dec reading)."
+  ],
+  "gotBetter": [
+    "US-China trade relationship: the tariff-truce cliff was pushed six months out to 10 July 2027, removing a near-term escalation trigger.",
+    "Rare-earth waiver administration: 25 Dec reporting suggests DoW may lean toward accommodation (renewable, up to two-year waivers for critical systems) rather than the harsher FCA-exposed-only reading from 23-24 Dec.",
+    "Ukraine: no long-range strike on either capital has been reported since the Christmas truce began, a real if partial reduction in the war's most severe strike category despite contested frontline claims.",
+    "AUKUS Pillar 1: steady incremental workforce progress (Pearl Harbor submarine-maintenance training, USS Colorado maintenance at HMAS Stirling) continued independent of the NDAA's stalled status."
+  ],
+  "newsCycleMissed": [
+    "Japan's 18 Dec National Security Strategy revision -- roughly $556-558B in five-year security spending, nearly double the prior plan -- is a major allied A&D demand signal that drew comparatively little coverage against the louder Black Sea and NDAA stories.",
+    "The 18 Dec Romanian-territorial-waters drone strikes were themselves a multi-day collection gap before surfacing on 22 Dec; a strike inside NATO's own waters is categorically more significant than the shadow-fleet incidents tracked since October and should have led coverage sooner.",
+    "Reports that Congress may reconvene specifically to override a Trump veto of S.6088 are a notable institutional-assertiveness data point that most coverage subordinated to the simpler 'will he sign' framing.",
+    "Outgoing HASC Chair Mike Rogers' explicit refusal to back even a 'skinny' NDAA in the 120th Congress sits in direct tension with incoming Chair Adam Smith's openness to one -- a genuine intra-GOP fracture on the fallback path that the 'skinny bill coming in January' narrative mostly glossed over."
+  ],
+  "assumptionsChanged": [
+    {
+      "was": "A skinny/narrow NDAA fallback in January is the low-friction path to restoring lapsed authorities.",
+      "now": "Duckworth's Iran-rider vote condition plus outgoing HASC Chair Rogers' stated refusal to back a skinny bill at all show the same structural blocker that killed the full bill could resurface on any narrower vehicle.",
+      "implication": "Treat restoration of bonus/special-pay and program authorities as contested through at least early February 2027, not a quick January fix."
+    },
+    {
+      "was": "DoW's post-1-Jan-2027 rare-earth waiver mechanism would be a routine administrative bridge past the stricter sourcing rule.",
+      "now": "EO 14415's text directs DoW to cease routine waivers from 1 Jan 2027, leaving only an FCA-exposed mitigation-plan path or a harder national-security waiver -- though the newest reporting suggests more flexible administration may still follow.",
+      "implication": "DIB firms with Chinese-origin magnet inputs face real near-term compliance and legal exposure, not a presumed grace period; watch DoW's actual administration in the first weeks of January before concluding either reading is correct."
+    },
+    {
+      "was": "CENTCOM's public silence on the Hormuz attack tempo meant the official US position was simply unstated.",
+      "now": "CENTCOM has spoken, but to explicitly minimize the campaign's strategic significance even as independent monitors (JMIC) hold the region at 'severe' and raw attack tempo hits a new record.",
+      "implication": "The US-messaging-vs-ground-truth gap, not an information void, is now the analytically significant fact on this thread."
+    }
+  ],
+  "threatsAccelerating": [
+    "Strait of Hormuz tanker-attack campaign (new record tempo; no CENTCOM-reported sign of de-escalation)",
+    "Black Sea hybrid/gray-zone attacks, now reaching into a NATO member's own territorial waters",
+    "DIB rare-earth-magnet compliance exposure under a narrowing waiver regime, seven days before the 1 Jan 2027 deadline"
+  ],
+  "opportunitiesEmerging": [
+    "Japan's near-doubled five-year defense-spending plan (~$556-558B) is a major allied demand signal for Indo-Pacific-facing A&D and industrial-base suppliers.",
+    "Counter-UAS/counter-drone contracting continued independent of the NDAA's stalled status (DZYNE Technologies' $500M IDIQ; Army SMDC's ~$967M Huntsville-area award), evidence that lower-visibility program funding is insulated from the top-line legislative fight.",
+    "SpaceX Starship Flight 16's first full booster-and-ship recovery is a genuine reusability milestone with long-run launch-cost implications for proliferated-constellation programs such as Golden Dome, even though Starship is not currently a national-security launch vehicle."
+  ],
+  "threadMovement": [
+    {
+      "thread": "U.S.-Iran Conflict / Strait of Hormuz",
+      "from": "RED -- sustained high attack tempo",
+      "to": "RED -- confirmed new record tempo, with a widening CENTCOM-vs-ground-truth messaging gap",
+      "note": "Attack tempo roughly doubled the prior eight-month rate in the week's final nine days; CENTCOM's 19 Dec comments explicitly minimized significance."
+    },
+    {
+      "thread": "CMMC Implementation (NDAA/authorities proxy)",
+      "from": "YELLOW -- non-enactment a live risk",
+      "to": "YELLOW -- non-enactment now a confirmed historical fact",
+      "note": "56-42 Senate cloture failure (20 Dec) made 2026 the first year without an enacted NDAA since 1961."
+    },
+    {
+      "thread": "Critical Minerals / Rare-Earth Magnets",
+      "from": "RED -- waiver narrowing under EO 14415",
+      "to": "RED -- narrowing confirmed, but with a countervailing 25 Dec report of likely flexible administration",
+      "note": "Net direction remains unresolved heading into the 1 Jan 2027 deadline."
+    },
+    {
+      "thread": "Black Sea Maritime Attack Campaign",
+      "from": "Elevated -- international-waters shadow-fleet incidents",
+      "to": "RED -- escalating",
+      "note": "First strike inside a NATO member's own territorial waters (Romania, 18 Dec); NATO's response is capability-building, not Article 4/5."
+    },
+    {
+      "thread": "China-Taiwan Pressure / Trump-Xi Summit",
+      "from": "GREEN -- uncertain truce outlook ahead of the 10 Jan 2027 expiry",
+      "to": "GREEN -- deescalating on trade, with the rare-earth dispute structurally unresolved through mid-2027",
+      "note": "Formal six-month truce extension to 10 July 2027 confirmed by joint Treasury/USTR statement."
+    },
+    {
+      "thread": "DoD/Federal AI Governance & Vendor Policy",
+      "from": "RED -- S.6088 treated as a near-formality awaiting signature",
+      "to": "RED -- genuinely contested (Trump noncommittal, formal allied objections, live pocket-veto/override scenario)",
+      "note": "Japan and the EU formally objected to the MATCH Act provisions; China threatened retaliatory measures."
+    },
+    {
+      "thread": "Ukraine Ceasefire Diplomacy / Zaporizhzhia",
+      "from": "YELLOW -- information gap on front-line activity",
+      "to": "YELLOW -- contested-claim pattern confirmed for a third holiday pause",
+      "note": "Christmas ceasefire took effect but produced immediate, mutual violation accusations, resolving two scorecard forecasts."
+    }
+  ],
+  "decisionsApproaching": [
+    {
+      "decision": "Trump signs, vetoes, or pocket-vetoes S.6088 (Export Controls Modernization Act)",
+      "by": "~1 Jan 2027",
+      "why": "Near-unanimous congressional passage is in tension with Trump's stated stock-price/trade-war concerns and formal Japanese/EU objections; Congress reportedly holds override votes and may reconvene to use them."
+    },
+    {
+      "decision": "DoW's administration of post-1-Jan-2027 rare-earth-magnet waivers (routine vs. FCA-exposed mitigation-plan-only)",
+      "by": "1 Jan 2027",
+      "why": "Determines the real compliance and legal exposure for magnet-dependent defense hardware programs with Chinese-origin inputs."
+    },
+    {
+      "decision": "Whether a 'skinny' authorities-only NDAA is formally introduced, and whether Duckworth's Iran-rider vote condition is met",
+      "by": "Early Jan 2027 (120th Congress convenes 3 Jan)",
+      "why": "Determines whether lapsed bonus/special-pay authorities and Golden Dome's reorganization vehicle are restored quickly or remain gated behind the same Iran-funding dispute that killed the full bill."
+    }
+  ],
+  "leadershipDiscussion": [
+    "Exposure to Chinese-origin rare-earth-magnet inputs across hardware bills of materials, and readiness to file a DoW mitigation plan (with False Claims Act exposure in view) ahead of 1 Jan 2027.",
+    "Contingency planning for both outcomes of S.6088 -- a signed bill's compressed chip-licensing/tracking timeline versus continued regulatory uncertainty if vetoed or pocket-vetoed.",
+    "Gulf-adjacent shipping, insurance, and logistics risk assumptions given the record Hormuz attack tempo and the widening CENTCOM-vs-independent-monitor messaging gap.",
+    "Whether to treat the NDAA's non-enactment as a one-quarter delay or a structural multi-month gap in Golden Dome funding/reorganization and other program authorizations."
+  ],
+  "forecastLedger": [
+    {
+      "forecast": "The FY27 NDAA will not be enacted into law in calendar year 2026.",
+      "outcome": "CORRECT",
+      "note": "Senate's 56-42 cloture failure (20 Dec) with no further scheduled session before 3 Jan 2027 confirmed the first non-enactment since 1961."
+    },
+    {
+      "forecast": "The FY27 NDAA will not pass both chambers before the 31 Dec 2026 authorities deadline.",
+      "outcome": "CORRECT",
+      "note": "Same cloture failure and adjournment made passage before 31 Dec effectively impossible absent an unscheduled emergency session."
+    },
+    {
+      "forecast": "The 24-26 Dec Christmas ceasefire will hold for its full term without an independently reported, contested violation claim.",
+      "outcome": "INCORRECT",
+      "note": "Both sides publicly alleged violations within roughly 24 hours of the truce taking effect."
+    },
+    {
+      "forecast": "At least one contested-violation claim will emerge before the Christmas ceasefire window closes.",
+      "outcome": "CORRECT",
+      "note": "A near-duplicate forecast confirmed on the same evidence, consistent with the base rate from prior holiday/energy pauses this year."
+    },
+    {
+      "forecast": "A primary US or Chinese government text will confirm the extended trade-truce's specific terms before the 10 Jan 2027 deadline.",
+      "outcome": "CORRECT",
+      "note": "A joint Treasury/USTR statement (Bessent, Greer) confirmed the six-month extension to 10 July 2027."
+    },
+    {
+      "forecast": "The Pentagon's reported case-by-case rare-earth waiver policy will be confirmed via a primary DoD policy document.",
+      "outcome": "PARTIAL",
+      "note": "Executive Order 14415 is a confirmed primary document, but its substance is the reverse of the reported framing -- it narrows, rather than formalizes, routine waivers."
+    },
+    {
+      "forecast": "CENTCOM will issue an on-the-record statement specifically addressing Iran's 6-7 Dec fifth-drone-seizure claim.",
+      "outcome": "INCORRECT",
+      "note": "The 10-day window closed with no claim-specific CENTCOM statement ever identified, consistent with the standing pattern of unanswered Iranian claims."
+    }
+  ],
+  "outlookNextWeek": [
+    "Trump's sign/veto/pocket-veto decision on S.6088 lands by ~1 Jan 2027; watch for a congressional override push if he vetoes.",
+    "DoW's actual administration of the narrowed rare-earth waiver regime becomes observable as the 1 Jan 2027 deadline passes -- the first real test of the week's two conflicting reports.",
+    "The 120th Congress convenes 3 Jan 2027 under a more Democratic-leaning composition; watch for a reintroduced NDAA or a formally filed skinny bill.",
+    "Two further Ukraine holiday pauses (31 Dec-2 Jan, 6-8 Jan) will test whether the contested-violation pattern repeats a fourth time.",
+    "Hormuz attack tempo and CENTCOM's public framing of it merit continued tracking given the widening credibility gap between official messaging and independent monitors.",
+    "Watch whether NATO's Romania-based counter-drone buildup (expected operational in January) coincides with, or is tested by, any further territorial-waters incident."
+  ],
+  "gaps": {
+    "assumptions": [
+      "Assumes DoW's actual 1 Jan 2027 waiver administration will be knowable within days of taking effect, rather than remaining ambiguous for weeks as implementing guidance for EO 14415 has been to date.",
+      "Assumes reported congressional override vote counts for a potential S.6088 veto are accurately tallied rather than aspirational framing from the bill's sponsors."
+    ],
+    "intelGaps": [
+      "No primary-source reconciliation of the week's Hormuz vessel-attack-count tempo claims exists beyond secondary wire aggregation.",
+      "No confirmation yet of whether DoW has issued implementing guidance for EO 14415's mitigation-plan path ahead of the 1 Jan 2027 effective date."
+    ],
+    "whatWouldChange": [
+      "A signed or vetoed S.6088 with recorded override vote tallies, if vetoed.",
+      "A primary DoW Federal Register notice or policy memo on EO 14415 waiver administration.",
+      "An independent (non-CENTCOM, non-Iranian) reconciled tally of the week's Hormuz attack count."
+    ]
+  },
+  "sources": [
+    {
+      "claim": "The Senate failed cloture on the FY27 NDAA 56-42 on 20 Dec, with no further scheduled session before the 119th Congress convenes 3 Jan 2027.",
+      "url": "https://www.rollcall.com/2026/12/17/ndaa-is-knocked-down-again-in-the-house",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The Senate passed the Export Controls Modernization Act (S.6088) by unanimous consent and the House passed it 331-0 on 21 Dec.",
+      "url": "https://cryptobriefing.com/us-house-passes-ai-chip-export-bill/",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Trump remains publicly noncommittal on signing S.6088, citing stock-price and trade-war concerns, with a roughly 1 Jan 2027 deadline to act.",
+      "url": "https://dailycaller.com/2026/12/23/trump-noncommittal-signing-ai-chip-export-bill-passed-unanimously-congress",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Congress appears to have the votes to override a Trump veto of S.6088 and lawmakers are reportedly weighing reconvening to do so.",
+      "url": "https://redstate.com/jenvanlaar/2026/12/22/export-controls-n2210765",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "The US and China extended their trade truce (Busan Agreement) six months to 10 July 2027.",
+      "url": "https://www.wam.ae/en/article/17ladut-us-china-agree-extend-trade-truce-for-six-months",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "NATO allies fielded drone-jamming/interception equipment and patrol aircraft in Romania following the 18 Dec territorial-waters strikes, expected operational by January 2027.",
+      "url": "https://www.washingtontimes.com/news/2026/dec/21/nato-deploys-anti-drone-systems-romania-russias-air-incursions/",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "JMIC keeps the Strait of Hormuz regional threat level at 'severe' with traffic roughly 80% below pre-conflict levels for the 10-16 Dec window.",
+      "url": "https://gulfnews.com/world/mena/irgc-harassment-persists-in-hormuz-shipping-remains-subdued-maritime-monitor-says-1.500790651",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "Japan's cabinet approved a revised National Security Strategy on 18 Dec 2026 setting roughly $556-558B in five-year security-related spending.",
+      "url": "https://thedefensepost.com/2026/12/18/japan-new-defense-strategy/",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Russia and Ukraine's Christmas ceasefire took effect 24-26 Dec but both sides alleged violations; no long-range strike on either capital has been reported since the truce began.",
+      "url": "https://www.cbc.ca/news/world/christmas-truce-ukraine-russia-9.7474142",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "SpaceX's Starship Flight 16 achieved the first full recovery of an orbital launch system, catching both the booster and the ship.",
+      "url": "https://news.cgtn.com/news/2026-12-23/SpaceX-achieves-first-full-Starship-system-recovery-in-one-flight-1T6wAz4Jk9a/p.html",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Executive Order 14415 directs the Secretary of War to cease issuing routine critical-minerals/rare-earth-magnet nonavailability waivers from 1 Jan 2027, requiring a DoW-approved mitigation plan or a harder national-security waiver instead.",
+      "url": "https://www.steptoe.com/en/news-publications/international-compliance-blog/executive-order-tightens-covered-materials-waivers-and-expands-defense-supply-chain-due-diligence.html",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The upstream (mining/refining/separation) DFARS rare-earth-magnet sourcing rule takes effect 1 Jan 2027; industry analysts expect domestic/allied separation capacity will not be ready, making case-by-case waivers likely.",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/101626-pentagon-magnet-ban-likely-to-require-waivers-as-2027-deadline-nears",
+      "confidence": "MODERATE"
+    }
+  ]
+}
