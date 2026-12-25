@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "summary": {
-    "correct": 94,
-    "incorrect": 94,
+    "correct": 96,
+    "incorrect": 95,
     "partial": 18,
-    "pending": 74,
-    "note": "2026-12-24: No forecast resolution forced this cycle (holiday-week news lull; the Christmas-ceasefire forecast window has only just opened). Three new PENDING forecasts added: fc-2026-12-24-s6088-signature (tests whether Trump signs the newly passed Export Controls Modernization Act within 14 days), fc-2026-12-24-magnet-fca-referral (tests whether a False Claims Act referral tied to a magnet mitigation-plan filing emerges within 45 days of the 1 Jan 2027 deadline), and fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim (tests whether a contested violation claim emerges before the 26 Dec close of the Christmas ceasefire window). The dominant development this cycle: Congress passed the Export Controls Modernization Act (S.6088) -- combining the AI Overwatch Act, Chip Security Act, and MATCH Act -- by unanimous Senate consent and a 331-0 House vote, sending it to an uncertain presidential signature; and new law-firm/trade-press analysis specified that the DoW rare-earth-magnet mitigation-plan path carries False Claims Act exposure, sharpening the 1 Jan 2027 compliance picture.",
-    "updated": "2026-12-24"
+    "pending": 73,
+    "note": "2026-12-25: Three forecasts resolved this cycle. fc-2026-12-17-ukraine-christmas-ceasefire-holds graded INCORRECT -- the Christmas ceasefire took effect but both sides immediately traded violation accusations, which the near-duplicate fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim (written as the window opened) correctly anticipated and is now graded CORRECT on the same evidence. fc-2026-12-21-china-truce-formal-text graded CORRECT: a primary Treasury/USTR joint statement confirmed the US-China trade truce extended six months to 10 July 2027. Two new PENDING forecasts added: fc-2026-12-25-s6088-japan-eu-response (tests whether Japan's or the EU's formal objection to S.6088's MATCH Act provisions escalates into a concrete diplomatic step within 21 days) and fc-2026-12-25-hormuz-tempo-us-posture-unchanged (tests whether the record Hormuz attack tempo changes US force posture within 21 days). The dominant development this cycle: the US-China trade-truce extension to 10 July 2027 (deferring, not resolving, the rare-earth-delivery dispute), and S.6088's signature outlook shifting from near-formality to genuinely contested given Trump's stated reservations and formal Japanese/EU objections to its MATCH Act provisions.",
+    "updated": "2026-12-25"
   },
   "forecasts": [
     {
@@ -41,9 +41,9 @@
       "date": "2026-12-17",
       "forecast": "The announced 24-26 Dec holiday ceasefire between Russia and Ukraine will actually take effect and hold for its full term without an independently reported, contested violation claim from either side.",
       "horizon": "0-9 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether this specific, narrower holiday-ceasefire proposal -- distinct from the broader stalled negotiating framework -- is actually implemented and holds. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-25",
+      "note": "The ceasefire took effect as scheduled, but both sides immediately and publicly alleged violations -- Russia's MoD claims 346 Ukrainian violations (frontline FPV-drone attacks, artillery, small arms) while Zelensky says Russian-side violations are being logged. The forecast's specific test (holding without an independently reported, contested violation claim) was not met, even though no long-range strike on either capital has been confirmed since the truce began. Superseded on substance by fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim, now graded CORRECT on the same evidence. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     },
     {
       "id": "fc-2026-12-15-ndaa-fisa-decouple",
@@ -2443,9 +2443,9 @@
       "date": "2026-12-21",
       "forecast": "A primary US or Chinese government text (not a general statement of intent) confirming the specific terms and new expiry date of the extended US-China trade truce will be published before the current 10 Jan 2027 deadline.",
       "horizon": "0-20 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether Beijing's 17 Dec 'work toward extending' statement converts into settled, published terms before the coincident truce/rare-earth-suspension expiry. Tracked on the Critical Minerals / Rare-Earth Magnets and China-Taiwan Pressure / Trump-Xi Summit threads."
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-25",
+      "note": "A primary Treasury/USTR joint statement (Secretary Bessent, Ambassador Greer) confirmed the US-China trade truce (Busan Agreement) is extended six months, from its 10 Jan 2027 expiry to 10 July 2027 -- specific, settled terms published well ahead of the 10 Jan 2027 deadline this forecast tested against. A matching Chinese (MOFCOM) primary confirmation of the identical terms was not independently located this cycle, but the forecast's test (a primary US OR Chinese government text) is satisfied by the US-side statement alone. Tracked on the Critical Minerals / Rare-Earth Magnets and China-Taiwan Pressure / Trump-Xi Summit threads."
     },
     {
       "id": "fc-2026-12-22-blacksea-article4",
@@ -2515,9 +2515,27 @@
       "date": "2026-12-24",
       "forecast": "At least one contested-violation claim from either Russia or Ukraine will emerge before the 24-26 Dec Christmas ceasefire window closes, consistent with the base rate established by prior holiday/energy-infrastructure pauses this year.",
       "horizon": "0-2 days",
+      "outcome": "CORRECT",
+      "resolvedDate": "2026-12-25",
+      "note": "Confirmed within roughly 24 hours of the window opening: Russia's MoD and Ukrainian officials publicly traded violation accusations on 24-25 Dec (Russia claims 346 Ukrainian violations; Ukraine says it is logging Russian violations), satisfying this forecast's test well within the 24-26 Dec window. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+    },
+    {
+      "id": "fc-2026-12-25-s6088-japan-eu-response",
+      "date": "2026-12-25",
+      "forecast": "Japan or the EU will take at least one additional concrete diplomatic step (a formal protest note, a WTO consultation request, or a government statement explicitly threatening a retaliatory or countervailing measure) specifically tied to S.6088's MATCH Act allied-coordination provisions, within 21 days, given Trade Minister Akazawa's and Commissioner Sefcovic's objections this week.",
+      "horizon": "0-21 days",
       "outcome": "PENDING",
       "resolvedDate": "",
-      "note": "A same-window refinement of fc-2026-12-17-ukraine-christmas-ceasefire-holds, written as the ceasefire window itself opens. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+      "note": "Tests whether this week's formal objections (process/sovereignty framing) escalate into a concrete diplomatic or retaliatory step, or remain rhetorical pending the signature outcome. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-25-hormuz-tempo-us-posture-unchanged",
+      "date": "2026-12-25",
+      "forecast": "Despite the record Hormuz tanker-attack tempo (~10 vessels struck since 15 Dec vs. ~5 in the prior eight months), the US will NOT shift from its current interdiction-only posture (redirecting/disabling approaching vessels) to a more direct offensive action against Iranian mine-laying or attack assets within 21 days, consistent with the established pattern of US restraint despite rising attack volume.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the new record attack tempo is enough to change US force posture, or whether the established interdiction-only pattern (and the CENTCOM 'little strategic effect' framing) holds. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
     }
   ]
 }

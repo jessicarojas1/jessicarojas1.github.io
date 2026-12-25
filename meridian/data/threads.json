@@ -2,13 +2,13 @@
   {
     "name": "U.S.-Iran Conflict / Strait of Hormuz",
     "firstDetected": "2026-09-07",
-    "status": "CENTCOM (via Washington Post, ~19 Dec) frames the attack campaign as having 'little strategic effect' and says most struck vessels were at anchor; independent monitor JMIC keeps its threat level 'severe' with shipping traffic ~80% below pre-conflict levels. IRGC continues claiming four tankers caught fire from mines; uncorroborated by UKMTO as of 23 Dec.",
+    "status": "Attack tempo hit a new record: reporting indicates ~10 vessels struck since 15 Dec vs. ~5 in the prior eight months combined, including further Iraqi-waters drone strikes on 23 Dec. CENTCOM's 174-redirected/7-disabled figures (as of 20 Dec) remain the most specific public accounting; JMIC keeps the regional threat level 'severe.' IRGC's four-tanker mine claim remains uncorroborated.",
     "importance": "Critical -- a persistent gap between official U.S. messaging (minimizing) and independent ground-truth risk indicators ('severe,' traffic still depressed) now defines this thread, on top of the sustained record attack tempo.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "KNOWN (UKMTO advisories, Al Jazeera, gCaptain, Seatrade Maritime): the 16-21 Dec incident count and tempo are multiply corroborated by neutral maritime-security trackers. REPORTED (Iranian state media): the standing 1-2 Dec Musandam mine-strike claim cluster remains unaddressed by a claim-specific CENTCOM statement. ASSESSED: this is a sustained, record-pace continuation of established Iranian mine/projectile-warfare activity, not a new escalation vector.",
     "confidence": "HIGH",
-    "lastChange": "2026-12-24 -- CENTCOM disclosed (via maritime-tracker sourcing citing CENTCOM) that as of 20 Dec its forces have redirected 174 commercial vessels and disabled seven attempting to breach the blockade since its mid-July restart, up from the 170-diverted figure noted 18 Dec. JMIC's Update 124 (through 20 Dec) keeps the regional threat level 'severe' with traffic ~80% below pre-conflict levels. No independent corroboration of IRGC's four-tanker mine claim identified.",
+    "lastChange": "2026-12-25 -- Reporting (Reuters-sourced wire aggregation) confirms the attack tempo accelerated to a new record: roughly ten vessels struck since 15 Dec, compared with about five in the prior eight months combined, including two Iraqi-waters drone strikes on tankers within about two hours on 23 Dec. No independent corroboration of IRGC's four-tanker mine claim identified. The gap between CENTCOM's 'little strategic effect' messaging (23 Dec) and the accelerating attack-tempo data continues to widen.",
     "orgRelevance": "Maintain, not relax, elevated Gulf-adjacent shipping-insurance, logistics, and air-defense exposure assumptions through the holiday period; the sustained tempo across six-plus consecutive days remains the most durable high-tempo stretch tracked since the war's current phase began.",
     "nextIndicator": "A CENTCOM statement on the fifth-drone claim or the 1-2 Dec Musandam cluster; any confirmed Iranian retaliation for the 29 Nov/3 Dec strikes; any further Bahrain-axis or mine-laying-drone interdiction.",
     "history": [
@@ -323,19 +323,23 @@
       {
         "date": "2026-12-24",
         "note": "CENTCOM disclosed (via maritime-tracker sourcing citing CENTCOM) that as of 20 Dec its forces have redirected 174 commercial vessels and disabled seven attempting to breach the blockade since its mid-July restart, up from the 170-diverted figure noted 18 Dec. JMIC's Update 124 (through 20 Dec) keeps the regional threat level 'severe' with traffic ~80% below pre-conflict levels. No independent corroboration of IRGC's four-tanker mine claim identified."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Attack tempo confirmed at a new record (~10 vessels in 9 days vs. ~5 in the prior 8 months); further Iraqi-waters drone strikes 23 Dec. Widening gap between CENTCOM messaging and ground-truth tempo is now the defining fact on this thread."
       }
     ]
   },
   {
     "name": "CMMC Implementation",
     "firstDetected": "2026-09-06",
-    "status": "Duckworth conditions skinny-NDAA support on an Iran-rider vote, reintroducing the dispute that sank the full bill onto the fallback vehicle. CMMC Reform Task Force report remains unpublished; the DoD CIO who ordered the review left the role 20 Nov.",
+    "status": "Duckworth still conditions skinny-NDAA support on an Iran-rider vote; CMMC Reform Task Force report remains unpublished. The pre-failure NDAA compromise text (unveiled early-mid December, before the 20 Dec cloture failure) had dropped both the 'Department of War' renaming and Iran-war funding restrictions, substituting a required cost report (due 1 Apr 2027) on Iran operations -- useful baseline content for any January vehicle.",
     "importance": "Critical -- this is now a confirmed, historic legislative failure, not merely a risk, with a live 31 Dec authorities-lapse question and FY27 program authorizations, Golden Dome, and AI-chip export riders all deferred to a new Congress.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
     "assessment": "KNOWN: the 56-42 cloture tally and the Senate's adjournment to 3 Jan 2027 are confirmed by the Senate's own daily record and multiple outlets. ASSESSED: 2026 non-enactment is now a settled historical fact; the live open question is whether a standalone authorities-only patch appears before 31 Dec to avert a technical lapse, and how quickly the 119th Congress reintroduces the bill's substance.",
     "confidence": "HIGH",
-    "lastChange": "2026-12-24 -- No material change: CMMC Reform Task Force report remains unpublished; Duckworth's Iran-rider vote condition on any January skinny-NDAA fallback remains unresolved with no skinny bill formally introduced; 3 Jan 2027 end-of-Congress deadline now 10 days out.",
+    "lastChange": "2026-12-25 -- No change to the core Duckworth/skinny-bill or CMMC Task Force status. New detail surfaced on the pre-failure NDAA compromise's content: it dropped DoD renaming and Iran-funding restrictions in favor of an Iran-ops cost report due 1 Apr 2027, and retained the Pentagon's $1.14T topline request. This never reached a successful vote, confirming the already-graded non-enactment, but documents what any January skinny bill or 120th-Congress reintroduction is likely to carry forward.",
     "orgRelevance": "Correct internal messaging that implied a blanket pay-disruption risk; track the floated skinny bill as the realistic near-term vehicle for restoring lapsed bonus/special-pay authorities, while FY27 program authorizations and Golden Dome's reorganization remain gated behind the full bill's eventual passage.",
     "nextIndicator": "Any further House vote before 17 Dec recess; any Senate floor action before 18 Dec; any standalone year-end authorities-patch proposal.",
     "history": [
@@ -626,19 +630,23 @@
       {
         "date": "2026-12-23",
         "note": "Sen. Tammy Duckworth said she would consider supporting the floated January 'skinny NDAA' only if Senate leadership agrees to hold a vote on her and Sen. Kaine's Iran-war-funding-restriction amendment -- the same rider dispute that produced the 56-42 cloture failure on the full bill 20 Dec. This reintroduces the full bill's structural deadlock risk onto the narrower fallback vehicle, correcting this program's 22 Dec characterization of the skinny bill as a comparatively clean fix. Separately, the CMMC Reform Task Force report remains unpublished (closed its review 11 Sep); the DoD CIO who ordered it, Kirsten Davies, left the CIO role for national cyber director on 20 Nov 2026, a plausible contributing factor to the continued delay."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Documented the content of the pre-failure NDAA compromise (no DoD renaming, Iran-ops cost report instead of funding restriction, $1.14T topline) as a baseline for whatever January vehicle emerges. No change to the Duckworth blocker or CMMC Task Force status."
       }
     ]
   },
   {
     "name": "Critical Minerals / Rare-Earth Magnets",
     "firstDetected": "2026-09-06",
-    "status": "EO 14415 directs DoW to cease issuing routine critical-minerals nonavailability waivers from 1 Jan 2027, the same date the stricter upstream DFARS rule takes effect -- narrowing the assumed waiver bridge. A DoW-approved mitigation plan or a harder national-security waiver remains; EO exempts the Strategic Critical Minerals Reserve and certain EXIM-financed sourcing. Industry estimates ~48,000t demand vs. ~300t domestic supply for common magnet types.",
+    "status": "New reporting (S&P Global, Oregon Group) suggests DoW will likely grant targeted, renewable (up to two-year) mitigation waivers for critical systems (missiles, F-35 components) rather than a hard cutoff -- a materially different, relief-oriented emphasis than the FCA-exposure framing stressed 23-24 Dec (Orrick, Breaking Defense). Formal DoW acceptance criteria remain unpublished with 7 days left before the 1 Jan 2027 deadline. Separately, the US-China trade truce was extended six months to 10 July 2027, but USTR Greer's own framing confirms China has not committed to resuming rare-earth exports at a normal pace -- the truce extension does not resolve this thread's core supply dispute.",
     "importance": "High -- the calendar convergence of both suspension clocks and the Miami summit is now inside the next two weeks, raising near-term salience even with no new substantive movement this cycle.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "KNOWN (MOFCOM Announcement No. 59 of 2026): the 27 Jan 2027 extension; KNOWN (Thomson Reuters regulatory summary): the separate 10 Jan 2027 clock. KNOWN (City of Doral): the 14-15 Dec G20 summit date/venue. REPORTED: Xi's and a specific Trump-Xi bilateral's attendance; a Bloomberg Tax analyst's low-odds read on a pre-summit Taiwan arms release. ASSESSED that this remains a tactical, trade-truce-linked easing; the underlying military-affiliated-firm license denial is unaffected.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- New law-firm/trade-press analysis (Orrick; Breaking Defense) specifies the substance of the DoW mitigation-plan path flagged 23 Dec: a formal, DoW-accepted plan documenting exhaustive efforts to source compliant material plus a binding implementation timeline, with False Claims Act exposure for materially false submissions. This sharpens the compliance picture into an operational, liability-bearing obligation nine days before the 1 Jan 2027 deadline.",
+    "lastChange": "2026-12-25 -- Two developments: (1) S&P Global/Oregon Group reporting frames the post-1-Jan-2027 waiver mechanism as likely relief-oriented for critical systems (renewable, up to two years, with quantifiable transition milestones), a countervailing data point to the stricter FCA-exposure framing tracked 23-24 Dec; (2) the US-China trade truce was extended to 10 July 2027, but explicitly without a Chinese commitment to normal-pace rare-earth export resumption, so the structural supply dispute underlying this thread remains open on its own separate timeline.",
     "orgRelevance": "Firms with magnet-dependent hardware BOMs should map upstream (not just final-production) sourcing now and identify the DoW waiver pathway ahead of the 1 Jan 2027 transition; treat a successful China trade-truce extension as unrelated to this compliance exposure.",
     "nextIndicator": "Confirmation of a specific Trump-Xi bilateral at the Miami summit; whether the 27 Jan or 10 Jan dates become contested as they approach; any Taiwan arms-package release timing relative to the summit.",
     "history": [
@@ -937,19 +945,23 @@
       {
         "date": "2026-12-24",
         "note": "New law-firm/trade-press analysis (Orrick; Breaking Defense) specifies the substance of the DoW mitigation-plan path flagged 23 Dec: a formal, DoW-accepted plan documenting exhaustive efforts to source compliant material plus a binding implementation timeline, with False Claims Act exposure for materially false submissions. This sharpens the compliance picture into an operational, liability-bearing obligation nine days before the 1 Jan 2027 deadline."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Added a relief-oriented countervailing data point (targeted, renewable critical-system waivers per S&P Global/Oregon Group) alongside the existing FCA-exposure framing; noted the US-China trade-truce extension to 10 Jul 2027 does not resolve the rare-earth-delivery question specifically."
       }
     ]
   },
   {
     "name": "Actively Exploited Edge / DevOps / Identity / AI-Infra CVEs",
     "firstDetected": "2026-09-06",
-    "status": "No new large KEV batch since 16 Dec; CISA added Ping Identity PingAM (CVE-2026-133146) while removing two PingIDM entries for insufficient evidence -- a rare catalog correction. No named DIB/federal victim of Cisco ASA/FTD or the 16 Dec wave; no Cisco attribution or IOCs published.",
+    "status": "CISA's mid-December KEV additions were larger in scope than previously tracked: a reported ~22-CVE batch on 16 Dec (Veeam Service Provider Console, SAP NetWeaver, Cisco incl. ASA/FTD CVE-2026-131524, F5, Fortinet, Microsoft, Apple) and a further ~10-CVE batch on 18 Dec (Mitel MiCollab, Acronis Backup, others). No named DIB/federal victim across any wave; no Cisco, Veeam, SAP, or Mitel attribution or IOC publication identified.",
     "importance": "Critical -- the zero-named-victim pattern now spans more than four months, 20+ CVE families, and five separately dated formal tests without a single break, while the Cisco ASA/FTD flaw is the first confirmed multi-week pre-disclosure exploitation window on a maximum-severity flaw in this program's tracking.",
     "direction": "STABLE",
     "indicatorLevel": "RED",
     "assessment": "ASSESSED: six-plus weeks of undetected, pre-disclosure exploitation of a maximum-severity, unauthenticated VPN flaw materially raises the odds of pre-existing compromise independent of patch status, a more severe finding than this thread's prior KEV entries. The reported Cyber Command/Platform One incidents remain an open, unresolved contradiction between anonymous sourcing (serious intrusion) and DoD's on-record framing (routine upgrade).",
     "confidence": "HIGH",
-    "lastChange": "2026-12-24 -- No material change: no new KEV batch since 16-17 Dec; Cisco ASA/FTD (CVE-2026-131524, CVSS 10.0) remains victim-less with ~132,000 internet-facing hosts still exposed (Censys, 16 Dec); no Cloud One breach attribution.",
+    "lastChange": "2026-12-25 -- Secondary trade-press sourcing (SecurityAffairs, technosports.co.in; not independently verified against the primary CISA catalog this cycle) documents that the 16 Dec KEV addition was a ~22-CVE batch spanning backup (Veeam SPC), ERP (SAP NetWeaver), and multiple network/security-vendor products beyond the single Cisco ASA/FTD CVE this program had been tracking, plus a further ~10-CVE batch on 18 Dec including Mitel MiCollab and Acronis Backup. The zero-named-DIB-victim pattern persists unchanged across this now-larger documented scope.",
     "orgRelevance": "Continue patch/forensic-triage priority on the four affected product families; the absence of a named victim is not evidence the six-week pre-disclosure exploitation window on Cisco ASA/FTD closed without compromise.",
     "nextIndicator": "Any official DoD/Cyber Command confirmation or denial of the breach; any CISA/vendor advisory on Chinese-origin code in Platform One images; a named DIB/federal victim on any tracked KEV CVE family; the next new KEV addition.",
     "history": [
@@ -1252,19 +1264,23 @@
       {
         "date": "2026-12-23",
         "note": "No new CISA KEV catalog additions identified beyond a Ping Identity PingAM entry (CVE-2026-133146); CISA separately removed two previously added PingIDM CVEs (CVE-2026-80325/-80326) for insufficient evidence of active exploitation -- a rare KEV catalog correction (removal, not just addition) not previously observed in this program's tracking. No named DIB/federal victim of Cisco ASA/FTD, SAP NetWeaver, FortiWeb, or Veeam SPC has surfaced, and Cisco has not published IOCs or attribution. The zero-named-victim pattern on the Cisco flaw extends into a sixth month."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Corrected the scope of the 16 Dec and 18 Dec KEV batches upward (from a single tracked CVE to ~22 and ~10 respectively, per secondary trade-press sourcing); zero-named-DIB-victim pattern persists across the expanded scope. Flagged for primary-catalog verification."
       }
     ]
   },
   {
     "name": "Golden Dome Procurement & FY27 Reconciliation Funding Risk",
     "firstDetected": "2026-09-06",
-    "status": "The NDAA vehicle carrying Section 8127/SB-AMTI funding and the SDA/Space RCO reorganization failed Senate cloture 56-42 (20 Dec) and will not be revisited before the Senate adjourns to 3 Jan 2027 under new, Democratic control -- confirming resolution now slips to Q1 2027 or later. No new SDA/MDA award; a separate, unrelated $500M DZYNE counter-UAS IDIQ (18 Dec) was awarded.",
+    "status": "No new SDA/MDA award this cycle. Funding/reorganization certainty remains confirmed to slip to Q1 2027 or later given the NDAA impasse. Starship's 21-22 Dec full-system recovery (booster and ship both caught) is a relevant but indirect data point on long-run launch-cost/cadence assumptions for proliferated-constellation architectures like Golden Dome's tracking layer, though Starship is not itself a national-security launch vehicle.",
     "importance": "Critical -- both the funding and organizational/operational tracks of Golden Dome are now confirmed, not merely at risk, to be deferred to a Congress with different political arithmetic than negotiated the stalled text.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "KNOWN (Defense Daily, Cato, Air & Space Forces Magazine, Military Times): the ~$2B SB-AMTI figure, Section 8127's terms, and the unit's continued anonymity. ASSESSED: the NDAA's confirmed 2026 non-enactment removes the one vehicle that could have resolved the funding/reorganization question this year; resolution now depends on a 2027 vehicle under different congressional leadership.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- No material change: no new SDA/MDA award identified; the NDAA vehicle's stall and the Section 8127/SB-AMTI dispute remain unresolved, now further complicated by Duckworth's Iran-rider condition on any skinny-NDAA fallback (see CMMC/NDAA thread).",
+    "lastChange": "2026-12-25 -- No new award or NDAA-vehicle movement this cycle. Noted SpaceX's Starship Flight 16 (21-22 Dec) achieved the first full recovery of an orbital launch system (booster 21 Dec, ship 22 Dec) as a positive but indirect data point on future launch-cost assumptions relevant to proliferated-constellation programs; does not change Golden Dome's near-term funding/reorganization status, which remains tied to the stalled NDAA process.",
     "orgRelevance": "Industry-level; continued R&D/integration contracting activity (e.g., the Army SMDC award) proceeds on its own track even as Golden Dome's larger funding/reorganization question remains gated behind a new Congress.",
     "nextIndicator": "House conference treatment of Section 8127 and the AMTI dollar figure; any Golden Dome program slowdown or contract modification tied to the funding uncertainty; whether Golden Dome's resolution rides the CR/NDAA shell-bill vehicle; formal naming of the Army air-defense support unit.",
     "history": [
@@ -1559,19 +1575,23 @@
       {
         "date": "2026-12-23",
         "note": "No change to the NDAA vehicle's failure or the Section 8127/SB-AMTI dispute this cycle. The eventual path to resolving Golden Dome's funding/reorganization is further complicated by Sen. Duckworth's new condition on skinny-NDAA support (an Iran-rider vote), since any near-term legislative vehicle carrying Golden Dome provisions would need to navigate the same dispute. No new SDA/MDA award identified this cycle."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "No new award; noted Starship's first full-system recovery as a long-run, indirect cost/cadence data point for proliferated-constellation architectures, without changing Golden Dome's own funding-risk status."
       }
     ]
   },
   {
     "name": "Ukraine Ceasefire Diplomacy / Zaporizhzhia",
     "firstDetected": "2026-09-06",
-    "status": "Russia's MoD has specified exact dates for three holiday ceasefires -- 24-26 Dec (Christmas), 31 Dec-2 Jan (New Year), and 6-8 Jan (Orthodox Christmas) -- the Christmas pause reportedly requested by President Trump and supported by President Zelenskyy; Moscow again warned of a 'proportional response' to any Ukrainian violation. None has yet taken effect. No new confirmed grid strike or Kerch Bridge reprisal statement identified.",
+    "status": "The 24-26 Dec Christmas ceasefire took effect; both sides allege violations (Russia claims 346 by Ukraine; Ukraine says it is logging Russian violations) but neither side has reported a long-range strike on the other's capital since the truce began, despite a deadly Russian barrage (~19-20 killed) hours before it started. Two further scheduled pauses remain (31 Dec-2 Jan, 6-8 Jan).",
     "importance": "Critical -- the sustained, multi-cycle absence of any confirmed data point on this front is itself now a notable fact about this program's visibility, separate from the underlying war's trajectory.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
     "assessment": "UNKNOWN: no new dated strike/incursion data point identified across three-plus consecutive cycles due to a persistent search-coverage gap. ASSESSED: treat as an information gap, not de-escalation, consistent with this program's documented reporting-lag pattern on this front.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- Russia's 24-26 Dec Christmas ceasefire (confirmed 14 Dec) begins today as this brief is produced, the first real-time test of this specific, narrower holiday pause. No contested-violation claim identified yet given the window has only just opened; historical base rate on this thread favors at least one such claim before it closes 26 Dec.",
+    "lastChange": "2026-12-25 -- The ceasefire took effect as scheduled. Russia's MoD claims 346 Ukrainian violations (frontline FPV-drone attacks, artillery, small arms) while stating overall front-line intensity decreased; Zelensky says Russian-side violations are being logged. No long-range strike on Kyiv or Moscow has been reported since the truce began. Resolves scorecard forecasts fc-2026-12-17-ukraine-christmas-ceasefire-holds (INCORRECT -- contested claims did emerge) and fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim (CORRECT).",
     "orgRelevance": "Continue to assume continued attritional strikes through winter rather than a negotiated pause.",
     "nextIndicator": "Any large-scale Russian strike explicitly tied by officials to the bridge strikes; a direct Russian government statement corroborating or denying the Kushner 'broader format'/security-guarantee claims.",
     "history": [
@@ -1866,19 +1886,23 @@
       {
         "date": "2026-12-24",
         "note": "Russia's 24-26 Dec Christmas ceasefire (confirmed 14 Dec) begins today as this brief is produced, the first real-time test of this specific, narrower holiday pause. No contested-violation claim identified yet given the window has only just opened; historical base rate on this thread favors at least one such claim before it closes 26 Dec."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Ceasefire took effect; both sides traded violation accusations (contested-claim pattern confirmed, as with every prior pause this year) but no long-range capital strike has been reported since it began. Two scorecard forecasts resolved."
       }
     ]
   },
   {
     "name": "China-Taiwan Pressure / Trump-Xi Summit",
     "firstDetected": "2026-09-06",
-    "status": "No new PLA exercise near Taiwan identified this cycle. No further US-China statement on the 10 Jan 2027 trade-truce/rare-earth-suspension expiry beyond the Doral Declaration already tracked.",
+    "status": "No new PLA exercise near Taiwan identified this cycle. The US-China trade truce (Busan Agreement) was extended six months, from its 10 Jan 2027 expiry to 10 July 2027, per a joint Treasury/USTR statement -- but USTR Greer's own framing confirms China has not committed to resuming rare-earth exports at a normal pace, so the extension defers rather than resolves the coincident rare-earth dispute.",
     "importance": "High -- a genuine, measurable political shift (the popular-vote result) occurred weeks ago, and whether Beijing responds with a named exercise, and whether Taiwan's own arms package moves before Miami, both remain live near-term tests.",
-    "direction": "UNCERTAIN",
-    "indicatorLevel": "YELLOW",
+    "direction": "DEESCALATING",
+    "indicatorLevel": "GREEN",
     "assessment": "ASSESSED: the absence of a confirmed deal at the dinner itself is consistent with both sides' stated low expectations (mirroring the Nov Shenzhen meeting) and is not itself strong evidence the truce will lapse; the outcome remains genuinely open heading into the 10 Jan 2027 deadline.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- No material change: no new PLA exercise near Taiwan identified; China's Commerce Ministry continues to confirm working toward a US-China trade-truce extension ahead of the 10 Jan 2027 expiry, but USTR Greer says Beijing has not yet committed to resuming normal-pace rare-earth exports. China separately reported to oppose the newly passed Export Controls Modernization Act (S.6088) -- see DoD/Federal AI Governance thread.",
+    "lastChange": "2026-12-25 -- Genuinely new, primary-sourced development: Treasury Secretary Bessent and USTR Greer jointly confirmed the trade truce is extended six months to 10 July 2027, resolving scorecard forecast fc-2026-12-21-china-truce-formal-text (CORRECT). The extension removes the near-term 10 Jan 2027 tariff-escalation cliff but explicitly does not include a Chinese rare-earth-export-pace commitment, so this thread's structural rare-earth dispute (tracked jointly with the Critical Minerals thread) remains open through at least mid-2027. No new PLA exercise near Taiwan identified; the historical late-December drill-season window (cf. Justice Mission-2025, 29-31 Dec) remains open for a further six days.",
     "orgRelevance": "Reinforces maritime ISR, undersea, counter-amphibious, and resilient PNT/comms demand context regardless of the election outcome.",
     "nextIndicator": "A joint statement or unilateral Chinese Commerce Ministry confirmation on the truce; any further Trump-Xi readout; any new PLA exercise near Taiwan.",
     "history": [
@@ -2157,19 +2181,23 @@
       {
         "date": "2026-12-23",
         "note": "No new PLA exercise near Taiwan identified this cycle. No further US-China trade-truce terms disclosed beyond the 17 Dec Chinese Commerce Ministry confirmation of working toward an extension past the 10 Jan 2027 expiry; still no final terms public. The standing fc-2026-12-01-taiwan-pla-drill-yearend forecast remains the active tracker through 31 Dec, now 8 days from closing."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "Trade truce extended 6 months to 10 Jul 2027 (primary Treasury/USTR statement) -- a genuine de-escalation on the tariff track, but explicitly not on rare-earth delivery. Indicator eased from YELLOW to GREEN on the trade-truce news specifically; no new PLA activity."
       }
     ]
   },
   {
     "name": "DoD/Federal AI Governance & Vendor Policy",
     "firstDetected": "2026-09-08",
-    "status": "Secretary Lutnick's combative 17 Dec Senate Banking testimony escalated the Nvidia/Megaspeed matter: he blamed the Biden administration's H20/H800 approvals and his own trade staff's Entity List decision, said he does not believe Jensen Huang knew of the smuggling, disclosed Huang texted him complaining about $40B in lost China sales, and predicted DOJ will indict Alice Huang 'very soon.' Bipartisan senators criticized his record; one Democrat said he should not remain Commerce Secretary.",
+    "status": "S.6088's fate has become genuinely contested: Trump remains publicly noncommittal ('We'll see'), citing stock-price and trade-war concerns, with a ~1 Jan 2027 action deadline; because Congress is in recess, continued inaction could function as an effective, non-overridable pocket veto. Japan's Trade Minister Akazawa and the EU's Commissioner Sefcovic have formally objected to the bill's MATCH Act allied-coordination provisions; China's Commerce Ministry has threatened unspecified 'resolute measures.' No new DOJ charge naming Alice Huang; no new Nvidia board-probe disclosure.",
     "importance": "Critical -- the authorized subpoena and dated 17 Dec hearing restore a near-term forcing event this program had assessed as deferred, and the reversal itself is a notable fact about how quickly congressional timelines on this matter can move.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "ASSESSED: formal charges against intermediaries in this scheme are an already-settled fact as of 8 Dec, not a pending development; the live, unresolved question is narrowly whether Alice Huang or Jensen Huang will be personally charged. This correction reflects a collection gap in the program's own 14-15 Dec research, not a new substantive escalation.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- Congress passed the Export Controls Modernization Act (S.6088) -- combining the AI Overwatch Act, Chip Security Act, and MATCH Act -- by unanimous Senate consent (~19-20 Dec) and a 331-0 House vote (21 Dec), a direct legislative product of the Nvidia/Megaspeed hearings; it now awaits presidential signature, which is not confirmed, amid reported Japanese, EU, and Chinese objections. No new DOJ charge naming Alice Huang; no new Nvidia board-investigation disclosure since the 23 Nov Huang reinstatement.",
+    "lastChange": "2026-12-25 -- S.6088's outlook shifted materially: Trump's own stated reservations (chip-stock impact, trade-war risk) plus named, specific objections from Japan (Akazawa, allied-coordination sovereignty) and the EU (Sefcovic, EU/ASML-adjacent exposure), plus China's 'resolute measures' threat, converge on the bill's MATCH Act provision specifically. Because Congress has adjourned, the pocket-veto mechanism means continued presidential inaction through the window could kill the bill with no override recourse. This program's 24 Dec framing (signature as a near-formality) is revised upward in uncertainty.",
     "orgRelevance": "Treat any AI/GPU vendor-governance risk assessment as a live, multi-track question (counterintelligence inquiry, pay-for-access allegation, a confirmed SEC track, and now a dated 17 Dec hearing), not settled by Huang's reinstatement, his testimony, or any assumption that Lutnick's appearance had been deferred.",
     "nextIndicator": "Any charge formally naming Alice Huang; any further, internally consistent official DOJ statement on Jensen Huang's status; the actual conduct/content of the 17 Dec Lutnick hearing; Nvidia's delayed 10-Q once filed.",
     "history": [
@@ -2464,19 +2492,23 @@
       {
         "date": "2026-12-24",
         "note": "Congress passed the Export Controls Modernization Act (S.6088) -- combining the AI Overwatch Act, Chip Security Act, and MATCH Act -- by unanimous Senate consent (~19-20 Dec) and a 331-0 House vote (21 Dec), a direct legislative product of the Nvidia/Megaspeed hearings; it now awaits presidential signature, which is not confirmed, amid reported Japanese, EU, and Chinese objections. No new DOJ charge naming Alice Huang; no new Nvidia board-investigation disclosure since the 23 Nov Huang reinstatement."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "S.6088 moved from 'awaiting a largely formal signature' to 'genuinely contested': Trump's stated reservations, formal Japanese/EU objections to the MATCH Act, China's retaliation threat, and the live pocket-veto mechanic (Congress in recess) all surfaced this cycle."
       }
     ]
   },
   {
     "name": "Korean Peninsula Missile-Testing Cadence",
     "firstDetected": "2026-10-14",
-    "status": "No further North Korean missile or weapons test has been identified since the 16 Dec West Sea launch. The fourth Lee-Trump summit (Mar-a-Lago, 18-19 Dec) ended with no joint statement and no concrete agreement on South Korean nuclear-submarine-fuel/enrichment authority -- only an agreement to 'resume' consultations, with working-level talks expected 'early next year'; the 2028 OPCON-transfer target was not addressed; shipbuilding cooperation advanced.",
+    "status": "No further North Korean missile or weapons test identified since the 16 Dec West Sea launch. No new date confirmed for the 'early next year' US-South Korea nuclear-submarine-fuel working-level talks agreed at the 18-19 Dec Lee-Trump summit.",
     "importance": "Critical -- Seoul's specific, named nuclear-fuel ask went largely unmet at the summit, a genuine under-delivery against this program's own tracked expectation, even as North Korea's testing cadence stays quiet for a further cycle.",
     "direction": "UNCERTAIN",
     "indicatorLevel": "YELLOW",
     "assessment": "ASSESSED: the summit's outcome (consultations resume, no agreement, no timetable) is a deferral, not progress, on the nuclear-fuel-authority question; North Korea's pause since 16 Dec is too short to draw a conclusion from. CAPABILITY vs. INTENT: unchanged from prior cycles.",
     "confidence": "MODERATE",
-    "lastChange": "2026-12-24 -- No material change: no further North Korean missile or weapons test identified since the 16 Dec West Sea launch. No new development on US-South Korea nuclear-submarine-fuel consultations since the 18 Dec Lee-Trump Mar-a-Lago summit; working-level talks remain expected 'early next year' with no date confirmed.",
+    "lastChange": "2026-12-25 -- No new launch identified; scorecard forecast fc-2026-12-18-nk-further-test-14d (testing a further launch within 14 days of 16 Dec) remains PENDING with its window closing ~30 Dec. No new US-South Korea nuclear-fuel-talks date confirmed.",
     "orgRelevance": "Reinforces missile-warning/PNT and regional missile-defense demand context; no organization-specific action.",
     "nextIndicator": "Further missile events; any confirmed new DPRK naval-combatant capability; movement on a Trump-Kim meeting around the 18-19 Nov window (fc-2026-10-15-trump-kim-meeting).",
     "history": [
@@ -2683,19 +2715,23 @@
       {
         "date": "2026-12-23",
         "note": "No further North Korean missile or weapons test identified since the 16 Dec West Sea launch (the three-launch run of 9, 10, and 16 Dec remains the latest activity). No new development on US-South Korea nuclear-submarine-fuel consultations since the 18-19 Dec Lee-Trump summit; working-level talks remain expected 'early next year.' The standing fc-2026-12-18-nk-further-test-14d forecast (window closes ~30 Dec) remains the active tracker."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "No new launch since 16 Dec; standing 14-day forecast window remains open (~5 days left). No new Korea-US nuclear-fuel-talks date."
       }
     ]
   },
   {
     "name": "Black Sea Maritime Attack Campaign",
     "firstDetected": "2026-10-16",
-    "status": "Drones struck three commercial ships (incl. the Panama-flagged tanker Oris Sofi) roughly 13nm south of Sulina inside Romanian territorial waters on 18 Dec; a Turkish captain remains missing, 13 crew brought ashore. Romania's president blamed Russia; European leaders condemned the strikes; no NATO Article 4/5 consultation has been invoked. This incident predates the 21 Dec cycle, which stated no new Black Sea incident had occurred -- corrected as a collection gap this cycle.",
+    "status": "No further strike inside Romanian territorial waters since the 18 Dec attack on three ships. NATO's counter-drone/jamming buildup in Romania is now multiply corroborated (Reuters, multiple allied-government sourcing), with 4-5 allied states maintaining maritime patrol aircraft and equipment expected operational by January 2027. No Article 4/5 consultation has been invoked.",
     "importance": "Critical -- the first concrete, dated alliance capability response to a strike landing inside NATO member territorial waters, still without any procedural (Article 4/5) escalation; a second kinetic data point (the 19 Dec shootdown) shows increased Romanian responsiveness.",
     "direction": "ESCALATING",
     "indicatorLevel": "RED",
     "assessment": "KNOWN (Al Jazeera, Euronews, Al-Monitor/Reuters, Marine Insight, gCaptain, Turkiye Today): the 18 Dec strike, its location inside Romanian territorial waters, and the missing captain are multiply corroborated. REPORTED: Romania's government attributes the strikes to Russia; the specific drone type was not identified as of the most recent reporting. ASSESSED (PBS NewsHour, The War Zone): commentary frames the incident as testing NATO's appetite to respond to strikes inside allied sovereign waters.",
     "confidence": "HIGH",
-    "lastChange": "2026-12-24 -- No new incident since the 19 Dec F-16 shootdown; NATO allies' counter-drone/jamming buildup in Romania remains on track for a January 2027 operational date, with CNN (21-22 Dec) framing Romania as facing a 'full spectrum' of Russian hybrid warfare including sabotage incidents on its own territory. No Article 4/5 move.",
+    "lastChange": "2026-12-25 -- No new territorial-water strike identified this cycle; continued corroboration (via additional outlet sourcing) of the NATO counter-drone equipment buildup and the 4-5-allied-state maritime patrol aircraft commitment first reported 21-22 Dec. No Article 4/5 move identified; scorecard forecast fc-2026-12-22-blacksea-article4 remains PENDING (window to ~5 Jan).",
     "orgRelevance": "Black Sea-adjacent shipping, insurance, and logistics exposure assumptions should now explicitly account for strikes landing inside NATO member territorial waters, not only international shadow-fleet transit lanes; Romania's 2 Dec request for additional allied counter-drone capability remains the concrete near-term capability response, absent any Article 4 move.",
     "nextIndicator": "Any Article 4 consultation move by Romania, Bulgaria, or another NATO member; any further strike landing inside territorial (as opposed to international) waters; identification of the drone type used 18 Dec.",
     "history": [
@@ -2898,6 +2934,10 @@
       {
         "date": "2026-12-23",
         "note": "NATO allies have fielded drone-jamming and interception equipment in Romania (Reuters, 21 Dec, single sourced), expected operational by January 2027; four to five allied states have also sent maritime patrol aircraft, continuing France's late-October Atlantique 2 deployment. Romanian F-16s shot down a drone that violated Romanian airspace over the Black Sea on 19 Dec, one day after the 18 Dec strikes on three ships. This is the alliance's first concrete capability response to the 18 Dec incident, confirming this program's assessment that NATO's practical response mode is capability-building rather than procedural escalation -- still no Article 4/5 consultation has been invoked."
+      },
+      {
+        "date": "2026-12-25",
+        "note": "No new strike; NATO counter-drone buildup further corroborated across outlets. No change in direction or indicator level."
       }
     ]
   }
