@@ -4,7 +4,7 @@ import PowerMacCore
 import SwiftUI
 
 /// Drag-to-snap. Watches global mouse events; when the user drags a window
-/// (its AX position changes, as opposed to selecting text) with the activation
+/// (its window-server frame moves, as opposed to selecting text) with the activation
 /// modifier held, shows the zone overlay on the screen under the cursor and
 /// snaps the window into the highlighted zone(s) on release.
 ///
@@ -28,6 +28,10 @@ final class SnapEngine {
         var appName = ""
         var startOrigin = CGPoint.zero
         var startSize = CGSize.zero
+        /// Window-server ID + starting frame: used to detect the move because the
+        /// app's AX position can lag behind a title-bar drag until release.
+        var serverID: CGWindowID?
+        var serverStart: CGRect?
         var isWindowDrag = false
         var lastProbe: TimeInterval = 0
         var cancelled = false
@@ -92,14 +96,24 @@ final class SnapEngine {
 
     private func resolveWindow(_ d: inout DragState) {
         d.resolved = true
-        guard WindowAX.isTrusted, let module else { d.ignore = true; return }
+        guard WindowAX.isTrusted else {
+            d.ignore = true
+            Log.infoPublic("fancyZones: drag ignored (Accessibility permission not granted)")
+            return
+        }
+        guard let module else { d.ignore = true; return }
         let p = WindowAX.mouseLocation
         guard let w = WindowAX.window(atAXPoint: p) ?? WindowAX.window(atAXPoint: d.mouseDownPoint),
               let pid = WindowAX.pid(of: w), pid != ProcessInfo.processInfo.processIdentifier,
               !WindowAX.isFullScreen(w),
               let origin = WindowAX.position(w), let size = WindowAX.size(w) else {
             d.ignore = true
+            Log.infoPublic("fancyZones: drag ignored (no movable window under the cursor)")
             return
+        }
+        if let id = WindowAX.windowServerID(at: d.mouseDownPoint, pid: pid) {
+            d.serverID = id
+            d.serverStart = WindowAX.windowServerBounds(id)
         }
         d.window = w
         d.appName = NSRunningApplication(processIdentifier: pid)?.localizedName ?? "App"
@@ -117,15 +131,26 @@ final class SnapEngine {
             let now = ProcessInfo.processInfo.systemUptime
             guard now - d.lastProbe >= Self.probeInterval else { drag = d; return }
             d.lastProbe = now
-            guard let pos = WindowAX.position(w), let size = WindowAX.size(w) else { d.ignore = true; drag = d; return }
-            if abs(size.width - d.startSize.width) > 1 || abs(size.height - d.startSize.height) > 1 {
+            // Prefer the window server's live frame; fall back to AX.
+            let f: (pos: CGPoint, size: CGSize, startPos: CGPoint, startSize: CGSize)
+            if let id = d.serverID, let start = d.serverStart, let b = WindowAX.windowServerBounds(id) {
+                f = (b.origin, b.size, start.origin, start.size)
+            } else if let pos = WindowAX.position(w), let size = WindowAX.size(w) {
+                f = (pos, size, d.startOrigin, d.startSize)
+            } else { d.ignore = true; drag = d; return }
+            if abs(f.size.width - f.startSize.width) > 1 || abs(f.size.height - f.startSize.height) > 1 {
                 d.ignore = true  // edge/corner resize, not a move
-            } else if hypot(pos.x - d.startOrigin.x, pos.y - d.startOrigin.y) >= Self.moveThreshold {
+                Log.infoPublic("fancyZones: drag ignored (window is being resized)")
+            } else if hypot(f.pos.x - f.startPos.x, f.pos.y - f.startPos.y) >= Self.moveThreshold {
                 d.isWindowDrag = true
-                beginWindowDrag(&d, window: w, position: pos, size: size)
+                Log.infoPublic("fancyZones: window drag detected")
+                beginWindowDrag(&d, window: w, position: WindowAX.position(w) ?? f.pos, size: d.startSize)
             } else {
                 let p = WindowAX.mouseLocation
-                if hypot(p.x - d.mouseDownPoint.x, p.y - d.mouseDownPoint.y) > Self.giveUpDistance { d.ignore = true }
+                if hypot(p.x - d.mouseDownPoint.x, p.y - d.mouseDownPoint.y) > Self.giveUpDistance {
+                    d.ignore = true
+                    Log.infoPublic("fancyZones: drag ignored (window did not follow the cursor)")
+                }
             }
             drag = d
             if !d.isWindowDrag { return }
@@ -187,9 +212,13 @@ final class SnapEngine {
 
     private func mouseUp() {
         defer { drag = nil; hideOverlay() }
-        guard let module, let d = drag, d.isWindowDrag, !d.ignore, !d.cancelled,
-              let w = d.window, let screen = d.screen, let layout = d.layout, !d.selection.isEmpty,
-              module.config.activation.isSatisfied(NSEvent.modifierFlags) else { return }
+        guard let module, let d = drag, d.isWindowDrag, !d.ignore else { return }
+        guard !d.cancelled, let w = d.window, let screen = d.screen, let layout = d.layout, !d.selection.isEmpty,
+              module.config.activation.isSatisfied(NSEvent.modifierFlags) else {
+            Log.infoPublic("fancyZones: window released without a zone (key not held, cancelled, or outside zones)")
+            return
+        }
+        Log.infoPublic("fancyZones: window released over a zone; snapping")
         guard let target = layout.unionFrame(of: d.selection, in: screen.axVisibleFrame.zRect) else { return }
         let label = d.selection.count > 1 ? "\(d.selection.count) zones" : "zone \(d.selection[0] + 1)"
         let appName = d.appName

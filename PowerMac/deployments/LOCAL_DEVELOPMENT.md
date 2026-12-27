@@ -19,13 +19,13 @@ Build and run the native app on your own Mac from source. No services, container
 | SDK | With CLT only: a macOS 26.x SDK must be installed (the build script picks it automatically) |
 
 ## 4. Identity & credentials
-None for development. Ad-hoc signing (`codesign -s -`) is automatic. macOS ties TCC grants to the code signature, so **each ad-hoc rebuild requires re-granting Accessibility and Screen Recording** (verified: TCC logs “Failed to match existing code requirement”) (remove the old entry with “–”, add again). A stable personal “Apple Development” certificate avoids this: `SIGN_IDENTITY="Apple Development: you@… (TEAMID)" scripts/build-app.sh`.
+None for development. Ad-hoc signing (`codesign -s -`) is automatic. macOS ties TCC grants to the code signature, so **each ad-hoc rebuild requires re-granting Accessibility and Screen Recording** (verified: TCC logs “Failed to match existing code requirement”) (remove the old entry with “–”, add again). A stable personal “Apple Development” certificate avoids this: `SIGN_IDENTITY="Apple Development: you@… (TEAMID)" scripts/build-app.sh`. That also writes `dist/PowerMac-macOS.zip`: **do not commit a zip signed this way** — the certificate name contains your email address. Rebuild ad-hoc before releasing, or re-sign only the copy you install.
 
 ## 5. Environment variables
 | Variable | Example | Purpose |
 |---|---|---|
 | `SDKROOT` | `/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` | Force an SDK (needed for manual `swift build` with CLT only) |
-| `VERSION` / `BUILD` | `1.0.3` / `1` | Bundle version strings (`VERSION` defaults to the `VERSION` file) |
+| `VERSION` / `BUILD` | `1.0.4` / `1` | Bundle version strings (`VERSION` defaults to the `VERSION` file) |
 | `UNIVERSAL` | `0` | Faster host-arch-only builds |
 | `SIGN_IDENTITY` | `-` | Signing identity |
 
@@ -60,4 +60,5 @@ Smoke test: menu-bar ⚡ appears; Settings opens on first launch; ⌃⌥C picks 
 | `SDK "macosx" cannot be located` | `sudo xcode-select -s /Library/Developer/CommandLineTools` (or Xcode's path) |
 | Hotkey does nothing | Another app owns it — choose another in the module settings; check logs for “rejected”. |
 | Window snapping does nothing | Accessibility not granted or stale grant after rebuild — remove and re-add PowerMac. |
+| Dragging a window doesn't snap (hotkeys do) | Drag a window, then see which stage stopped: `/usr/bin/log show --last 2m --info --predicate 'subsystem == "com.powermac.app" AND eventMessage CONTAINS "fancyZones"'` |
 | Services menu items missing | Run the bundled app from `/Applications`, then `/System/Library/CoreServices/pbs -update`. |

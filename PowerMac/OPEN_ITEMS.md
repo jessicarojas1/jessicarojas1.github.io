@@ -1,6 +1,6 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-12-13, version 1.0.3. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-27, version 1.0.4. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
@@ -60,10 +60,16 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 |---|---|---|
 | Permissions | Pass | TCC log shows no code-requirement mismatch after re-adding PowerMac; FancyZones/Text Extractor banners gone |
 | FancyZones ⌃⌥⌘1 / ⌃⌥⌘2 / ⌃⌥⌘→ | Pass | TextEdit window snapped to the left zone, then the right zone (x 868, w 852 on a 1728-pt display) |
-| FancyZones Shift-drag | Not tested | The automation tool cannot hold the physical Shift key (snap engine reads `NSEvent.modifierFlags`); needs a manual check |
+| FancyZones drag-to-snap | Pass in 1.0.4 (failed in 1.0.3) | Manual drag in “Always while dragging” mode showed the zones and snapped. Holding Shift (the default mode) not separately tested |
 | Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
 | Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
 | Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
+
+## Changed in 1.0.4
+| Item | Change |
+|---|---|
+| FancyZones drag-to-snap reported not working (hotkey snapping worked) | Suspected cause: the drag was only recognised once the app's AX position changed, which can lag until release, and was abandoned after 48 pt of cursor travel. Movement is now read from the window server (`CGWindowListCopyWindowInfo` bounds, no permission needed), with AX as fallback. **Verified 2026-12-27 with a real drag** (log: “window drag detected” → “released over a zone; snapping”). The cause is inferred, not proven |
+| Drag-to-snap failed silently | Each stage logs fixed text (permission missing, no window, resize, window did not follow, detected, released) |
 
 ## Fixed in 1.0.3
 | Item | Change |
@@ -98,7 +104,7 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 |---|---|---|---|
 | Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
-| QA | Remaining paths not exercised hands-on | Shift-drag snapping (tool limitation), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
+| QA | Remaining paths not exercised hands-on | Drag-to-snap with a held modifier (only “Always” mode tested), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | QA | Docker image not built locally | Linux compile of PowerMacCore unproven | `docker build` in CI (stage 1 runs the self-test) |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |

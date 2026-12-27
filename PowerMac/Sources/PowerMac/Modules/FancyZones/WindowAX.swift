@@ -190,6 +190,35 @@ extension WindowAX {
         return dx * dx + dy * dy
     }
 
+    /// Window-server ID of the frontmost layer-0 on-screen window owned by `pid`
+    /// containing `p` (global top-left points). Needs no permission.
+    static func windowServerID(at p: CGPoint, pid: pid_t) -> CGWindowID? {
+        guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+                as? [[String: Any]] else { return nil }
+        for info in list {
+            guard (info[kCGWindowLayer as String] as? Int) == 0,
+                  (info[kCGWindowOwnerPID as String] as? pid_t) == pid,
+                  let id = info[kCGWindowNumber as String] as? CGWindowID,
+                  let b = bounds(info), b.contains(p) else { continue }
+            return id
+        }
+        return nil
+    }
+
+    /// Live window-server frame. Unlike the app's AX position, this follows the
+    /// cursor during a title-bar drag (apps may report their new AX position only
+    /// after the drag ends).
+    static func windowServerBounds(_ id: CGWindowID) -> CGRect? {
+        guard let list = CGWindowListCopyWindowInfo(.optionIncludingWindow, id) as? [[String: Any]],
+              let info = list.first else { return nil }
+        return bounds(info)
+    }
+
+    private static func bounds(_ info: [String: Any]) -> CGRect? {
+        guard let d = info[kCGWindowBounds as String] as? NSDictionary else { return nil }
+        return CGRect(dictionaryRepresentation: d as CFDictionary)
+    }
+
     /// Global top-left cursor position.
     @MainActor static var mouseLocation: CGPoint {
         let m = NSEvent.mouseLocation
