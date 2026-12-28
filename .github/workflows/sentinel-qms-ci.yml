@@ -47,10 +47,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: ruff format --check .
 
-      # Uses the in-memory SQLite database from tests/conftest.py.
+      # Each parallel worker gets its own in-memory SQLite database (tests/conftest.py).
       - name: Tests (pytest)
         if: ${{ !cancelled() }}
-        run: pytest -q
+        run: pytest -q -n auto
 
   secrets:
     name: Leaked secrets (gitleaks)
