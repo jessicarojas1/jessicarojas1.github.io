@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="site/icon.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="site/vitalcore.css" />
+  <title>VitalCore — system intelligence for macOS (case study) | Jessica Rojas</title>
+  <meta name="description" content="Case study: VitalCore, a native Swift/SwiftUI macOS system-health app with explainable scoring, honest measurements, local history and measured low overhead." />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar sticky-top bg-body-tertiary" aria-label="Main navigation">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html" aria-label="VitalCore case study home">
+        <img src="site/icon.png" alt="" width="28" height="28" class="vc-icon"> VitalCore
+      </a>
+      <a class="btn btn-sm btn-outline-secondary" href="https://jessicarojas1.github.io/projects.html">All Projects</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="vc-hero text-center">
+      <div class="container">
+        <img src="site/icon.png" alt="VitalCore app icon" width="128" height="128" class="vc-icon mb-3">
+        <h1 class="display-5 fw-bold">VitalCore</h1>
+        <p class="lead mx-auto vc-lead">A native macOS app that shows what your Mac is doing, explains why, and says what — if anything — to do about it. Built in Swift 6 and SwiftUI with no third-party dependencies.</p>
+        <p class="vc-note mx-auto vc-lead">Status: 1.0 engineering build. Proprietary — source is not published. Not yet Developer ID signed or notarized, so no public download is offered.</p>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <figure>
+          <img class="vc-shot" src="site/overview.jpg" width="1600" height="1067" alt="VitalCore Overview page: health score of 100 with per-component explanations, eight metric tiles and 10-minute CPU and memory charts">
+          <figcaption class="vc-caption">Overview: an explainable health score — every point traces to a measurement and a published threshold. Genuine capture from the app's QA snapshot mode on an M1 Pro MacBook Pro.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <h2 class="h3 mb-4">What I set out to prove</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h3 class="h5">Honest measurements</h3>
+            <p>Every value is labelled <em>Measured</em>, <em>Derived</em>, <em>Driver-reported</em> or <em>Estimate</em>. Sensors macOS doesn't publish — CPU die temperature and fan speed on Apple silicon — are shown as unavailable, never guessed from undocumented interfaces.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h5">No snake oil</h3>
+            <p>No "RAM cleaner", no fan control, no automatic deletion. Folder analysis is read-only; files move to the Trash only after a confirmation that lists them. Process quit is protected by a policy that refuses system and other users' processes.</p>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h5">Private and least-privilege</h3>
+            <p>No account, telemetry or cloud. History stays in an owner-only SQLite file. No admin rights, helper tools, Full Disk Access or Accessibility permission — the entitlements file is empty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <h2 class="h3 mb-4">Inside the app</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <figure>
+              <img class="vc-shot" src="site/cpu-light.jpg" width="1600" height="1067" alt="CPU and GPU page in light appearance with total, load average, driver-reported GPU utilisation, a utilisation chart and per-core bars grouped into efficiency and performance cores">
+              <figcaption class="vc-caption">CPU &amp; GPU: per-core load grouped into efficiency and performance clusters; GPU labelled driver-reported.</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <figure>
+              <img class="vc-shot" src="site/memory.jpg" width="1600" height="1067" alt="Memory page showing memory pressure Normal, used memory, swap, a composition bar of app, wired, compressed, cached and free memory, and a chart">
+              <figcaption class="vc-caption">Memory: pressure — macOS's own signal — leads, not "percent used".</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <figure>
+              <img class="vc-shot" src="site/battery.jpg" width="1600" height="1067" alt="Battery and Power page with charge, health relative to design capacity, power draw, details including battery temperature shown as not published by this Mac, and a power chart">
+              <figcaption class="vc-caption">Battery: health vs design capacity, live watts, and an explicit "not published by this Mac" for battery temperature.</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <figure>
+              <img class="vc-shot" src="site/storage.jpg" width="1600" height="1067" alt="Storage page with the startup volume capacity including purgeable space, a disk activity chart and the read-only folder analysis card">
+              <figcaption class="vc-caption">Storage: Finder-consistent free space, disk throughput and read-only folder analysis.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <h2 class="h3 mb-3">Measured, not claimed</h2>
+        <p>Overhead was measured on the real app with <code>ps</code> CPU time and Apple's <code>footprint</code> tool over five-minute windows, on battery power.</p>
+        <div class="row g-4 text-center" id="perf">
+          <!-- PERF_PLACEHOLDER: filled from build/bench/app-overhead.txt -->
+        </div>
+        <p class="vc-note mt-3">Single machine: MacBook Pro (M1 Pro, 10 cores), macOS 27.2.1, 13 December 2026. Results on other Macs will differ.</p>
+        <h3 class="h5 mt-4">Metric validation</h3>
+        <p>A validation script cross-checks VitalCore's values against Apple's own tools. On the reference Mac: memory pressure, load averages, swap, battery charge and cycle count, design capacity, volume size and uptime matched <code>sysctl</code>, <code>pmset</code>, <code>ioreg</code> and <code>df</code> exactly; wired and compressed memory matched <code>vm_stat</code> within the drift between two reads.</p>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <h2 class="h3 mb-3">Engineering highlights</h2>
+        <table class="table vc-table">
+          <tbody>
+            <tr><th scope="row">Architecture</th><td>UI-free engine library (sampling, scoring, alerts, SQLite history, diagnostics, export) behind a single <code>MonitoringEngine</code> actor; SwiftUI app and a CLI share it. Swift 6 strict concurrency, zero compiler warnings.</td></tr>
+            <tr><th scope="row">Adaptive sampling</th><td>2&nbsp;s while a page is visible, 5&nbsp;s in the background, 10&nbsp;s on battery; the per-process scan runs only when the process list is on screen or every 10&nbsp;s otherwise.</td></tr>
+            <tr><th scope="row">History</th><td>Minute and hour tiers with count-weighted roll-ups, retention pruning and SQL-side downsampling; raw samples are never stored.</td></tr>
+            <tr><th scope="row">Insights</th><td>Offline rules over the Mac's own history using median/MAD robust z-scores and least-squares trends; each insight states its method and confidence.</td></tr>
+            <tr><th scope="row">Alerts</th><td>Per-rule state machine: persistence duration, once-per-episode firing, cooldowns, quiet hours that wrap midnight with critical alerts still delivered.</td></tr>
+            <tr><th scope="row">Security</th><td>Subprocesses only for three Apple tools, by absolute path with argument arrays and timeouts; host input validated against option injection; CSV exports neutralise spreadsheet formulas; redacted support reports.</td></tr>
+            <tr><th scope="row">Quality</th><td>56 unit tests (Swift Testing); an in-app snapshot mode that renders every page in light and dark from live data — which caught a quit-time deadlock and several layout defects before release.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="vc-section">
+      <div class="container">
+        <h2 class="h3 mb-3">Known limitations</h2>
+        <ul>
+          <li>No CPU/GPU temperatures or fan speeds: Apple silicon exposes no public API for them.</li>
+          <li>Without administrator rights, macOS reports CPU and memory only for your own processes.</li>
+          <li>Tested on one Apple-silicon MacBook Pro; Intel Macs and desktops without a battery are built for but not yet tested on hardware.</li>
+          <li>Not yet signed with a Developer ID or notarized.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center vc-note">
+    <div class="container">© 2026 Jessica Rojas · <a href="https://jessicarojas1.github.io/projects.html">All projects</a></div>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,12 @@
 [
   {
+    "title": "VitalCore — System Intelligence for macOS",
+    "description": "Native Swift 6 / SwiftUI macOS system-health app with an explainable health score, honest provenance-labelled metrics, local history, offline insights, diagnostics reports, smart alerts and a menu bar companion. No telemetry, no admin rights, no third-party dependencies. Proprietary — case study only.",
+    "image": "vitalcore/site/icon.png",
+    "tags": ["macOS", "Swift", "SwiftUI", "Performance", "Diagnostics"],
+    "link": "vitalcore/index.html"
+  },
+  {
     "title": "PowerMac — PowerToys for macOS",
     "description": "Native macOS menu-bar utility suite inspired by Microsoft PowerToys: FancyZones window layouts with a zone editor, Color Picker, Awake, Run launcher, Text Extractor OCR, Screen Ruler, Zoom & Draw, mouse utilities, Image Resizer, PowerRename, File Locksmith, Hosts File Editor, Advanced Paste, Keyboard Manager, Workspaces and Shortcut Guide. Downloadable universal app (Apple Silicon + Intel).",
     "image": "assets/images/portfolio_site.png",
