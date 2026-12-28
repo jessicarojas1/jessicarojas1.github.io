@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "summary": {
     "correct": 96,
-    "incorrect": 95,
+    "incorrect": 96,
     "partial": 18,
-    "pending": 73,
-    "note": "2026-12-25: Three forecasts resolved this cycle. fc-2026-12-17-ukraine-christmas-ceasefire-holds graded INCORRECT -- the Christmas ceasefire took effect but both sides immediately traded violation accusations, which the near-duplicate fc-2026-12-24-ukraine-christmas-ceasefire-contested-claim (written as the window opened) correctly anticipated and is now graded CORRECT on the same evidence. fc-2026-12-21-china-truce-formal-text graded CORRECT: a primary Treasury/USTR joint statement confirmed the US-China trade truce extended six months to 10 July 2027. Two new PENDING forecasts added: fc-2026-12-25-s6088-japan-eu-response (tests whether Japan's or the EU's formal objection to S.6088's MATCH Act provisions escalates into a concrete diplomatic step within 21 days) and fc-2026-12-25-hormuz-tempo-us-posture-unchanged (tests whether the record Hormuz attack tempo changes US force posture within 21 days). The dominant development this cycle: the US-China trade-truce extension to 10 July 2027 (deferring, not resolving, the rare-earth-delivery dispute), and S.6088's signature outlook shifting from near-formality to genuinely contested given Trump's stated reservations and formal Japanese/EU objections to its MATCH Act provisions.",
-    "updated": "2026-12-25"
+    "pending": 76,
+    "note": "2026-12-28: One forecast resolved this cycle. fc-2026-12-14-hormuz-fivetanker-corroboration graded INCORRECT -- no independent corroboration of Iran's 13 Dec five-tanker mine claim or MQ-9 drone-downing claim was ever found, consistent with the established pattern of unverified Iranian claims. Four new PENDING forecasts added: fc-2026-12-28-s6088-signed-by-jan3 (tests whether Trump's stated intent to sign S.6088 converts into an actual signature before the 3 Jan 2027 pocket-veto window closes), fc-2026-12-28-iran-israeliport-ban-enforced (tests whether Iran's newly formalized Israeli-port Hormuz transit ban is actually enforced after 1 Jan 2027), fc-2026-12-28-nk-decisive-measures-specified (tests whether North Korea's plenum rhetoric resolves into a specific capability claim), and fc-2026-12-28-skinny-ndaa-introduced (tests whether a skinny NDAA is formally introduced under the 120th Congress). The dominant development this cycle: Trump's reversal from 'We'll see' to a stated intent to sign the S.6088 chip-export bill (24 Dec NBC interview), still unconfirmed as an actual signature, alongside Iran's new dated Hormuz-transit restriction and North Korea's vague nuclear-expansion commitment at its year-end plenum.",
+    "updated": "2026-12-28"
   },
   "forecasts": [
     {
@@ -95,9 +95,9 @@
       "date": "2026-12-14",
       "forecast": "Independent (non-US-government, non-Iranian-government) corroboration of Iran's 13 Dec five-tanker mine claim or its claimed MQ-9 drone downing will emerge within 14 days.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether this newest, escalated claim pair breaks the standing pattern of unverified Iranian claims. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-28",
+      "note": "The 14-day window closed today with no independent (non-US-government, non-Iranian-government) corroboration of either the 13 Dec five-tanker mine claim or the MQ-9 drone-downing claim ever identified; Reuters itself could not independently verify the tanker claim, and the Iranian Guards' and Army's own accounts of the drone claim diverge (MQ-9 vs. MQM-170). Consistent with the established pattern of unverified Iranian claims on this thread."
     },
     {
       "id": "fc-2026-12-14-nvidia-sec-formal-action",
@@ -2536,6 +2536,42 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the new record attack tempo is enough to change US force posture, or whether the established interdiction-only pattern (and the CENTCOM 'little strategic effect' framing) holds. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+    },
+    {
+      "id": "fc-2026-12-28-s6088-signed-by-jan3",
+      "date": "2026-12-28",
+      "forecast": "President Trump will formally sign S.6088 (Export Controls Modernization Act) into law before the 119th Congress closes on 3 Jan 2027, consistent with his 24 Dec stated intent not to veto it.",
+      "horizon": "0-6 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether Trump's stated intent to sign converts into an actual signature before the recess-driven pocket-veto window closes. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-28-iran-israeliport-ban-enforced",
+      "date": "2026-12-28",
+      "forecast": "A specific enforcement incident (a detention, turn-back, or seizure) under Iran's new 24-month Israeli-port-call Hormuz transit ban will be publicly reported within 45 days of its 1 Jan 2027 effective date.",
+      "horizon": "0-45 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newly formalized, dated restriction is actually enforced in practice or remains largely declaratory, consistent with this thread's history of contested claims versus verified practice. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+    },
+    {
+      "id": "fc-2026-12-28-nk-decisive-measures-specified",
+      "date": "2026-12-28",
+      "forecast": "North Korea will publicly specify at least one concrete element of the plenum's 'additional decisive measures' on nuclear forces (e.g., a new weapons-system unveiling, a stated warhead/delivery-vehicle target, or a named program) within 60 days.",
+      "horizon": "0-60 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the plenum's deliberately vague commitment resolves into a specific capability claim or remains rhetorical leverage. Tracked on the Korean Peninsula Missile-Testing Cadence thread."
+    },
+    {
+      "id": "fc-2026-12-28-skinny-ndaa-introduced",
+      "date": "2026-12-28",
+      "forecast": "A 'skinny' NDAA covering non-controversial, otherwise-lapsing authorities will be formally introduced in the 120th Congress within 30 days of its 3 Jan 2027 convening, given incoming HASC Chair Smith's stated openness to the approach.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the floated skinny-bill fallback, carried over from the 119th Congress's non-enactment, becomes an actual introduced bill under the new Congress. Tracked on the CMMC Implementation thread."
     }
   ]
 }
