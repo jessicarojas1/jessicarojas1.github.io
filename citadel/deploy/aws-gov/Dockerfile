@@ -16,7 +16,7 @@
 
 # ---- Stage 1: build / assemble the SPA --------------------------------------
 # base image: node:20-alpine
-FROM node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 AS build
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS build
 WORKDIR /src
 
 # Copy the public client-side SPA sources. Adjust the build context as needed;
