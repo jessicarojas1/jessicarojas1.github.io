@@ -4,7 +4,7 @@ metadata:
   name: sentinel-backend-config
   namespace: sentinel-qms
 data:
-  ENVIRONMENT: "prod"
+  ENVIRONMENT: "production"
   STORAGE_BACKEND: "azure_blob"
   AZURE_STORAGE_ACCOUNT: "sentinelqmsst"
   AZURE_STORAGE_CONTAINER: "uploads"

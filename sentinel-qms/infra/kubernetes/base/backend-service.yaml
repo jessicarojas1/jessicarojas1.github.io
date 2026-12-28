@@ -16,3 +16,24 @@ spec:
       port: 8000
       targetPort: http
       protocol: TCP
+---
+# nginx.conf in the frontend image proxies to "backend" and will not start unless
+# that name resolves.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: sentinel-qms
+  labels:
+    app.kubernetes.io/name: sentinel-qms
+    app.kubernetes.io/component: backend
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: sentinel-qms
+    app.kubernetes.io/component: backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

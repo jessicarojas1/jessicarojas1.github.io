@@ -4,7 +4,7 @@ metadata:
   name: sentinel-backend-config
   namespace: sentinel-qms
 data:
-  ENVIRONMENT: "prod"
+  ENVIRONMENT: "production"
   STORAGE_BACKEND: "s3"
   S3_BUCKET: "sentinel-qms-prod-uploads"
   S3_REGION: "us-gov-west-1"

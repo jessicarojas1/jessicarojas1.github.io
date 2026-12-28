@@ -29,3 +29,21 @@ spec:
     - name: http
       port: {{ .Values.frontend.port }}
       targetPort: http
+---
+# nginx.conf in the frontend image proxies to "backend" and will not start unless
+# that name resolves.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels:
+    {{- include "sentinel-qms.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  type: ClusterIP
+  selector:
+    {{- include "sentinel-qms.backend.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

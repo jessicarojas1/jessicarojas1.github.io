@@ -148,5 +148,47 @@ jobs:
         with:
           scan-type: config
           scan-ref: sentinel-qms
+          # Patches are incomplete on their own; the kubernetes job scans the merged result.
+          skip-dirs: sentinel-qms/infra/kubernetes/overlays
           severity: HIGH,CRITICAL
           exit-code: '0'
+
+  kubernetes:
+    name: Kubernetes (${{ matrix.check }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [rendered manifests, real cluster]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Render what each cloud would deploy
+        if: matrix.check == 'rendered manifests'
+        working-directory: sentinel-qms/infra/kubernetes
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/rendered"
+          for cloud in aws-govcloud azure-gov; do
+            kubectl kustomize "overlays/$cloud" > "$GITHUB_WORKSPACE/rendered/kustomize-$cloud.yaml"
+            helm template sentinel-qms helm/sentinel-qms --namespace sentinel-qms \
+              -f "helm/sentinel-qms/values-$cloud.yaml" > "$GITHUB_WORKSPACE/rendered/helm-$cloud.yaml"
+          done
+          grep -c '^kind:' "$GITHUB_WORKSPACE"/rendered/*.yaml
+      - name: Scan them (Trivy, fails on high or critical)
+        if: matrix.check == 'rendered manifests'
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: rendered
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
+      - name: Build the images
+        if: matrix.check == 'real cluster'
+        run: |
+          docker build -q -t sentinel-qms/backend:ci sentinel-qms/backend &
+          docker build -q -t sentinel-qms/frontend:ci sentinel-qms/frontend
+          wait $!
+      - name: Deploy with Kustomize and Helm and check both respond
+        if: matrix.check == 'real cluster'
+        run: sentinel-qms/infra/scripts/kind-smoke.sh

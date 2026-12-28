@@ -205,7 +205,8 @@ module "compute" {
   azure_identity_id                = azurerm_user_assigned_identity.app.id
 
   non_secret_env = {
-    ENVIRONMENT                     = var.environment
+    # The app accepts only "development" or "production"; var.environment names resources.
+    ENVIRONMENT                     = "production"
     LOG_LEVEL                       = var.log_level
     CORS_ORIGINS                    = var.cors_origins
     STORAGE_BACKEND                 = "azure_blob"

@@ -8,7 +8,7 @@ metadata:
     app.kubernetes.io/component: backend
 data:
   # Non-secret runtime configuration. Secrets live in the Secret object.
-  ENVIRONMENT: "prod"
+  ENVIRONMENT: "production"
   LOG_LEVEL: "INFO"
   CORS_ORIGINS: "https://qms.example.gov"
   STORAGE_BACKEND: "s3"

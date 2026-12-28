@@ -58,7 +58,7 @@ serviceAccount:
 
 # Non-secret config -> ConfigMap.
 config:
-  ENVIRONMENT: prod
+  ENVIRONMENT: production
   LOG_LEVEL: INFO
   CORS_ORIGINS: https://qms.example.gov
   STORAGE_BACKEND: s3

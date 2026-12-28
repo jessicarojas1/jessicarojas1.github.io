@@ -3,10 +3,14 @@ kind: Kustomization
 
 namespace: sentinel-qms
 
-commonLabels:
-  app.kubernetes.io/name: sentinel-qms
-  app.kubernetes.io/part-of: sentinel-qms
-  app.kubernetes.io/managed-by: kustomize
+# Not commonLabels: that also rewrites selectors, including the NetworkPolicy peer
+# that lets pods reach kube-dns, which cuts off name resolution.
+labels:
+  - includeTemplates: true
+    pairs:
+      app.kubernetes.io/name: sentinel-qms
+      app.kubernetes.io/part-of: sentinel-qms
+      app.kubernetes.io/managed-by: kustomize
 
 resources:
   - namespace.yaml
