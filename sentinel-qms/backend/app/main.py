@@ -110,7 +110,7 @@ def create_app() -> FastAPI:
     def health() -> dict:
         """Liveness/readiness probe: reports DB connectivity and version."""
         db_ok = True
-            try:
+        try:
             with engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
         except Exception:  # noqa: BLE001

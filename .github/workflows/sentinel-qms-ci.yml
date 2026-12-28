@@ -70,10 +70,11 @@ jobs:
           - { name: combined, context: sentinel-qms }
           - { name: backend, context: sentinel-qms/backend }
           - { name: frontend, context: sentinel-qms/frontend }
+          - { name: frontend-render, context: sentinel-qms/frontend, file: Dockerfile.render }
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Build
-        run: docker build -t sentinel-qms/${{ matrix.name }}:scan ${{ matrix.context }}
+        run: docker build -t sentinel-qms/${{ matrix.name }}:scan -f ${{ matrix.context }}/${{ matrix.file || 'Dockerfile' }} ${{ matrix.context }}
       - name: Scan (Trivy, fails on fixable high or critical)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

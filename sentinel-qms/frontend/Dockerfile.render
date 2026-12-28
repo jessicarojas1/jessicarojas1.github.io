@@ -6,7 +6,7 @@
 #
 # ---- Build stage ----
 # base image: node:20-alpine
-FROM node:26-alpine@sha256:725aeba2364a9b16beae49e180d83bd597dbd0b15c47f1f28875c290bfd255b9 AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
@@ -21,7 +21,10 @@ RUN npm run build
 
 # ---- Runtime stage ----
 # base image: nginx:alpine
-FROM nginx:alpine@sha256:54f2a904c251d5a34adf545a72d32515a15e08418dae0266e23be2e18c66fefa AS runtime
+FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS runtime
+
+# Security fixes published after the pinned base image was built.
+RUN apk upgrade --no-cache
 
 # envsubst ships with nginx:alpine (gettext). Run unprivileged.
 RUN addgroup -S sentinel && adduser -S sentinel -G sentinel

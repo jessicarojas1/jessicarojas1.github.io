@@ -18,6 +18,9 @@ RUN npm run build
 # base image: nginx:alpine
 FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS runtime
 
+# Security fixes published after the pinned base image was built.
+RUN apk upgrade --no-cache
+
 # Run as an unprivileged user (DoD STIG / least privilege).
 RUN addgroup -S sentinel && adduser -S sentinel -G sentinel
 
