@@ -91,9 +91,7 @@ class QualityObjectiveMeasurement(Base, TimestampMixin):
     value: Mapped[float] = mapped_column(Float, nullable=False)
     measured_at: Mapped[date | None] = mapped_column(Date, nullable=True)
     note: Mapped[str | None] = mapped_column(String(512), nullable=True)
-    recorded_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=True)
 
     objective: Mapped[QualityObjective] = relationship(
         "QualityObjective", back_populates="measurements"

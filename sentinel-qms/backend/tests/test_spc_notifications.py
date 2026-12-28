@@ -91,9 +91,7 @@ def test_violation_notifies_quality_team_when_unowned(client, seeded, auth_heade
             f"/api/v1/key-characteristics/{kid}/measurements", json={"value": val}, headers=h
         )
 
-    client.post(
-        f"/api/v1/key-characteristics/{kid}/measurements", json={"value": 13.0}, headers=h
-    )
+    client.post(f"/api/v1/key-characteristics/{kid}/measurements", json={"value": 13.0}, headers=h)
     # Quality Manager + Quality Engineer both receive the unowned alert.
     recipients = {n.user_id for n in _spc_notifs(db_session)}
     assert seeded["users"]["manager"].id in recipients

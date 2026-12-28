@@ -29,12 +29,8 @@ class CustomerSurvey(Base, TimestampMixin, SoftDeleteMixin):
     __tablename__ = "customer_surveys"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    survey_number: Mapped[str] = mapped_column(
-        String(32), unique=True, nullable=False, index=True
-    )
-    customer_id: Mapped[int] = mapped_column(
-        ForeignKey("customers.id"), nullable=False, index=True
-    )
+    survey_number: Mapped[str] = mapped_column(String(32), unique=True, nullable=False, index=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False, index=True)
     period: Mapped[str | None] = mapped_column(String(32), nullable=True)
     survey_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     method: Mapped[SurveyMethod] = mapped_column(

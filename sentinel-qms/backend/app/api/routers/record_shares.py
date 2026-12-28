@@ -136,9 +136,7 @@ def share_pdf(
     return Response(
         content=data,
         media_type="application/pdf",
-        headers={
-            "Content-Disposition": content_disposition_attachment(f"{filename(obj)}.pdf")
-        },
+        headers={"Content-Disposition": content_disposition_attachment(f"{filename(obj)}.pdf")},
     )
 
 

@@ -87,9 +87,7 @@ def resolve_mentions(
     if emails:
         rows = (
             db.execute(
-                select(User).where(
-                    func.lower(User.email).in_(emails), User.is_active.is_(True)
-                )
+                select(User).where(func.lower(User.email).in_(emails), User.is_active.is_(True))
             )
             .scalars()
             .all()

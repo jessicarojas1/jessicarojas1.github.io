@@ -142,8 +142,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     scaled deployment should also rate-limit at the gateway/WAF.
     """
 
-    def __init__(self, app, *, limit: int, window_seconds: int,
-                 redis_url: str | None = None) -> None:  # noqa: ANN001
+    def __init__(
+        self, app, *, limit: int, window_seconds: int, redis_url: str | None = None
+    ) -> None:  # noqa: ANN001
         super().__init__(app)
         self._limit = max(1, limit)
         self._window = max(1, window_seconds)

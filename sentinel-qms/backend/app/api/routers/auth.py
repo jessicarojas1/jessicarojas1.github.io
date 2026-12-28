@@ -311,9 +311,7 @@ def oidc_callback(
         return RedirectResponse(f"{spa}/login?sso_error=sso_denied", status_code=302)
     tokens = _token_response(user)
     dest = oidc._safe_redirect(st.get("redirect"))
-    redirect = RedirectResponse(
-        f"{spa}{dest}#access_token={tokens.access_token}", status_code=302
-    )
+    redirect = RedirectResponse(f"{spa}{dest}#access_token={tokens.access_token}", status_code=302)
     set_refresh_cookie(redirect, refresh_token)
     return redirect
 
@@ -383,9 +381,7 @@ def saml_acs(
         db.rollback()
         return RedirectResponse(f"{spa}/login?sso_error=sso_denied", status_code=302)
     tokens = _token_response(user)
-    redirect = RedirectResponse(
-        f"{spa}{dest}#access_token={tokens.access_token}", status_code=302
-    )
+    redirect = RedirectResponse(f"{spa}{dest}#access_token={tokens.access_token}", status_code=302)
     set_refresh_cookie(redirect, refresh_token)
     return redirect
 
@@ -436,9 +432,7 @@ def cac_login(request: Request, redirect: str = "/", db: Session = Depends(get_d
         db.rollback()
         return RedirectResponse(f"{spa}/login?sso_error=sso_denied", status_code=302)
     tokens = _token_response(user)
-    redirect = RedirectResponse(
-        f"{spa}{dest}#access_token={tokens.access_token}", status_code=302
-    )
+    redirect = RedirectResponse(f"{spa}{dest}#access_token={tokens.access_token}", status_code=302)
     set_refresh_cookie(redirect, refresh_token)
     return redirect
 

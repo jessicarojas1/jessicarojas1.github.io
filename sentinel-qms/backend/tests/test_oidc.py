@@ -141,6 +141,8 @@ def test_safe_redirect_blocks_open_redirects():
     assert oidc._safe_redirect("//evil.com") == "/"
     assert oidc._safe_redirect("https://evil.com") == "/"
     assert oidc._safe_redirect(None) == "/"
+    assert oidc._safe_redirect("/\\evil.com") == "/"
+    assert oidc._safe_redirect("/\t/evil.com") == "/"
 
 
 def test_state_roundtrip():

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import secrets
 from contextlib import asynccontextmanager
@@ -25,6 +26,8 @@ from app.core.middleware import (
     SecurityHeadersMiddleware,
 )
 from app.services import scheduler
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -107,23 +110,20 @@ def create_app() -> FastAPI:
     def health() -> dict:
         """Liveness/readiness probe: reports DB connectivity and version."""
         db_ok = True
-        db_error: str | None = None
-        try:
+            try:
             with engine.connect() as conn:
                 conn.execute(text("SELECT 1"))
-        except Exception as exc:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             db_ok = False
-            db_error = str(exc)
+            # Public endpoint: driver errors can name hosts and users, so log them only.
+            logger.exception("Health check: database is unreachable")
         status_str = "ok" if db_ok else "degraded"
-        payload = {
+        return {
             "status": status_str,
             "version": __version__,
             "environment": settings.ENVIRONMENT,
             "database": {"connected": db_ok},
         }
-        if db_error:
-            payload["database"]["error"] = db_error
-        return payload
 
     if settings.METRICS_ENABLED:
         _register_metrics(app)

@@ -32,7 +32,17 @@ CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
 # Upper bounds (seconds) for the latency histogram; the implicit ``+Inf`` bucket
 # is appended by the renderer.
 _BUCKETS: tuple[float, ...] = (
-    0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0,
+    0.005,
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.5,
+    5.0,
+    10.0,
 )
 
 
@@ -61,9 +71,7 @@ class MetricsRegistry:
         self._in_progress = 0
         # Per-method cumulative histogram buckets (+ the trailing +Inf slot),
         # running sum, and observation count.
-        self._hist_buckets: dict[str, list[int]] = defaultdict(
-            lambda: [0] * (len(_BUCKETS) + 1)
-        )
+        self._hist_buckets: dict[str, list[int]] = defaultdict(lambda: [0] * (len(_BUCKETS) + 1))
         self._hist_sum: dict[str, float] = defaultdict(float)
         self._hist_count: dict[str, int] = defaultdict(int)
 
@@ -144,8 +152,7 @@ class MetricsRegistry:
                 f"{_fmt(hist_sum[method])}"
             )
             lines.append(
-                f'sentinel_http_request_duration_seconds_count{{method="{m}"}} '
-                f"{hist_count[method]}"
+                f'sentinel_http_request_duration_seconds_count{{method="{m}"}} {hist_count[method]}'
             )
 
         return "\n".join(lines) + "\n"

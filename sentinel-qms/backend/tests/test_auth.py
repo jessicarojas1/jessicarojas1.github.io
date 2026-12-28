@@ -70,3 +70,16 @@ def test_logout_denies_current_access_token(client, seeded):
     # not merely left valid until natural expiry.
     assert client.post("/api/v1/auth/logout", headers=headers).status_code == 200
     assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
+
+
+def test_health_hides_database_error_details(client, monkeypatch):
+    class _DownEngine:
+        def connect(self):
+            raise RuntimeError("connection to host db.internal user sentinel failed")
+
+    monkeypatch.setattr("app.main.engine", _DownEngine())
+    resp = client.get("/health")
+
+    assert resp.json()["status"] == "degraded"
+    assert resp.json()["database"] == {"connected": False}
+    assert "db.internal" not in resp.text

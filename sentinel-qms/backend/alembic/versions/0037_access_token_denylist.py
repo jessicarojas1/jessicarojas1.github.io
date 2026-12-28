@@ -48,9 +48,7 @@ def upgrade() -> None:
             """
         )
     )
-    bind.execute(
-        text(f"CREATE INDEX IF NOT EXISTS ix_access_token_denylist_jti ON {table} (jti)")
-    )
+    bind.execute(text(f"CREATE INDEX IF NOT EXISTS ix_access_token_denylist_jti ON {table} (jti)"))
     bind.execute(
         text(
             f"CREATE INDEX IF NOT EXISTS ix_access_token_denylist_expires_at "

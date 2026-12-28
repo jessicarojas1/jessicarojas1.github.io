@@ -89,9 +89,7 @@ def upgrade() -> None:
             """
         )
     )
-    bind.execute(
-        text(f"CREATE INDEX IF NOT EXISTS ix_fmea_items_fmea_id ON {items} (fmea_id)")
-    )
+    bind.execute(text(f"CREATE INDEX IF NOT EXISTS ix_fmea_items_fmea_id ON {items} (fmea_id)"))
 
 
 def downgrade() -> None:

@@ -231,8 +231,8 @@ username=jane.engineer@contoso.gov&password=********
 ```json
 200 OK
 {
-  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "access_token": "<access token>",
+  "refresh_token": "<refresh token>",
   "token_type": "bearer",
   "expires_in": 1800
 }

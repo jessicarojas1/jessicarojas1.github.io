@@ -30,9 +30,7 @@ def test_review_inputs_include_objectives_improvement_and_csat(db_session, seede
     cust = Customer(code="CST-T", name="Lockheed", status="active")
     db_session.add(cust)
     db_session.flush()
-    db_session.add(
-        CustomerSurvey(survey_number="CSAT-T-1", customer_id=cust.id, overall_score=88)
-    )
+    db_session.add(CustomerSurvey(survey_number="CSAT-T-1", customer_id=cust.id, overall_score=88))
     db_session.commit()
 
     rows = kpi.management_review_inputs(db_session)

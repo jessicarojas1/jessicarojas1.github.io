@@ -59,9 +59,7 @@ def _validate_owner(db: Session, owner_id: int | None) -> None:
 def _measurement_values(db: Session, kc_id: int) -> list[float]:
     return list(
         db.execute(
-            select(Measurement.value)
-            .where(Measurement.kc_id == kc_id)
-            .order_by(Measurement.id)
+            select(Measurement.value).where(Measurement.kc_id == kc_id).order_by(Measurement.id)
         ).scalars()
     )
 

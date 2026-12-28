@@ -108,14 +108,11 @@ def competency_matrix(
     db: Session = Depends(get_db),
     _: CurrentUser = Depends(require_page("training", "view")),
 ) -> CompetencyMatrix:
-    entries = (
-        db.execute(
-            select(CompetencyMatrixEntry, Personnel)
-            .join(Personnel, CompetencyMatrixEntry.personnel_id == Personnel.id)
-            .where(Personnel.is_deleted.is_(False))
-        )
-        .all()
-    )
+    entries = db.execute(
+        select(CompetencyMatrixEntry, Personnel)
+        .join(Personnel, CompetencyMatrixEntry.personnel_id == Personnel.id)
+        .where(Personnel.is_deleted.is_(False))
+    ).all()
     skills = sorted({e.skill for e, _ in entries})
     by_person: dict[int, dict] = {}
     for entry, person in entries:

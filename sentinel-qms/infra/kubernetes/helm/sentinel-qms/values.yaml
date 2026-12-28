@@ -77,7 +77,7 @@ secrets:
   # Placeholder values only — supply via --set or a sealed secret in real envs.
   values:
     DATABASE_URL: "postgresql+psycopg://sentinel:REPLACE_ME@localhost:5432/sentinel_qms?sslmode=require"
-    JWT_SECRET: "REPLACE_ME_MIN_32_CHARS"
+    JWT_SECRET: "REPLACE_ME_MIN_32_CHARS" # placeholder, gitleaks:allow
     OIDC_CLIENT_SECRET: "REPLACE_ME"
 
 ingress:

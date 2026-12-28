@@ -76,7 +76,9 @@ def add(db: Session, jti: str, ttl_seconds: int) -> None:
             logger.warning("Token denylist: Redis error (%s); using DB denylist.", exc)
     expires_at = datetime.now(UTC) + timedelta(seconds=ttl_seconds)
     # Opportunistically prune expired rows so the table stays small.
-    db.execute(delete(AccessTokenDenylist).where(AccessTokenDenylist.expires_at <= datetime.now(UTC)))
+    db.execute(
+        delete(AccessTokenDenylist).where(AccessTokenDenylist.expires_at <= datetime.now(UTC))
+    )
     existing = db.execute(
         select(AccessTokenDenylist).where(AccessTokenDenylist.jti == jti)
     ).scalar_one_or_none()

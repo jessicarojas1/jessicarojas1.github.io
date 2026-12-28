@@ -88,9 +88,7 @@ def _verified_assertion(saml_response_b64: str):  # noqa: ANN202 - lxml element
         raise AuthenticationError("SAML signature verification failed.") from exc
 
     localname = etree.QName(verified.tag).localname
-    assertion = (
-        verified if localname == "Assertion" else verified.find(".//saml:Assertion", _NS)
-    )
+    assertion = verified if localname == "Assertion" else verified.find(".//saml:Assertion", _NS)
     if assertion is None:
         raise AuthenticationError("No signed SAML assertion found in the response.")
     return assertion

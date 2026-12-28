@@ -30,7 +30,7 @@ def _create(client, headers, users, author, reviewer, approver) -> dict:
     return resp.json()
 
 
-def _transition(client, headers, doc_id, payload) -> "object":
+def _transition(client, headers, doc_id, payload) -> object:
     return client.post(f"/api/v1/documents/{doc_id}/transition", json=payload, headers=headers)
 
 

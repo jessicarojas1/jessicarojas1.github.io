@@ -27,23 +27,6 @@ jobs:
     defaults:
       run:
         working-directory: sentinel-qms/backend
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: sentinel
-          POSTGRES_PASSWORD: ci_only
-          POSTGRES_DB: sentinel_qms
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U sentinel -d sentinel_qms"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
-    env:
-      DATABASE_URL: postgresql+psycopg://sentinel:ci_only@localhost:5432/sentinel_qms
-      JWT_SECRET: ci-secret-not-a-real-secret-min-32chars
-      ENVIRONMENT: test
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -64,6 +47,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: ruff format --check .
 
+      # Uses the in-memory SQLite database from tests/conftest.py.
       - name: Tests (pytest)
         if: ${{ !cancelled() }}
         run: pytest -q

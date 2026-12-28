@@ -75,9 +75,7 @@ def detect_violations(values: list[float]) -> list[dict]:
     # Rule 1 — any single point beyond 3 sigma.
     for i, v in enumerate(values):
         if abs(z(v)) > 3:
-            out.append(
-                {"rule": 1, "index": i + 1, "value": v, "description": "Point beyond 3σ"}
-            )
+            out.append({"rule": 1, "index": i + 1, "value": v, "description": "Point beyond 3σ"})
 
     # Rule 2 — 9 consecutive points on the same side of the mean.
     run_side = 0

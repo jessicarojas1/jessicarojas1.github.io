@@ -41,9 +41,7 @@ def test_old_token_rejected_after_rotation(client, seeded):
     assert client.post("/api/v1/auth/refresh").status_code == 200
     # Reusing the rotated-away token is rejected. Send it explicitly via cookie
     # (the jar now holds the rotated successor).
-    reuse = client.post(
-        "/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: old_refresh}
-    )
+    reuse = client.post("/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: old_refresh})
     assert reuse.status_code == 401
 
 
@@ -56,17 +54,13 @@ def test_reuse_detection_revokes_whole_chain(client, seeded):
 
     # Attacker replays the original (already rotated) token.
     assert (
-        client.post(
-            "/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: old_refresh}
-        ).status_code
+        client.post("/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: old_refresh}).status_code
         == 401
     )
 
     # The legitimate successor must now be invalid as well.
     assert (
-        client.post(
-            "/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: successor}
-        ).status_code
+        client.post("/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: successor}).status_code
         == 401
     )
 
@@ -78,9 +72,7 @@ def test_logout_revokes_refresh_tokens(client, seeded):
     assert client.post("/api/v1/auth/logout", headers=headers).status_code == 200
     # The refresh token can no longer be exchanged.
     assert (
-        client.post(
-            "/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: refresh}
-        ).status_code
+        client.post("/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: refresh}).status_code
         == 401
     )
 
@@ -94,8 +86,5 @@ def test_unknown_refresh_token_rejected(client, seeded):
     # A well-formed but never-issued token (different signature) is rejected.
     bogus = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidHlwZSI6InJlZnJlc2gifQ.x"
     assert (
-        client.post(
-            "/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: bogus}
-        ).status_code
-        == 401
+        client.post("/api/v1/auth/refresh", cookies={REFRESH_COOKIE_NAME: bogus}).status_code == 401
     )

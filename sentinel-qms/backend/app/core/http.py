@@ -21,9 +21,7 @@ def content_disposition_attachment(filename: str) -> str:
     # ASCII fallback: drop control chars (incl. CR/LF), quotes and backslashes,
     # and any non-ASCII byte so the quoted-string token can never break parsing.
     ascii_fallback = "".join(
-        ch
-        for ch in name
-        if ch not in _HEADER_CTRL and ch not in '"\\' and ord(ch) < 0x80
+        ch for ch in name if ch not in _HEADER_CTRL and ch not in '"\\' and ord(ch) < 0x80
     ).strip()
     if not ascii_fallback:
         ascii_fallback = "download"

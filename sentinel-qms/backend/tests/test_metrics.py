@@ -48,9 +48,7 @@ def test_request_counter_increments(metrics_client):
     for _ in range(3):
         assert metrics_client.get("/health").status_code == 200
     body = metrics_client.get("/metrics").text
-    match = re.search(
-        r'sentinel_http_requests_total\{method="GET",status="200"\} (\d+)', body
-    )
+    match = re.search(r'sentinel_http_requests_total\{method="GET",status="200"\} (\d+)', body)
     assert match is not None, body
     assert int(match.group(1)) >= 3
 
@@ -70,14 +68,7 @@ def test_token_protection(monkeypatch):
     metrics_mod.REGISTRY.reset()
     with TestClient(create_app()) as client:
         assert client.get("/metrics").status_code == 401
-        assert (
-            client.get(
-                "/metrics", headers={"Authorization": "Bearer wrong"}
-            ).status_code
-            == 401
-        )
-        ok = client.get(
-            "/metrics", headers={"Authorization": "Bearer s3cr3t-scrape-token"}
-        )
+        assert client.get("/metrics", headers={"Authorization": "Bearer wrong"}).status_code == 401
+        ok = client.get("/metrics", headers={"Authorization": "Bearer s3cr3t-scrape-token"})
         assert ok.status_code == 200
         assert "sentinel_build_info" in ok.text

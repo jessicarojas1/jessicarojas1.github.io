@@ -10,9 +10,9 @@ from app.api.deps import get_current_user
 from app.core import audit
 from app.core.config import settings
 from app.core.database import get_db
-from app.core.http import content_disposition_attachment
 from app.core.entity_access import require_entity_view
 from app.core.exceptions import NotFoundError, ValidationAppError
+from app.core.http import content_disposition_attachment
 from app.models.user import Attachment
 from app.schemas.attachment import AttachmentRead, AttachmentUploadResult
 from app.schemas.auth import CurrentUser
@@ -49,9 +49,7 @@ async def upload_attachment(
     # the declared (and allowlisted) content type. The client Content-Type alone
     # is not trusted — a mismatch means a spoofed type, so reject.
     if not sniff_matches_declared(data, content_type):
-        raise ValidationAppError(
-            f"File contents do not match the declared type '{content_type}'."
-        )
+        raise ValidationAppError(f"File contents do not match the declared type '{content_type}'.")
 
     storage = get_storage()
     stored = storage.save(

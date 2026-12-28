@@ -123,9 +123,7 @@ def overdue_items(db: Session, *, now: datetime | None = None) -> list[dict]:
             continue
         age = (today - basis).days
         if age > window:
-            items.append(
-                {"label": f"NCR {ncr.ncr_number} — {ncr.title}", "days": age - window}
-            )
+            items.append({"label": f"NCR {ncr.ncr_number} — {ncr.title}", "days": age - window})
 
     equipment = (
         db.execute(

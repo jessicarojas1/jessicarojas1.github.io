@@ -265,9 +265,7 @@ def transition_document(
         if current not in (DocumentStatus.PEER_REVIEW, DocumentStatus.QA_REVIEW):
             raise WorkflowError("Only a document in Peer Review or QA Review can be sent back.")
         if not reason:
-            raise WorkflowError(
-                "A reason is required to send a document back to Work In Progress."
-            )
+            raise WorkflowError("A reason is required to send a document back to Work In Progress.")
         target = DocumentStatus.WORK_IN_PROGRESS
     elif action == "revise" or (
         current == DocumentStatus.APPROVED and target == DocumentStatus.WORK_IN_PROGRESS
@@ -321,7 +319,9 @@ def transition_document(
 
     # Sending a document back to WIP is the review stage's owner (reviewer / approver).
     if action == "reject" and not privileged:
-        back_owner_id = doc.reviewer_id if current == DocumentStatus.PEER_REVIEW else doc.approver_id
+        back_owner_id = (
+            doc.reviewer_id if current == DocumentStatus.PEER_REVIEW else doc.approver_id
+        )
         back_role = "reviewer" if current == DocumentStatus.PEER_REVIEW else "approver"
         if back_owner_id is None or back_owner_id != actor.id:
             raise WorkflowError(

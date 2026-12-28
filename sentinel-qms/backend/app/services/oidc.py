@@ -211,6 +211,9 @@ def _safe_redirect(path: str | None) -> str:
     """Only allow same-app relative paths as the post-login destination."""
     if not path or not path.startswith("/") or path.startswith("//"):
         return "/"
+    # Browsers read "\\" as "/" and drop control characters, so "/\\host" can mean "//host".
+    if "\\" in path or any(ord(c) < 0x20 for c in path):
+        return "/"
     return path
 
 

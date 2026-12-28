@@ -62,9 +62,7 @@ def require_entity_view(db: Session, actor, entity_type: str) -> None:  # noqa: 
     that owns ``entity_type``. Fail-closed for unknown entity types."""
     page_key = ENTITY_VIEW_PAGE.get(entity_type)
     if page_key is None:
-        raise PermissionDeniedError(
-            f"Records of type '{entity_type}' are not accessible."
-        )
+        raise PermissionDeniedError(f"Records of type '{entity_type}' are not accessible.")
     levels = effective_levels(db, actor)
     if not level_at_least(levels.get(page_key, "none"), "view"):
         raise PermissionDeniedError("You do not have permission to view this record.")
