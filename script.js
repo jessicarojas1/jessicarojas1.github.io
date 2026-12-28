@@ -303,6 +303,10 @@ function initDynamicProjects() {
   });
 }
 
+function projectSortKey(title) {
+  return String(title || '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim();
+}
+
 function renderDynamicProjects(grid) {
   // Remove existing dynamic cards
   grid.querySelectorAll('[data-dynamic-project]').forEach(el => el.remove());
@@ -325,7 +329,10 @@ function renderDynamicProjects(grid) {
           ${isAdmin ? `<button class="btn btn-sm btn-outline-danger" data-action="delete-project" data-id="${p.id}">Delete</button>` : ''}
         </div>
       </div>`;
-    grid.appendChild(col);
+    // The grid is alphabetical; slot the card in by title.
+    const key = projectSortKey(p.title);
+    const next = [...grid.children].find(c => projectSortKey(c.querySelector('.card-title')?.textContent) > key);
+    grid.insertBefore(col, next || null);
   });
 }
 
