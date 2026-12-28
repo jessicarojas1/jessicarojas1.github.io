@@ -6,7 +6,7 @@ Status as of 2026-12-27, version 1.0.4. "Verified" means actually executed; ever
 | Item | Evidence |
 |---|---|
 | Full package builds (macOS, CLT + 26.5 SDK) | `swift build` — 0 errors |
-| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 696 passed, 0 failed |
+| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 698 passed, 0 failed |
 | Universal release bundle | `lipo`: x86_64 + arm64; `codesign --verify --strict` passes; ad-hoc + hardened runtime |
 | App starts from the downloaded zip | Unpacked from its zip, signature re-verified, installed to /Applications, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
 | Website download is intact | Zip downloaded through the Projects page Download button: binary byte-identical to the installed build, signature verifies |
@@ -65,6 +65,11 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
 | Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
 | Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
+
+## Changed since 1.0.4 (source only; ships with the next release)
+| Item | Change |
+|---|---|
+| Portal Docker image could not build: 2 self-test checks failed on Linux | Hosts parser merged CRLF lines on Linux (`components(separatedBy:)` does not split inside `\r\n` there). Now splits on Unicode scalars, plus 2 CRLF checks. macOS behaviour was already correct, so 1.0.4 is unaffected |
 
 ## Changed in 1.0.4
 | Item | Change |

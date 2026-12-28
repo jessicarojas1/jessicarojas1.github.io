@@ -92,6 +92,10 @@ func runHostsChecks(_ t: inout Checker) {
     t.equal(HostsFile(parsing: "").serialized(), "", "empty file round-trip")
     t.equal(HostsFile(parsing: "\n\n").serialized(), "\n\n", "blank lines round-trip")
 
+    let crlf = "127.0.0.1 a.test\r\n\r\n10.0.0.1 b.test\r\n"
+    t.equal(HostsFile(parsing: crlf).serialized(), crlf, "all-CRLF round-trip identity")
+    t.equal(HostsFile(parsing: crlf).entries.map(\.hostnames), [["a.test"], ["b.test"]], "all-CRLF lines split")
+
     let es = f.entries
     t.equal(es.count, 8, "entry count (comments, junk and invalid lines kept verbatim)")
     t.equal(es.filter(\.isSystem).count, 4, "system entries detected")

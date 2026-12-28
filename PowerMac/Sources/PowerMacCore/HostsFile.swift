@@ -89,7 +89,9 @@ public struct HostsFile: Equatable {
     // MARK: Parsing
 
     public init(parsing text: String) {
-        var parts = text.components(separatedBy: "\n")
+        // Split on scalars: "\r\n" is one Character, and components(separatedBy:) does
+        // not split inside it on Linux (it does on macOS), which merged CRLF lines.
+        var parts = text.unicodeScalars.split(separator: "\n", omittingEmptySubsequences: false).map { String($0) }
         if text.isEmpty {
             parts = []
             endsWithNewline = true
