@@ -152,6 +152,11 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
   - *Impact:* uploads fail on Kubernetes (read-only disk) or are lost on restart elsewhere.
   - *Action:* supply the connection string from Key Vault, or add managed-identity support;
     make the app refuse to start when the chosen storage is not configured.
+- 🟡 **Backend pods can restart once on first start.** In the CI cluster, two of three pods
+  restarted once and then ran normally, most likely because all three apply the database
+  migrations at the same time (not confirmed from their logs).
+  - *Action:* set `AUTO_MIGRATE=0` on the Deployment and run migrations in a Job, as
+    `deployments/KUBERNETES.md` §7.2 describes, or take a database lock while migrating.
 - 🟡 **The cloud overlays are rendered and scanned, not deployed.** Load balancers, secret
   stores and workload identity need a real AWS or Azure cluster to test.
 - 🟡 **Two CodeQL alerts need review** in the repository's Security tab. Both look like
