@@ -8,6 +8,9 @@ import SwiftUI
 /// modifier held, shows the zone overlay on the screen under the cursor and
 /// snaps the window into the highlighted zone(s) on release.
 ///
+/// PowerMac's own windows take a second path (see "PowerMac's own windows"):
+/// global monitors never report events sent to the app that installed them.
+///
 /// Global mouse monitors need no permission; the AX calls and the global
 /// flagsChanged / keyDown monitors (modifier release, Escape) need Accessibility.
 @MainActor
@@ -19,12 +22,18 @@ final class SnapEngine {
     private var panelScreenID: String?
     private let model = ZoneOverlayModel()
     private var flashWork: DispatchWorkItem?
+    private var ownMoveObserver: NSObjectProtocol?
+    private var ownTimer: Timer?
+    /// Pre-snap sizes of PowerMac's own windows (weak keys: entries go with the window).
+    private let ownOriginals = NSMapTable<NSWindow, NSValue>.weakToStrongObjects()
 
     private struct DragState {
         let mouseDownPoint: CGPoint
         var resolved = false
         var ignore = false
         var window: AXUIElement?
+        /// Set instead of `window` when the dragged window belongs to PowerMac.
+        weak var ownWindow: NSWindow?
         var appName = ""
         var startOrigin = CGPoint.zero
         var startSize = CGSize.zero
@@ -64,11 +73,19 @@ final class SnapEngine {
         add(.leftMouseUp) { [weak self] _ in self?.mouseUp() }
         add(.flagsChanged) { [weak self] _ in self?.refreshIfDragging() }
         add(.keyDown) { [weak self] e in if e.keyCode == 53 { self?.escape() } }
+        ownMoveObserver = NotificationCenter.default.addObserver(forName: NSWindow.willMoveNotification, object: nil, queue: .main) { [weak self] n in
+            MainActor.assumeIsolated { if let w = n.object as? NSWindow { self?.beginOwnDrag(w) } }
+        }
     }
 
     func stop() {
         for m in monitors { NSEvent.removeMonitor(m) }
         monitors.removeAll()
+        if let ownMoveObserver { NotificationCenter.default.removeObserver(ownMoveObserver) }
+        ownMoveObserver = nil
+        ownTimer?.invalidate()
+        ownTimer = nil
+        ownOriginals.removeAllObjects()
         drag = nil
         flashWork?.cancel()
         flashWork = nil
@@ -236,6 +253,89 @@ final class SnapEngine {
         guard drag?.isWindowDrag == true else { return }
         drag?.cancelled = true
         hideOverlay()
+    }
+
+    // MARK: PowerMac's own windows
+
+    /// `willMove` is posted when the user starts dragging a title bar. The window
+    /// server then runs the drag, so poll the button and cursor until release.
+    private func beginOwnDrag(_ w: NSWindow) {
+        guard ownTimer == nil, NSEvent.pressedMouseButtons & 1 == 1,
+              w.styleMask.contains(.titled), w.styleMask.contains(.resizable), !w.styleMask.contains(.fullScreen) else { return }
+        var d = DragState(mouseDownPoint: WindowAX.mouseLocation)
+        d.resolved = true
+        d.ownWindow = w
+        d.startOrigin = w.frame.origin
+        d.startSize = w.frame.size
+        drag = d
+        let t = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.ownDragTick() } }
+        // .common: must keep firing while AppKit is in its event-tracking mode.
+        RunLoop.main.add(t, forMode: .common)
+        ownTimer = t
+    }
+
+    private func ownDragTick() {
+        guard var d = drag, let w = d.ownWindow else { endOwnDrag(); return }
+        guard NSEvent.pressedMouseButtons & 1 == 1 else {
+            endOwnDrag()
+            finishOwnDrag(d, window: w)
+            return
+        }
+        if !d.isWindowDrag {
+            let o = w.frame.origin
+            guard hypot(o.x - d.startOrigin.x, o.y - d.startOrigin.y) >= Self.moveThreshold else { return }
+            d.isWindowDrag = true
+            Log.infoPublic("fancyZones: window drag detected (PowerMac window)")
+        }
+        // The Escape monitor doesn't see keys sent to PowerMac itself.
+        if CGEventSource.keyState(.combinedSessionState, key: 53) { d.cancelled = true }
+        update(&d)
+        drag = d
+    }
+
+    private func endOwnDrag() {
+        ownTimer?.invalidate()
+        ownTimer = nil
+        drag = nil
+        hideOverlay()
+    }
+
+    private func finishOwnDrag(_ d: DragState, window w: NSWindow) {
+        guard let module, d.isWindowDrag else { return }
+        let original = ownOriginals.object(forKey: w)?.sizeValue
+        guard !d.cancelled, let screen = d.screen, let layout = d.layout, !d.selection.isEmpty,
+              module.config.activation.isSatisfied(NSEvent.modifierFlags),
+              let zone = layout.unionFrame(of: d.selection, in: screen.axVisibleFrame.zRect) else {
+            Log.infoPublic("fancyZones: window released without a zone (key not held, cancelled, or outside zones)")
+            // Dragged out of its zone: back to its pre-snap size, keeping the top edge in place.
+            if module.config.restoreSizeOnUnsnap, let original {
+                w.setFrame(NSRect(x: w.frame.minX, y: w.frame.maxY - original.height, width: original.width, height: original.height), display: true)
+            }
+            ownOriginals.removeObject(forKey: w)
+            return
+        }
+        Log.infoPublic("fancyZones: window released over a zone; snapping")
+        let target = CGRect(zone), vis = screen.axVisibleFrame
+        // setFrame ignores minSize; honour it so the window's contents stay usable.
+        let size = CGSize(width: max(target.width, w.minSize.width), height: max(target.height, w.minSize.height))
+        let limited = size.width > target.width + 1 || size.height > target.height + 1
+        let x = max(vis.minX, min(target.minX, vis.maxX - size.width))
+        let y = max(vis.minY, min(target.minY, vis.maxY - size.height))
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? screen.frame.height
+        let frame = NSRect(x: x, y: primaryHeight - y - size.height, width: size.width, height: size.height)
+        ownOriginals.setObject(NSValue(size: original ?? d.startSize), forKey: w)
+        let label = d.selection.count > 1 ? "\(d.selection.count) zones" : "zone \(d.selection[0] + 1)"
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak w] in
+            MainActor.assumeIsolated {
+                guard let w else { return }
+                w.setFrame(frame, display: true)
+                if limited {
+                    HUD.show("This window can't be that small", symbol: "exclamationmark.triangle.fill", duration: 2)
+                } else if module.config.showSnapHUD {
+                    HUD.show("PowerMac → \(label)", symbol: "rectangle.split.3x1.fill")
+                }
+            }
+        }
     }
 
     // MARK: Overlay

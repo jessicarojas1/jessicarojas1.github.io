@@ -1,6 +1,6 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-12-27, version 1.0.4. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-27, version 1.0.5. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
@@ -61,15 +61,19 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 |---|---|---|
 | Permissions | Pass | TCC log shows no code-requirement mismatch after re-adding PowerMac; FancyZones/Text Extractor banners gone |
 | FancyZones ⌃⌥⌘1 / ⌃⌥⌘2 / ⌃⌥⌘→ | Pass | TextEdit window snapped to the left zone, then the right zone (x 868, w 852 on a 1728-pt display) |
-| FancyZones drag-to-snap | Pass in 1.0.4 (failed in 1.0.3) | Manual drag in “Always while dragging” mode showed the zones and snapped. Holding Shift (the default mode) not separately tested |
+| FancyZones drag-to-snap | Pass in 1.0.4 (failed in 1.0.3) | Manual drag in “Always while dragging” mode showed the zones and snapped. In 1.0.5, drags of other apps' windows snapped again. In “Hold Shift” mode, dragging without Shift correctly showed no zones; dragging **with** Shift is still untested |
+| FancyZones on PowerMac's own windows | Pass (1.0.5) | Settings window dragged with the real mouse button: zones shown, zone 5 highlighted, frame set to 568×324 at (580, 368). Dragged out without a zone, it returned to 821×994 |
+| Permissions across an update | Pass (1.0.4 → 1.0.5, Apple Development-signed local copy) | No TCC mismatch after the swap, and Accessibility-based snapping worked without re-adding PowerMac. Does not apply to the ad-hoc public zip |
 | Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
 | Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
 | Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
 
-## Changed since 1.0.4 (source only; ships with the next release)
+## Changed in 1.0.5
 | Item | Change |
 |---|---|
-| Portal Docker image could not build: 2 self-test checks failed on Linux | Hosts parser merged CRLF lines on Linux (`components(separatedBy:)` does not split inside `\r\n` there). Now splits on Unicode scalars, plus 2 CRLF checks. macOS behaviour was already correct, so 1.0.4 is unaffected |
+| Dragging PowerMac's own windows showed no zones | Global event monitors never report events sent to the app that installed them, and the engine skipped its own process. Own-window drags are now followed from `NSWindow.willMove` until the button is released. No permission needed |
+| Drag log entries were gone when needed | Fixed-text log lines now use the `notice` level, which macOS keeps on disk (`info` is held in memory only) |
+| Portal Docker image could not build: 2 self-test checks failed on Linux | Hosts parser merged CRLF lines on Linux (`components(separatedBy:)` does not split inside `\r\n` there). Now splits on Unicode scalars, plus 2 CRLF checks. macOS behaviour was already correct |
 
 ## Changed in 1.0.4
 | Item | Change |
@@ -114,6 +118,7 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |
 | Keyboard | hidutil key remaps replace other tools' remaps; after a crash they persist until PowerMac is relaunched (or logout) | Typing can stay remapped briefly | Documented recovery command; auto-cleanup on next launch |
+| FancyZones | Small zones (e.g. 3×3) make PowerMac's settings window cramped: its declared 820×520 minimum is not enforced when snapping | Cosmetic; dragging it out restores the size | Enforce a minimum in a later release |
 | FancyZones | No cell merge in grid editor; no temporary bypass in “always” mode; cross-display move untested on real multi-monitor hardware | Feature gaps vs PowerToys | Add in a later release |
 | Screen Ruler | No pixel edge detection | Measures only what you drag | Needs ScreenCaptureKit + Screen Recording |
 | Toolchain | CLT ships no SwiftUI macro plugins for the macOS 27 SDK | Builds depend on a 26.x SDK being installed | Accept the Xcode license (`sudo xcodebuild -license`) to build with Xcode instead |

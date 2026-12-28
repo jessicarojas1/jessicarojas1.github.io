@@ -46,6 +46,6 @@ enum Log {
     private static let logger = Logger(subsystem: "com.powermac.app", category: "app")
     static func info(_ s: String) { logger.info("\(s, privacy: .private)") }
     static func error(_ s: String) { logger.error("\(s, privacy: .private)") }
-    static func infoPublic(_ s: String) { logger.info("\(s, privacy: .public)") }
+    static func infoPublic(_ s: String) { logger.notice("\(s, privacy: .public)") }  // notice: kept on disk; .info is memory-only and soon lost
     static func errorPublic(_ s: String) { logger.error("\(s, privacy: .public)") }
 }
