@@ -31,6 +31,10 @@ kubectl -n default run stranger --image=curlimages/curl --command -- sleep 3600
 kubectl -n ingress-nginx wait --for=condition=Ready pod/caller --timeout=90s
 kubectl -n default wait --for=condition=Ready pod/stranger --timeout=90s
 
+# A Service can refuse connections for a moment after its pods turn ready, until
+# kube-proxy has picked up the new endpoints.
+retry=(--retry 15 --retry-delay 2 --retry-all-errors)
+
 check() { # namespace, resource name prefix
   local ns=$1 name=$2 body
   for part in backend frontend; do
@@ -40,15 +44,16 @@ check() { # namespace, resource name prefix
       return 1
     fi
   done
-  body=$(kubectl -n ingress-nginx exec caller -- curl -fsS -m 10 "http://$name-backend.$ns:8000/health")
+  body=$(kubectl -n ingress-nginx exec caller -- curl -fsS -m 10 "${retry[@]}" "http://$name-backend.$ns:8000/health")
   echo "$body"
   grep -q '"connected":true' <<<"$body"
   grep -q '"environment":"production"' <<<"$body"
-  kubectl -n ingress-nginx exec caller -- curl -fsS -m 10 "http://$name-frontend.$ns:8080/" | grep -qi '<!doctype html>'
+  kubectl -n ingress-nginx exec caller -- curl -fsS -m 10 "${retry[@]}" "http://$name-frontend.$ns:8080/" | grep -qi '<!doctype html>'
   if kubectl -n default exec stranger -- curl -fsS -m 5 "http://$name-backend.$ns:8000/health"; then
     echo "NetworkPolicy did not block a caller from another namespace" >&2
     return 1
   fi
+  kubectl -n "$ns" get pods # shows restarts, which a retry could otherwise hide
   echo "$ns: OK"
 }
 
