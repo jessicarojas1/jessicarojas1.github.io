@@ -177,6 +177,10 @@ reporting obligation).
 
 ## Supply-chain security (CI)
 
-Every change is gated by dependency, container, and IaC scanning: Trivy,
-Checkov/tfsec, gitleaks, pip-audit, npm audit, and CodeQL — with OIDC-gated deploys
-(no long-lived cloud keys in CI).
+Dependency changes are gated by `npm audit` (high+) and `pip-audit`, which also run
+weekly (`/.github/workflows/sentinel-qms-audit.yml` at the repository root).
+
+Trivy, Checkov/tfsec, gitleaks, CodeQL and the OIDC-gated deploys (no long-lived cloud
+keys in CI) are defined in `sentinel-qms/.github/workflows/`. GitHub only runs workflows
+from a repository's root, so **they do not run in this monorepo**; they take effect when
+Sentinel is hosted in its own repository (paths need adjusting). See `OPEN_ITEMS.md` §9.

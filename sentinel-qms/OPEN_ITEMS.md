@@ -122,7 +122,21 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
     `jwt.decode` call here passes an explicit list: `JWT_ALGORITHM` for app tokens and
     the signing key's own `alg` for OIDC (`app/services/oidc.py`), so no exploitable
     path is known.
-  - *Action:* replace `python-jose` with a maintained library such as PyJWT.
+  - *Action:* replace `python-jose` with a maintained library such as PyJWT. That also
+    removes `ecdsa` (PYSEC-2026-1325, unpatched), which the app does not import.
+- 🟡 **`Pillow` 13.0.0 has an unpatched advisory** (CVE-2026-137940, `ImageMath`).
+  - *Impact:* none known; the app does not use `ImageMath`.
+  - *Action:* upgrade when a fix ships.
+- ✅ **Package audit runs on GitHub** (`/.github/workflows/sentinel-qms-audit.yml` at the
+  repository root): `npm audit` (high+) and `pip-audit`, on dependency changes and
+  weekly. The three unpatched advisories above are its only exceptions; remove each
+  one when a fix ships.
+- ⬜ **The workflows in `sentinel-qms/.github/` do not run in this repository.** GitHub
+  only runs workflows from the repository root.
+  - *Impact:* secret, image, IaC and CodeQL scans and the backend `pytest` suite are
+    defined but not enforced here.
+  - *Action:* move the scans and backend tests to root workflows, or host Sentinel in
+    its own repository.
 
 ---
 
