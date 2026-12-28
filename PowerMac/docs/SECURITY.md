@@ -15,6 +15,7 @@ PowerMac is a single-user desktop app with powerful OS capabilities (it can move
 |---|---|---|
 | Accessibility | FancyZones, Workspaces, Keyboard Manager (shortcut remaps), Advanced Paste (optional auto-paste) | Move/resize other windows; event tap; synthesize ⌘V |
 | Screen Recording | Text Extractor | Capture the region the user selects for OCR |
+| Screen Recording | Zoom & Draw (zoom only) | One still image of the display under the pointer, taken only when the user zooms. Held in memory, never written to disk or logged, released on close. ⌘C copies the view to the clipboard. Drawing on the live screen needs no permission |
 | Administrator (per action) | Hosts File Editor save/restore | `/etc/hosts` is root-owned |
 
 Permissions are only requested when the user opens/uses a module that needs them; each module page shows a banner with an *Open Settings* button. Color Picker uses `NSColorSampler`, which needs **no** Screen Recording permission. Key-to-key remaps use Apple's `hidutil` and need no permission.
@@ -50,7 +51,7 @@ Module start/stop, permission-dependent failures, hosts saves and subprocess fai
 
 ## 8. Classification & DLP
 
-PowerMac can move sensitive data between apps via the clipboard (Advanced Paste, Text Extractor, Color Picker). In regulated environments: keep AI transforms disabled or point them only at a local Ollama; consider disabling Text Extractor/Advanced Paste via a configuration profile setting `powermac.module.<id>.enabled` to `false`; do not grant Screen Recording where screen content is classified.
+PowerMac can move sensitive data between apps via the clipboard (Advanced Paste, Text Extractor, Color Picker, Zoom & Draw's ⌘C picture). In regulated environments: keep AI transforms disabled or point them only at a local Ollama; consider disabling Text Extractor/Advanced Paste via a configuration profile setting `powermac.module.<id>.enabled` to `false`; do not grant Screen Recording where screen content is classified.
 
 ## 9. FIPS readiness
 

@@ -1,12 +1,12 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-12-27, version 1.0.6. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-27, version 1.1.0. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
 |---|---|
 | Full package builds (macOS, CLT + 26.5 SDK) | `swift build` — 0 errors |
-| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 698 passed, 0 failed |
+| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables, zoom + drawing geometry) | `PowerMacSelfTest`: 737 passed, 0 failed |
 | Universal release bundle | `lipo`: x86_64 + arm64; `codesign --verify --strict` passes; ad-hoc + hardened runtime |
 | App starts from the downloaded zip | Unpacked from its zip, signature re-verified, installed to /Applications, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
 | Website download is intact | Zip downloaded through the Projects page Download button: binary byte-identical to the installed build, signature verifies |
@@ -67,6 +67,12 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
 | Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
 | Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
+| Zoom & Draw | Pass (1.1.0) | On screen: ⌃⌥Z opened at 2× on the display under the pointer; panning reached the screen edges; wheel and arrow-key zoom from 1× to the 8× limit; a box stayed in place while zooming; right-click resumed panning; ⌃⌥Z, Esc and the X closed it and typing went back to the previous app. ⌃⌥D: pen, highlighter, arrow, box, ellipse, line, both boards, undo, erase, toolbar toggle. In a test harness: copied picture (full resolution, upright, strokes included, zoomed crop) and Shift + pen. Not tested: writing the picture to the real clipboard, trackpad pinch, second display |
+
+## Added in 1.1.0
+| Item | Change |
+|---|---|
+| Zoom & Draw (ZoomIt-style) | Still-image zoom via ScreenCaptureKit, held in memory only; drawing over the live screen without a permission; closes if the display arrangement changes or another app becomes active. Not included: break timer, typed text, live zoom, recording |
 
 ## Changed in 1.0.6
 | Item | Change |
@@ -126,5 +132,5 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | FancyZones | No cell merge in grid editor; no temporary bypass in “always” mode; cross-display move untested on real multi-monitor hardware | Feature gaps vs PowerToys | Add in a later release |
 | Screen Ruler | No pixel edge detection | Measures only what you drag | Needs ScreenCaptureKit + Screen Recording |
 | Toolchain | CLT ships no SwiftUI macro plugins for the macOS 27 SDK | Builds depend on a 26.x SDK being installed | Accept the Xcode license (`sudo xcodebuild -license`) to build with Xcode instead |
-| Not implemented | Always On Top (no public API), Crop And Lock, ZoomIt, New+, Quick Accent (native press-and-hold), Peek (Quick Look) | — | Documented on the download page |
+| Not implemented | Always On Top (no public API), Crop And Lock, New+, ZoomIt's break timer / typed text / live zoom / recording, Quick Accent (native press-and-hold), Peek (Quick Look) | — | Documented on the download page |
 | Database | No database → no `database/schema.sql` | N/A | — |

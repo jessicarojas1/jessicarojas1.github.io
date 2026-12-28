@@ -17,6 +17,7 @@ Microsoft PowerToys only runs on Windows. Mac users who move between platforms (
 | **PowerMac Run** — apps, files, safe calculator, web search, URLs | ⌥Space | — |
 | **Text Extractor** — select a region, get its text (Vision OCR, on device) | ⌃⌥T | Screen Recording |
 | **Screen Ruler** — bounds and spacing in px/pt | ⌃⌥M | — |
+| **Zoom & Draw** (like ZoomIt) — zoom into a still image of the screen, draw on it or on the live screen, whiteboard/blackboard, copy the picture | ⌃⌥Z · ⌃⌥D | Screen Recording (zoom only) |
 | **Mouse Utilities** — Find My Mouse, click highlighter, crosshairs | ⌃⌥F · ⌃⌥H · ⌃⌥X | — |
 | **Image Resizer** — presets, fit/fill/stretch, format conversion; Finder Services | Services menu | — |
 | **PowerRename** — search/replace, regex, casing, numbering, preview, undo; Finder Services | Services menu | — |
@@ -29,7 +30,7 @@ Microsoft PowerToys only runs on Windows. Mac users who move between platforms (
 
 All shortcuts are configurable. **Settings → Branding** sets a custom logo (URL or upload), display name and accent color; the sidebar logo always returns to the Dashboard.
 
-Not included (with reasons) — Always On Top (no public macOS API), Peek (= Quick Look), Quick Accent (= press-and-hold), Registry Preview / Environment Variables / Command Not Found (Windows-only), Mouse Without Borders (= Universal Control), Crop And Lock / ZoomIt / New+ (not yet). See [OPEN_ITEMS.md](OPEN_ITEMS.md).
+Not included (with reasons) — Always On Top (no public macOS API), Peek (= Quick Look), Quick Accent (= press-and-hold), Registry Preview / Environment Variables / Command Not Found (Windows-only), Mouse Without Borders (= Universal Control), Crop And Lock / New+ (not yet). See [OPEN_ITEMS.md](OPEN_ITEMS.md).
 
 ## Install
 1. Download `PowerMac-macOS.zip` from the [download page](https://jessicarojas1.github.io/PowerMac/) and unzip.
@@ -86,7 +87,7 @@ open dist/PowerMac.app
 - `swift build` (macOS, CLT + 26.5 SDK): **passes**, 0 errors.
 - `PowerMacSelfTest`: **698 passed, 0 failed**.
 - `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; the zip itself is unpacked and re-verified during the build, and the app launched from it starts all 14 default-on utilities with no errors or crash reports.
-- Hands-on GUI passes (1.0.2 without permissions, 1.0.3 with Accessibility + Screen Recording): all utilities tested passed; hotkey snapping, Workspaces and Advanced Paste verified; Text Extractor stall found, fixed and re-verified; drag-to-snap fixed and verified in 1.0.4 (“Always” mode); snapping PowerMac's own windows added and verified in 1.0.5; “Hold Shift” mode verified in 1.0.5; Keyboard Manager remaps and pause verified in 1.0.6; hosts install untested by hand — details in [OPEN_ITEMS.md](OPEN_ITEMS.md).
+- Hands-on GUI passes (1.0.2 without permissions, 1.0.3 with Accessibility + Screen Recording): all utilities tested passed; hotkey snapping, Workspaces and Advanced Paste verified; Text Extractor stall found, fixed and re-verified; drag-to-snap fixed and verified in 1.0.4 (“Always” mode); snapping PowerMac's own windows added and verified in 1.0.5; “Hold Shift” mode verified in 1.0.5; Keyboard Manager remaps and pause verified in 1.0.6; Zoom & Draw verified in 1.1.0; hosts install untested by hand — details in [OPEN_ITEMS.md](OPEN_ITEMS.md).
 - Docker image: built, self-tested on Linux and smoke-tested by `.github/workflows/powermac-ci.yml` on every push touching `PowerMac/`.
 
 ## Package dependencies & extensions

@@ -1,7 +1,7 @@
 [
   {
     "title": "PowerMac — PowerToys for macOS",
-    "description": "Native macOS menu-bar utility suite inspired by Microsoft PowerToys: FancyZones window layouts with a zone editor, Color Picker, Awake, Run launcher, Text Extractor OCR, Screen Ruler, mouse utilities, Image Resizer, PowerRename, File Locksmith, Hosts File Editor, Advanced Paste, Keyboard Manager, Workspaces and Shortcut Guide. Downloadable universal app (Apple Silicon + Intel).",
+    "description": "Native macOS menu-bar utility suite inspired by Microsoft PowerToys: FancyZones window layouts with a zone editor, Color Picker, Awake, Run launcher, Text Extractor OCR, Screen Ruler, Zoom & Draw, mouse utilities, Image Resizer, PowerRename, File Locksmith, Hosts File Editor, Advanced Paste, Keyboard Manager, Workspaces and Shortcut Guide. Downloadable universal app (Apple Silicon + Intel).",
     "image": "assets/images/portfolio_site.png",
     "tags": ["macOS", "Swift", "SwiftUI", "Productivity", "Window Management"],
     "link": "PowerMac/index.html"

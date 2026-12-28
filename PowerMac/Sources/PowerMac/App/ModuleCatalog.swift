@@ -9,6 +9,7 @@ enum ModuleCatalog {
             RunModule(),
             TextExtractorModule(),
             ScreenRulerModule(),
+            ZoomDrawModule(),
             MouseUtilitiesModule(),
             ImageResizerModule(),
             PowerRenameModule(),

@@ -38,7 +38,7 @@
           </a>
           <a class="btn btn-lg btn-outline-secondary" href="#install">How to install</a>
         </div>
-        <p class="small text-body-secondary mt-3 mb-1">Version <span id="pmVersion">1.0.6</span> · Universal (Apple Silicon + Intel) · macOS 14 Sonoma or later · free</p>
+        <p class="small text-body-secondary mt-3 mb-1">Version <span id="pmVersion">1.1.0</span> · Universal (Apple Silicon + Intel) · macOS 14 Sonoma or later · free</p>
         <p class="small text-body-secondary pm-hash">SHA-256: <code id="pmSha">loading…</code></p>
       </div>
     </section>
@@ -52,6 +52,7 @@
         <div class="col"><div class="pm-feature"><h3 class="h6">PowerMac Run</h3><p>⌥Space launcher for apps, files, a safe calculator, web search and URLs.</p></div></div>
         <div class="col"><div class="pm-feature"><h3 class="h6">Text Extractor</h3><p>⌃⌥T, drag over any text on screen, and it's on your clipboard. On-device OCR with Apple Vision.</p></div></div>
         <div class="col"><div class="pm-feature"><h3 class="h6">Screen Ruler</h3><p>⌃⌥M to measure boxes and spacing on screen in pixels or points.</p></div></div>
+        <div class="col"><div class="pm-feature"><h3 class="h6">Zoom &amp; Draw</h3><p>⌃⌥Z zooms into the screen and ⌃⌥D draws on it: pen, highlighter, lines, arrows, boxes and a whiteboard. Like ZoomIt, for demos and teaching.</p></div></div>
         <div class="col"><div class="pm-feature"><h3 class="h6">Mouse Utilities</h3><p>Find My Mouse spotlight, click highlighter and pointer crosshairs — great for demos and screen sharing.</p></div></div>
         <div class="col"><div class="pm-feature"><h3 class="h6">Image Resizer</h3><p>Batch-resize images with presets, fit/fill/stretch and format conversion. Also in Finder → Services.</p></div></div>
         <div class="col"><div class="pm-feature"><h3 class="h6">PowerRename</h3><p>Batch rename with search/replace, regular expressions, casing and numbering, with a live preview and undo.</p></div></div>
@@ -73,7 +74,7 @@
         <li>Open it. Because this build is not notarized by Apple, macOS will block the first launch. Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to “PowerMac”, then confirm.
           <div class="small text-body-secondary mt-1">Last resort, only for a download whose SHA-256 you verified (Terminal): <code>xattr -dr com.apple.quarantine /Applications/PowerMac.app</code></div></li>
         <li>PowerMac lives in the menu bar (⚡ icon). The Settings window opens on first launch; turn utilities on or off from the Dashboard.</li>
-        <li>When a utility needs it, grant <strong>Accessibility</strong> (FancyZones, Workspaces, Keyboard Manager, Advanced Paste auto-paste) and <strong>Screen Recording</strong> (Text Extractor) in System Settings → Privacy &amp; Security. Each utility page has an “Open Settings” button.</li>
+        <li>When a utility needs it, grant <strong>Accessibility</strong> (FancyZones, Workspaces, Keyboard Manager, Advanced Paste auto-paste) and <strong>Screen Recording</strong> (Text Extractor, zooming in Zoom &amp; Draw) in System Settings → Privacy &amp; Security. Each utility page has an “Open Settings” button.</li>
         <li>Optional: Settings → General → <strong>Launch at login</strong>.</li>
       </ol>
       <div class="alert alert-secondary small mt-3" role="note">
@@ -90,7 +91,7 @@
         <li><strong>Quick Accent</strong> — built into macOS: press and hold a letter key.</li>
         <li><strong>Registry Preview, Environment Variables, Command Not Found</strong> — Windows-specific.</li>
         <li><strong>Mouse Without Borders</strong> — macOS Universal Control covers Mac-to-Mac/iPad.</li>
-        <li><strong>Crop And Lock, ZoomIt, New+</strong> — not yet implemented.</li>
+        <li><strong>Crop And Lock, New+</strong> — not yet implemented. Zoom &amp; Draw covers ZoomIt except its break timer, typed text, live zoom and recording.</li>
       </ul>
     </section>
   </main>

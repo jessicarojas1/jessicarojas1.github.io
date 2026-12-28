@@ -32,7 +32,7 @@
 │ Modules/  ColorPicker · FancyZones · Workspaces · Awake · Run · TextExtractor ·     │
 │           ScreenRuler · MouseUtilities · ImageResizer · PowerRename · FileLocksmith │
 │           HostsEditor · AdvancedPaste · KeyboardManager · ShortcutGuide ·           │
-│           FileServices (NSServices provider)                                        │
+│           ZoomDraw (ScreenCaptureKit) · FileServices (NSServices provider)          │
 └───────────────────────────────┬─────────────────────────────────────────────────────┘
                                 │ depends on
                  ┌──────────────▼──────────────┐      ┌──────────────────────────┐
@@ -41,7 +41,8 @@
                  │ zones, workspaces, calc,    │      │ failure; runs on macOS + │
                  │ fuzzy match, rename, resize │      │ Linux (Docker stage 1)   │
                  │ math, lsof parser, hosts,   │      └──────────────────────────┘
-                 │ text transforms, key remap  │
+                 │ text transforms, key remap, │
+                 │ zoom + drawing geometry     │
                  └─────────────────────────────┘
 ```
 

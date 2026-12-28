@@ -7,7 +7,7 @@ enum PermissionKind: String, CaseIterable, Identifiable {
     /// Needed to move/resize other apps' windows (FancyZones, Workspaces) and
     /// for keyboard event taps (Keyboard Manager).
     case accessibility
-    /// Needed to read other apps' pixels (Text Extractor region capture).
+    /// Needed to read other apps' pixels (Text Extractor region capture, Zoom & Draw's zoom).
     case screenRecording
 
     var id: String { rawValue }
@@ -22,7 +22,7 @@ enum PermissionKind: String, CaseIterable, Identifiable {
     var why: String {
         switch self {
         case .accessibility: return "Lets PowerMac move and resize windows and remap keys."
-        case .screenRecording: return "Lets PowerMac read text from the part of the screen you select."
+        case .screenRecording: return "Lets PowerMac read text from the part of the screen you select, and zoom into a still image of the screen."
         }
     }
 
