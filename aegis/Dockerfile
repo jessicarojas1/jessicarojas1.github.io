@@ -1,5 +1,5 @@
 # base image: php:8.3-apache
-FROM php:8.3-apache@sha256:954d6198d9877b396382aa8a93d8be4832ab4908a7dc64f58dcc4be2833b8e29
+FROM php:8.6-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
 
 RUN apt-get update && apt-get install -y \
     libpq-dev \
