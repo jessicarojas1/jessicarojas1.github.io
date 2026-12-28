@@ -112,7 +112,7 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 ## Outstanding
 | Theme | Item | Impact | Suggested action |
 |---|---|---|---|
-| Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
+| Distribution | Not Developer ID–signed or notarized (audit #4). **Deferred by the owner 2026-12-27: personal use only** | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
 | QA | Remaining paths not exercised hands-on | Keyboard Manager remaps through the UI, hosts install/password flow, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
