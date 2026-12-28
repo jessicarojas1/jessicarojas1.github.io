@@ -35,7 +35,7 @@ check() { # namespace, resource name prefix
   local ns=$1 name=$2 body
   for part in backend frontend; do
     if ! kubectl -n "$ns" rollout status "deploy/$name-$part" --timeout=180s; then
-      kubectl -n "$ns" get pods,events
+      kubectl -n "$ns" get pods
       kubectl -n "$ns" logs "deploy/$name-$part" --tail=60 || true
       return 1
     fi

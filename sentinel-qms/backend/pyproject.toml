@@ -14,7 +14,7 @@ dependencies = [
     "alembic>=1.13",
     "psycopg[binary]>=3.1",
     "pydantic>=2.7",
-    "pydantic-settings>=2.3",
+    "pydantic-settings>=2.7",
     "python-jose[cryptography]>=3.3",
     # Password hashing calls ``bcrypt`` directly (see app/core/security.py); the
     # unmaintained passlib wrapper is intentionally not used, so any modern

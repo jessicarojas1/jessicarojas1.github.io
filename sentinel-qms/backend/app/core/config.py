@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _INSECURE_JWT_DEFAULT = "insecure-development-secret-change-me-please-32+chars"
 
@@ -39,7 +40,9 @@ class Settings(BaseSettings):
     METRICS_TOKEN: str = ""
 
     # CORS
-    CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    # NoDecode: leave parsing to the validators below; otherwise pydantic-settings
+    # requires JSON and rejects the documented comma-separated form at startup.
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
 
     # Database
     DATABASE_URL: str = "postgresql+psycopg://sentinel:change_me@localhost:5432/sentinel_qms"
@@ -109,12 +112,12 @@ class Settings(BaseSettings):
     # Create a local account on first successful SSO login.
     OIDC_AUTO_PROVISION: bool = True
     # Comma-separated email-domain allowlist for SSO (empty = allow any domain).
-    OIDC_ALLOWED_DOMAINS: list[str] = []
+    OIDC_ALLOWED_DOMAINS: Annotated[list[str], NoDecode] = []
     # ID-token claim carrying the user's groups (for role mapping).
     OIDC_GROUP_CLAIM: str = "groups"
     # JSON object mapping an IdP group name -> a local role name, e.g.
     # {"qms-admins": "Admin", "engineers": "Quality Engineer"}.
-    OIDC_GROUP_ROLE_MAP: dict[str, str] = {}
+    OIDC_GROUP_ROLE_MAP: Annotated[dict[str, str], NoDecode] = {}
     # Role granted to a provisioned user when no group maps to a role.
     OIDC_DEFAULT_ROLE: str = "Read-Only"
     # Space-separated OAuth scopes requested in the authorization-code flow.
@@ -190,6 +193,11 @@ class Settings(BaseSettings):
     @classmethod
     def _split_cors(cls, v: object) -> object:
         if isinstance(v, str):
+            if v.strip().startswith("["):
+                try:
+                    return json.loads(v)
+                except ValueError as exc:
+                    raise ValueError("must be comma-separated or a JSON list") from exc
             return [o.strip().lower() for o in v.split(",") if o.strip()]
         return v
 
@@ -201,8 +209,6 @@ class Settings(BaseSettings):
             v = v.strip()
             if not v:
                 return {}
-            import json
-
             try:
                 parsed = json.loads(v)
             except ValueError as exc:
