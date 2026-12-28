@@ -148,7 +148,7 @@ Non-secret keys → **ConfigMap** (`sentinel-backend-config`); secret keys →
 |----------|------------------------|---------------------|---------|
 | `ENVIRONMENT` | `production` | `production` | Hardens (JWT guard, HSTS). |
 | `LOG_LEVEL` | `INFO` | `INFO` | Log level. |
-| `CORS_ORIGINS` | `https://qms.example.gov` | `https://qms.example.us` | Allowed origins. |
+| `CORS_ORIGINS` | `https://qms.example.gov` | `https://qms.example.us` | Allowed origins (comma-separated). |
 | `DB_SCHEMA` | `sentinel_qms` | `sentinel_qms` | Dedicated schema. |
 | `STORAGE_BACKEND` | `s3` | `azure_blob` | Upload backend. |
 | `S3_BUCKET` | `sentinel-qms-prod-uploads` | — | S3 bucket. |
@@ -172,7 +172,7 @@ Non-secret keys → **ConfigMap** (`sentinel-backend-config`); secret keys →
 | `DATABASE_URL` | `postgresql+psycopg://sentinel:***@<rds-host>:5432/sentinel_qms?sslmode=verify-full` | DB DSN. |
 | `JWT_SECRET` | *(≥ 32-char secret)* | Token signing. |
 | `OIDC_CLIENT_SECRET` | *(secret)* | SSO client secret. |
-| `AZURE_STORAGE_CONNECTION_STRING` | *(Azure only)* | Blob access (or use Workload Identity). |
+| `AZURE_STORAGE_CONNECTION_STRING` | *(Azure only)* | Blob access. Required: the app does not support Workload Identity for Blob, and the Azure overlay and chart do not supply this yet (`OPEN_ITEMS.md` §9). |
 
 ---
 
@@ -222,8 +222,10 @@ kubectl -n sentinel-qms logs job/sentinel-migrate-<...> -f  # expect "Migrations
 
 ### 7.3 Health, secrets resolved, login
 
+With Helm the deployment is `sentinel-qms-backend` instead of `sentinel-backend`.
+
 ```bash
-kubectl -n sentinel-qms rollout status deploy/backend
+kubectl -n sentinel-qms rollout status deploy/sentinel-backend
 kubectl -n sentinel-qms port-forward svc/backend 8000:8000 &
 
 curl -fsS http://localhost:8000/health                       # {"status":"ok"}
@@ -248,7 +250,7 @@ curl -fsS -X POST http://localhost:8000/api/v1/attachments \
 Confirm DB rows (from any pod that can reach the DB):
 
 ```bash
-kubectl -n sentinel-qms exec deploy/backend -- python -c \
+kubectl -n sentinel-qms exec deploy/sentinel-backend -- python -c \
 "from app.core.database import SessionLocal; from sqlalchemy import text; \
 s=SessionLocal(); \
 print(s.execute(text('SELECT stored_key, storage_backend FROM attachments ORDER BY id DESC LIMIT 1')).fetchone()); \
@@ -272,7 +274,7 @@ aws s3 ls s3://sentinel-qms-prod-uploads/ --region us-gov-west-1 --endpoint-url 
 | Migrations | Run the **migration Job** first (with `AUTO_MIGRATE=0` on the Deployment) so schema changes are decoupled from rollout. |
 | Scale | HPA scales on CPU; tune `min/maxReplicas`. Add `REDIS_URL` so rate limiting is shared across replicas. |
 | Backups | Managed DB automated backups + PITR (see [`AWS.md`](AWS.md)/[`AZURE.md`](AZURE.md)); bucket versioning for uploads. |
-| Secret rotation | Rotate in Secrets Manager / Key Vault; ExternalSecret/CSI re-syncs; restart pods to pick up new env (`kubectl rollout restart deploy/backend`). |
+| Secret rotation | Rotate in Secrets Manager / Key Vault; ExternalSecret/CSI re-syncs; restart pods to pick up new env (`kubectl rollout restart deploy/sentinel-backend`). |
 | TLS rotation | cert-manager or updated `tlsSecretName`; ingress reloads. |
 | Logs/metrics | stdout JSON → CloudWatch/Azure Monitor; scrape `/health`; alert on 5xx, p95 latency, pod restarts, audit-pipeline failures. |
 | Roll back | `helm rollback sentinel-qms <rev>` (roll back schema separately only if the migration is backward-incompatible). |

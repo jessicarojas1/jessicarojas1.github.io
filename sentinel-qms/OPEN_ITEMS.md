@@ -136,10 +136,24 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
   weekly: ruff, `pytest`, gitleaks, Trivy on all four images, and CodeQL. The first run
   led to newer base images, `/health` no longer returning database error text, and
   stricter sign-in redirect checks.
-- 🟡 **IaC scan is report-only.** Trivy reports 4 HIGH findings: 3 on the
-  `sentinel-backend` Kubernetes deployment (security context, writable root filesystem)
-  and 1 public AWS load balancer.
-  - *Action:* fix or accept each, then set `exit-code: '1'` in the workflow.
+- ✅ **Kubernetes setup is scanned and run in CI** (2026-12-27). Three HIGH findings on
+  `sentinel-backend` were false alarms: Trivy read an Azure overlay patch without the base
+  it merges into. CI now scans the merged manifests and fails on high or critical, and
+  `infra/scripts/kind-smoke.sh` deploys the Kustomize base and the Helm chart to a kind
+  cluster. That exposed faults that stopped the app starting, now fixed: `ENVIRONMENT`
+  set to `prod` (also in Terraform), comma-separated `CORS_ORIGINS` rejected at startup,
+  DNS blocked by relabelled NetworkPolicies, no `backend` Service for nginx, and no
+  frontend NetworkPolicy in the chart.
+- 🟡 **Terraform scan is report-only.** One HIGH finding: the AWS load balancer is public.
+  - *Action:* accept it, or make the load balancer internal, then set `exit-code: '1'`.
+- ⬜ **Azure uploads are not wired up in the Kubernetes and Terraform setups.** They set
+  `AZURE_STORAGE_ACCOUNT`, but the app only reads `AZURE_STORAGE_CONNECTION_STRING`, and
+  without it silently falls back to local disk.
+  - *Impact:* uploads fail on Kubernetes (read-only disk) or are lost on restart elsewhere.
+  - *Action:* supply the connection string from Key Vault, or add managed-identity support;
+    make the app refuse to start when the chosen storage is not configured.
+- 🟡 **The cloud overlays are rendered and scanned, not deployed.** Load balancers, secret
+  stores and workload identity need a real AWS or Azure cluster to test.
 - 🟡 **Two CodeQL alerts need review** in the repository's Security tab. Both look like
   false positives: the CAC redirect (always prefixed with the app's own origin and
   checked by `_safe_redirect`) and the logo preview (passed through `sanitizeLogoUrl`).

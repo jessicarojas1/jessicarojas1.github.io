@@ -28,7 +28,8 @@ Security is a first‑class requirement, not an afterthought.
 - **Secrets** — sourced from AWS Secrets Manager / Azure Key Vault; never
   committed to source control.
 - **Supply chain** — `pip‑audit` and `npm audit` in CI, gitleaks, Trivy image scans
-  and CodeQL in CI, on changes and weekly. The IaC scan is report-only.
+  and CodeQL in CI, on changes and weekly. Kubernetes
+  manifests are scanned and test-deployed; the Terraform scan is report-only.
 
 See `docs/compliance/` for the full control‑mapping package.
 

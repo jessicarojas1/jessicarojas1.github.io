@@ -49,6 +49,17 @@ helm upgrade --install sentinel-qms ./helm/sentinel-qms \
 
 Swap `values-azure-gov.yaml` for AKS.
 
+## Test locally
+
+Builds nothing; needs docker, kind, kubectl and helm, plus both images tagged `:ci`.
+CI runs the same script on every change.
+
+```bash
+docker build -t sentinel-qms/backend:ci ../../backend
+docker build -t sentinel-qms/frontend:ci ../../frontend
+../scripts/kind-smoke.sh
+```
+
 ## Prerequisites
 
 - EKS/AKS cluster with the appropriate ingress controller installed:
