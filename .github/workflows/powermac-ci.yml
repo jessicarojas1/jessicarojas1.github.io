@@ -1,0 +1,71 @@
+name: PowerMac CI
+
+# Gates changes under PowerMac/: builds the download-portal image, whose first stage
+# compiles PowerMacCore on Linux and runs PowerMacSelfTest, then checks what it serves.
+# The macOS app itself is built and signed locally by scripts/build-app.sh.
+on:
+  push:
+    paths: ['PowerMac/**', '.github/workflows/powermac-ci.yml']
+  pull_request:
+    paths: ['PowerMac/**', '.github/workflows/powermac-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powermac-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Release files agree (zip hash, version)
+        working-directory: PowerMac
+        run: |
+          set -eu
+          # The .sha256 file holds the bare hash (the download page displays it as is).
+          test "$(sha256sum dist/PowerMac-macOS.zip | cut -d' ' -f1)" = "$(cat dist/PowerMac-macOS.zip.sha256)" \
+            || { echo "zip does not match its .sha256" >&2; exit 1; }
+          v=$(tr -d '[:space:]' < VERSION)
+          grep -qF "$v" index.html || { echo "index.html does not mention version $v" >&2; exit 1; }
+          unzip -p dist/PowerMac-macOS.zip PowerMac.app/Contents/Info.plist > /tmp/Info.plist
+          python3 - "$v" <<'PY'
+          import plistlib, sys
+          got = plistlib.load(open("/tmp/Info.plist", "rb"))["CFBundleShortVersionString"]
+          sys.exit(None if got == sys.argv[1] else f"zip contains {got}, VERSION says {sys.argv[1]}")
+          PY
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Build image (runs the self-test on Linux)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: PowerMac
+          load: true
+          push: false
+          tags: powermac-portal:ci
+
+      - name: Smoke test (health, page, headers, download intact, non-root)
+        run: |
+          set -eu
+          docker run -d --name portal -p 8080:8080 powermac-portal:ci
+          ok=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/healthz; then ok=1; break; fi
+            sleep 1
+          done
+          if [ "$ok" != 1 ]; then docker logs portal; exit 1; fi
+          curl -fsS http://localhost:8080/ | grep -q PowerMac
+          curl -fsS -o /dev/null http://localhost:8080/theme.css
+          curl -fsS -D headers.txt -o served.zip http://localhost:8080/dist/PowerMac-macOS.zip
+          cmp served.zip PowerMac/dist/PowerMac-macOS.zip
+          for h in Content-Security-Policy X-Content-Type-Options; do
+            grep -qi "^$h:" headers.txt || { echo "missing $h on the download" >&2; cat headers.txt; exit 1; }
+          done
+          test "$(docker exec portal id -u)" = "101"
+          docker rm -f portal

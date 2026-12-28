@@ -6,7 +6,7 @@ Status as of 2026-12-27, version 1.0.4. "Verified" means actually executed; ever
 | Item | Evidence |
 |---|---|
 | Full package builds (macOS, CLT + 26.5 SDK) | `swift build` — 0 errors |
-| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 693 passed, 0 failed |
+| Core logic (colors, branding rules, zones incl. cross-display stepping, workspaces, calculator, fuzzy match, resize math, rename engine, lsof parser, hosts parser, text transforms, key-remap tables) | `PowerMacSelfTest`: 696 passed, 0 failed |
 | Universal release bundle | `lipo`: x86_64 + arm64; `codesign --verify --strict` passes; ad-hoc + hardened runtime |
 | App starts from the downloaded zip | Unpacked from its zip, signature re-verified, installed to /Applications, launched; all 14 default-on utilities logged “module started”; no errors, no crash report |
 | Website download is intact | Zip downloaded through the Projects page Download button: binary byte-identical to the installed build, signature verifies |
@@ -53,7 +53,8 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Image Resizer | Pass | 2000×1500 PNG → `landscape (Small).png` 640×480 (Fit within 854×480); original untouched |
 | File Locksmith | Pass | Found both processes holding a test file (PIDs matched `lsof`); Quit asked for confirmation (Cancel default) and ended the process; list refreshed |
 | Hosts File Editor | Pass (read) | Listed /etc/hosts (3 entries, system entries locked); install/password flow not exercised |
-| Finder Services | Pass (registration) | `pbs -dump` lists “Resize with PowerMac” / “Rename with PowerMac” for the installed app; not invoked from a Finder menu |
+| Finder Services | Pass (2026-12-27, 1.0.4) | All three (Resize, Rename, What’s Using This?) invoked through `NSPerformService` with scratch files; each opened its PowerMac window. Not clicked from Finder's own menu; window contents not inspected |
+| Keyboard Manager key remaps | Partial (2026-12-27) | The `hidutil` command the module uses applied and cleared an F19→F20 mapping without admin rights on macOS 27.2. Not exercised through PowerMac's own UI |
 
 ## Permission-gated test pass (1.0.3, 2026-12-13, Accessibility + Screen Recording granted)
 | Area | Result | Evidence |
@@ -104,8 +105,7 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 |---|---|---|---|
 | Distribution | Not Developer ID–signed or notarized (audit #4) | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
-| QA | Remaining paths not exercised hands-on | Drag-to-snap with a held modifier (only “Always” mode tested), Keyboard Manager remaps, hosts install/password flow, Services invoked from Finder, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
-| QA | Docker image not built locally | Linux compile of PowerMacCore unproven | `docker build` in CI (stage 1 runs the self-test) |
+| QA | Remaining paths not exercised hands-on | Drag-to-snap with a held modifier (only “Always” mode tested), Keyboard Manager remaps through the UI, hosts install/password flow, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |
 | Keyboard | hidutil key remaps replace other tools' remaps; after a crash they persist until PowerMac is relaunched (or logout) | Typing can stay remapped briefly | Documented recovery command; auto-cleanup on next launch |

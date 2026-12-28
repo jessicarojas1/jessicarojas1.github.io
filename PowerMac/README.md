@@ -84,10 +84,10 @@ open dist/PowerMac.app
 
 ## Build status
 - `swift build` (macOS, CLT + 26.5 SDK): **passes**, 0 errors.
-- `PowerMacSelfTest`: **693 passed, 0 failed**.
+- `PowerMacSelfTest`: **696 passed, 0 failed**.
 - `scripts/build-app.sh`: universal (arm64 + x86_64) app, ad-hoc signed with hardened runtime, `codesign --verify --strict` passes; the zip itself is unpacked and re-verified during the build, and the app launched from it starts all 14 default-on utilities with no errors or crash reports.
 - Hands-on GUI passes (1.0.2 without permissions, 1.0.3 with Accessibility + Screen Recording): all utilities tested passed; hotkey snapping, Workspaces and Advanced Paste verified; Text Extractor stall found, fixed and re-verified; drag-to-snap fixed and verified in 1.0.4 (“Always” mode); held-Shift mode, remaps and hosts install untested by hand — details in [OPEN_ITEMS.md](OPEN_ITEMS.md).
-- Docker image: not built locally (no Docker on the build Mac).
+- Docker image: built, self-tested on Linux and smoke-tested by `.github/workflows/powermac-ci.yml` on every push touching `PowerMac/`.
 
 ## Package dependencies & extensions
 None. Swift toolchain + macOS SDK only. The Docker image uses `swift:6.1-jammy` (test stage) and `nginxinc/nginx-unprivileged:1.27-alpine` (portal).
