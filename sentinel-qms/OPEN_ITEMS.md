@@ -131,12 +131,25 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
   repository root): `npm audit` (high+) and `pip-audit`, on dependency changes and
   weekly. The three unpatched advisories above are its only exceptions; remove each
   one when a fix ships.
-- ⬜ **The workflows in `sentinel-qms/.github/` do not run in this repository.** GitHub
-  only runs workflows from the repository root.
-  - *Impact:* secret, image, IaC and CodeQL scans and the backend `pytest` suite are
-    defined but not enforced here.
-  - *Action:* move the scans and backend tests to root workflows, or host Sentinel in
-    its own repository.
+- ✅ **Backend tests and security scans run on GitHub** (2026-12-27,
+  `/.github/workflows/sentinel-qms-ci.yml` at the repository root), on every change and
+  weekly: ruff, `pytest`, gitleaks, Trivy on all four images, and CodeQL. The first run
+  led to newer base images, `/health` no longer returning database error text, and
+  stricter sign-in redirect checks.
+- 🟡 **IaC scan is report-only.** Trivy reports 4 HIGH findings: 3 on the
+  `sentinel-backend` Kubernetes deployment (security context, writable root filesystem)
+  and 1 public AWS load balancer.
+  - *Action:* fix or accept each, then set `exit-code: '1'` in the workflow.
+- 🟡 **Two CodeQL alerts need review** in the repository's Security tab. Both look like
+  false positives: the CAC redirect (always prefixed with the app's own origin and
+  checked by `_safe_redirect`) and the logo preview (passed through `sanitizeLogoUrl`).
+  - *Action:* confirm and dismiss them.
+- 🟡 **`pytest` uses in-memory SQLite.** CI does run the Alembic migrations on an empty
+  PostgreSQL when it starts the API images, but no test exercises PostgreSQL-specific
+  behaviour or upgrades a database that holds data.
+  - *Action:* run the suite against PostgreSQL too.
+- ⬜ **The deployment workflows in `sentinel-qms/.github/` do not run here.** GitHub only
+  runs workflows from the repository root; they need cloud accounts and OIDC roles first.
 
 ---
 

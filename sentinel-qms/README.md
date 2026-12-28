@@ -6,7 +6,7 @@
 
 **Fully deployable to AWS GovCloud (US) and Azure Government**
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](../.github/workflows/sentinel-qms-ci.yml)
 [![Backend](https://img.shields.io/badge/API-FastAPI_%2B_PostgreSQL-009688?logo=fastapi&logoColor=white)](backend/)
 [![Frontend](https://img.shields.io/badge/UI-React_%2B_TypeScript-61DAFB?logo=react&logoColor=black)](frontend/)
 [![IaC](https://img.shields.io/badge/IaC-Terraform_%2B_Kubernetes-7B42BC?logo=terraform&logoColor=white)](infra/)

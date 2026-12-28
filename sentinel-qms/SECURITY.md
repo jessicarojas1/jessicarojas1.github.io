@@ -27,9 +27,8 @@ Security is a first‑class requirement, not an afterthought.
   WAF at the edge.
 - **Secrets** — sourced from AWS Secrets Manager / Azure Key Vault; never
   committed to source control.
-- **Supply chain** — `pip‑audit` and `npm audit` in CI, on dependency changes and
-  weekly. Container, IaC, secret and CodeQL scans are defined but not active in
-  this monorepo (see `OPEN_ITEMS.md` §9).
+- **Supply chain** — `pip‑audit` and `npm audit` in CI, gitleaks, Trivy image scans
+  and CodeQL in CI, on changes and weekly. The IaC scan is report-only.
 
 See `docs/compliance/` for the full control‑mapping package.
 

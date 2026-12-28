@@ -180,7 +180,11 @@ reporting obligation).
 Dependency changes are gated by `npm audit` (high+) and `pip-audit`, which also run
 weekly (`/.github/workflows/sentinel-qms-audit.yml` at the repository root).
 
-Trivy, Checkov/tfsec, gitleaks, CodeQL and the OIDC-gated deploys (no long-lived cloud
-keys in CI) are defined in `sentinel-qms/.github/workflows/`. GitHub only runs workflows
-from a repository's root, so **they do not run in this monorepo**; they take effect when
-Sentinel is hosted in its own repository (paths need adjusting). See `OPEN_ITEMS.md` §9.
+Every change also runs the backend tests, gitleaks, Trivy image scans (fail on fixable
+high or critical) and CodeQL (findings go to the repository's Security tab), again
+weekly (`/.github/workflows/sentinel-qms-ci.yml`). The Trivy scan of Terraform and
+Kubernetes files is report-only.
+
+The OIDC-gated deployment workflows (no long-lived cloud keys in CI) are defined in
+`sentinel-qms/.github/workflows/`, but GitHub only runs workflows from a repository's
+root, so **they do not run in this monorepo**. See `OPEN_ITEMS.md` §9.

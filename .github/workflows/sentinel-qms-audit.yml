@@ -2,8 +2,7 @@ name: Sentinel QMS dependency audit
 
 # Fails when a Sentinel QMS package has a known vulnerability. Runs on changes to its
 # dependency files and weekly, because advisories are published without a code change.
-# (GitHub only runs workflows from this top-level folder; the ones under
-# sentinel-qms/.github/ do not run in this repository.)
+# Tests and other scans are in sentinel-qms-ci.yml.
 on:
   push:
     paths:

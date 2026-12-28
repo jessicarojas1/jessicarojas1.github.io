@@ -181,8 +181,8 @@ every non-API path falls back to `index.html` (SPA client-side routing); unknown
 }
 ```
 
-`status` is `"degraded"` and `database.connected` is `false` (with an `error`
-field) when the DB probe fails — the endpoint still returns `200`.
+`status` is `"degraded"` and `database.connected` is `false` when the DB probe fails
+(details go to the server log only) — the endpoint still returns `200`.
 
 **Error envelope.** All handled errors return a consistent problem body
 (`app/core/exceptions.py`):

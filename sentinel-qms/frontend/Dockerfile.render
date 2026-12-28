@@ -5,7 +5,7 @@
 # talks to the backend on its own public origin (set VITE_API_BASE_URL).
 #
 # ---- Build stage ----
-# base image: node:20-alpine
+# base image: node:26-alpine
 FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 
