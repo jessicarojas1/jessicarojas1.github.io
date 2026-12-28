@@ -86,8 +86,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 980, height: 680),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
-            w.contentView = NSHostingView(rootView: root)
-            w.minSize = NSSize(width: 820, height: 520)
+            // Minimum goes on the view: NSHostingView overwrites the window's own minSize.
+            w.contentView = NSHostingView(rootView: root.frame(minWidth: 820, minHeight: 520))
             w.isReleasedWhenClosed = false
             w.delegate = self
             w.center()

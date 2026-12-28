@@ -1,6 +1,6 @@
 # PowerMac — Open Items (production-readiness register)
 
-Status as of 2026-12-27, version 1.0.5. "Verified" means actually executed; everything else is stated as such.
+Status as of 2026-12-27, version 1.0.6. "Verified" means actually executed; everything else is stated as such.
 
 ## Done and verified
 | Item | Evidence |
@@ -54,7 +54,7 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | File Locksmith | Pass | Found both processes holding a test file (PIDs matched `lsof`); Quit asked for confirmation (Cancel default) and ended the process; list refreshed |
 | Hosts File Editor | Pass (read) | Listed /etc/hosts (3 entries, system entries locked); install/password flow not exercised |
 | Finder Services | Pass (2026-12-27, 1.0.4) | All three (Resize, Rename, What’s Using This?) invoked through `NSPerformService` with scratch files; each opened its PowerMac window. Not clicked from Finder's own menu; window contents not inspected |
-| Keyboard Manager key remaps | Partial (2026-12-27) | The `hidutil` command the module uses applied and cleared an F19→F20 mapping without admin rights on macOS 27.2. Not exercised through PowerMac's own UI |
+| Keyboard Manager | Pass (2026-12-27, 1.0.6) | Through the app's UI: Caps Lock → Escape reached `hidutil` with the right usage codes (Caps Lock itself not pressed); recorded ⌃B → ⌘A, which selected all text in TextEdit; the Pause button and ⌃⌥⌘K each cleared the key mapping, and ⌃B did nothing while paused. App-specific remaps not tested |
 
 ## Permission-gated test pass (1.0.3, 2026-12-13, Accessibility + Screen Recording granted)
 | Area | Result | Evidence |
@@ -67,6 +67,11 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 | Workspaces capture / launch | Pass (bug fixed) | Captured 6 apps / 8 windows; Launch returned a moved window to its captured frame. Warning "1 window not open" traced to a captured 53×48 untitled helper window — fixed below |
 | Advanced Paste | Pass | ⌃⌥V panel previewed the clipboard; UPPERCASE → `HELLO POWERMAC TEST` and JSON pretty-print produced correct output; ⌘V pasted it |
 | Text Extractor (OCR) | Failed → fixed → Pass | 1.0.3-rc stalled ~3 min (process sample: Vision blocked on a semaphore inside `Task.detached`). Fixed build: ⌃⌥T region capture recognised and copied text within 3 s |
+
+## Changed in 1.0.6
+| Item | Change |
+|---|---|
+| PowerMac's settings window was crushed when snapped into a small zone | `NSHostingView` overwrote the window's minimum size. The 820×520 minimum is now on the SwiftUI view (zone editor too) and snapping respects it. Verified: a 3×3 zone gives 820×572, on screen, with a notice |
 
 ## Changed in 1.0.5
 | Item | Change |
@@ -114,11 +119,10 @@ Driven with desktop automation on the real app. Accessibility and Screen Recordi
 |---|---|---|---|
 | Distribution | Not Developer ID–signed or notarized (audit #4). **Deferred by the owner 2026-12-27: personal use only** | Users must click “Open Anyway”; every update invalidates Accessibility/Screen Recording grants (remove + re-add PowerMac); hash is same-origin | Enroll in Apple Developer Program; `SIGN_IDENTITY=… scripts/build-app.sh` + `notarytool`; publish the hash in a GitHub Release too |
 | Distribution | Zip committed to git | Repo grows ~4–5 MB per release | Move downloads to GitHub Releases and point the buttons there |
-| QA | Remaining paths not exercised hands-on | Keyboard Manager remaps through the UI, hosts install/password flow, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
+| QA | Remaining paths not exercised hands-on | App-specific shortcut remaps, hosts install/password flow, multi-monitor, Intel | Grant Accessibility + Screen Recording, then run `deployments/LOCAL_DEVELOPMENT.md` §7 for those items; a second display and an Intel Mac for the rest |
 | Supply chain | Docker digests need periodic refresh | Pinned images stop receiving base-image security fixes | Re-resolve digests monthly (or via Renovate/Dependabot) |
 | Supportability | Run → Lock Screen uses private `SACLockScreenImmediate` (audit #15) | Could break in a macOS update; blocks App Store | Keep fallback HUD; revisit if Apple adds an API |
 | Keyboard | hidutil key remaps replace other tools' remaps; after a crash they persist until PowerMac is relaunched (or logout) | Typing can stay remapped briefly | Documented recovery command; auto-cleanup on next launch |
-| FancyZones | Small zones (e.g. 3×3) make PowerMac's settings window cramped: its declared 820×520 minimum is not enforced when snapping | Cosmetic; dragging it out restores the size | Enforce a minimum in a later release |
 | FancyZones | No cell merge in grid editor; no temporary bypass in “always” mode; cross-display move untested on real multi-monitor hardware | Feature gaps vs PowerToys | Add in a later release |
 | Screen Ruler | No pixel edge detection | Measures only what you drag | Needs ScreenCaptureKit + Screen Recording |
 | Toolchain | CLT ships no SwiftUI macro plugins for the macOS 27 SDK | Builds depend on a 26.x SDK being installed | Accept the Xcode license (`sudo xcodebuild -license`) to build with Xcode instead |

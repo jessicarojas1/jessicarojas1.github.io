@@ -28,8 +28,7 @@ final class ZoneEditorWindowController: NSObject, NSWindowDelegate {
                          styleMask: [.titled, .closable, .resizable, .miniaturizable], backing: .buffered, defer: false)
         w.title = "Zone Editor — \(model.screenName)"
         w.isReleasedWhenClosed = false
-        w.minSize = NSSize(width: 720, height: 520)
-        w.contentView = NSHostingView(rootView: ZoneEditorView(model: model))
+        w.contentView = NSHostingView(rootView: ZoneEditorView(model: model).frame(minWidth: 720, minHeight: 490))
         w.delegate = self
         w.center()
         window = w

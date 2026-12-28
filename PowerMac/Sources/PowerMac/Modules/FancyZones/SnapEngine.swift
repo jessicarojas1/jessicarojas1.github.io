@@ -316,8 +316,11 @@ final class SnapEngine {
         }
         Log.infoPublic("fancyZones: window released over a zone; snapping")
         let target = CGRect(zone), vis = screen.axVisibleFrame
-        // setFrame ignores minSize; honour it so the window's contents stay usable.
-        let size = CGSize(width: max(target.width, w.minSize.width), height: max(target.height, w.minSize.height))
+        // setFrame ignores the window's minimum; honour it so the contents stay usable.
+        // SwiftUI-hosted windows carry their minimum in contentMinSize.
+        let least = w.frameRect(forContentRect: NSRect(origin: .zero, size: w.contentMinSize)).size
+        let size = CGSize(width: max(target.width, w.minSize.width, least.width),
+                          height: max(target.height, w.minSize.height, least.height))
         let limited = size.width > target.width + 1 || size.height > target.height + 1
         let x = max(vis.minX, min(target.minX, vis.maxX - size.width))
         let y = max(vis.minY, min(target.minY, vis.maxY - size.height))
