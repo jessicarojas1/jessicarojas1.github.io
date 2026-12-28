@@ -3,7 +3,7 @@
 # Azure Government (Container Apps, AKS). Single stateless web process;
 # all state lives in PostgreSQL (RDS / Azure DB) + the client's IndexedDB.
 # base image: python:3.12-slim
-FROM python:3.12-slim@sha256:d764629ce0ddd8c71fd371e9901efb324a95789d2315a47db7e4d27e78f1b0e9
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
