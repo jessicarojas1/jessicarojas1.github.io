@@ -97,7 +97,22 @@
         <h2 class="h3 mb-3">Measured, not claimed</h2>
         <p>Overhead was measured on the real app with <code>ps</code> CPU time and Apple's <code>footprint</code> tool over five-minute windows, on battery power.</p>
         <div class="row g-4 text-center" id="perf">
-          <!-- PERF_PLACEHOLDER: filled from build/bench/app-overhead.txt -->
+          <div class="col-6 col-lg-3">
+            <div class="vc-metric">2.75%</div>
+            <div class="vc-note">of one CPU core, window open</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="vc-metric">86 MB</div>
+            <div class="vc-note">memory footprint, window open</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="vc-metric">2.67%</div>
+            <div class="vc-note">of one CPU core, menu bar only</div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="vc-metric">72 MB</div>
+            <div class="vc-note">memory footprint, menu bar only</div>
+          </div>
         </div>
         <p class="vc-note mt-3">Single machine: MacBook Pro (M1 Pro, 10 cores), macOS 27.2.1, 13 December 2026. Results on other Macs will differ.</p>
         <h3 class="h5 mt-4">Metric validation</h3>
