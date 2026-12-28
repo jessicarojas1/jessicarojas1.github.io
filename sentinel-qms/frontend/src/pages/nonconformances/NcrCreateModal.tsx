@@ -18,6 +18,8 @@ const schema = z.object({
   lot_number: z.string().optional(),
   quantity_affected: z.coerce.number().int().nonnegative().optional(),
 });
+// Coerced number fields hold raw input until validation, so input and output types differ.
+type FormInput = z.input<typeof schema>;
 type FormValues = z.infer<typeof schema>;
 
 export function NcrCreateModal({
@@ -36,7 +38,7 @@ export function NcrCreateModal({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { severity: 'minor', source: 'production' },
   });

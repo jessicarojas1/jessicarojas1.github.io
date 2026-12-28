@@ -102,6 +102,9 @@ Legend: ✅ done · 🟡 partial / caveated · ⬜ outstanding.
   `^0.81.2` (fixes the `JaegerPropagator` DoS and the `db.user` span leak).
   **Verified:** lint, 99/99 tests, SARIF, benchmark, and console-mode tracing
   emitting HTTP spans.
+- ✅ **2026-12-27 dependency advisories cleared** (`npm audit` → 0, prod and dev):
+  transitive `semver`, `cross-spawn` (critical, Windows only) and `minimatch`.
+  **Verified:** lint, 99/99 tests.
 - 🟡 **OpenTelemetry is held on the core-2.x line.** `auto-instrumentations-node`
   ≥ 0.82 / `sdk-node` ≥ 0.300 need Node ≥ 22.15 and OTel core 3.x, while
   `engines` is `>=18` and CI runs Node 20. **Impact:** future OTel advisories may

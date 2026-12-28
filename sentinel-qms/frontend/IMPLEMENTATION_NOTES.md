@@ -31,7 +31,7 @@ architectural decisions, so a reviewer can quickly orient.
 
 ## Cross-cutting features (all complete)
 
-- **Routing** — `react-router-dom` v6 nested routes; every route wrapped in
+- **Routing** — `react-router-dom` v7 nested routes; every route wrapped in
   `ProtectedRoute` with optional `capability` gating. Code-split with `lazy()`.
 - **AuthN/AuthZ** — `lib/auth.tsx` context; `lib/rbac.ts` capability map for 7 roles
   (Admin, Quality Manager, Quality Engineer, Auditor, Supplier Quality, Operator,

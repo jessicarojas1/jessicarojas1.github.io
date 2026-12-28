@@ -20,6 +20,8 @@ const schema = z.object({
   calibration_interval_days: z.coerce.number().int().min(1).max(3650),
   last_calibration_date: z.string().optional(),
 });
+// Coerced number fields hold raw input until validation, so input and output types differ.
+type FormInput = z.input<typeof schema>;
 type FormValues = z.infer<typeof schema>;
 
 export function CalibrationCreateModal({
@@ -38,7 +40,7 @@ export function CalibrationCreateModal({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { status: 'active', calibration_interval_days: 365 },
   });

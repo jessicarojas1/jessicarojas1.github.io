@@ -7,7 +7,7 @@ and Azure Government behind nginx.
 ## Stack
 
 - **React 18 + TypeScript + Vite**
-- **react-router-dom v6** — routing, protected + role-gated routes
+- **react-router-dom v7** — routing, protected + role-gated routes
 - **TanStack Query (react-query)** — server state / data fetching
 - **react-hook-form + zod** — forms and validation
 - **recharts** — dashboard charts

@@ -34,6 +34,8 @@ const schema = z.object({
   fai_drawing_number: z.string().optional(),
   characteristics: z.array(characteristicSchema).optional(),
 });
+// Coerced number fields hold raw input until validation, so input and output types differ.
+type FormInput = z.input<typeof schema>;
 type FormValues = z.infer<typeof schema>;
 
 const blankChar = {
@@ -71,7 +73,7 @@ export function InspectionCreateModal({
     watch,
     control,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { inspection_type: 'receiving', characteristics: [] },
   });

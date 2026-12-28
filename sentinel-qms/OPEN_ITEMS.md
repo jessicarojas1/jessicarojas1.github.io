@@ -110,6 +110,20 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
   `/metrics` feature, the **full backend suite is green: `325 passed, 1 skipped`**
   (0 failed, 0 errors) via `python -m pytest`.
 
+- ✅ **Frontend packages patched (2026-12-27).** `axios`, `react-router-dom` (v7),
+  `zod` (v4), `@hookform/resolvers` (v5), `vite` (v6) and `vitest` (v4) were raised
+  past their published advisories; `npm audit --omit=dev` reports none.
+- 🟡 **Lint tooling has moderate advisories** (`@typescript-eslint` v7 → `minimatch`).
+  - *Impact:* developer machines and CI only; not shipped to users.
+  - *Action:* move to `@typescript-eslint` v8 when an ESLint config is added.
+- 🟡 **`python-jose` 3.5.0 has an unpatched advisory** (GHSA-3qf3-8w2g-rqmx, HMAC /
+  public-key algorithm confusion; no fixed release exists).
+  - *Impact:* the advisory applies when `algorithms` is not restricted. Every
+    `jwt.decode` call here passes an explicit list: `JWT_ALGORITHM` for app tokens and
+    the signing key's own `alg` for OIDC (`app/services/oidc.py`), so no exploitable
+    path is known.
+  - *Action:* replace `python-jose` with a maintained library such as PyJWT.
+
 ---
 
 ### Reporting

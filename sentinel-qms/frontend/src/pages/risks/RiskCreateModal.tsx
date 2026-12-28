@@ -36,6 +36,8 @@ const schema = z.object({
   owner_id: z.string().optional(),
   review_date: z.string().optional(),
 });
+// Coerced number fields hold raw input until validation, so input and output types differ.
+type FormInput = z.input<typeof schema>;
 type FormValues = z.infer<typeof schema>;
 
 export function RiskCreateModal({
@@ -55,7 +57,7 @@ export function RiskCreateModal({
     reset,
     watch,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       category: 'quality',
