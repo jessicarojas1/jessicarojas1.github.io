@@ -2,11 +2,11 @@
   "updated": "2026-12-28",
   "summary": {
     "correct": 96,
-    "incorrect": 96,
+    "incorrect": 97,
     "partial": 18,
-    "pending": 76,
-    "note": "2026-12-28: One forecast resolved this cycle. fc-2026-12-14-hormuz-fivetanker-corroboration graded INCORRECT -- no independent corroboration of Iran's 13 Dec five-tanker mine claim or MQ-9 drone-downing claim was ever found, consistent with the established pattern of unverified Iranian claims. Four new PENDING forecasts added: fc-2026-12-28-s6088-signed-by-jan3 (tests whether Trump's stated intent to sign S.6088 converts into an actual signature before the 3 Jan 2027 pocket-veto window closes), fc-2026-12-28-iran-israeliport-ban-enforced (tests whether Iran's newly formalized Israeli-port Hormuz transit ban is actually enforced after 1 Jan 2027), fc-2026-12-28-nk-decisive-measures-specified (tests whether North Korea's plenum rhetoric resolves into a specific capability claim), and fc-2026-12-28-skinny-ndaa-introduced (tests whether a skinny NDAA is formally introduced under the 120th Congress). The dominant development this cycle: Trump's reversal from 'We'll see' to a stated intent to sign the S.6088 chip-export bill (24 Dec NBC interview), still unconfirmed as an actual signature, alongside Iran's new dated Hormuz-transit restriction and North Korea's vague nuclear-expansion commitment at its year-end plenum.",
-    "updated": "2026-12-28"
+    "pending": 77,
+    "note": "2026-12-29: One forecast resolved this cycle. fc-2026-12-28-s6088-signed-by-jan3 graded INCORRECT -- Trump reversed course (27 Dec) and will NOT sign S.6088, though it is still expected to become law without his signature under the ten-day rule (~1-2 Jan 2027); the forecast's specific test (a formal signature) was not met. Two new PENDING forecasts added: fc-2026-12-29-china-rareearth-retaliation-chipbill (tests whether China's reported rare-earth-retaliation threat over the chip bill converts into a formal measure within 21 days) and fc-2026-12-29-catdv-movabletype-dib-victim (tests whether the 23 Dec Movable Type/Quantum CatDV KEV batch breaks the standing zero-named-DIB-victim pattern). The dominant development this cycle: Trump's second reversal in five days on S.6088 -- declining to sign (27 Dec) after stating intent to sign (24 Dec) -- with the bill still on track to become law by default, alongside China's newly reported rare-earth-retaliation threat and the Pentagon's own 1-Jan-2027 magnet-sourcing-ban deadline converging in the same week.",
+    "updated": "2026-12-29"
   },
   "forecasts": [
     {
@@ -2542,9 +2542,9 @@
       "date": "2026-12-28",
       "forecast": "President Trump will formally sign S.6088 (Export Controls Modernization Act) into law before the 119th Congress closes on 3 Jan 2027, consistent with his 24 Dec stated intent not to veto it.",
       "horizon": "0-6 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether Trump's stated intent to sign converts into an actual signature before the recess-driven pocket-veto window closes. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-29",
+      "note": "Directly contradicted one day after being written: Trump posted (27 Dec) that he will NOT sign S.6088, calling it damaging to US-China relations, though he is not vetoing it either -- so the bill is expected to become law without his signature under the Constitution's ten-day rule (~1-2 Jan 2027). The forecast's specific test (a formal signature before 3 Jan) will not be met even though the bill becomes law by a different mechanism."
     },
     {
       "id": "fc-2026-12-28-iran-israeliport-ban-enforced",
@@ -2572,6 +2572,24 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the floated skinny-bill fallback, carried over from the 119th Congress's non-enactment, becomes an actual introduced bill under the new Congress. Tracked on the CMMC Implementation thread."
+    },
+    {
+      "id": "fc-2026-12-29-china-rareearth-retaliation-chipbill",
+      "date": "2026-12-29",
+      "forecast": "China will announce or implement at least one concrete rare-earth-export retaliatory measure specifically tied to S.6088's enactment within 21 days, given Reuters reporting that Beijing is weighing such a step in response to the chip-export law becoming effective without Trump's signature.",
+      "horizon": "0-21 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the reported weighing-stage threat converts into a formal MOFCOM/GACC measure, or remains rhetorical leverage alongside the still-nominally-active US-China tariff truce. Tracked on the Critical Minerals / Rare-Earth Magnets and DoD/Federal AI Governance & Vendor Policy threads."
+    },
+    {
+      "id": "fc-2026-12-29-catdv-movabletype-dib-victim",
+      "date": "2026-12-29",
+      "forecast": "A named DIB/federal-contractor victim of the 23 Dec Six Apart Movable Type (CVE-2026-125615/144980) or Quantum CatDV Server (CVE-2026-156441/156442) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest KEV batch breaks the persistent zero-named-DIB-victim pattern tracked across 20+ CVE families since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
     }
   ]
 }
