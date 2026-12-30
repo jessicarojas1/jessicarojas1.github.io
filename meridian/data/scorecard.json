@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "summary": {
     "correct": 96,
-    "incorrect": 97,
+    "incorrect": 99,
     "partial": 18,
     "pending": 77,
-    "note": "2026-12-29: One forecast resolved this cycle. fc-2026-12-28-s6088-signed-by-jan3 graded INCORRECT -- Trump reversed course (27 Dec) and will NOT sign S.6088, though it is still expected to become law without his signature under the ten-day rule (~1-2 Jan 2027); the forecast's specific test (a formal signature) was not met. Two new PENDING forecasts added: fc-2026-12-29-china-rareearth-retaliation-chipbill (tests whether China's reported rare-earth-retaliation threat over the chip bill converts into a formal measure within 21 days) and fc-2026-12-29-catdv-movabletype-dib-victim (tests whether the 23 Dec Movable Type/Quantum CatDV KEV batch breaks the standing zero-named-DIB-victim pattern). The dominant development this cycle: Trump's second reversal in five days on S.6088 -- declining to sign (27 Dec) after stating intent to sign (24 Dec) -- with the bill still on track to become law by default, alongside China's newly reported rare-earth-retaliation threat and the Pentagon's own 1-Jan-2027 magnet-sourcing-ban deadline converging in the same week.",
-    "updated": "2026-12-29"
+    "note": "2026-12-30: Two forecasts resolved this cycle, both INCORRECT. fc-2026-12-24-s6088-signature graded INCORRECT -- Trump's 27 Dec refusal to sign (without a veto) forecloses the 'formal signature' test even though S.6088 remains on track to become law via the ten-day rule (~1-2 Jan 2027); this is the second of two parallel S.6088-signature forecasts now resolved INCORRECT on the same underlying facts. fc-2026-12-18-nk-further-test-14d graded INCORRECT -- the 14-day window from the 16 Dec West Sea launch closed today with no further North Korean missile/weapons test identified, the first break in the resumed December testing cadence. Two new PENDING forecasts added: fc-2026-12-30-cyber-effects-service-solicitation (tests whether DoD's newly surfaced 'Cyber Effects as a Service' strategy produces an actual RFI/solicitation within 60 days) and fc-2026-12-30-ukraine-newyear-ceasefire-contested (tests whether the 30 Dec-1 Jan New Year ceasefire window repeats the Christmas truce's pattern of contested violation claims). The dominant development this cycle: DoD's 2026 Cyber Strategy surfaced, proposing to outsource government-directed offensive/defensive cyber missions to private industry, while three independent Jan 1, 2027 deadlines (S.6088 enactment, the Pentagon's own magnet-sourcing ban, and Iran's Israeli-port Hormuz transit ban) converge within 48 hours, none with finished implementing guidance.",
+    "updated": "2026-12-30"
   },
   "forecasts": [
     {
@@ -2395,7 +2395,9 @@
       "id": "fc-2026-12-18-nk-further-test-14d",
       "date": "2026-12-18",
       "forecast": "North Korea will conduct at least one further confirmed missile or weapons test within 14 days of the 16 Dec West Sea launch, continuing its resumed testing cadence rather than reverting to a multi-week pause.",
-      "outcome": "PENDING"
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-30",
+      "note": "The 14-day window (16 Dec + 14 days = 30 Dec) closed today with no further North Korean missile or weapons test identified despite dedicated searches, breaking the resumed-testing-cadence thesis for this specific window."
     },
     {
       "id": "fc-2026-12-18-lee-trump-nuclear-fuel-outcome",
@@ -2497,9 +2499,9 @@
       "date": "2026-12-24",
       "forecast": "President Trump will sign the Export Controls Modernization Act (S.6088) into law, rather than veto it or allow it to lapse, within 14 days, given its unanimous Senate consent and 331-0 House margin making a veto politically costly.",
       "horizon": "0-14 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the near-unanimous congressional margin translates into a signature despite reported administration ambivalence and Japanese/EU/Chinese objections. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2026-12-30",
+      "note": "Trump's 27 Dec statement explicitly rules out signing while also declining to veto -- precisely the 'allow it to lapse [into law without signature]' outcome this forecast bet against. The statute's expected binding effect (~1-2 Jan 2027 via the ten-day rule) is unaffected; only the specific 'signature' test failed, consistent with fc-2026-12-28-s6088-signed-by-jan3's prior INCORRECT grading on the same underlying facts."
     },
     {
       "id": "fc-2026-12-24-magnet-fca-referral",
@@ -2590,6 +2592,24 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether this newest KEV batch breaks the persistent zero-named-DIB-victim pattern tracked across 20+ CVE families since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2026-12-30-cyber-effects-service-solicitation",
+      "date": "2026-12-30",
+      "forecast": "DoD will issue at least one public RFI or solicitation specifically operationalizing the 2026 Cyber Strategy's 'Cyber Effects as a Service' model within 60 days of the 24 Dec unclassified-summary release.",
+      "horizon": "0-60 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newly surfaced strategy document translates into an actual contracting vehicle rather than remaining a policy paper, consistent with the fate of a narrower private-sector offensive-cyber pilot Congress considered and never enacted. Tracked on the new DoD Cyber Strategy / Private-Sector Offensive Cyber Role thread."
+    },
+    {
+      "id": "fc-2026-12-30-ukraine-newyear-ceasefire-contested",
+      "date": "2026-12-30",
+      "forecast": "The scheduled ~30 Dec-1 Jan 'New Year' Ukraine ceasefire window will, like the Christmas truce, generate at least one independently reported, contested violation claim from either side rather than holding cleanly without dispute.",
+      "horizon": "0-5 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether the established pattern (holding procedurally while generating contested violation claims) repeats for the second of three scheduled holiday-period ceasefire windows. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
     }
   ]
 }
