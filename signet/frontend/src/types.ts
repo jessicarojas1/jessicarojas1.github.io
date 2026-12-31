@@ -75,7 +75,7 @@ export interface Workflow {
   versions?: { id: Id; number: number; status: string; published_at: string | null }[];
 }
 export interface Role { key: string; label: string; action: string; position: number; auth_method: string; due_days: number | null }
-export interface TemplateVersion { id: Id; number: number; status: string; roles: Role[]; fields: (Field & { role: string | null })[]; pages: number; submitted_by: Id | null }
+export interface TemplateVersion { id: Id; number: number; status: string; roles: Role[]; fields: (Field & { role: string | null })[]; pages: number; page_sizes: PageSize[]; submitted_by: Id | null }
 export interface Template {
   id: Id; name: string; description: string | null; category: string | null; shared: boolean; active: boolean;
   owner_id: Id; department_id: Id | null; updated_at: string; published: TemplateVersion | null;

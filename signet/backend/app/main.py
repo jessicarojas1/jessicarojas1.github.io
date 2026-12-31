@@ -196,4 +196,6 @@ if settings.static_dir:
             hashed = path.startswith("assets/")
             cache = "public, max-age=31536000, immutable" if hashed else "no-cache"
             return FileResponse(target, headers={"Cache-Control": cache})
+        if path.startswith("assets/"):  # a tab that is older than the last update
+            raise AppError(404, "not_found", "This file does not exist.")
         return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})

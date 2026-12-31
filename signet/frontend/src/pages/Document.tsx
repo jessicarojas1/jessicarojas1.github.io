@@ -200,8 +200,8 @@ function History({ id }: { id: string }) {
   );
 }
 
-export function SignatureList({ items, completed }: { items: Signature[]; completed?: boolean }) {
-  if (!items.length) return <Empty title="This file has no cryptographic signature">{completed ? "No organization seal was set up when this document was completed. Compare its SHA-256 hash with the certificate of completion to check it." : "If an organization seal is set up, it is added once the document is completed."}</Empty>;
+export function SignatureList({ items, note }: { items: Signature[]; note?: string }) {
+  if (!items.length) return <Empty title="This file has no cryptographic signature">{note}</Empty>;
   return (
     <ul className="list">{items.map((s, i) => {
       const good = s.intact && s.valid && s.changes_allowed;
@@ -219,7 +219,7 @@ function Integrity({ doc }: { doc: Doc }) {
   const data = useQuery({ queryKey: ["document", doc.id, "validate", doc.current_version?.sha256], queryFn: () => api.get<{ sha256: string; signatures: Signature[] }>(`/documents/${doc.id}/validate`), staleTime: Infinity });
   return (
     <>
-      <div className="card"><header><h2>Signatures in the file</h2></header><Load from={data}>{(d) => <><SignatureList items={d.signatures} completed={!!doc.completed_at} /><p className="muted small">“Trusted” means that the certificate leads to an authority this organization trusts. Other programs, such as Adobe Acrobat, use their own list.</p></>}</Load></div>
+      <div className="card"><header><h2>Signatures in the file</h2></header><Load from={data}>{(d) => <><SignatureList items={d.signatures} note={doc.completed_at ? "No organization seal was set up when this document was completed. Compare its SHA-256 hash with the certificate of completion to check it." : "If an organization seal is set up, it is added once the document is completed."} /><p className="muted small">“Trusted” means that the certificate leads to an authority this organization trusts. Other programs, such as Adobe Acrobat, use their own list.</p></>}</Load></div>
       <div className="card flush"><header><h2>Versions</h2></header><div className="table-wrap"><table><thead><tr><th>Version</th><th>Created</th><th>SHA-256</th></tr></thead><tbody>
         {doc.versions.map((v) => <tr key={v.id}><td>{v.number}, {words(v.kind).toLowerCase()}{v.note && <span className="hint">{v.note}</span>}</td><td className="nowrap">{dateTime(v.created_at)}</td><td><code>{v.sha256}</code></td></tr>)}
       </tbody></table></div></div>

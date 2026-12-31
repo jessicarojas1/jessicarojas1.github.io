@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlignCenterHorizontal, AlignStartHorizontal, AlignStartVertical, Copy, Grid3x3, Redo2, RotateCw, Trash2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent as Pointer } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError, api } from "../api";
 import { words } from "../format";
 import { TYPES, freeKey, newField, place, snap, uid } from "../fields";
@@ -13,6 +13,7 @@ import { useSession } from "../session";
 import type { Doc, Field, Logic, Recipient, Workflow } from "../types";
 import { Check, Empty, Labelled, Load, Page, PersonPicker, Tabs, message, useAction, useFeedback } from "../ui";
 import { AUTH, EDITABLE, useDoc } from "./Document";
+import { SaveTemplate } from "./Templates";
 import { useStructure } from "./Upload";
 
 type Person = Omit<Recipient, "id"> & { id: string | null; uid: string; access_code?: string };
@@ -453,6 +454,8 @@ function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fiel
   const structure = useStructure();
   const key = useRef(crypto.randomUUID());
   const workflows = useQuery({ queryKey: ["workflows"], queryFn: () => api.get<Workflow[]>("/workflows"), enabled: can("workflow.view") });
+  const [params] = useSearchParams();
+  const [templating, setTemplating] = useState<Doc | null>(null);
   const [flow, setFlow] = useState(doc.workflow_version_id ?? "");
   const usable = workflows.data?.filter((w) => w.active && w.published) ?? [];
   const local = (v: string | null) => { if (!v) return ""; const d = new Date(v); return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16); };
@@ -491,9 +494,11 @@ function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fiel
           {missing.length > 0 && <p className="notice warn">Place a signature field for {missing.map((p) => p.name).join(", ")}.</p>}
           {loose.length > 0 && <p className="notice warn">Choose who fills {loose.map((f) => `“${f.label || f.key}”`).join(", ")}.</p>}
           <div className="actions"><button type="button" className="btn" disabled={busy} onClick={() => { if (form.current!.reportValidity()) void run(() => save(form.current!), "Draft saved."); }}>Save draft</button>
-            {can("document.send") && <button className="btn primary" disabled={busy}>{busy ? "Working…" : "Send"}</button>}</div>
+            {can("template.manage") && <button type="button" className="btn" disabled={busy} onClick={() => { if (form.current!.reportValidity()) void run(async () => { await save(form.current!); setTemplating(await api.get<Doc>(`/documents/${doc.id}`)); }); }}>Save as template</button>}
+            {can("document.send") && !params.has("template") && <button className="btn primary" disabled={busy}>{busy ? "Working…" : "Send"}</button>}</div>
         </div>
       </aside>
+      {templating && <SaveTemplate doc={templating} into={params.get("template")} onClose={() => setTemplating(null)} />}
     </form>
   );
 }

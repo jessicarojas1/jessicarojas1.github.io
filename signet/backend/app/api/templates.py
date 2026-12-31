@@ -45,7 +45,7 @@ def can(permission: str) -> Any:
 
 def version_out(v: TemplateVersion) -> dict[str, Any]:
     return {"id": v.id, "number": v.number, "status": v.status, "roles": v.roles,
-            "fields": v.fields, "pages": len(v.pages), "created_at": v.created_at,
+            "fields": v.fields, "pages": len(v.pages), "page_sizes": v.pages, "created_at": v.created_at,
             "published_at": v.published_at, "submitted_by": v.submitted_by}  # fmt: skip
 
 

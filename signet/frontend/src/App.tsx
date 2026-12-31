@@ -11,6 +11,15 @@ import { Empty, Page, message } from "./ui";
 
 const DocumentPage = lazy(() => import("./pages/Document"));
 const PreparePage = lazy(() => import("./pages/Prepare"));
+const Workflows = lazy(() => import("./pages/Workflows").then((m) => ({ default: m.Workflows })));
+const BuilderPage = lazy(() => import("./pages/Builder"));
+const Templates = lazy(() => import("./pages/Templates").then((m) => ({ default: m.Templates })));
+const TemplatePage = lazy(() => import("./pages/Templates").then((m) => ({ default: m.TemplatePage })));
+const Reports = lazy(() => import("./pages/Reports").then((m) => ({ default: m.Reports })));
+const Profile = lazy(() => import("./pages/Profile").then((m) => ({ default: m.Profile })));
+const Admin = lazy(() => import("./pages/Admin"));
+const VerifyFile = lazy(() => import("./pages/Verify").then((m) => ({ default: m.VerifyFile })));
+const PublicVerify = lazy(() => import("./pages/Verify").then((m) => ({ default: m.PublicVerify })));
 const OpenLink = lazy(() => import("./pages/Sign").then((m) => ({ default: m.OpenLink })));
 const SignTask = lazy(() => import("./pages/Sign").then((m) => ({ default: m.SignTask })));
 
@@ -33,7 +42,7 @@ function Private() {
   if (me.must_change_password) return <ChangePassword />;
   return (
     <Shell>
-      <Boundary key={at.pathname}>
+      <Boundary key={at.pathname.startsWith("/admin") ? "admin" : at.pathname}>
         <Suspense fallback={<div className="skeletons"><div className="skeleton" /><div className="skeleton" /></div>}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -42,6 +51,14 @@ function Private() {
             <Route path="/documents" element={<Documents />} />
             <Route path="/documents/:id" element={<DocumentPage />} />
             <Route path="/documents/:id/prepare" element={<PreparePage />} />
+            <Route path="/workflows" element={<Workflows />} />
+            <Route path="/workflows/:id" element={<BuilderPage />} />
+            <Route path="/templates" element={<Templates />} />
+            <Route path="/templates/:id" element={<TemplatePage />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/verify" element={<VerifyFile />} />
+            <Route path="/admin/*" element={<Admin />} />
             <Route path="*" element={<Page title="Page not found"><Empty title="There is nothing at this address" /></Page>} />
           </Routes>
         </Suspense>
@@ -57,6 +74,8 @@ export function App() {
         <Routes>
           <Route path="/login" element={<SignIn />} />
           <Route path="/s" element={<OpenLink />} />
+          <Route path="/check" element={<PublicVerify />} />
+          <Route path="/verify/:code" element={<PublicVerify />} />
           <Route path="/sign/:id" element={<SignTask />} />
           <Route path="*" element={<Private />} />
         </Routes>
