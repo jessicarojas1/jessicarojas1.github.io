@@ -6,7 +6,7 @@ export interface Branding { display_name?: string | null; logo_url?: string | nu
 export interface Me {
   id: Id; email: string; full_name: string; job_title: string | null; timezone: string | null;
   prefs: { theme?: "light" | "dark" | "system"; date_format?: string; email_muted?: string[] };
-  department: string | null; must_change_password: boolean; has_password: boolean;
+  department: string | null; must_change_password: boolean; max_upload_mb: number; has_password: boolean;
   permissions: string[]; roles: string[];
   organization: { id: Id; name: string; branding: Branding; timezone: string };
 }
@@ -45,6 +45,7 @@ export interface Doc extends DocSummary {
   department_id: Id | null; verification_code: string; current_version: Version | null;
   versions: Version[]; fields: Field[]; recipients: Recipient[]; workflow_version_id: Id | null;
   certificate_version_id: Id | null; round: number; closed_reason: string | null; retain_until: string | null;
+  block_download: boolean;
 }
 export interface FormField {
   source_name: string; type: string; page: number; x: number; y: number; w: number; h: number;
@@ -71,7 +72,7 @@ export interface Participant { key: string; label: string; resolve: string; targ
 export interface Graph { participants: Participant[]; nodes: GraphNode[]; edges: GraphEdge[] }
 export interface Workflow {
   id: Id; name: string; description: string | null; category: string | null; active: boolean; updated_at: string;
-  published: { id: Id; number: number; at: string } | null; has_draft: boolean; graph?: Graph;
+  published: { id: Id; number: number; at: string } | null; has_draft: boolean; asks: { key: string; label: string }[]; graph?: Graph;
   versions?: { id: Id; number: number; status: string; published_at: string | null }[];
 }
 export interface Role { key: string; label: string; action: string; position: number; auth_method: string; due_days: number | null }

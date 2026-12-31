@@ -16,6 +16,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from app.core.config import settings
 from app.core.context import Actor
 from app.core.crypto import keyed_digest, same
 from app.core.db import scope_to_org
@@ -208,6 +209,7 @@ def state(s: CurrentSigner, db: Db) -> dict[str, Any]:
                     "given": r.consent_at is not None},
         "can_delegate": r.user_id is not None and s.actor.can("signing.delegate"),
         "auth_method": s.auth_method, "branding": branding(org),
+        "max_upload_mb": settings.max_upload_mb,
     }  # fmt: skip
 
 

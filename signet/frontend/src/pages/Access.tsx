@@ -6,12 +6,12 @@ import type { ReactNode } from "react";
 import { api } from "../api";
 import { dateTime, words } from "../format";
 import { useMe, useSession } from "../session";
-import { Actions, Check, Empty, Labelled, Load, Modal, PersonPicker, Status, formValues, useAction, useFeedback } from "../ui";
+import { Actions, Check, Empty, Labelled, Load, Modal, PersonPicker, Status, formValues, useAction, useFeedback, useUnsaved } from "../ui";
 import { useStructure } from "./Upload";
 
 export interface User {
   id: string; email: string; full_name: string; first_name: string | null; last_name: string | null; job_title: string | null; employee_number: string | null; department_id: string | null; department: string | null;
-  manager_id: string | null; status: string; kind: string; last_login_at: string | null; sso: boolean; roles: { id: string; key: string; name: string }[];
+  manager_id: string | null; status: string; kind: string; last_login_at: string | null; sso: boolean; sso_link_allowed: boolean; roles: { id: string; key: string; name: string }[];
 }
 interface AccessData { role_ids: string[]; defaults: string[]; allow: string[]; deny: string[] }
 interface RoleRow { id: string; key: string; name: string; description: string | null; permissions: string[] }
@@ -53,14 +53,17 @@ function UserPane({ user, onDirty, onEdit }: { user: User; onDirty: (d: boolean)
   const { ask } = useFeedback();
   const [busy, run] = useAction();
   const [reset, setReset] = useState(false);
-  const access = useQuery({ queryKey: ["user-access", user.id], queryFn: () => api.get<AccessData>(`/admin/users/${user.id}/access`), staleTime: 0 });
+  const access = useQuery({ queryKey: ["user-access", user.id], queryFn: () => api.get<AccessData>(`/admin/users/${user.id}/access`), staleTime: 0, refetchOnWindowFocus: false, refetchOnReconnect: false });
   const status = async (to: string) => { if (to === "disabled" && (await ask({ title: `Disable ${user.full_name}?`, text: "They are signed out at once and cannot sign in. Their documents and history stay.", action: "Disable", danger: true })) === null) return; await run(async () => { await api.put(`/admin/users/${user.id}/status`, { status: to }); await client.invalidateQueries({ queryKey: ["users"] }); }, "Saved."); };
   return (
     <section aria-label={`Access of ${user.full_name}`}>
       <div className="card iam-head"><span className="avatar" aria-hidden>{user.full_name.charAt(0).toUpperCase()}</span><div className="grow"><h2>{user.full_name}</h2><p className="muted small">{[user.job_title, user.department, user.email].filter(Boolean).join(" · ")}</p><p className="muted small">{user.last_login_at ? `Last signed in ${dateTime(user.last_login_at)}` : "Never signed in"}{user.sso && " · Single sign-on"}</p></div>
-        {can("user.manage") && <div className="row"><button className="btn btn-sm" onClick={onEdit}>Edit</button>{!user.sso && user.kind !== "service" && <button className="btn btn-sm" onClick={() => setReset(true)}>New password</button>}<button className="btn btn-sm" disabled={busy} onClick={() => void run(() => api.del(`/admin/users/${user.id}/sessions`), "Signed out everywhere.")}>Sign out</button>{user.id !== me.id && <button className="btn btn-sm" disabled={busy} onClick={() => void status(user.status === "disabled" ? "active" : "disabled")}>{user.status === "disabled" ? "Enable" : "Disable"}</button>}</div>}</div>
+        {can("user.manage") && <div className="row"><button className="btn btn-sm" onClick={onEdit}>Edit</button>{!user.sso && user.kind !== "service" && <button className="btn btn-sm" onClick={() => setReset(true)}>Reset password</button>}{can("security.sessions") && <button className="btn btn-sm" disabled={busy} onClick={() => void run(() => api.del(`/admin/users/${user.id}/sessions`), "Signed out everywhere.")}>Sign out</button>}{user.id !== me.id && <button className="btn btn-sm" disabled={busy} onClick={() => void status(user.status === "disabled" ? "active" : "disabled")}>{user.status === "disabled" ? "Enable" : "Disable"}</button>}</div>}</div>
       <Load from={access}>{(a) => <Permissions key={access.dataUpdatedAt} user={user} access={a} onDirty={onDirty} />}</Load>
-      {reset && <Modal title={`New password for ${user.full_name}`} small onClose={() => setReset(false)}><form onSubmit={(e) => { const v = formValues(e); void run(async () => { await api.post(`/admin/users/${user.id}/password`, { temporary_password: v.password }); setReset(false); }, "Password set."); }}><Labelled label="Temporary password" hint="At least 14 characters. They have to change it when they sign in."><input name="password" type="text" autoComplete="off" required minLength={14} maxLength={256} /></Labelled><Actions><button type="button" className="btn" onClick={() => setReset(false)}>Cancel</button><button className="btn primary" disabled={busy}>Set password</button></Actions></form></Modal>}
+      {reset && <Modal title={`Reset password of ${user.full_name}`} small onClose={() => setReset(false)}>
+        <p>Signet emails a link to {user.email}. It works once, within 24 hours. Nobody else learns the new password.</p>
+        <Actions><button className="btn primary" disabled={busy} onClick={() => void run(async () => { await api.post(`/admin/users/${user.id}/password-link`); setReset(false); }, "Link sent.")}>Email a link</button></Actions>
+        <details><summary>Set a temporary password instead</summary><p className="hint">For people who cannot read their email. You can do this only if you have every permission they have.</p><form onSubmit={(e) => { const v = formValues(e); void run(async () => { await api.post(`/admin/users/${user.id}/password`, { temporary_password: v.password }); setReset(false); }, "Password set."); }}><Labelled label="Temporary password" hint="At least 14 characters. They have to change it when they sign in."><input name="password" type="text" autoComplete="off" required minLength={14} maxLength={256} /></Labelled><Actions><button className="btn" disabled={busy}>Set password</button></Actions></form></details></Modal>}
     </section>
   );
 }
@@ -85,7 +88,8 @@ function Permissions({ user, access, onDirty }: { user: User; access: AccessData
   }, [roles.data, mine, access]);
   const same = (a: Set<string>, b: string[]) => a.size === b.length && b.every((x) => a.has(x));
   const dirty = !same(mine, access.role_ids) || !same(allow, access.allow) || !same(deny, access.deny);
-  useEffect(() => { onDirty(dirty); if (!dirty) return; const warn = (e: BeforeUnloadEvent) => e.preventDefault(); window.addEventListener("beforeunload", warn); return () => window.removeEventListener("beforeunload", warn); }, [dirty, onDirty]);
+  useEffect(() => { onDirty(dirty); }, [dirty, onDirty]);
+  useUnsaved(dirty, `The access of ${user.full_name} was changed but not saved.`);
   const has = (p: string) => !deny.has(p) && (defaults.has(p) || allow.has(p));
   const set = (list: string[], on: boolean) => {
     const a = new Set(allow), d = new Set(deny);
@@ -123,8 +127,10 @@ function UserForm({ user, onClose, onSaved }: { user: User | null; onClose: () =
   const [manager, setManager] = useState<{ id: string; name: string } | null>(user?.manager_id ? { id: user.manager_id, name: "Manager set" } : null);
   return (
     <Modal title={user ? `Edit ${user.full_name}` : "Add person"} onClose={onClose}><form onSubmit={(e) => { const v = formValues(e); void run(async () => {
-      const body = { ...v, manager_id: manager?.id ?? null, allow_sso_link: v.allow_sso_link === "on", kind: v.kind ?? user?.kind ?? "person" };
+      const { send_link, ...rest } = v;
+      const body = { ...rest, manager_id: manager?.id ?? null, allow_sso_link: v.allow_sso_link === "on", kind: v.kind ?? user?.kind ?? "person" };
       const got = await (user ? api.put<User>(`/admin/users/${user.id}`, body) : api.post<User>("/admin/users", body));
+      if (send_link) await api.post(`/admin/users/${got.id}/password-link`);
       await client.invalidateQueries({ queryKey: ["users"] });
       onSaved(got);
     }, "Saved."); }}>
@@ -134,8 +140,9 @@ function UserForm({ user, onClose, onSaved }: { user: User | null; onClose: () =
         <Labelled label="Department"><select name="department_id" key={structure.data ? 1 : 0} defaultValue={user?.department_id ?? ""}><option value="">None</option>{structure.data?.departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</select></Labelled>
         <div className="field"><span className="label">Manager</span>{manager ? <div className="row"><span className="grow">{manager.name}</span><button type="button" className="btn btn-sm quiet" onClick={() => setManager(null)}>Change</button></div> : <PersonPicker label="Manager" onPick={setManager} />}</div>
         {!user && <><Labelled label="Kind of account"><select name="kind"><option value="person">Person</option><option value="service">Service account, for API credentials</option><option value="emergency">Emergency access</option></select></Labelled>
-          <Labelled label="Temporary password" hint="At least 14 characters. Leave empty for single sign-on."><input name="temporary_password" autoComplete="off" minLength={14} maxLength={256} /></Labelled></>}</div>
-      {!user?.sso && <label className="check"><input type="checkbox" name="allow_sso_link" /><span>Connect to single sign-on at the next sign-in<span className="hint">The identity provider must confirm the same email address.</span></span></label>}
+          <Labelled label="Temporary password" hint="Usually empty. At least 14 characters."><input name="temporary_password" autoComplete="off" minLength={14} maxLength={256} /></Labelled></>}</div>
+      {!user && <label className="check"><input type="checkbox" name="send_link" defaultChecked /><span>Email a link to choose a password<span className="hint">Turn this off for single sign-on and for service accounts.</span></span></label>}
+      {!user?.sso && <label className="check"><input type="checkbox" name="allow_sso_link" defaultChecked={user?.sso_link_allowed} /><span>Connect to single sign-on at the next sign-in<span className="hint">The identity provider must confirm the same email address.</span></span></label>}
       <Actions><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={busy}>Save</button></Actions>
     </form></Modal>
   );

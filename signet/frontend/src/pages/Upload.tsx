@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ApiError, api } from "../api";
 import { size } from "../format";
+import { useMe } from "../session";
 import type { Doc, Structure } from "../types";
 import { Actions, Check, Labelled, Modal, message, useFeedback } from "../ui";
 
@@ -19,6 +20,7 @@ export function UploadDialog({ onClose }: { onClose: () => void }) {
   const input = useRef<HTMLInputElement>(null);
   const structure = useStructure();
   const { ok, fail } = useFeedback();
+  const me = useMe();
   const client = useQueryClient();
   const go = useNavigate();
   const sharepoint = useQuery({ queryKey: ["integrations", "available"], queryFn: () => api.get<{ sharepoint_import: boolean }>("/integrations/available") });
@@ -57,8 +59,8 @@ export function UploadDialog({ onClose }: { onClose: () => void }) {
         </div>
         <dl className="facts small" style={{ margin: "10px 0 14px" }}>
           <dt>File type</dt><dd>PDF, checked by content and not by name</dd>
-          <dt>Limits</dt><dd>Up to 20 files at a time</dd>
-          <dt>Protected files</dt><dd>Enter the password below. The stored copy is encrypted by Signet instead.</dd>
+          <dt>Limits</dt><dd>Up to 20 files at a time, {me.max_upload_mb} MB together</dd>
+          <dt>Protected files</dt><dd>You are asked for the password after the upload. The stored copy is encrypted by Signet instead.</dd>
         </dl>
         {files.length > 0 && (
           <ul className="list">

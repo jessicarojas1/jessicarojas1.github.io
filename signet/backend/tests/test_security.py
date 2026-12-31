@@ -544,4 +544,15 @@ def test_an_uploaded_logo_appears_in_generated_files(org):
     for other in ("https://example.com/logo.png", "data:image/png;base64,AAAA", None):
         row.settings = {"branding": {"logo_url": other}}
         assert branding.pdf_logo(row, 100, 20) is None
-    assert branding.ink_on("#ffee00") == "#0b1220" and branding.ink_on("#1d4ed8") == "#ffffff"
+    assert branding.ink_on("#ffee00") == "#000000" and branding.ink_on("#1d4ed8") == "#ffffff"
+
+
+def test_workflow_administrators_see_people_but_no_contents(org, pdf):
+    owner, helper = org.user(), org.user("workflow_administrator")
+    doc = owner.upload(pdf)["id"]
+    ok(owner.put(f"/documents/{doc}/recipients", json=[
+        {"name": "Guest", "email": "guest@partner.example", "action": "sign"}]))  # fmt: skip
+    seen = ok(helper.get(f"/documents/{doc}"))
+    assert seen["access"] == "metadata" and seen["recipients"][0]["name"] == "Guest"
+    assert "versions" not in seen and "fields" not in seen
+    assert code(helper.get(f"/documents/{doc}/versions/1/content")) == "forbidden"

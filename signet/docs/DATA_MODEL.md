@@ -122,7 +122,7 @@ erDiagram
 |---|---|---|
 | `api_credentials` | name, prefix, token_hash, user_id, scopes, expires_at, last_used_at, revoked_at, org_id, created_at, updated_at, id | organizations, users |
 | `audit_events` | org_id, seq, occurred_at, actor_type, actor_id, actor_label, action, target_type, target_id, ip, auth_context, correlation_id, data, prev_hash, hash, id | organizations |
-| `audit_heads` | org_id, seq, hash | organizations |
+| `audit_heads` | org_id, seq, hash, mac | organizations |
 | `auth_sessions` | user_id, refresh_hash, previous_hash, rotated_at, last_seen_at, expires_at, revoked_at, auth_method, ip, user_agent, org_id, created_at, updated_at, id | organizations, users |
 | `blobs` | key, size, sha256, content_type, wrapped_key, deleted_at, org_id, created_at, updated_at, id | organizations |
 | `business_units` | name, org_id, created_at, updated_at, id | organizations |

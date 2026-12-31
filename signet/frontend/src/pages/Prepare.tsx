@@ -10,8 +10,8 @@ import { TYPES, freeKey, newField, place, snap, uid } from "../fields";
 import type { Draft } from "../fields";
 import { PdfPage, usePdf, useWidth } from "../pdf";
 import { useSession } from "../session";
-import type { Doc, Field, Logic, Recipient, Workflow } from "../types";
-import { Check, Empty, Labelled, Load, Page, PersonPicker, Tabs, message, useAction, useFeedback } from "../ui";
+import type { Doc, Field, Logic, PageSize, Recipient, Workflow } from "../types";
+import { Check, Empty, Labelled, Load, Page, PersonPicker, Tabs, message, useAction, useFeedback, useUnsaved } from "../ui";
 import { AUTH, EDITABLE, useDoc } from "./Document";
 import { SaveTemplate } from "./Templates";
 import { useStructure } from "./Upload";
@@ -64,6 +64,9 @@ function useAutosave<T>(value: T, save: (v: T) => Promise<void>, ready: (v: T) =
 
 function Prepare({ doc }: { doc: Doc }) {
   const [step, setStep] = useState(doc.recipients.length ? "fields" : "people");
+  const [reviewed, setReviewed] = useState(false); // the last step stays in the page, so its form keeps what was typed
+  const [details, setDetails] = useState(false);
+  useUnsaved(details, "The details in “Review and send” were changed but not saved. People and fields are saved.");
   const client = useQueryClient();
   const { fail } = useFeedback();
   const [people, setPeople] = useState<Person[]>(() => doc.recipients.filter((r) => r.status !== "delegated").map((r) => ({ ...r, uid: r.id })));
@@ -105,16 +108,16 @@ function Prepare({ doc }: { doc: Doc }) {
   const flush = async () => (await savedPeople.flush()) && (await savedFields.flush());
   const problem = savedPeople.error ?? savedFields.error;
   const waiting = savedPeople.state !== "saved" || savedFields.state !== "saved";
-  const go = async (to: string) => { if (!(await savedPeople.flush())) return fail(savedPeople.error ?? new ApiError(422, "people", "Enter a name and a valid email address for every person.")); setStep(to); };
+  const go = async (to: string) => { if (!(await savedPeople.flush())) return fail(savedPeople.error ?? new ApiError(422, "people", "Enter a name and a valid email address for every person.")); if (to === "send") setReviewed(true); setStep(to); };
   return (
-    <Page title={doc.title} crumbs={[["Documents", "/documents"]]} actions={<span className="muted small" role="status">{problem ? "Not saved" : waiting ? "Saving…" : "All changes saved"}</span>}>
+    <Page crumbs={[["Documents", "/documents"], [doc.title, `/documents/${doc.id}`]]} title={`Prepare “${doc.title}”`} actions={<span className="muted small" role="status">{problem ? "Not saved" : waiting ? "Saving…" : details ? "Details not saved yet" : "All changes saved"}</span>}>
       {doc.closed_reason && <p className="notice warn">Reason from the last round: {doc.closed_reason}</p>}
       {problem ? <p className="notice bad" role="alert">Your last change is not saved. {message(problem)}</p> : null}
       <Tabs label="Steps" value={step} onChange={(s) => void go(s)} items={STEPS} />
       {step === "people" && <People people={people} setPeople={setPeople} doc={doc} onNext={() => void go("fields")} />}
       {step === "fields" && <Editor doc={doc} people={people} fields={fields} change={change} undo={undo} redo={redo} canUndo={past.current.length > 0} canRedo={future.current.length > 0} />}
       {step === "pages" && <Pages doc={doc} flush={flush} hasFields={fields.length > 0} onChanged={async () => { await client.invalidateQueries({ queryKey: ["document", doc.id] }); }} />}
-      {step === "send" && <Send doc={doc} people={people} fields={fields} flush={flush} />}
+      {(reviewed || step === "send") && <div hidden={step !== "send"}><Send doc={doc} people={people} setPeople={setPeople} fields={fields} flush={flush} onDirty={setDetails} /></div>}
     </Page>
   );
 }
@@ -146,7 +149,7 @@ function People({ people, setPeople, doc, onNext }: { people: Person[]; setPeopl
                 <Labelled label="Days to finish"><input type="number" min={0} max={3650} value={p.due_days ?? ""} placeholder="No limit" onChange={(e) => edit(p.uid, { due_days: e.target.value === "" ? null : Number(e.target.value) })} /></Labelled>
                 {p.user_id ? <Labelled label="Identity check"><input readOnly value={AUTH.account} /></Labelled> : (
                   <Labelled label="Identity check"><select value={p.auth_method} onChange={(e) => edit(p.uid, { auth_method: e.target.value })}>{["email_otp", "access_code", "link"].map((m) => <option key={m} value={m}>{AUTH[m]}</option>)}</select></Labelled>)}
-                {p.auth_method === "access_code" && !p.user_id && <Labelled label="Access code" hint={p.has_access_code ? "A code is set. Enter a new one to replace it." : "At least 6 characters. Tell them by phone, not by email."}><input value={p.access_code ?? ""} minLength={6} maxLength={64} autoComplete="off" onChange={(e) => edit(p.uid, { access_code: e.target.value })} /></Labelled>}
+                {p.auth_method === "access_code" && !p.user_id && <Labelled label="Access code" hint={p.has_access_code ? "A code is set. Enter a new one to replace it." : "At least 6 characters. Tell them by phone, not by email."}><CodeInput set={p.has_access_code} onSave={(access_code) => edit(p.uid, { access_code })} /></Labelled>}
               </div>
               <button className="icon-btn" aria-label={`Remove ${p.name || "this person"}`} onClick={() => setPeople((l) => l.filter((x) => x.uid !== p.uid))}><Trash2 size={18} /></button>
             </li>))}
@@ -156,6 +159,13 @@ function People({ people, setPeople, doc, onNext }: { people: Person[]; setPeopl
       )}
     </div>
   );
+}
+
+/** Saved when the person leaves the field, so that half a code is never stored. */
+function CodeInput({ set, onSave }: { set: boolean; onSave: (code: string) => void }) {
+  const [text, setText] = useState("");
+  const short = text.length > 0 && text.length < 6;
+  return <input value={text} maxLength={64} autoComplete="off" required={!set} aria-invalid={short} placeholder={set ? "Set" : ""} onChange={(e) => setText(e.target.value)} onBlur={() => { if (text.length >= 6) { onSave(text); setText(""); } }} />;
 }
 
 // ------------------------------------------------------------------ field editor
@@ -289,11 +299,12 @@ function Editor({ doc, people, fields, change, undo, redo, canUndo, canRedo }: E
     <div className="editor" onKeyDown={keyboard}>
       <div className="side">
       <aside className="card inspector">
-        {chosen.length === 0 ? <Empty title="No field selected">Choose a field to change its settings.</Empty> : <Inspector key={picked.join()} items={chosen} all={fields} people={people} patch={patch} />}
+        {chosen.length === 0 ? <Empty title="No field selected">Choose a field to change its settings.</Empty> : <Inspector key={picked.join()} items={chosen} all={fields} people={people} pages={version.pages} patch={patch} />}
       </aside>
       <aside className="card palette">
         <Labelled label="Fields for"><select value={who ?? ""} onChange={(e) => { setWho(e.target.value || null); }}>{people.length === 0 && <option value="">Add people first</option>}{people.filter((p) => !["cc", "observe"].includes(p.action)).map((p) => <option key={p.uid} value={p.id ?? ""}>{p.name}</option>)}</select></Labelled>
         <p className="muted small">Drag a field onto the page, or choose it and click the page. With the keyboard, press Enter to add it to the current page.</p>
+        <p className="muted small">Arrow keys move a selected field, Alt and arrows change its size, and Shift makes bigger steps.</p>
         {groups.map((g) => (
           <div key={g}><h3>{g}</h3><div className="tools">{Object.entries(TYPES).filter(([key, t]) => t.group === g && (!signed || key === "digital_signature")).map(([key, t]) => (
             <button key={key} type="button" className={`tool c${color.get(who) ?? 0}`} aria-pressed={tool === key} draggable
@@ -358,7 +369,7 @@ function FormFields({ doc, fields, who, add }: { doc: Doc; fields: Draft[]; who:
   );
 }
 
-function Inspector({ items, all, people, patch }: { items: Draft[]; all: Draft[]; people: Person[]; patch: (p: Partial<Draft>) => void }) {
+function Inspector({ items, all, people, pages, patch }: { items: Draft[]; all: Draft[]; people: Person[]; pages: PageSize[]; patch: (p: Partial<Draft>) => void }) {
   const f = items[0]!, one = items.length === 1, t = TYPES[f.type]!;
   const [key, setKey] = useState(f.key);
   const conf = (c: Record<string, unknown>) => patch({ config: Object.fromEntries(Object.entries({ ...f.config, ...c }).filter(([, v]) => v !== null && v !== "" && v !== undefined)) });
@@ -390,6 +401,10 @@ function Inspector({ items, all, people, patch }: { items: Draft[]; all: Draft[]
           <Condition label="Required only if" value={f.config.required_if} fields={all.filter((x) => x.uid !== f.uid && x.recipient_id === f.recipient_id)} onChange={(required_if) => conf({ required_if })} />
         </>
       )}
+      {one && <fieldset className="condition"><legend className="label">Position and size, in points</legend><div className="form-grid">{([["x", "From the left", "width"], ["y", "From the top", "height"], ["w", "Width", "width"], ["h", "Height", "height"]] as const).map(([k, n, side]) => {
+        const whole = pages[f.page]![side];
+        return <Labelled key={k} label={n}><input type="number" min={k === "w" || k === "h" ? 8 : 0} max={Math.round(whole)} value={Math.round(f[k] * whole)} onChange={(e) => { if (e.target.value === "") return; const v = Math.max(k === "w" || k === "h" ? 8 : 0, Number(e.target.value)) / whole; patch(place({ ...f, [k]: v })); }} /></Labelled>;
+      })}</div></fieldset>}
       {textual && <>
         {["date", "custom_date", "date_signed", "current_date"].includes(f.type) && <Labelled label="Date format"><select value={f.config.date_format ?? "iso"} onChange={(e) => conf({ date_format: e.target.value })}><option value="iso">2026-12-31</option><option value="us">12/31/2026</option><option value="eu">31/12/2026</option><option value="medium">31 Dec 2026</option><option value="long">31 December 2026</option></select></Labelled>}
         <div className="form-grid"><Labelled label="Text size"><input type="number" min={5} max={48} value={f.config.font_size ?? ""} placeholder="Fits" onChange={(e) => conf({ font_size: e.target.value === "" ? null : Number(e.target.value) })} /></Labelled>
@@ -424,18 +439,21 @@ function Pages({ doc, flush, hasFields, onChanged }: { doc: Doc; flush: () => Pr
   const [busy, run] = useAction();
   const go = useNavigate();
   const signed = version.signatures.length > 0;
-  const move = (a: number, b: number) => { if (b < 0 || b >= pages.length || a === b) return; const l = [...pages]; l.splice(b, 0, ...l.splice(a, 1)); setPages(l); setPicked(new Set()); };
+  const move = (a: number, b: number) => { if (b < 0 || b >= pages.length || a === b) return; const l = [...pages]; l.splice(b, 0, ...l.splice(a, 1)); setPages(l); setPicked(new Set([b])); };
+  const only = picked.size === 1 ? [...picked][0]! : null;
   const changed = pages !== initial;
   if (signed) return <p className="notice warn">Pages of a digitally signed PDF cannot be changed, because that would break its signature.</p>;
   return (
     <div className="card">
       <header><h2>Pages</h2><div className="row">
         <button className="btn btn-sm" disabled={!picked.size} onClick={() => setPages(pages.map((p, i) => (picked.has(i) ? { ...p, rotate: (p.rotate + 90) % 360 } : p)))}><RotateCw size={16} aria-hidden />Rotate</button>
+        <button className="btn btn-sm" disabled={!only} onClick={() => move(only!, only! - 1)}>Move earlier</button>
+        <button className="btn btn-sm" disabled={only === null || only === pages.length - 1} onClick={() => move(only!, only! + 1)}>Move later</button>
         <button className="btn btn-sm" disabled={!picked.size || picked.size === pages.length} onClick={() => { setPages(pages.filter((_, i) => !picked.has(i))); setPicked(new Set()); }}>Remove</button>
         <button className="btn btn-sm" disabled={!picked.size || busy} onClick={() => void run(async () => { const d = await api.post<Doc>(`/documents/${doc.id}/extract`, { pages: pages.filter((_, i) => picked.has(i)) }); go(`/documents/${d.id}`); }, "Copied to a new draft.")}>Copy to a new document</button>
         <button className="btn btn-sm" disabled={!changed} onClick={() => { setPages(initial); setPicked(new Set()); }}>Undo changes</button>
         <button className="btn btn-sm primary" disabled={!changed || busy} onClick={() => void run(async () => { if (!(await flush())) throw new ApiError(409, "unsaved", "Fix the unsaved changes first."); await api.put(`/documents/${doc.id}/pages`, { pages }); await onChanged(); window.location.reload(); })}>Save pages</button></div></header>
-      <p className="muted small">Select pages to rotate, remove or copy them. Drag a page to move it, or use the arrow keys on a selected page. The original file stays in the version history.{hasFields && " Check your fields after changing pages."}</p>
+      <p className="muted small">Select pages to rotate, remove or copy them. Drag a page to move it, or select one and use the buttons. The original file stays in the version history.{hasFields && " Check your fields after changing pages."}</p>
       <div className="page-grid">{pages.map((p, i) => { const s = version.pages[p.index]!; const side = p.rotate % 180 !== 0; return (
         <button key={p.index} className={`page-card ${picked.has(i) ? "picked" : ""}`} aria-pressed={picked.has(i)} draggable onDragStart={() => setFrom(i)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (from !== null) move(from, i); setFrom(null); }}
           onClick={() => { const n = new Set(picked); if (!n.delete(i)) n.add(i); setPicked(n); }} onKeyDown={(e) => { if (e.key === "ArrowLeft") { e.preventDefault(); move(i, i - 1); } if (e.key === "ArrowRight") { e.preventDefault(); move(i, i + 1); } }}>
@@ -446,7 +464,7 @@ function Pages({ doc, flush, hasFields, onChanged }: { doc: Doc; flush: () => Pr
 
 // ------------------------------------------------------------------ send
 
-function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fields: Draft[]; flush: () => Promise<boolean> }) {
+function Send({ doc, people, setPeople, fields, flush, onDirty }: { doc: Doc; people: Person[]; setPeople: (f: (p: Person[]) => Person[]) => void; fields: Draft[]; flush: () => Promise<boolean>; onDirty: (d: boolean) => void }) {
   const { can } = useSession();
   const client = useQueryClient();
   const go = useNavigate();
@@ -457,6 +475,10 @@ function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fiel
   const [params] = useSearchParams();
   const [templating, setTemplating] = useState<Doc | null>(null);
   const [flow, setFlow] = useState(doc.workflow_version_id ?? "");
+  // Drafts for editing a template hold stand-ins instead of people, so they are never sent.
+  const forTemplate = params.has("template") || people.some((p) => p.email.endsWith("@role.example"));
+  const asks = workflows.data?.find((w) => w.published?.id === flow)?.asks ?? [];
+  const appoint = (key: string, who: string) => { onDirty(true); setPeople((l) => l.map((p) => (p.uid === who ? { ...p, role_key: key } : p.role_key === key ? { ...p, role_key: "" } : p))); };
   const usable = workflows.data?.filter((w) => w.active && w.published) ?? [];
   const local = (v: string | null) => { if (!v) return ""; const d = new Date(v); return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16); };
   const save = async (form: HTMLFormElement) => {
@@ -465,12 +487,13 @@ function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fiel
     const metadata = Object.fromEntries((v.metadata ?? "").split("\n").map((l) => l.split(/:(.*)/s)).filter((p) => p[0]?.trim() && p[1]?.trim()).map((p) => [p[0]!.trim(), p[1]!.trim()]));
     await api.patch(`/documents/${doc.id}`, { title: v.title, message: v.message, doc_type: v.doc_type, classification_id: v.classification_id, department_id: v.department_id, amount: v.amount, currency: v.currency, effective_date: v.effective_date, expiration_date: v.expiration_date, due_at: v.due_at ? new Date(v.due_at).toISOString() : null, metadata });
     await api.put(`/documents/${doc.id}/workflow`, { workflow_version_id: flow || null });
+    onDirty(false);
   };
   const form = useRef<HTMLFormElement>(null);
   const missing = people.filter((p) => p.action === "sign" && !fields.some((f) => f.recipient_id === p.id && ["signature", "initials", "digital_signature"].includes(f.type)));
   const loose = fields.filter((f) => !f.recipient_id && !["readonly", "stamp"].includes(f.type));
   return (
-    <form ref={form} className="split" onSubmit={(e) => { e.preventDefault(); void run(async () => { await save(form.current!); await api.once(`/documents/${doc.id}/send`, key.current); await client.invalidateQueries(); go(`/documents/${doc.id}`); }, "Document sent."); }}>
+    <form ref={form} className="split" onChange={() => onDirty(true)} onSubmit={(e) => { e.preventDefault(); void run(async () => { await save(form.current!); await api.once(`/documents/${doc.id}/send`, key.current); await client.invalidateQueries(); go(`/documents/${doc.id}`); }, "Document sent."); }}>
       <div className="card"><header><h2>Details</h2></header><div className="form-grid">
         <Labelled wide label="Title"><input name="title" defaultValue={doc.title} required maxLength={300} /></Labelled>
         <Labelled wide label="Message to recipients"><textarea name="message" rows={4} maxLength={4000} defaultValue={doc.message ?? ""} /></Labelled>
@@ -487,15 +510,17 @@ function Send({ doc, people, fields, flush }: { doc: Doc; people: Person[]; fiel
       <aside>
         <div className="card"><header><h2>Workflow</h2></header>
           <Labelled label="Route" hint={flow ? "The workflow decides the order and can add its own participants." : `People act ${doc.routing === "parallel" ? "at the same time" : "in the order of their steps"}.`}><select value={flow} onChange={(e) => setFlow(e.target.value)}><option value="">Use the order of people</option>{doc.workflow_version_id && !usable.some((w) => w.published!.id === doc.workflow_version_id) && <option value={doc.workflow_version_id}>Current workflow (outdated)</option>}{usable.map((w) => <option key={w.id} value={w.published!.id}>{w.name}</option>)}</select></Labelled>
+          {asks.map((a) => <Labelled key={a.key} label={a.label} hint={people.some((p) => p.role_key === a.key) ? undefined : "The workflow needs somebody here. Add them under “People” first."}><select value={people.find((p) => p.role_key === a.key)?.uid ?? ""} onChange={(e) => appoint(a.key, e.target.value)}><option value="">Choose a person</option>{people.map((p) => <option key={p.uid} value={p.uid}>{p.name || p.email}</option>)}</select></Labelled>)}
         </div>
         <div className="card"><header><h2>Check before sending</h2></header>
           <ul className="list">{people.toSorted((a, b) => a.position - b.position).map((p) => <li key={p.uid}><span className="avatar" aria-hidden>{doc.routing === "parallel" ? "•" : p.position}</span><span className="grow"><strong>{p.name}</strong><span className="muted small">{words(p.action)} · {AUTH[p.auth_method]} · {fields.filter((f) => f.recipient_id === p.id).length} fields</span></span></li>)}</ul>
           {!people.length && !flow && <p className="notice warn">Add at least one person who signs or approves.</p>}
           {missing.length > 0 && <p className="notice warn">Place a signature field for {missing.map((p) => p.name).join(", ")}.</p>}
           {loose.length > 0 && <p className="notice warn">Choose who fills {loose.map((f) => `“${f.label || f.key}”`).join(", ")}.</p>}
+          {forTemplate && <p className="notice">This draft is for a template, so it cannot be sent.</p>}
           <div className="actions"><button type="button" className="btn" disabled={busy} onClick={() => { if (form.current!.reportValidity()) void run(() => save(form.current!), "Draft saved."); }}>Save draft</button>
             {can("template.manage") && <button type="button" className="btn" disabled={busy} onClick={() => { if (form.current!.reportValidity()) void run(async () => { await save(form.current!); setTemplating(await api.get<Doc>(`/documents/${doc.id}`)); }); }}>Save as template</button>}
-            {can("document.send") && !params.has("template") && <button className="btn primary" disabled={busy}>{busy ? "Working…" : "Send"}</button>}</div>
+            {can("document.send") && !forTemplate && <button className="btn primary" disabled={busy}>{busy ? "Working…" : "Send"}</button>}</div>
         </div>
       </aside>
       {templating && <SaveTemplate doc={templating} into={params.get("template")} onClose={() => setTemplating(null)} />}

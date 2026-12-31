@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Background, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, useReactFlow } from "@xyflow/react";
 import type { Edge, Node, NodeProps } from "@xyflow/react";
 import { Plus, Redo2, Trash2, Undo2, Wand2 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import { dateTime, words } from "../format";
@@ -13,7 +13,7 @@ import type { Branch } from "../graph";
 import { RulesEditor } from "../RulesEditor";
 import { useSession } from "../session";
 import type { Graph, GraphNode, Participant, Rule, Structure, Workflow } from "../types";
-import { Actions, Check, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, useAction, useFeedback } from "../ui";
+import { Actions, Check, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, useAction, useFeedback, useUnsaved } from "../ui";
 import { useStructure } from "./Upload";
 
 interface Problem { node: string | null; message: string }
@@ -56,7 +56,7 @@ function Builder({ flow }: { flow: Workflow }) {
   const dirty = graph !== saved;
   const edit = useCallback((next: Graph) => { if (!editable) return; past.current = [...past.current.slice(-49), graph]; future.current = []; setGraph(clean(next)); }, [graph, editable]);
   const swap = (from: typeof past, to: typeof past) => { const g = from.current.at(-1); if (!g) return; from.current = from.current.slice(0, -1); to.current = [...to.current, graph]; setGraph(g); };
-  useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => e.preventDefault(); window.addEventListener("beforeunload", warn); return () => window.removeEventListener("beforeunload", warn); }, [dirty]);
+  useUnsaved(dirty, "The drawing was changed but not saved.");
 
   const step = graph.nodes.find((n) => n.id === picked) ?? null;
   const patch = (p: Partial<GraphNode>) => edit({ ...graph, nodes: graph.nodes.map((n) => (n.id === picked ? { ...n, ...p } : n)) });
@@ -96,7 +96,9 @@ function Builder({ flow }: { flow: Workflow }) {
           <button className="btn" disabled={busy || !dirty} onClick={() => void run(async () => { await save(); await refresh(); }, "Draft saved.")}>{dirty ? "Save draft" : "Saved"}</button></>}
         {can("workflow.publish") && live && <button className="btn" disabled={busy} onClick={() => void run(async () => { await api.put(`/workflows/${flow.id}/active`, { active: !flow.active }); await refresh(); }, flow.active ? "Workflow turned off." : "Workflow turned on.")}>{flow.active ? "Turn off" : "Turn on"}</button>}
         {editable && can("workflow.publish") && <button className="btn primary" disabled={busy || (!dirty && !flow.has_draft)} onClick={() => void run(async () => {
-          if (dirty && (await save()).length) throw new (await import("../api")).ApiError(422, "workflow", "Fix the listed problems before publishing.");
+          const left = dirty ? await save() : [];
+          await refresh();
+          if (left.length) throw new (await import("../api")).ApiError(422, "workflow", "Fix the listed problems before publishing.");
           if ((await ask({ title: "Publish this workflow?", text: "New documents use this version. Documents in progress do not change.", action: "Publish" })) === null) return;
           await api.post(`/workflows/${flow.id}/publish`);
           setProblems([]);

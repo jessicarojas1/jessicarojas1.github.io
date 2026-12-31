@@ -1,16 +1,20 @@
 /** Shared building blocks. */
 import { ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Inbox, X } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ApiError, api } from "./api";
+import { createPortal } from "react-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ApiError, UserError, api } from "./api";
 import { words } from "./format";
 import type { Person } from "./types";
 
 // ------------------------------------------------------------------ messages
 
 interface Toast { id: number; text: string; bad: boolean }
-interface Ask { title: string; text: ReactNode; action: string; danger?: boolean; reason?: string }
+interface Ask { title: string; text: ReactNode; action: string; danger?: boolean; reason?: string; cancel?: string;
+  /** Runs while the question is open. When it fails, the question stays and keeps the text. */
+  work?: (reason: string) => Promise<unknown>;
+}
 interface Feedback {
   ok: (text: string) => void;
   fail: (error: unknown) => void;
@@ -21,12 +25,20 @@ const Context = createContext<Feedback>(null!);
 export const useFeedback = () => useContext(Context);
 
 export function message(error: unknown): string {
+  if (error instanceof UserError) return error.message;
   if (!(error instanceof ApiError)) return "Something went wrong. Reload the page and try again.";
   const list = error.code === "validation" && Array.isArray(error.details) ? error.details : [];
   const first = list[0] as { field: string; message: string } | undefined;
   if (first) return `${words(first.field.split(".").pop() ?? "")}: ${first.message.replace(/^Value error, /, "")}`;
   return error.status >= 500 && error.reference ? `${error.message} Reference: ${error.reference}` : error.message;
 }
+
+// Everything outside an open dialog is hidden from assistive technology, so messages move into it.
+let dialogs: HTMLElement[] = [];
+const watchers = new Set<() => void>();
+const watchDialogs = (fn: () => void) => { watchers.add(fn); return () => void watchers.delete(fn); };
+const topDialog = () => dialogs.at(-1) ?? null;
+const setDialogs = (next: HTMLElement[]) => { dialogs = next; watchers.forEach((fn) => fn()); };
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -40,44 +52,77 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Feedback>(() => ({
     ok: (text) => add(text, false),
     fail: (error) => {
-      if (!(error instanceof ApiError)) console.error(error);
+      if (!(error instanceof ApiError || error instanceof UserError)) console.error(error);
       add(message(error), true);
     },
     ask: (q) => new Promise((done) => setQuestion({ ...q, done })),
   }), [add]);
-  const answer = (v: string | null) => { question?.done(v); setQuestion(null); };
+  const [problem, setProblem] = useState<string | null>(null);
+  const [working, setWorking] = useState(false);
+  const answer = async (v: string | null) => {
+    if (working) return;
+    setProblem(null);
+    if (v !== null && question?.work) {
+      setWorking(true);
+      try { await question.work(v); } catch (e) { return setProblem(message(e)); } finally { setWorking(false); }
+    }
+    question?.done(v);
+    setQuestion(null);
+  };
+  const dialog = useSyncExternalStore(watchDialogs, topDialog);
   const tray = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // Raise the messages above an open dialog, which the browser draws in its top layer.
     if (tray.current?.matches(":popover-open")) tray.current.hidePopover();
     if (toasts.length) tray.current?.showPopover();
-  }, [toasts]);
+  }, [toasts, dialog]);
   return (
     <Context value={value}>
       {children}
       {question && (
-        <Modal title={question.title} onClose={() => answer(null)} small>
-          <form onSubmit={(e) => { e.preventDefault(); answer(String(new FormData(e.currentTarget).get("reason") ?? "")); }}>
+        <Modal title={question.title} onClose={() => void answer(null)} small>
+          <form onSubmit={(e) => { e.preventDefault(); void answer(String(new FormData(e.currentTarget).get("reason") ?? "")); }}>
             <div className="prose">{question.text}</div>
             {question.reason && <Labelled label={question.reason}><textarea name="reason" required maxLength={1000} rows={3} autoFocus /></Labelled>}
+            {problem && <p className="notice bad" role="alert">{problem}</p>}
             <Actions>
-              <button type="button" className="btn" onClick={() => answer(null)}>Cancel</button>
-              <button className={`btn ${question.danger ? "danger" : "primary"}`} autoFocus={!question.reason}>{question.action}</button>
+              <button type="button" className="btn" onClick={() => void answer(null)}>{question.cancel ?? "Cancel"}</button>
+              <button className={`btn ${question.danger ? "danger" : "primary"}`} disabled={working} autoFocus={!question.reason}>{question.action}</button>
             </Actions>
           </form>
         </Modal>
       )}
-      <div ref={tray} popover="manual" className="toasts" role="status" aria-live="polite">
+      {createPortal(<div ref={tray} popover="manual" className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className={`toast ${t.bad ? "bad" : ""}`}>
+          <div key={t.id} className={`toast ${t.bad ? "bad" : ""}`} role={t.bad ? "alert" : undefined}>
             {t.bad ? <CircleAlert size={18} aria-hidden /> : <CircleCheck size={18} aria-hidden />}
             <span>{t.text}</span>
             <button className="icon-btn" aria-label="Dismiss" onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}><X size={16} /></button>
           </div>
         ))}
-      </div>
+      </div>, dialog ?? document.body)}
     </Context>
   );
+}
+
+/** Ask before a link inside the app, or closing the tab, throws away unsaved changes. */
+export function useUnsaved(dirty: boolean, what: string) {
+  const { ask } = useFeedback();
+  const go = useNavigate();
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a?.href || a.target || a.download || a.origin !== window.location.origin || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      void ask({ title: "Discard unsaved changes?", text: what, action: "Discard", cancel: "Keep editing", danger: true }).then((v) => { if (v !== null) go(a.pathname + a.search + a.hash); });
+    };
+    window.addEventListener("beforeunload", warn);
+    document.addEventListener("click", click, true);
+    return () => { window.removeEventListener("beforeunload", warn); document.removeEventListener("click", click, true); };
+  }, [dirty, what, ask, go]);
 }
 
 /** Run an action once at a time, and report how it went. */
@@ -109,12 +154,19 @@ export function useAction(): [boolean, (work: () => Promise<unknown>, done?: str
 export function Modal({ title, children, onClose, small, wide }: { title: string; children: ReactNode; onClose: () => void; small?: boolean; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
-  useEffect(() => {
-    const d = ref.current!;
+  // A layout effect, because its cleanup runs while the dialog is still in the page.
+  useLayoutEffect(() => {
+    const d = ref.current!, before = document.activeElement as HTMLElement | null;
     if (!d.open) d.showModal();
+    setDialogs([...dialogs, d]);
     // Start in the first input rather than on the close button.
-    d.querySelector<HTMLElement>(":is(input:not([type=hidden], [type=radio], [type=checkbox]), select, textarea):not([readonly], [data-quiet])")?.focus(); // the browser keeps focus inside and gives it back afterwards
-    return () => d.close();
+    d.querySelector<HTMLElement>(":is(input:not([type=hidden], [type=radio], [type=checkbox]), select, textarea):not([readonly], [data-quiet])")?.focus();
+    return () => {
+      setDialogs(dialogs.filter((x) => x !== d));
+      d.close();
+      const back = before?.isConnected && before !== document.body ? before : (dialogs.at(-1) ?? document.getElementById("main"));
+      back?.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog ref={ref} className={`modal ${small ? "small" : ""} ${wide ? "wide" : ""}`} aria-labelledby={id}
@@ -163,10 +215,10 @@ export function Check({ label, checked, onChange, hint, name }: { label: ReactNo
   return <label className="check"><input type="checkbox" name={name} checked={checked} onChange={(e) => onChange(e.target.checked)} /><span>{label}{hint && <span className="hint">{hint}</span>}</span></label>;
 }
 
-/** Values of an uncontrolled form. Empty text becomes null. */
+/** Values of an uncontrolled form. Empty text becomes null. Passwords are kept exactly. */
 export function formValues(e: FormEvent<HTMLFormElement>): Record<string, string | null> {
   e.preventDefault();
-  return Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, typeof v === "string" && v.trim() ? v.trim() : null]));
+  return Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, typeof v !== "string" || !v.trim() ? null : /password/.test(k) ? v : v.trim()]));
 }
 
 const TONES: Record<string, string> = {
@@ -204,13 +256,15 @@ export function PersonPicker({ onPick, label, placeholder = "Name or email" }: {
   const [text, setText] = useState("");
   const [found, setFound] = useState<Person[] | null>(null);
   const [at, setAt] = useState(0);
+  const [problem, setProblem] = useState<string | null>(null);
   const id = useId();
   useEffect(() => {
     setFound(null);
+    setProblem(null);
     if (text.trim().length < 2) return;
     let live = true;
     const timer = setTimeout(() => {
-      api.get<Person[]>(`/people?q=${encodeURIComponent(text.trim())}`).then((r) => { if (live) { setFound(r); setAt(0); } }, () => live && setFound([]));
+      api.get<Person[]>(`/people?q=${encodeURIComponent(text.trim())}`).then((r) => { if (live) { setFound(r); setAt(0); } }, (e) => { if (live) setProblem(message(e)); });
     }, 200);
     return () => { live = false; clearTimeout(timer); };
   }, [text]);
@@ -226,6 +280,7 @@ export function PersonPicker({ onPick, label, placeholder = "Name or email" }: {
           else if (e.key === "Enter") { e.preventDefault(); pick(found[at]!); }
           else if (e.key === "Escape") { e.stopPropagation(); setText(""); }
         }} />
+      {problem && <span className="hint late" role="alert">{problem}</span>}
       {found && (
         <ul id={id} role="listbox" aria-label={label}>
           {found.length === 0 && <li className="muted">No colleague found</li>}

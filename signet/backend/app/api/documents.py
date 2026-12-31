@@ -203,7 +203,12 @@ def get_document(doc_id: uuid.UUID, actor: CurrentActor, db: Db) -> dict[str, An
     level = access.level(db, actor, doc)
     if level != "metadata":
         audit.record_view(db, actor, doc.id)
-    return detail(doc, level)
+    out = detail(doc, level)
+    if level == "metadata" and actor.can("workflow.administer"):
+        # They keep documents moving, so they see who has to act, but no contents.
+        out["recipients"] = [recipient_out(r) for r in doc.recipients if r.status != "removed"]
+        out["closed_reason"] = doc.closed_reason
+    return out
 
 
 class DocumentPatch(BaseModel):
@@ -387,7 +392,8 @@ def content(
                      sha256=version.sha256)  # fmt: skip
     else:
         audit.record_view(db, actor, doc.id)
-    return pdf_response(version.blob, f"{doc.title}.pdf", range_header=range_header,
+    suffix = " certificate" if version.id == doc.certificate_version_id else ""
+    return pdf_response(version.blob, f"{doc.title}{suffix}.pdf", range_header=range_header,
                         inline=not download)  # fmt: skip
 
 

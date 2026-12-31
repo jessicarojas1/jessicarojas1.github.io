@@ -22,12 +22,12 @@ def ink_on(accent: str) -> str:
     parts = [int(accent[i : i + 2], 16) / 255 for i in (1, 3, 5)]
     r, g, b = (c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in parts)
     light = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    return "#ffffff" if 1.05 / (light + 0.05) >= 4.5 else "#0b1220"
+    return "#ffffff" if 1.05 / (light + 0.05) >= 4.5 else "#000000"
 
 
 def heading_on_white(accent: str) -> str:
     """The accent as text on paper, or near-black when it is too light to read."""
-    return accent if ink_on(accent) == "#ffffff" else "#0b1220"
+    return accent if ink_on(accent) == "#ffffff" else "#000000"
 
 
 def uploaded_logo(org: Organization) -> bytes | None:

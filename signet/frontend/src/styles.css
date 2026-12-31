@@ -2,17 +2,17 @@
 /* Tokens. Every colour in the app comes from here, so light, dark and branding stay consistent. */
 :root {
   --brand: #1d4ed8; --on-brand: #ffffff;
-  --accent: color-mix(in oklab, var(--brand), black 8%);
+  --accent: var(--brand-on-light, color-mix(in oklab, var(--brand), black 8%));
   --accent-soft: color-mix(in oklab, var(--brand) 10%, var(--card-bg));
   --bg: #f4f6f8; --card-bg: #ffffff; --raised: #ffffff; --sunken: #eceff3;
-  --text: #131a24; --muted: #56616f; --line: #dbe0e7; --control: #87919e;
+  --text: #131a24; --muted: #56616f; --line: #dbe0e7; --control: #7a8593;
   --success: #17693a; --success-soft: #e0f3e7; --warning: #855100; --warning-soft: #fdf0d3;
   --danger: #b3261e; --danger-soft: #fce8e6; --info: #1c5494; --info-soft: #e3eefb;
   --shadow: 0 1px 2px rgb(16 24 40 / .06); --shadow-lg: 0 16px 48px rgb(16 24 40 / .22);
   --radius: 8px; color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --accent: color-mix(in oklab, var(--brand), white 45%);
+  --accent: var(--brand-on-dark, color-mix(in oklab, var(--brand), white 45%));
   --bg: #0e131a; --card-bg: #161d27; --raised: #1c2531; --sunken: #0a0e14;
   --text: #e8edf3; --muted: #a0acbb; --line: #2a3543; --control: #728094;
   --success: #7fd6a0; --success-soft: #14321f; --warning: #f0c069; --warning-soft: #382a0d;
@@ -20,7 +20,7 @@
   --shadow: none; --shadow-lg: 0 16px 48px rgb(0 0 0 / .6); color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --accent: color-mix(in oklab, var(--brand), white 45%);
+  --accent: var(--brand-on-dark, color-mix(in oklab, var(--brand), white 45%));
   --bg: #0e131a; --card-bg: #161d27; --raised: #1c2531; --sunken: #0a0e14;
   --text: #e8edf3; --muted: #a0acbb; --line: #2a3543; --control: #728094;
   --success: #7fd6a0; --success-soft: #14321f; --warning: #f0c069; --warning-soft: #382a0d;
@@ -68,6 +68,9 @@ code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
 .btn:hover { background: var(--sunken); }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); } .btn.primary:hover { filter: brightness(1.1); }
 .btn.danger { background: var(--danger); border-color: var(--danger); color: var(--card-bg); }
+.btn[aria-pressed="true"], .filter-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.link { border: 0; padding: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-align: left; cursor: pointer; }
+.menu-search { display: none; }
 .btn.quiet { border-color: transparent; background: transparent; color: var(--accent); }
 .btn-sm { min-height: 30px; padding: 3px 10px; font-size: .8125rem; }
 .btn:disabled, .icon-btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -133,11 +136,12 @@ tbody tr:last-child td { border-bottom: 0; } tbody tr:hover { background: color-
 @media (max-width: 800px) {
   .app { grid-template-columns: 1fr; } .menu-btn { display: inline-grid; } .main { padding: 14px 14px 48px; }
   .sidebar { position: fixed; inset: 56px auto 0 0; width: min(280px, 84vw); height: auto; transform: translateX(-105%); visibility: hidden; transition: transform .18s, visibility .18s; z-index: 25; box-shadow: var(--shadow-lg); } .sidebar.open { transform: none; visibility: visible; }
-  .topbar { gap: 4px; padding: 0 8px; } .topbar form { display: none; } .topbar .logo { font-size: .9375rem; } .topbar .new-label { display: none; }
+  .topbar { gap: 4px; padding: 0 8px; } .topbar form { display: none; } .menu-search { display: block; padding: 0 0 10px; } .topbar .logo { font-size: .9375rem; } .topbar .new-label { display: none; }
   .btn, .icon-btn, input:not([type="checkbox"], [type="radio"]), select { min-height: 44px; } .icon-btn { width: 44px; height: 44px; } .btn-sm { min-height: 36px; } input, select, textarea { font-size: 16px; } .thumbs { display: none; }
   .hide-sm { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (pointer: coarse) { input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; } }
 @media print { .topbar, .sidebar, .crumbs, .page-actions, .toasts { display: none; } .app { display: block; } }
 
 /* Field editor. Each person has a colour; names and labels carry the same information. */
@@ -147,7 +151,7 @@ tbody tr:last-child td { border-bottom: 0; } tbody tr:hover { background: color-
 .tool { text-align: left; border: 1px solid var(--line); border-left: 4px solid var(--who); border-radius: 6px; background: var(--card-bg); padding: 6px 10px; cursor: grab; } .tool:hover { background: var(--sunken); } .tool[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .editor .viewer-bar { padding: 4px 8px; position: sticky; top: 64px; z-index: 6; } .sheet { background: var(--sunken); border-radius: var(--radius); padding: 16px 4px 4px; } .sheet.placing .layer { cursor: copy; } .layer { position: absolute; inset: 0; }
 .placed { position: absolute; border: 1.5px solid var(--who); background: color-mix(in srgb, var(--who) 16%, transparent); color: #131a24; border-radius: 3px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; font-size: 11px; line-height: 1.2; } .placed span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px 4px; height: 100%; } .placed.picked { outline: 2px solid var(--who); outline-offset: 1px; z-index: 3; background: color-mix(in srgb, var(--who) 26%, transparent); }
-.handle { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #ffffff; border: 2px solid var(--who); border-radius: 3px; cursor: nwse-resize; touch-action: none; } .band { position: absolute; border: 1px dashed #1d4ed8; background: rgb(29 78 216 / .1); pointer-events: none; } .guide { position: absolute; background: #c2255c; pointer-events: none; } .guide.v { top: 0; bottom: 0; width: 1px; } .guide.h { left: 0; right: 0; height: 1px; }
+.handle { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #ffffff; border: 2px solid var(--who); border-radius: 3px; cursor: nwse-resize; touch-action: none; } .handle::after { content: ""; position: absolute; inset: -7px; } .band { position: absolute; border: 1px dashed #1d4ed8; background: rgb(29 78 216 / .1); pointer-events: none; } .guide { position: absolute; background: #c2255c; pointer-events: none; } .guide.v { top: 0; bottom: 0; width: 1px; } .guide.h { left: 0; right: 0; height: 1px; }
 .condition { border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 0 0 12px; display: grid; gap: 6px; } .person-row { border-left: 4px solid var(--who); padding-left: 12px !important; margin-bottom: 8px; } .person-row .field { margin-bottom: 6px; } .person-row .form-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .page-grid { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; } .page-card { border: 2px solid var(--line); background: var(--sunken); border-radius: 8px; padding: 8px; cursor: grab; } .page-card .pdf-page { margin-bottom: 4px; } .page-card.picked { border-color: var(--accent); background: var(--accent-soft); }
 
@@ -212,3 +216,9 @@ tbody tr:last-child td { border-bottom: 0; } tbody tr:hover { background: color-
 @media (max-width: 900px) { .builder, .iam { grid-template-columns: minmax(0, 1fr); } .canvas-box { height: 55vh; min-height: 320px; } .builder-side { max-height: none; } .iam-list { position: static; max-height: 45vh; } }
 .toolbar > input, .toolbar > select { width: auto; flex: 0 1 280px; min-width: 0; }
 .topbar .right { flex-wrap: nowrap; margin-left: auto; } .topbar .logo { min-width: 0; }
+
+/* Text over a page picture. The rules follow PDF.js (Apache-2.0), which sets the variables. */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; letter-spacing: normal; word-spacing: normal; text-size-adjust: none; forced-color-adjust: none; transform-origin: 0 0; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; } .textLayer ::selection { background: rgb(29 78 216 / .28); }

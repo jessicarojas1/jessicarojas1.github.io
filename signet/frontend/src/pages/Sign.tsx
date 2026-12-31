@@ -2,7 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, ChevronDown, FileCheck2, Lock, Paperclip } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ApiError, api, download } from "../api";
 import type { Auth } from "../api";
 import { CertificateProblem, fromBase64, openIdentity } from "../certificate";
@@ -12,22 +12,26 @@ import { dateTime, due, localZone, words } from "../format";
 import { PdfPage, usePdf, useWidth } from "../pdf";
 import { isRequired, isVisible } from "../rules";
 import { Logo, applyBranding, useSession } from "../session";
-import { SignaturePad, picture } from "../SignaturePad";
+import { NONE, SignaturePad, picture } from "../SignaturePad";
 import type { Mark, Saved } from "../SignaturePad";
+import { Popover } from "../Shell";
 import type { Branding, Field, PageSize } from "../types";
-import { Actions, Check, Labelled, Load, Modal, PersonPicker, message, useAction, useFeedback } from "../ui";
+import { Actions, Check, Labelled, Load, Modal, PersonPicker, message, useAction, useFeedback, useUnsaved } from "../ui";
 import { boxStyle } from "./Prepare";
 
 type SignField = Field & { id: string; automatic: string | null };
 interface State {
   recipient: { id: string; name: string; email: string; action: string; status: string; external: boolean };
-  document: { id: string; title: string; message: string | null; status: string; sender: string; pages: PageSize[]; sha256: string; completed: boolean; finalizing: boolean };
+  document: { id: string; title: string; message: string | null; status: string; sender: string; pages: PageSize[]; sha256: string; completed: boolean; finalizing: boolean; can_download: boolean };
   task: { id: string; kind: string; due_at: string | null } | null; fields: SignField[]; attachments: { field_id: string; filename: string }[];
-  consent: { text: string; hash: string; given: boolean }; can_delegate: boolean; auth_method: string; branding: Branding;
+  consent: { text: string; hash: string; given: boolean }; can_delegate: boolean; auth_method: string; max_upload_mb: number; branding: Branding;
 }
 interface Opened { recipient_id: string; session: string | null; requires: string | null; branding: Branding; email_hint?: string }
 const VERB: Record<string, string> = { signature: "Sign", approval: "Approve", review: "Mark as reviewed", acknowledge: "Acknowledge" };
 const DONE: Record<string, string> = { sign: "signed", approve: "approved", review: "reviewed", acknowledge: "acknowledged" };
+
+/** Colleagues get back to the app through the logo. Guests have no other page here. */
+const HomeLogo = ({ s, auth }: { s: State; auth: Auth }) => auth ? <Logo brand={s.branding} /> : <Link to="/" className="home" aria-label="Go to home"><Logo brand={s.branding} /></Link>;
 
 // ------------------------------------------------------------------ personal link
 
@@ -36,8 +40,9 @@ export function OpenLink() {
   const token = hash.slice(1);
   const [opened, setOpened] = useState<Opened | null>(null);
   const [error, setError] = useState<unknown>(null);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(0);
   const [code, setCode] = useState("");
+  const [tries, setTries] = useState(0);
   const [busy, setBusy] = useState(false);
   const slot = `signer:${token.slice(-16)}`;
   const enter = (got: Opened) => { applyBranding(got.branding ?? {}); setOpened(got); if (got.session) sessionStorage.setItem(slot, JSON.stringify(got)); };
@@ -47,8 +52,9 @@ export function OpenLink() {
     // A reload in the same tab continues the session that was already confirmed.
     const kept = sessionStorage.getItem(slot);
     if (kept) return enter(JSON.parse(kept) as Opened);
+    setError(null);
     api.post<Opened>("/signing/open", { token }).then(enter, setError);
-  }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [token, tries]); // eslint-disable-line react-hooks/exhaustive-deps
   const expired = useCallback(() => { sessionStorage.removeItem(slot); window.location.reload(); }, [slot]);
   if (opened?.session) return <Signing id={opened.recipient_id} auth={`Signer ${opened.session}`} onExpired={expired} />;
   const act = async (work: () => Promise<unknown>) => { setBusy(true); setError(null); try { await work(); } catch (e) { setError(e); } finally { setBusy(false); } };
@@ -56,15 +62,16 @@ export function OpenLink() {
   return (
     <main className="center"><div className="panel">
       {opened && <Logo brand={opened.branding} />}
-      <h1>{opened ? "Confirm that it is you" : error ? "This link does not work" : "Opening…"}</h1>
+      <h1>{opened ? "Confirm that it is you" : error ? (error instanceof ApiError && (error.status === 0 || error.status >= 500) ? "The document could not be opened" : "This link does not work") : "Opening…"}</h1>
       {error ? <p className="notice bad" role="alert">{message(error)}</p> : null}
-      {opened && otp && !sent && <div className="stack"><p>We will email a one-time code to <strong>{opened.email_hint}</strong>.</p><button className="btn primary" disabled={busy} onClick={() => void act(async () => { await api.post("/signing/code", { token }); setSent(true); })}>Email me a code</button></div>}
+      {!opened && error instanceof ApiError && (error.status === 0 || error.status >= 500) && <button className="btn primary" onClick={() => setTries(tries + 1)}>Try again</button>}
+      {opened && otp && !sent && <div className="stack"><p>We will email a one-time code to <strong>{opened.email_hint}</strong>.</p><button className="btn primary" disabled={busy} onClick={() => void act(async () => { await api.post("/signing/code", { token }); setSent(1); })}>Email me a code</button></div>}
       {opened && (!otp || sent) && (
         <form onSubmit={(e) => { e.preventDefault(); void act(async () => enter({ ...opened, ...(await api.post<Opened>("/signing/verify", { token, code })) })); }}>
           <Labelled label={otp ? "Code from the email" : "Access code"} hint={otp ? "The code is valid for 10 minutes. Check your spam folder if it does not arrive." : "The sender gives you this code separately."}>
             <input value={code} onChange={(e) => setCode(e.target.value)} autoFocus required autoComplete="one-time-code" inputMode={otp ? "numeric" : "text"} maxLength={64} /></Labelled>
           <button className="btn primary" disabled={busy}>Continue</button>
-          {otp && <button type="button" className="btn quiet" disabled={busy} onClick={() => void act(async () => { await api.post("/signing/code", { token }); setCode(""); })}>Send a new code</button>}
+          {otp && <button type="button" className="btn quiet" disabled={busy} onClick={() => void act(async () => { await api.post("/signing/code", { token }); setCode(""); setSent((n) => n + 1); })}>Send a new code</button>}{sent > 1 && !error && <p role="status" className="muted">We sent a new code. Older codes no longer work.</p>}
         </form>
       )}
     </div></main>
@@ -102,7 +109,7 @@ function Consent({ s, auth, onDone }: { s: State; auth: Auth; onDone: () => Prom
   const [busy, run] = useAction();
   return (
     <main className="center"><div className="panel wide">
-      <Logo brand={s.branding} />
+      <HomeLogo s={s} auth={auth} />
       <h1>{s.document.title}</h1><p className="muted">{s.document.sender} asks you to {VERB[s.task!.kind]!.toLowerCase().replace("mark as reviewed", "review")} this document. {due(s.task!.due_at)}.</p>
       {s.document.message && <blockquote className="prose">{s.document.message}</blockquote>}
       <div className="stack"><h2>Electronic signature disclosure</h2><div className="disclosure prose" tabIndex={0}>{s.consent.text}</div>
@@ -118,14 +125,14 @@ function Finished({ s, auth }: { s: State; auth: Auth }) {
   const did = s.recipient.status === "completed" ? DONE[s.recipient.action] : null;
   return (
     <main className="center"><div className="panel">
-      <Logo brand={s.branding} />
+      <HomeLogo s={s} auth={auth} />
       <div className="finished">{s.document.completed ? <FileCheck2 size={40} aria-hidden /> : <CheckCircle2 size={40} aria-hidden />}</div>
       <h1>{s.document.completed ? "Document completed" : ended ? `This document was ${words(s.document.status).toLowerCase()}` : did ? `You ${did} this document` : "Nothing to do right now"}</h1>
       <p className="muted">{s.document.title}</p>
       <div className="stack">
-        {s.document.completed ? <><button className="btn primary" disabled={busy} onClick={() => void run(() => download(`/signing/${s.recipient.id}/content?download=true`, auth))}>Download document</button>
+        {s.document.completed ? s.document.can_download ? <><button className="btn primary" disabled={busy} onClick={() => void run(() => download(`/signing/${s.recipient.id}/content?download=true`, auth))}>Download document</button>
           <button className="btn" disabled={busy} onClick={() => void run(() => download(`/signing/${s.recipient.id}/content?kind=certificate&download=true`, auth))}>Download certificate</button></>
-          : ended ? null : <p>{s.document.finalizing ? "The finished document is being sealed. This page updates by itself." : "You will get an email with the finished document once everybody is done."}</p>}
+          : <p>Files with this classification cannot be downloaded.</p> : ended ? null : <p>{s.document.finalizing ? "The finished document is being sealed. This page updates by itself." : "We will email you when everybody is done."}</p>}
         {!auth && <a className="btn" href="/tasks">Back to my tasks</a>}
       </div>
     </div></main>
@@ -143,10 +150,9 @@ function Act({ s, auth, reload }: { s: State; auth: Auth; reload: () => Promise<
   const [values, setValues] = useState<Values>(() => Object.fromEntries(s.fields.filter((f) => f.config.default).map((f) => [f.id, f.config.default!])));
   const [marks, setMarks] = useState<Record<string, Mark | undefined>>({});
   const [files, setFiles] = useState<Record<string, string>>(() => Object.fromEntries(s.attachments.map((a) => [a.field_id, a.filename])));
-  const [dialog, setDialog] = useState<null | "signature" | "initials" | "finish" | "delegate" | "certificate" | { field: SignField }>(null);
+  const [dialog, setDialog] = useState<null | "signature" | "initials" | "finish" | "delegate" | "certificate" | { field: SignField } | { attach: SignField }>(null);
   const [refusing, setRefusing] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
-  const [menu, setMenu] = useState(false);
   const [busy, run] = useAction();
   const { fail, ok } = useFeedback();
   const saved = useQuery({ queryKey: ["signing", id, "saved"], queryFn: () => api.get<Saved[]>(`/signing/${id}/saved`, auth), enabled: !auth, staleTime: Infinity });
@@ -165,13 +171,14 @@ function Act({ s, auth, reload }: { s: State; auth: Auth; reload: () => Promise<
   const width = Math.min(room, 900);
   const widest = Math.max(...doc.pages.map((p) => p.width));
   const dirty = Object.keys(values).length + Object.keys(marks).length > 0;
-  useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => e.preventDefault(); window.addEventListener("beforeunload", warn); return () => window.removeEventListener("beforeunload", warn); }, [dirty]);
+  useUnsaved(dirty, "What you filled in here is not saved until you finish.");
 
   const visit = (f: SignField) => {
     setFocus(f.id);
     const el = document.getElementById(`field-${f.id}`);
-    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    el?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     if (MARKS.includes(f.type) && !marks[f.type]) setDialog(f.type as "signature");
+    else if (f.type === "attachment") setDialog({ attach: f });
     else if (compact && TYPES[f.type]?.input && !["checkbox", "radio"].includes(f.type)) setDialog({ field: f });
     else el?.querySelector<HTMLElement>("input, select, textarea, button")?.focus({ preventScroll: true });
   };
@@ -196,28 +203,34 @@ function Act({ s, auth, reload }: { s: State; auth: Auth; reload: () => Promise<
   const done = needed.length - missing.length;
   return (
     <div className="signing">
-      <header className="topbar"><Logo brand={s.branding} /><strong className="doc-title hide-sm">{doc.title}</strong>
-        <div className="row right"><div className="popover"><button className="btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>Other options<ChevronDown size={16} aria-hidden /></button>
-          {menu && <div className="popover-body" onClick={() => setMenu(false)}>{refusals.map((r) => <button key={r} className="item" onClick={() => setRefusing(r)}>{NAMES[r]}</button>)}{s.can_delegate && <button className="item" onClick={() => setDialog("delegate")}>Delegate to a colleague</button>}<button className="item" onClick={() => void run(() => download(`/signing/${id}/content?download=true`, auth))}>Download a copy</button></div>}</div></div></header>
+      <header className="topbar"><HomeLogo s={s} auth={auth} /><strong className="doc-title hide-sm">{doc.title}</strong>
+        <div className="row right"><Popover className="btn" button={<>Other options<ChevronDown size={16} aria-hidden /></>}>
+          {(close) => <div onClick={close}>{refusals.map((r) => <button key={r} className="item" onClick={() => setRefusing(r)}>{NAMES[r]}</button>)}{s.can_delegate && <button className="item" onClick={() => setDialog("delegate")}>Delegate to a colleague</button>}{doc.can_download && <button className="item" onClick={() => void run(() => download(`/signing/${id}/content?download=true`, auth))}>Download a copy</button>}</div>}</Popover></div></header>
       <main className="signing-body" ref={area}>
         <h1 className="sr-only">{doc.title}</h1>
         {error ? <p className="notice bad" role="alert">{message(error)}</p> : room > 0 && doc.pages.map((p, i) => {
           const w = Math.round(compact ? width : (p.width / widest) * width), scale = w / p.width;
           return (
-            <PdfPage key={i} pdf={pdf} index={i} width={w} ratio={p.height / p.width} label={`Page ${i + 1} of ${doc.pages.length}`}>
+            <PdfPage key={i} text pdf={pdf} index={i} width={w} ratio={p.height / p.width} label={`Page ${i + 1} of ${doc.pages.length}`}>
               <div className="layer">{todo.filter((f) => f.page === i).map((f) => (
                 <Input key={f.id} f={f} scale={scale} compact={compact} required={isRequired(f, byKey as Values)} active={focus === f.id} value={values[f.id]} mark={marks[f.type]} file={files[f.id]}
-                  open={() => { setFocus(f.id); setDialog(MARKS.includes(f.type) ? (f.type as "signature") : f.type === "digital_signature" ? null : { field: f }); }}
-                  set={(v) => setValues((now) => ({ ...now, ...(f.type === "radio" ? Object.fromEntries(s.fields.filter((g) => g.type === "radio" && g.config.group === f.config.group).map((g) => [g.id, false])) : {}), [f.id]: v }))}
-                  attach={(file) => void run(async () => { const form = new FormData(); form.set("field_id", f.id); form.set("file", file); const got = await api.post<{ filename: string }>(`/signing/${id}/attachments`, form, auth); setFiles((x) => ({ ...x, [f.id]: got.filename })); }, "File attached.")} />))}</div>
+                  open={() => { setFocus(f.id); setDialog(MARKS.includes(f.type) ? (f.type as "signature") : f.type === "digital_signature" ? null : f.type === "attachment" ? { attach: f } : { field: f }); }}
+                  set={(v) => setValues((now) => ({ ...now, ...(f.type === "radio" ? Object.fromEntries(s.fields.filter((g) => g.type === "radio" && g.config.group === f.config.group).map((g) => [g.id, false])) : {}), [f.id]: v }))} />))}</div>
             </PdfPage>);
         })}
       </main>
       <footer className="signing-bar"><div className="signing-progress">{needed.length > 0 ? <><progress max={needed.length} value={done} aria-label="Required fields" /><span>{done} of {needed.length} required</span></> : <span>{due(s.task!.due_at)}</span>}</div>
         {next ? <button className="btn primary" onClick={() => visit(next)}>{done ? "Next field" : "Start"}</button> : <button className="btn primary" disabled={busy} onClick={() => setDialog(digital ? "certificate" : "finish")}>{digital ? "Sign with certificate" : VERB[kind]}</button>}</footer>
 
-      {(dialog === "signature" || dialog === "initials") && <MarkDialog kind={dialog} name={s.recipient.name} saved={saved.data ?? []} canSave={!auth} onClose={() => setDialog(null)} onDone={(m) => { const k = dialog; setMarks((x) => ({ ...x, [k]: m })); setDialog(null); }} />}
-      {dialog && typeof dialog === "object" && <FieldDialog f={dialog.field} value={values[dialog.field.id]} onClose={() => setDialog(null)} set={(v) => setValues((x) => ({ ...x, [dialog.field.id]: v }))} />}
+      {(dialog === "signature" || dialog === "initials") && <MarkDialog kind={dialog} name={s.recipient.name} saved={saved.data ?? NONE} canSave={!auth} onClose={() => setDialog(null)} onDone={(m) => { const k = dialog; setMarks((x) => ({ ...x, [k]: m })); setDialog(null); }} />}
+      {dialog && typeof dialog === "object" && "attach" in dialog && (
+        <Modal title={dialog.attach.label || "Attach a file"} small onClose={() => setDialog(null)}>
+          <form onSubmit={(e) => { e.preventDefault(); const form = new FormData(e.currentTarget); form.set("field_id", dialog.attach.id); void run(async () => { const got = await api.post<{ filename: string }>(`/signing/${id}/attachments`, form, auth); setFiles((x) => ({ ...x, [dialog.attach.id]: got.filename })); setDialog(null); }, "File attached."); }}>
+            <Labelled label={files[dialog.attach.id] ? "Replace the file" : "File"} hint={dialog.attach.config.tooltip}><input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx" required /></Labelled>
+            <dl className="facts field-key">{files[dialog.attach.id] && <><dt>Attached now</dt><dd>{files[dialog.attach.id]}</dd></>}<dt>File types</dt><dd>PDF, PNG, JPEG, Word (.docx) or Excel (.xlsx)</dd><dt>Size</dt><dd>Up to {s.max_upload_mb} MB</dd><dt>Who sees it</dt><dd>Everybody who can open this document</dd></dl>
+            <Actions><button type="button" className="btn" onClick={() => setDialog(null)}>Cancel</button><button className="btn primary" disabled={busy}>{busy ? "Working…" : "Attach"}</button></Actions>
+          </form></Modal>)}
+      {dialog && typeof dialog === "object" && "field" in dialog && <FieldDialog f={dialog.field} value={values[dialog.field.id]} onClose={() => setDialog(null)} set={(v) => setValues((x) => ({ ...x, [dialog.field.id]: v }))} />}
       {dialog === "finish" && (
         <Modal title={`${VERB[kind]} this document?`} small onClose={() => setDialog(null)}>
           <form onSubmit={(e) => { e.preventDefault(); void submit(String(new FormData(e.currentTarget).get("comment") ?? "").trim() || null); }}>
@@ -244,9 +257,9 @@ function Act({ s, auth, reload }: { s: State; auth: Auth; reload: () => Promise<
   );
 }
 
-function Input({ f, scale, compact, required, active, value, mark, file, open, set, attach }: {
+function Input({ f, scale, compact, required, active, value, mark, file, open, set }: {
   f: SignField; scale: number; compact: boolean; required: boolean; active: boolean; value: string | boolean | undefined; mark?: Mark; file?: string;
-  open: () => void; set: (v: string | boolean) => void; attach: (f: File) => void;
+  open: () => void; set: (v: string | boolean) => void;
 }) {
   const label = f.label || f.key, t = TYPES[f.type];
   const height = f.h * 1000; // only the ratio matters below
@@ -260,7 +273,7 @@ function Input({ f, scale, compact, required, active, value, mark, file, open, s
   else if (f.type === "calculated") inner = <span style={font} className="static" title={f.config.formula}>Calculated when you finish</span>;
   else if (!t?.input || f.config.read_only) inner = <span style={font} className="static">{f.automatic ?? f.config.default ?? ""}</span>;
   else if (f.type === "checkbox" || f.type === "radio") inner = <input type={f.type} name={f.config.group ?? f.id} aria-label={common["aria-label"]} title={f.config.tooltip} checked={value === true} onChange={(e) => set(e.target.checked)} />;
-  else if (f.type === "attachment") inner = <label className="attach" style={font}><Paperclip size={12} aria-hidden />{file ?? "Attach a file"}<input type="file" className="sr-only" aria-label={`${label}: attach a PDF, picture or office file`} onChange={(e) => { const x = e.target.files?.[0]; if (x) attach(x); }} /></label>;
+  else if (f.type === "attachment") inner = <button type="button" className="attach" {...common} aria-label={`${label}: ${file ? `${file}, replace` : "attach a file"}${required ? ", required" : ""}`} onClick={open}><Paperclip size={12} aria-hidden />{file ?? "Attach a file"}</button>;
   else if (compact) inner = <button type="button" {...common} onClick={open}>{text || f.config.placeholder || label}</button>;
   else inner = <Control f={f} value={text} set={set} common={{ ...common, "aria-required": required }} />;
   return <div id={`field-${f.id}`} className={cls} data-tall={height > 40} style={boxStyle(f)}>{inner}</div>;
@@ -310,8 +323,9 @@ function CertificateDialog({ name, submit, onClose }: { name: string; submit: (w
         <p className="notice"><Lock size={18} aria-hidden /><span>Your private key stays on this device. Signet receives only the certificate and the finished signature.</span></p>
         {problem && <p className="notice bad" role="alert">{problem}</p>}
         {who ? <><dl className="facts"><dt>Certificate of</dt><dd>{who.name}</dd><dt>Issued by</dt><dd>{who.issuer}</dd><dt>Valid until</dt><dd>{dateTime(who.until.toISOString())}</dd></dl><br /><p>By choosing “Sign”, you, {name}, sign this document digitally.</p></>
-          : <><Labelled label="Certificate file" hint=".p12 or .pfx with your private key. Smart cards cannot be read by a browser; ask your administrator about the signing interface for them."><input name="file" type="file" accept=".p12,.pfx,application/x-pkcs12" required /></Labelled>
-            <Labelled label="Password of the file"><input name="secret" type="password" autoComplete="off" /></Labelled></>}
+          : <><Labelled label="Certificate file" hint="Smart cards are not supported in the browser."><input name="file" type="file" accept=".p12,.pfx,application/x-pkcs12" required /></Labelled>
+            <Labelled label="Password of the file"><input name="secret" type="password" autoComplete="off" /></Labelled>
+            <dl className="facts field-key"><dt>File types</dt><dd>.p12 or .pfx with your certificate and private key</dd><dt>Protection</dt><dd>AES. Export files with old RC2 or 3DES protection again.</dd><dt>Certificate</dt><dd>From an authority that your organization trusts</dd></dl></>}
         <Actions><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={busy}>{busy ? "Working…" : who ? "Sign" : "Open certificate"}</button></Actions>
       </form>
     </Modal>

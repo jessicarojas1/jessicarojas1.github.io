@@ -84,7 +84,7 @@ export function Documents() {
         {picked.size > 0 && (
           <span className="row right"><strong>{picked.size} selected</strong>
             <button className="btn btn-sm" disabled={busy} onClick={() => void bulk("Reminded", (id) => api.post(`/documents/${id}/remind`))}>Remind</button>
-            <button className="btn btn-sm" disabled={busy} onClick={() => void bulk("Archived", (id) => api.post(`/documents/${id}/archive`))}>Archive</button>
+            <button className="btn btn-sm" disabled={busy} onClick={async () => { if (await ask({ title: "Archive documents?", text: `Move ${picked.size} selected documents to the archive? This works for your own documents that are finished or stopped. You can restore completed ones.`, action: "Archive" }) !== null) await bulk("Archived", (id) => api.post(`/documents/${id}/archive`)); }}>Archive</button>
             <button className="btn btn-sm" disabled={busy} onClick={async () => { if (await ask({ title: "Delete drafts?", text: `Delete ${picked.size} selected documents? Only drafts that were never sent can be deleted. Their contents cannot be restored.`, action: "Delete drafts", danger: true }) !== null) await bulk("Deleted", (id) => api.del(`/documents/${id}`)); }}>Delete drafts</button>
           </span>
         )}

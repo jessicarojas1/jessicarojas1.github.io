@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { api } from "../api";
+import { useEffect, useRef, useState } from "react";
+import { UserError, api } from "../api";
 import { date, dateTime, words } from "../format";
 import { applyBranding, safeLogo, useSession } from "../session";
 import type { Branding, Structure } from "../types";
@@ -11,8 +11,10 @@ import { useStructure } from "./Upload";
 
 interface Text { subject?: string | null; body?: string | null }
 interface OrgSettings { name: string; timezone: string; branding: Branding; email_templates: Record<string, Text>; email_defaults: Record<string, { subject: string; body: string }> }
-const useSettings = () => useQuery({ queryKey: ["admin-settings"], queryFn: () => api.get<OrgSettings>("/admin/settings"), staleTime: 0 });
-const readImage = (f: File) => new Promise<string>((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => bad(new Error("The image could not be read.")); r.readAsDataURL(f); });
+/** Fresh when a form opens. Later answers would replace what somebody is typing. */
+const FORM = { staleTime: 0, refetchOnWindowFocus: false, refetchOnReconnect: false };
+const useSettings = () => useQuery({ queryKey: ["admin-settings"], queryFn: () => api.get<OrgSettings>("/admin/settings"), ...FORM });
+const readImage = (f: File) => new Promise<string>((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => bad(new UserError("The image could not be read.")); r.readAsDataURL(f); });
 
 // ------------------------------------------------------------------ settings and branding
 
@@ -22,7 +24,10 @@ export function Settings() {
 }
 
 function SettingsForm({ s }: { s: OrgSettings }) {
-  const { reload } = useSession();
+  const { me, reload } = useSession();
+  const brand = useRef(me!.organization.branding);
+  brand.current = me!.organization.branding;
+  useEffect(() => () => applyBranding(brand.current), []); // end the preview of a colour that was not saved
   const client = useQueryClient();
   const [logo, setLogo] = useState(s.branding.logo_url ?? "");
   const [accent, setAccent] = useState(s.branding.accent ?? "");
@@ -42,7 +47,7 @@ function SettingsForm({ s }: { s: OrgSettings }) {
           <Labelled label="Display name" hint="Replaces “Signet” in the header, emails and browser title"><input name="display_name" maxLength={80} defaultValue={s.branding.display_name ?? ""} /></Labelled>
           <div className="field"><label className="label" htmlFor="accent">Accent color</label><div className="row"><input id="accent" type="color" value={accent || "#1d4ed8"} onChange={(e) => recolour(e.target.value)} /><code>{accent || "Default"}</code>{accent && <button type="button" className="btn btn-sm quiet" onClick={() => recolour("")}>Use default</button>}</div></div>
           <Labelled label="Logo address" hint="An https address, or upload an image below"><input value={logo.startsWith("data:") ? "" : logo} placeholder={logo.startsWith("data:") ? "Uploaded image" : "https://…"} onChange={(e) => { setBroken(false); setLogo(e.target.value); }} /></Labelled>
-          <Labelled label="Upload a logo"><input type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" onChange={(e) => { const f = e.target.files?.[0]; if (f) void run(async () => { if (f.size > 500_000) throw new Error("Choose an image smaller than 500 KB."); setBroken(false); setLogo(await readImage(f)); }); }} /></Labelled>
+          <Labelled label="Upload a logo"><input type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" onChange={(e) => { const f = e.target.files?.[0]; if (f) void run(async () => { if (f.size > 500_000) throw new UserError("Choose an image smaller than 500 KB."); setBroken(false); setLogo(await readImage(f)); }); }} /></Labelled>
         </div>
         <dl className="facts field-key"><dt>File types</dt><dd>PNG, JPEG, GIF, WebP or SVG</dd><dt>Size</dt><dd>Up to 500 KB</dd><dt>Shape</dt><dd>A wide logo on a transparent background works best</dd></dl>
         {logo && <div className="row">{shown && !broken ? <span className="mark"><img src={shown} alt="Logo preview" onError={() => setBroken(true)} /></span> : <p className="notice warn">This logo cannot be shown. The default mark is used instead.</p>}<button type="button" className="btn btn-sm" onClick={() => setLogo("")}>Remove logo</button></div>}
@@ -69,13 +74,13 @@ export function Emails() {
 
 // ------------------------------------------------------------------ signing rules
 
-interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; link_days: number; consent_text: string; reminders: Record<string, number | null> }
+interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; certificate_email_must_match: boolean; link_days: number; consent_text: string; reminders: Record<string, number | null> }
 export function Policy() {
-  const got = useQuery({ queryKey: ["admin-policy"], queryFn: () => api.get<Rules>("/admin/policy"), staleTime: 0 });
+  const got = useQuery({ queryKey: ["admin-policy"], queryFn: () => api.get<Rules>("/admin/policy"), ...FORM });
   const client = useQueryClient();
   const [busy, run] = useAction();
   const num = (x?: string | null) => (x ? Number(x) : null);
-  const SWITCHES: [keyof Rules, string, string][] = [["external_signing", "People outside the organization can sign", "Classifications can restrict this further"], ["public_verification", "Public verification page", "Anybody with a code can check a completed document. Contents and names are never shown."], ["template_four_eyes", "Somebody else approves templates", "The author of a template cannot publish it"], ["allow_bulk_send", "Bulk sending", "People with the permission can send a template to many recipients"]];
+  const SWITCHES: [keyof Rules, string, string][] = [["external_signing", "People outside the organization can sign", "Classifications can restrict this further"], ["public_verification", "Public verification page", "Anybody with a code can check a completed document. Contents and names are never shown."], ["template_four_eyes", "Somebody else approves templates", "The author of a template cannot publish it"], ["allow_bulk_send", "Bulk sending", "People with the permission can send a template to many recipients"], ["certificate_email_must_match", "Certificates must belong to the invited person", "A certificate that names another email address is refused. Without an address in the certificate, the evidence says so."]];
   return <Load from={got}>{(p) => <form key={got.dataUpdatedAt} onSubmit={(e) => { const v = formValues(e); void run(async () => {
     await api.patch("/admin/policy", { ...Object.fromEntries(SWITCHES.map(([k]) => [k, v[k] === "on"])), link_days: Number(v.link_days), consent_text: v.consent_text, reminders: { every_days: num(v.every_days), before_days: num(v.before_days), escalate_after_days: num(v.escalate_after_days) } });
     await client.invalidateQueries({ queryKey: ["admin-policy"] });

@@ -343,6 +343,7 @@ def me(actor: CurrentActor, db: Db) -> dict[str, Any]:
         "job_title": user.job_title, "timezone": user.timezone, "prefs": user.prefs,
         "department": user.department.name if user.department else None,
         "must_change_password": user.must_change_password,
+        "max_upload_mb": settings.max_upload_mb,
         "has_password": user.password_hash is not None,
         "permissions": sorted(actor.permissions), "roles": sorted(actor.role_keys),
         "organization": {
@@ -369,9 +370,9 @@ class Profile(BaseModel):
 @router.patch("/me")
 def update_me(body: Profile, actor: CurrentActor, db: Db) -> dict[str, Any]:
     user = db.get_one(User, actor.user_id)
-    changes = body.model_dump(exclude_none=True)
-    if "timezone" in changes:
-        user.timezone = changes.pop("timezone")
+    changes = body.model_dump(exclude_none=True, exclude={"timezone"})
+    if "timezone" in body.model_fields_set:
+        user.timezone = body.timezone  # none means the organization's time zone
     user.prefs = {**user.prefs, **changes}
     db.flush()
     return me(actor, db)

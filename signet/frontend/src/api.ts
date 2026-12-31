@@ -12,6 +12,9 @@ export class ApiError extends Error {
   }
 }
 
+/** A problem whose text is meant for the person using the app. */
+export class UserError extends Error {}
+
 let access: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 let onSignedOut: () => void = () => {};

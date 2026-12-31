@@ -31,8 +31,10 @@ export function dateTime(value: string | null | undefined): string {
 }
 export function due(value: string | null | undefined, now = Date.now()): string {
   if (!value) return "No deadline";
-  const days = Math.round((new Date(value).getTime() - now) / 86_400_000);
-  if (new Date(value).getTime() < now) return days > -1 ? "Overdue" : `${-days} ${days === -1 ? "day" : "days"} overdue`;
+  // Count calendar days where the person is, not blocks of 24 hours.
+  const at = (ms: number) => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(ms)) / 86_400_000;
+  const end = new Date(value).getTime(), days = at(end) - at(now);
+  if (end < now) return days > -1 ? "Overdue" : `${-days} ${days === -1 ? "day" : "days"} overdue`;
   return days < 1 ? "Due today" : days === 1 ? "Due tomorrow" : `Due in ${days} days`;
 }
 export const size = (n: number) =>

@@ -1,5 +1,5 @@
 /** PDF viewing. Pages are fetched in ranges and drawn only near the visible area. */
-import { AnnotationMode, GlobalWorkerOptions, PDFDataRangeTransport, getDocument } from "pdfjs-dist";
+import { AnnotationMode, GlobalWorkerOptions, PDFDataRangeTransport, TextLayer, getDocument } from "pdfjs-dist";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useRef, useState } from "react";
@@ -88,9 +88,32 @@ function Canvas({ pdf, index, width, rotate = 0 }: { pdf: PDFDocumentProxy; inde
   return <><div ref={host} className="canvas" />{failed && <p className="page-error" role="alert">This page could not be displayed.</p>}</>;
 }
 
+/** Invisible text over the picture of the page, for selecting, copying and screen readers. */
+function Words({ pdf, index, width }: { pdf: PDFDocumentProxy; index: number; width: number }) {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let layer: TextLayer | null = null, live = true;
+    const box = document.createElement("div");
+    (async () => {
+      const page = await pdf.getPage(index + 1);
+      const scale = width / page.getViewport({ scale: 1 }).width;
+      if (!live) return;
+      box.style.setProperty("--total-scale-factor", String(scale));
+      box.style.setProperty("--scale-round-x", "1px");
+      box.style.setProperty("--scale-round-y", "1px");
+      layer = new TextLayer({ textContentSource: page.streamTextContent(), container: box, viewport: page.getViewport({ scale }) });
+      await layer.render();
+      if (live) host.current?.replaceChildren(...box.childNodes);
+      if (live && host.current) host.current.style.cssText = box.style.cssText;
+    })().catch((e: unknown) => { if (live) console.error(e); });
+    return () => { live = false; layer?.cancel(); };
+  }, [pdf, index, width]);
+  return <div ref={host} className="textLayer" />;
+}
+
 /** One page box with the right proportions. It is drawn once it comes close to the viewport. */
-export function PdfPage({ pdf, index, width, ratio, rotate, children, label, eager }: {
-  pdf: PDFDocumentProxy | null; index: number; width: number; ratio: number; rotate?: number; children?: ReactNode; label?: string; eager?: boolean;
+export function PdfPage({ pdf, index, width, ratio, rotate, children, label, eager, text }: {
+  pdf: PDFDocumentProxy | null; index: number; width: number; ratio: number; rotate?: number; children?: ReactNode; label?: string; eager?: boolean; text?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(!!eager);
@@ -103,6 +126,7 @@ export function PdfPage({ pdf, index, width, ratio, rotate, children, label, eag
   return (
     <div ref={box} className="pdf-page" data-page={index} style={{ width, height: width * ratio }} role="group" aria-label={label ?? `Page ${index + 1}`}>
       {near && pdf && <Canvas pdf={pdf} index={index} width={width} rotate={rotate} />}
+      {near && pdf && text && <Words pdf={pdf} index={index} width={width} />}
       {children}
     </div>
   );

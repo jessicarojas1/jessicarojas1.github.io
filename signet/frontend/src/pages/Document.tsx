@@ -9,6 +9,7 @@ import { useMe, useSession } from "../session";
 import type { Doc, Recipient } from "../types";
 import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, message, useAction, useFeedback } from "../ui";
 import { Viewer } from "../Viewer";
+import { useStructure } from "./Upload";
 
 export const EDITABLE = ["draft", "preparing", "ready_to_send", "changes_requested", "returned", "recalled"];
 const RUNNING = ["sent", "viewed", "pending_review", "pending_approval", "pending_signature", "partially_approved", "partially_signed"];
@@ -51,12 +52,16 @@ function Detail({ doc }: { doc: Doc }) {
   const refresh = () => client.invalidateQueries();
   const manage = doc.access === "manage", readable = doc.access !== "metadata";
   const editable = EDITABLE.includes(doc.status), running = RUNNING.includes(doc.status);
+  const steer = can("workflow.administer"), files = readable && (!doc.block_download || doc.owner.id === me.id);
   const shown = doc.versions?.find((v) => v.number === version) ?? doc.current_version;
   const mine = doc.recipients?.find((r) => r.user_id === me.id && ["active", "viewed"].includes(r.status));
   const stop = async (action: "recall" | "cancel" | "void", title: string, text: string) => {
-    const reason = await ask({ title, text, action: title.replace("?", ""), danger: action !== "recall", reason: "Reason, shown to recipients" });
-    if (reason) await run(async () => { await api.post(`/documents/${doc.id}/stop`, { action, reason }); await refresh(); });
+    await ask({ title, text, action: title.replace("?", ""), cancel: "Keep document", danger: action !== "recall", reason: "Reason, shown to recipients", work: async (reason) => { await api.post(`/documents/${doc.id}/stop`, { action, reason }); await refresh(); } });
   };
+  const stops = <>
+    {running && <button className="btn btn-sm" onClick={() => void stop("recall", "Recall document?", "Recipients can no longer act. The owner can change the document and send it again.")}>Recall</button>}
+    {(running || editable) && <button className="btn btn-sm" onClick={() => void stop("cancel", "Cancel document?", "The document stops for everybody and cannot be sent again.")}>Cancel document</button>}
+  </>;
   const certificate = doc.versions?.find((v) => v.id === doc.certificate_version_id);
   return (
     <Page title={doc.title} crumbs={[["Documents", "/documents"]]}
@@ -65,13 +70,21 @@ function Detail({ doc }: { doc: Doc }) {
         <>
           {mine && <Link className="btn primary" to={`/sign/${mine.id}`}>Open my task</Link>}
           {manage && editable && <Link className="btn primary" to={`/documents/${doc.id}/prepare`}><Pencil size={16} aria-hidden />Prepare and send</Link>}
-          {readable && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/versions/${doc.current_version!.number}/content?download=true`))}><Download size={16} aria-hidden />Download</button>}
-          {certificate && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/versions/${certificate.number}/content?download=true`))}>Certificate</button>}
-          {readable && doc.completed_at && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/evidence`))}>Evidence</button>}
+          {files && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/versions/${doc.current_version!.number}/content?download=true`))}><Download size={16} aria-hidden />Download</button>}
+          {files && certificate && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/versions/${certificate.number}/content?download=true`))}>Certificate</button>}
+          {files && doc.completed_at && <button className="btn" disabled={busy} onClick={() => void run(() => download(`/documents/${doc.id}/evidence`))}>Evidence</button>}
           {manage && running && <button className="btn" disabled={busy} onClick={() => void run(() => api.post(`/documents/${doc.id}/remind`), "Reminder sent.")}>Remind</button>}
         </>
       }>
-      {!readable ? <div className="card"><Empty title="You can see the status of this document, not its contents" /></div> : (
+      {!readable ? (
+        <div className={steer ? "split" : undefined}>
+          <div><div className="card"><Empty title="You can see the status of this document, not its contents" /></div>{steer && <ProgressTab id={doc.id} />}</div>
+          {steer && <aside>
+            <section className="card"><header><h2>People</h2></header>{doc.recipients?.length ? <ul className="list">{doc.recipients.map((r) => <Person key={r.id} doc={doc} r={r} manage onChange={refresh} />)}</ul> : <p className="muted">Nobody was added yet.</p>}</section>
+            {running && <section className="card"><header><h2>Manage</h2></header><div className="row">{stops}</div></section>}
+          </aside>}
+        </div>
+      ) : (
         <>
           <Tabs label="Sections" value={tab} onChange={setTab} items={[["document", "Document"], ["progress", "Progress"], ["history", "History"], ["integrity", "Signatures and integrity"]]} />
           <div className="split">
@@ -88,7 +101,7 @@ function Detail({ doc }: { doc: Doc }) {
               <section className="card">
                 <header><h2>People</h2></header>
                 {doc.recipients.length === 0 ? <p className="muted">Nobody was added yet.</p> : (
-                  <ul className="list">{doc.recipients.map((r) => <Person key={r.id} doc={doc} r={r} manage={manage || can("workflow.administer")} onChange={refresh} />)}</ul>
+                  <ul className="list">{doc.recipients.map((r) => <Person key={r.id} doc={doc} r={r} manage={manage || steer} onChange={refresh} />)}</ul>
                 )}
               </section>
               <section className="card">
@@ -101,22 +114,21 @@ function Detail({ doc }: { doc: Doc }) {
                   {doc.due_at && <><dt>Deadline</dt><dd>{dateTime(doc.due_at)}</dd></>}{doc.completed_at && <><dt>Completed</dt><dd>{dateTime(doc.completed_at)}</dd></>}
                   {doc.effective_date && <><dt>Effective</dt><dd>{date(doc.effective_date)}</dd></>}{doc.expiration_date && <><dt>Expires</dt><dd>{date(doc.expiration_date)}</dd></>}
                   {doc.retain_until && <><dt>Keep until</dt><dd>{date(doc.retain_until)}</dd></>}
-                  <dt>Verification</dt><dd><a className="mono" href={`/verify/${doc.verification_code}`}>{doc.verification_code}</a></dd>
+                  <dt>Verification</dt><dd><a className="mono" target="_blank" href={`/verify/${doc.verification_code}`}>{doc.verification_code}</a></dd>
                   <dt>File size</dt><dd>{size(doc.current_version?.size ?? 0)}</dd>
                 </dl>
               </section>
-              {manage && (
+              {(manage || can("document.transfer") || (steer && running)) && (
                 <section className="card">
                   <header><h2>Manage</h2></header>
                   <div className="row">
-                    {can("document.share") && <button className="btn btn-sm" onClick={() => setDialog("share")}>Share</button>}
+                    {manage && can("document.share") && <button className="btn btn-sm" onClick={() => setDialog("share")}>Share</button>}
                     <button className="btn btn-sm" onClick={() => setDialog("transfer")}>Transfer ownership</button>
-                    {running && <button className="btn btn-sm" onClick={() => void stop("recall", "Recall document?", "Recipients can no longer act. You can change the document and send it again.")}>Recall</button>}
-                    {(running || editable) && <button className="btn btn-sm" onClick={() => void stop("cancel", "Cancel document?", "The document stops for everybody and cannot be sent again.")}>Cancel</button>}
-                    {doc.status === "completed" && <button className="btn btn-sm" onClick={() => void run(async () => { await api.post(`/documents/${doc.id}/archive`); await refresh(); }, "Archived.")}>Archive</button>}
-                    {doc.status === "archived" && doc.completed_at && <button className="btn btn-sm" onClick={() => void run(async () => { await api.post(`/documents/${doc.id}/archive?on=false`); await refresh(); }, "Restored.")}>Restore</button>}
-                    {doc.status === "completed" && <button className="btn btn-sm" onClick={() => void stop("void", "Void document?", "The signed file stays unchanged, but verification will show that it was voided.")}>Void</button>}
-                    {editable && !doc.sent_at && <button className="btn btn-sm" onClick={async () => { if (await ask({ title: "Delete draft?", text: `“${doc.title}” will be deleted. Its contents cannot be restored.`, action: "Delete draft", danger: true }) !== null && await run(() => api.del(`/documents/${doc.id}`), "Draft deleted.")) { await client.invalidateQueries({ queryKey: ["documents"] }); go("/documents?view=drafts"); } }}>Delete draft</button>}
+                    {(manage || steer) && stops}
+                    {manage && ["completed", "rejected", "declined", "expired", "cancelled", "voided"].includes(doc.status) && <button className="btn btn-sm" onClick={() => void run(async () => { await api.post(`/documents/${doc.id}/archive`); await refresh(); }, "Archived.")}>Archive</button>}
+                    {manage && doc.status === "archived" && doc.completed_at && <button className="btn btn-sm" onClick={() => void run(async () => { await api.post(`/documents/${doc.id}/archive?on=false`); await refresh(); }, "Restored.")}>Restore</button>}
+                    {(manage || steer) && doc.status === "completed" && <button className="btn btn-sm" onClick={() => void stop("void", "Void document?", "The signed file stays unchanged, but verification will show that it was voided.")}>Void</button>}
+                    {manage && editable && !doc.sent_at && <button className="btn btn-sm" onClick={async () => { if (await ask({ title: "Delete draft?", text: `“${doc.title}” will be deleted. Its contents cannot be restored.`, action: "Delete draft", danger: true }) !== null && await run(() => api.del(`/documents/${doc.id}`), "Draft deleted.")) { await client.invalidateQueries({ queryKey: ["documents"] }); go("/documents?view=drafts"); } }}>Delete draft</button>}
                   </div>
                 </section>
               )}
@@ -138,7 +150,7 @@ function Detail({ doc }: { doc: Doc }) {
 function Person({ doc, r, manage, onChange }: { doc: Doc; r: Recipient; manage: boolean; onChange: () => Promise<unknown> }) {
   const [mode, setMode] = useState<"reassign" | "correct" | null>(null);
   const [busy, run] = useAction();
-  const { ask } = useFeedback();
+  const { ask, ok } = useFeedback();
   const waiting = ["waiting", "active", "viewed"].includes(r.status), sent = RUNNING.includes(doc.status);
   return (
     <li>
@@ -149,7 +161,7 @@ function Person({ doc, r, manage, onChange }: { doc: Doc; r: Recipient; manage: 
       <Status value={r.status} />
       {mode === "reassign" && (
         <Modal title={`Reassign ${r.name}'s task`} small onClose={() => setMode(null)}>
-          <PersonPicker label="Colleague" onPick={async (p) => { const reason = await ask({ title: "Reassign task?", text: `${p.name} will act instead of ${r.name}. The history shows both.`, action: "Reassign", reason: "Reason" }); if (reason) await run(async () => { await api.post(`/documents/${doc.id}/recipients/${r.id}/reassign`, { user_id: p.id, reason }); setMode(null); await onChange(); }, "Task reassigned."); }} />
+          <PersonPicker label="Colleague" onPick={async (p) => { const done = await ask({ title: "Reassign task?", text: `${p.name} will act instead of ${r.name}. The history shows both.`, action: "Reassign", reason: "Reason", work: async (reason) => { await api.post(`/documents/${doc.id}/recipients/${r.id}/reassign`, { user_id: p.id, reason }); await onChange(); } }); if (done !== null) { setMode(null); ok("Task reassigned."); } }} />
         </Modal>
       )}
       {mode === "correct" && (
@@ -219,7 +231,7 @@ function Integrity({ doc }: { doc: Doc }) {
   const data = useQuery({ queryKey: ["document", doc.id, "validate", doc.current_version?.sha256], queryFn: () => api.get<{ sha256: string; signatures: Signature[] }>(`/documents/${doc.id}/validate`), staleTime: Infinity });
   return (
     <>
-      <div className="card"><header><h2>Signatures in the file</h2></header><Load from={data}>{(d) => <><SignatureList items={d.signatures} note={doc.completed_at ? "No organization seal was set up when this document was completed. Compare its SHA-256 hash with the certificate of completion to check it." : "If an organization seal is set up, it is added once the document is completed."} /><p className="muted small">“Trusted” means that the certificate leads to an authority this organization trusts. Other programs, such as Adobe Acrobat, use their own list.</p></>}</Load></div>
+      <div className="card"><header><h2>Signatures in the file</h2></header><Load from={data}>{(d) => <><SignatureList items={d.signatures} note={doc.completed_at ? "No organization seal was set up when this document was completed. Compare its SHA-256 hash with the certificate of completion to check it." : "If an organization seal is set up, it is added once the document is completed."} /><p className="muted small">“Trusted” means that the certificate leads to an authority this organization trusts. Other programs, such as Adobe Acrobat, use their own list. Whether a certificate was revoked is checked when it signs, not again here.</p></>}</Load></div>
       <div className="card flush"><header><h2>Versions</h2></header><div className="table-wrap"><table><thead><tr><th>Version</th><th>Created</th><th>SHA-256</th></tr></thead><tbody>
         {doc.versions.map((v) => <tr key={v.id}><td>{v.number}, {words(v.kind).toLowerCase()}{v.note && <span className="hint">{v.note}</span>}</td><td className="nowrap">{dateTime(v.created_at)}</td><td><code>{v.sha256}</code></td></tr>)}
       </tbody></table></div></div>
@@ -232,14 +244,17 @@ function Share({ id, onClose }: { id: string; onClose: () => void }) {
   const [level, setLevel] = useState("view");
   const [, run] = useAction();
   const { fail } = useFeedback();
+  const structure = useStructure();
+  const give = (to: object) => api.put(`/documents/${id}/shares`, { ...to, level }).then(() => shares.refetch(), fail);
   let content: ReactNode = null;
   if (shares.error) content = <p className="notice bad">{message(shares.error)}</p>;
   return (
     <Modal title="Share with colleagues" onClose={onClose}>
       {content}
       <div className="row" style={{ alignItems: "flex-end" }}>
-        <div style={{ flex: 1 }}><PersonPicker label="Colleague" onPick={(p) => void api.put(`/documents/${id}/shares`, { user_id: p.id, level }).then(() => shares.refetch(), fail)} /></div>
+        <div style={{ flex: 1 }}><PersonPicker label="Colleague" onPick={(p) => void give({ user_id: p.id })} /></div>
         <select aria-label="Access" value={level} onChange={(e) => setLevel(e.target.value)} style={{ width: 150 }}><option value="view">Can view</option><option value="manage">Can manage</option></select>
+        {!!structure.data?.groups.length && <select aria-label="Share with a group" value="" style={{ width: 170 }} onChange={(e) => { if (e.target.value) void give({ group_id: e.target.value }); }}><option value="">Share with a group</option>{structure.data.groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>}
       </div>
       <Load from={shares}>{(s) => s.length ? <ul className="list">{s.map((x) => <li key={x.id}><span className="grow">{x.name}</span><span className="muted">{x.level === "manage" ? "Can manage" : "Can view"}</span><button className="btn btn-sm quiet" onClick={() => void run(async () => { await api.del(`/documents/${id}/shares/${x.id}`); await shares.refetch(); })}>Remove</button></li>)}</ul> : <Empty title="Not shared with anybody" />}</Load>
     </Modal>

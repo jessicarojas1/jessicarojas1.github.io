@@ -7,6 +7,8 @@ import { Labelled, Tabs } from "./ui";
 
 export interface Mark { method: "typed" | "drawn" | "uploaded" | "saved"; image: string; profile_id?: string; style?: string }
 export interface Saved { id: string; kind: string; is_default: boolean; image: string }
+/** One shared list, because a new one on every render would restart the effect below for ever. */
+export const NONE: Saved[] = [];
 const STYLES = ["Dancing Script", "Caveat", "Great Vibes"];
 export const picture = (image: string) => `data:image/png;base64,${image}`;
 const INK = "#0b1f4d";
@@ -60,7 +62,7 @@ function Draw({ onChange }: { onChange: (image: string | null) => void }) {
   );
 }
 
-export function SignaturePad({ kind, name, saved = [], onChange }: { kind: "signature" | "initials"; name: string; saved?: Saved[]; onChange: (m: Mark | null) => void }) {
+export function SignaturePad({ kind, name, saved = NONE, onChange }: { kind: "signature" | "initials"; name: string; saved?: Saved[]; onChange: (m: Mark | null) => void }) {
   const start = kind === "initials" ? name.split(/\s+/).map((w) => w.charAt(0)).join("").slice(0, 4).toUpperCase() : name;
   const mine = saved.filter((s) => s.kind === kind);
   const [tab, setTab] = useState(mine.length ? "saved" : "typed");

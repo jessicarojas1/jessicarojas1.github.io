@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { BarChart3, Bell, CheckSquare, FileCheck2, FileText, Files, GitBranch, Home, LayoutTemplate, LogOut, Menu, PenLine, Plus, Send, Settings, ShieldCheck, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api } from "./api";
 import { dateTime } from "./format";
@@ -10,7 +10,7 @@ import type { Note } from "./types";
 import { UploadDialog } from "./pages/Upload";
 import { Empty, useAction } from "./ui";
 
-export function Popover({ label, button, children }: { label: string; button: ReactNode; children: (close: () => void) => ReactNode }) {
+export function Popover({ label, button, children, className = "icon-btn" }: { label?: string; button: ReactNode; className?: string; children: (close: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -24,7 +24,7 @@ export function Popover({ label, button, children }: { label: string; button: Re
   }, [open]);
   return (
     <div className="popover" ref={ref}>
-      <button ref={trigger} type="button" className="icon-btn" aria-label={label} aria-expanded={open} onClick={() => setOpen(!open)}>{button}</button>
+      <button ref={trigger} type="button" className={className} aria-label={label} aria-expanded={open} onClick={() => setOpen(!open)}>{button}</button>
       {open && <div className="popover-body">{children(() => setOpen(false))}</div>}
     </div>
   );
@@ -47,7 +47,16 @@ export function Shell({ children }: { children: ReactNode }) {
   const notes = useNotes();
   const tasks = useQuery({ queryKey: ["tasks", "count"], queryFn: () => api.get<{ total: number }>("/tasks?size=1"), refetchInterval: 30_000 });
   useEffect(() => { setOpen(false); }, [at.pathname, at.search]);
+  // A new page starts at its top, also for the keyboard and for screen readers.
+  const page = useRef(at.pathname);
+  useEffect(() => {
+    if (page.current === at.pathname) return;
+    page.current = at.pathname;
+    window.scrollTo(0, 0);
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [at.pathname]);
 
+  const find = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const q = String(new FormData(e.currentTarget).get("q")).trim(); go(`/documents?view=all&q=${encodeURIComponent(q)}`); };
   const main: [string, string, ReactNode, number?][] = [
     ["/", "Home", <Home size={18} />], ["/tasks", "My tasks", <CheckSquare size={18} />, tasks.data?.total],
     ["/inbox", "Inbox", <Bell size={18} />, notes.data?.unread],
@@ -71,7 +80,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="topbar">
         <button type="button" className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu size={20} /></button>
         <Link to="/" className="home" aria-label="Go to home"><Logo brand={me.organization.branding} name={me.organization.name} /></Link>
-        <form role="search" onSubmit={(e) => { e.preventDefault(); const q = String(new FormData(e.currentTarget).get("q")).trim(); go(`/documents?view=all&q=${encodeURIComponent(q)}`); }}>
+        <form role="search" onSubmit={find}>
           <input name="q" type="search" aria-label="Search documents" placeholder="Search titles and contents" />
         </form>
         <div className="row right">
@@ -101,6 +110,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <nav className={`sidebar ${open ? "open" : ""}`} aria-label="Main">
+        <form className="menu-search" role="search" onSubmit={find}><input name="q" type="search" aria-label="Search documents" placeholder="Search documents" /></form>
         {main.map(([to, name, icon, n]) => <NavLink key={to} to={to} end>{icon}{name}{!!n && <span className="count">{n}</span>}</NavLink>)}
         <div className="group">Documents</div>
         {docs.map(([key, name, icon]) => {

@@ -72,7 +72,7 @@ export function Viewer({ path, auth = null, version, pages, overlay, extra }: {
           }}>
           {error ? <p className="notice bad" role="alert">{message(error)}</p> : room > 0 && pages.map((p, i) => {
             const width = Math.round((p.width / widest) * base * zoom);
-            return <PdfPage key={i} pdf={pdf} index={i} width={width} ratio={p.height / p.width} label={`Page ${i + 1} of ${pages.length}`}>{overlay?.(i, width)}</PdfPage>;
+            return <PdfPage key={i} pdf={pdf} index={i} text width={width} ratio={p.height / p.width} label={`Page ${i + 1} of ${pages.length}`}>{overlay?.(i, width)}</PdfPage>;
           })}
         </div>
       </div>

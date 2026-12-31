@@ -78,13 +78,13 @@ export function TemplatePage() {
 }
 
 type Chosen = Record<string, { name: string; email: string; auth_method: string; access_code?: string }>;
-function RolePeople({ roles, value, onChange, required }: { roles: Role[]; value: Chosen; onChange: (c: Chosen) => void; required?: boolean }) {
+function RolePeople({ roles, value, onChange, required, codes = true }: { codes?: boolean; roles: Role[]; value: Chosen; onChange: (c: Chosen) => void; required?: boolean }) {
   const set = (k: string, p: Partial<Chosen[string]>) => onChange({ ...value, [k]: { ...(value[k] ?? { name: "", email: "", auth_method: "email_otp" }), ...p } });
   return <>{roles.map((r) => { const p = value[r.key]; return (
     <fieldset key={r.key} className="condition"><legend className="label">{r.label} ({words(r.action).toLowerCase()})</legend>
       <PersonPicker label={`Colleague for ${r.label}`} placeholder="Find a colleague, or fill in below" onPick={(x) => set(r.key, { name: x.name, email: x.email, auth_method: "account" })} />
       <div className="form-grid"><Labelled label="Name"><input value={p?.name ?? ""} required={required} onChange={(e) => set(r.key, { name: e.target.value })} /></Labelled><Labelled label="Email"><input type="email" value={p?.email ?? ""} required={required} onChange={(e) => set(r.key, { email: e.target.value, ...(p?.auth_method === "account" ? { auth_method: "email_otp" } : {}) })} /></Labelled>
-        <Labelled label="Identity check"><select value={p?.auth_method ?? "email_otp"} onChange={(e) => set(r.key, { auth_method: e.target.value })}>{Object.entries(AUTH).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></Labelled>
+        <Labelled label="Identity check"><select value={p?.auth_method ?? "email_otp"} onChange={(e) => set(r.key, { auth_method: e.target.value })}>{Object.entries(AUTH).filter(([k]) => (codes || k !== "access_code") && (k !== "account" || p?.auth_method === "account")).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></Labelled>
         {p?.auth_method === "access_code" && <Labelled label="Access code"><input value={p.access_code ?? ""} required minLength={6} maxLength={64} autoComplete="off" onChange={(e) => set(r.key, { access_code: e.target.value })} /></Labelled>}</div>
     </fieldset>); })}</>;
 }
@@ -190,7 +190,7 @@ function BatchDetail({ id, onClose }: { id: string; onClose: () => void }) {
 export const EVERY: [string, string][] = [["0 8 * * 1-5", "Every weekday at 08:00"], ["0 8 * * 1", "Every Monday at 08:00"], ["0 8 1 * *", "On the 1st of each month at 08:00"], ["0 8 1 1,4,7,10 *", "Every quarter"], ["0 8 1 1 *", "Every year on 1 January"]];
 export function When() {
   const [own, setOwn] = useState(false);
-  return <Labelled label="When" hint={`Time zone: ${localZone()}`}>{own ? <input name="cron" required className="mono" placeholder="0 8 * * 1" aria-label="Cron expression: minute, hour, day, month, weekday" /> : <select name="cron" onChange={(e) => { if (e.target.value === "own") setOwn(true); }}>{EVERY.map(([k, n]) => <option key={k} value={k}>{n}</option>)}<option value="own">Own cron expression…</option></select>}</Labelled>;
+  return <Labelled label="When" hint={`Time zone: ${localZone()}`}>{own ? <input name="cron" required className="mono" placeholder="0 8 * * 1" aria-label="Cron expression: minute, hour, day, month, weekday" autoFocus /> : <select name="cron" onChange={(e) => { if (e.target.value === "own") setOwn(true); }}>{EVERY.map(([k, n]) => <option key={k} value={k}>{n}</option>)}<option value="own">Own cron expression…</option></select>}{own && <button type="button" className="link small" onClick={() => setOwn(false)}>Back to the list</button>}</Labelled>;
 }
 export const every = (cron: string) => EVERY.find(([k]) => k === cron)?.[1] ?? cron;
 
@@ -207,7 +207,7 @@ function Recurring({ templates }: { templates: Template[] }) {
       <Load from={list}>{(items) => items.length === 0 ? <Empty title="No schedules">Send the same template again and again, for example a yearly policy acknowledgment.</Empty> : <div className="table-wrap"><table><thead><tr><th>Name</th><th>Template</th><th>When</th><th>Next time</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>{items.map((r) => <tr key={r.id}><td>{r.name}{r.last_error && <span className="hint late">{r.last_error}</span>}</td><td>{templates.find((t) => t.id === r.template_id)?.name}</td><td>{every(r.cron)}<span className="hint">{r.timezone}</span></td><td className="nowrap">{r.active ? dateTime(r.next_run_at) : "Stopped"}</td><td className="num"><button className="btn btn-sm" onClick={async () => { if ((await ask({ title: `Delete “${r.name}”?`, text: "Documents that were already sent stay.", action: "Delete", danger: true })) !== null) void run(async () => { await api.del(`/recurrences/${r.id}`); await refresh(); }); }}>Delete</button></td></tr>)}</tbody></table></div>}</Load>
       {adding && <Modal title="New schedule" onClose={() => setAdding(false)}><form onSubmit={(e) => { const v = formValues(e); void run(async () => { await api.post("/recurrences", { name: v.name, template_id: id, cron: v.cron, timezone: localZone(), people: complete(people) }); await refresh(); setAdding(false); }, "Schedule created."); }}>
         <Labelled label="Name"><input name="name" required maxLength={120} /></Labelled><Labelled label="Template"><select required value={id} onChange={(e) => { setId(e.target.value); setPeople({}); }}><option value="">Choose a template</option>{usable.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></Labelled><When />
-        <RolePeople required roles={usable.find((t) => t.id === id)?.published?.roles ?? []} value={people} onChange={setPeople} />
+        <RolePeople required codes={false} roles={usable.find((t) => t.id === id)?.published?.roles ?? []} value={people} onChange={setPeople} />
         <Actions><button type="button" className="btn" onClick={() => setAdding(false)}>Cancel</button><button className="btn primary" disabled={busy}>Create</button></Actions></form></Modal>}
     </div>
   );

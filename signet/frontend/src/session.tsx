@@ -8,6 +8,8 @@ import type { Branding, Me } from "./types";
 
 interface Session {
   me: Me | null; ready: boolean; problem: unknown;
+  /** True after choosing "Sign out", so the next person starts at home. */
+  left: boolean;
   can: (permission: string) => boolean;
   reload: () => Promise<void>;
   signIn: (token: string) => Promise<void>;
@@ -28,7 +30,20 @@ export function inkOn(hex: string): string {
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   }) as [number, number, number];
   const light = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return 1.05 / (light + 0.05) >= 4.5 ? "#ffffff" : "#0b1220";
+  return 1.05 / (light + 0.05) >= 4.5 ? "#ffffff" : "#000000";
+}
+
+const luminance = (rgb: number[]) => rgb.reduce((sum, v, i) => sum + [0.2126, 0.7152, 0.0722][i]! * ((v / 255) <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4), 0);
+
+/** The brand colour as text: darker or lighter until it is readable on the given background. */
+export function readable(hex: string, on: [number, number, number]): string {
+  const ground = luminance(on), to = ground > 0.5 ? 0 : 255;
+  const base = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  for (let mix = 0; mix <= 1; mix += 0.05) {
+    const rgb = base.map((v) => Math.round(v + (to - v) * mix)), light = luminance(rgb);
+    if ((Math.max(light, ground) + 0.05) / (Math.min(light, ground) + 0.05) >= 5) return `#${rgb.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  }
+  return to ? "#ffffff" : "#000000";
 }
 
 export function applyBranding(brand: Branding, name?: string) {
@@ -37,9 +52,11 @@ export function applyBranding(brand: Branding, name?: string) {
   if (accent) {
     root.style.setProperty("--brand", accent);
     root.style.setProperty("--on-brand", inkOn(accent));
+    // Selected rows have a tint of the brand behind the text, so aim a little lower than white.
+    root.style.setProperty("--brand-on-light", readable(accent, [236, 239, 243]));
+    root.style.setProperty("--brand-on-dark", readable(accent, [36, 46, 60]));
   } else {
-    root.style.removeProperty("--brand");
-    root.style.removeProperty("--on-brand");
+    for (const name of ["--brand", "--on-brand", "--brand-on-light", "--brand-on-dark"]) root.style.removeProperty(name);
   }
   root.dataset.app = brand.display_name || name || "Signet";
 }
@@ -66,6 +83,7 @@ export function Logo({ brand, name }: { brand: Branding; name?: string }) {
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [ready, setReady] = useState(false);
+  const [left, setLeft] = useState(false);
   const [problem, setProblem] = useState<unknown>(null);
   const client = useQueryClient();
   const clear = useCallback(() => { setAccess(null); setMe(null); client.clear(); }, [client]);
@@ -81,10 +99,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [clear, reload]);
   useDates(me);
   const value = useMemo<Session>(() => ({
-    me, ready, problem, reload,
+    me, ready, problem, reload, left,
     can: (p) => me?.permissions.includes(p) ?? false,
-    signIn: async (token) => { setAccess(token); setProblem(null); await reload(); },
-    signOut: async () => { try { await api.post("/auth/logout"); } finally { clear(); } },
-  }), [me, ready, problem, reload, clear]);
+    signIn: async (token) => { setAccess(token); setProblem(null); await reload(); setLeft(false); },
+    signOut: async () => { try { await api.post("/auth/logout"); } finally { setLeft(true); clear(); } },
+  }), [me, ready, problem, left, reload, clear]);
   return <Context value={value}>{children}</Context>;
 }

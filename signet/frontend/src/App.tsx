@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy } from "react";
 import type { ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { ChangePassword, SignIn } from "./pages/SignIn";
+import { ChangePassword, ChoosePassword, SignIn } from "./pages/SignIn";
 import { Dashboard } from "./pages/Dashboard";
 import { Documents } from "./pages/Documents";
 import { Notifications, Tasks } from "./pages/Tasks";
@@ -34,11 +34,11 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
 }
 
 function Private() {
-  const { me, ready, problem } = useSession();
+  const { me, ready, problem, left } = useSession();
   const at = useLocation();
   if (!ready) return <div className="center" role="status">Loading…</div>;
   if (problem && !me) return <div className="center"><Empty title={message(problem)}><button className="btn" onClick={() => window.location.reload()}>Try again</button></Empty></div>;
-  if (!me) return <Navigate to="/login" replace state={{ from: at.pathname + at.search }} />;
+  if (!me) return <Navigate to="/login" replace state={left ? null : { from: at.pathname + at.search }} />;
   if (me.must_change_password) return <ChangePassword />;
   return (
     <Shell>
@@ -73,6 +73,7 @@ export function App() {
       <Suspense fallback={<div className="center" role="status">Loading…</div>}>
         <Routes>
           <Route path="/login" element={<SignIn />} />
+          <Route path="/password" element={<ChoosePassword />} />
           <Route path="/s" element={<OpenLink />} />
           <Route path="/check" element={<PublicVerify />} />
           <Route path="/verify/:code" element={<PublicVerify />} />
