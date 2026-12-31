@@ -278,6 +278,15 @@ def extract(doc_id: uuid.UUID, body: PagesBody, actor: CurrentActor, db: Db) -> 
     return detail(new, "manage")
 
 
+@router.get("/documents/{doc_id}/form-fields")
+def form_fields(doc_id: uuid.UUID, actor: CurrentActor, db: Db) -> list[dict[str, Any]]:
+    """Fillable fields that the PDF already contains, for the editor."""
+    doc = access.document(db, actor, doc_id, "manage")
+    assert doc.current_version is not None
+    info, _ = sandbox.run("inspect", storage.load(doc.current_version.blob))
+    return info["form_fields"]
+
+
 class FieldBody(BaseModel):
     id: uuid.UUID | None = None
     key: str = Field(min_length=1, max_length=80, pattern=r"^[^{}]+$")
