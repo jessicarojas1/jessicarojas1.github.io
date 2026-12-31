@@ -41,7 +41,9 @@ from app.models import (
     UserPermission,
     UserRole,
 )
-from app.services import access, audit, sessions
+from app.services import access, audit, documents, sessions
+from app.services.notify import TEMPLATES
+from app.services.signing import DEFAULT_CONSENT
 
 from .auth import PASSWORD_MIN, check_password_strength
 from .deps import CurrentActor, Db, people_only, requires
@@ -628,10 +630,17 @@ class Branding(BaseModel):
         return value
 
 
+class EmailTemplate(BaseModel):
+    subject: str | None = Field(None, max_length=200)
+    body: str | None = Field(None, max_length=4000)
+
+
 class SettingsBody(BaseModel):
     name: str | None = Field(None, min_length=1, max_length=200)
     timezone: str | None = None
     branding: Branding | None = None
+
+    email_templates: dict[str, EmailTemplate] | None = None
 
     @field_validator("timezone")
     @classmethod
@@ -640,12 +649,24 @@ class SettingsBody(BaseModel):
             raise ValueError("Unknown time zone")
         return value
 
+    @field_validator("email_templates")
+    @classmethod
+    def _kinds(cls, value: dict[str, EmailTemplate] | None) -> dict[str, EmailTemplate] | None:
+        if value and set(value) - set(TEMPLATES):
+            raise ValueError("Unknown message")
+        if value and (t := value.get("otp")) and t.body and "{comment}" not in t.body:
+            raise ValueError("The one-time code message must contain {comment}")
+        return value
+
 
 @router.get("/settings")
 def get_settings(actor: can("system.settings"), db: Db) -> dict[str, Any]:
     org = db.get_one(Organization, actor.org_id)
     return {"name": org.name, "timezone": org.settings.get("timezone") or "UTC",
-            "branding": org.settings.get("branding") or {}}  # fmt: skip
+            "branding": org.settings.get("branding") or {},
+            "email_templates": org.settings.get("email_templates") or {},
+            "email_defaults": {k: {"subject": s, "body": b} for k, (s, b) in TEMPLATES.items()},
+            }  # fmt: skip
 
 
 @router.patch("/settings")
@@ -660,6 +681,110 @@ def patch_settings(body: SettingsBody, actor: can("system.settings"), db: Db) ->
     audit.record(db, actor, "settings.updated", "organization", org.id, after=logged,
                  branding_changed="branding" in changes)  # fmt: skip
     return get_settings(actor, db)
+
+
+class Reminders(BaseModel):
+    every_days: int | None = Field(None, ge=1, le=365)
+    before_days: int | None = Field(None, ge=0, le=365)
+    escalate_after_days: int | None = Field(None, ge=0, le=365)
+
+
+class PolicyBody(BaseModel):
+    external_signing: bool | None = None
+    public_verification: bool | None = None
+    template_four_eyes: bool | None = None
+    allow_bulk_send: bool | None = None
+    link_days: int | None = Field(None, ge=1, le=90)
+    consent_text: str | None = Field(None, min_length=40, max_length=10_000)
+    reminders: Reminders | None = None
+
+
+@router.get("/policy")
+def get_policy(actor: can("security.settings"), db: Db) -> dict[str, Any]:
+    """Signing rules. Security administrators own them, not system administrators."""
+    s = db.get_one(Organization, actor.org_id).settings
+    return {
+        "external_signing": s.get("external_signing", True),
+        "public_verification": s.get("public_verification", True),
+        "template_four_eyes": s.get("template_four_eyes", True),
+        "allow_bulk_send": s.get("allow_bulk_send", True), "link_days": s.get("link_days") or 14,
+        "consent_text": s.get("consent_text") or DEFAULT_CONSENT,
+        "reminders": s.get("reminders") or {},
+    }  # fmt: skip
+
+
+@router.patch("/policy")
+def patch_policy(body: PolicyBody, actor: can("security.settings"), db: Db) -> dict[str, Any]:
+    org = db.get_one(Organization, actor.org_id, with_for_update=True)
+    changes = body.model_dump(exclude_unset=True)
+    before = {k: org.settings.get(k) for k in changes}
+    org.settings = {**org.settings, **changes}
+    db.flush()
+    audit.record(db, actor, "policy.updated", "organization", org.id, before=before, after=changes)
+    return get_policy(actor, db)
+
+
+# ------------------------------------------------------------------ disposition and access review
+
+
+@router.get("/disposition")
+def due_for_disposal(actor: can("compliance.dispose"), db: Db) -> list[dict[str, Any]]:
+    rows = db.scalars(
+        select(Document)
+        .where(Document.org_id == actor.org_id, Document.retain_until < func.current_date(),
+               Document.status != "disposed")
+        .order_by(Document.retain_until).limit(500)
+    )  # fmt: skip
+    return [{"id": d.id, "title": d.title, "status": d.status, "completed_at": d.completed_at,
+             "retain_until": d.retain_until, "on_hold": documents.on_hold(db, d)}
+            for d in rows]  # fmt: skip
+
+
+class DisposeBody(BaseModel):
+    ids: list[uuid.UUID] = Field(min_length=1, max_length=100)
+    reason: str = Field(min_length=3, max_length=1000)
+
+
+@router.post("/disposition")
+def dispose(body: DisposeBody, actor: can("compliance.dispose"), db: Db) -> dict[str, int]:
+    """Destroy contents that are past retention. Metadata and the audit history stay."""
+    for doc_id in sorted(set(body.ids)):
+        doc = db.get(Document, doc_id, with_for_update=True)
+        if doc is None or doc.org_id != actor.org_id:
+            raise not_found("Document")
+        documents.dispose(db, doc, actor, body.reason)
+    return {"disposed": len(set(body.ids))}
+
+
+@router.get("/access-review")
+def access_review(actor: can("user.review"), db: Db) -> dict[str, Any]:
+    users = db.scalars(
+        select(User).where(User.org_id == actor.org_id, User.status == "active")
+        .options(selectinload(User.roles), selectinload(User.department)).order_by(User.full_name)
+    )  # fmt: skip
+    extra: dict[uuid.UUID, list[str]] = {}
+    for row in db.scalars(select(UserPermission).where(UserPermission.org_id == actor.org_id)):
+        mark = "+" if row.effect == "allow" else "-"
+        extra.setdefault(row.user_id, []).append(mark + row.permission)
+    last = db.scalars(
+        select(AuditEvent).where(AuditEvent.org_id == actor.org_id,
+                                 AuditEvent.action == "access.reviewed")
+        .order_by(AuditEvent.seq.desc()).limit(1)
+    ).first()  # fmt: skip
+    return {
+        "last_review": {"at": last.occurred_at, "by": last.actor_label, "note": last.data["note"]}
+        if last else None,
+        "items": [{**user_out(u), "exceptions": sorted(extra.get(u.id, []))} for u in users],
+    }  # fmt: skip
+
+
+class ReviewBody(BaseModel):
+    note: str = Field(min_length=3, max_length=2000)
+
+
+@router.post("/access-review", status_code=204)
+def record_review(body: ReviewBody, actor: can("user.review"), db: Db) -> None:
+    audit.record(db, actor, "access.reviewed", "organization", actor.org_id, note=body.note)
 
 
 # ------------------------------------------------------------------ API credentials

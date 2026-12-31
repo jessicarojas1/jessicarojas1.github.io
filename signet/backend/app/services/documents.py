@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import secrets
 import uuid
+from datetime import UTC, date, datetime
 from typing import Any
 
 from sqlalchemy import func, select
@@ -13,8 +14,11 @@ from sqlalchemy.orm import Session
 from app.core.context import Actor
 from app.core.errors import conflict, invalid
 from app.models import (
+    Blob,
     Classification,
+    DigitalSignSession,
     Document,
+    DocumentAttachment,
     DocumentField,
     DocumentVersion,
     LegalHold,
@@ -165,6 +169,25 @@ def on_hold(db: Session, doc: Document) -> bool:
             .where(LegalHold.document_id == doc.id, LegalHold.released_at.is_(None))
         )
     )  # fmt: skip
+
+
+def dispose(db: Session, doc: Document, actor: Actor, reason: str) -> None:
+    """Destroy the contents. Without its wrapped key an object cannot be decrypted any more."""
+    if on_hold(db, doc):
+        raise conflict("legal_hold", f"“{doc.title}” is under a legal hold.")
+    if doc.retain_until is None or doc.retain_until >= date.today():
+        raise conflict("retention", f"“{doc.title}” has not reached the end of its retention.")
+    from app.workflow.lifecycle import move
+
+    versions = select(DocumentVersion.blob_id).where(DocumentVersion.document_id == doc.id)
+    files = select(DocumentAttachment.blob_id).where(DocumentAttachment.document_id == doc.id)
+    drafts = select(DigitalSignSession.blob_id).where(DigitalSignSession.document_id == doc.id)
+    for blob in db.scalars(select(Blob).where(Blob.id.in_(versions.union(files, drafts)))):
+        blob.deleted_at, blob.wrapped_key = datetime.now(UTC), ""
+    for f in doc.fields:
+        f.value = None
+    doc.search_text = None
+    move(db, doc, "disposed", actor, reason)
 
 
 def check_field(field: dict[str, Any], pages: list[Any]) -> None:

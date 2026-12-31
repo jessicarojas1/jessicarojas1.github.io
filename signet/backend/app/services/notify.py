@@ -92,6 +92,19 @@ def to_user(
               link=settings.base_url + link)  # fmt: skip
 
 
+def alert(db: Session, user: User, title: str, body: str, link: str, *, dedupe: str) -> None:
+    """Tell one person about something that is not a document."""
+    db.execute(
+        insert(Notification)
+        .values(id=uuid.uuid4(), org_id=user.org_id, user_id=user.id, kind="attention",
+                title=title[:200], body=body, link=link, dedupe_key=dedupe)
+        .on_conflict_do_nothing()
+    )  # fmt: skip
+    org = db.get_one(Organization, user.org_id)
+    email(db, org, user.email, title[:200], body, dedupe=f"{user.id}:{dedupe}",
+          link=settings.base_url + link)  # fmt: skip
+
+
 def to_recipient(
     db: Session, r: Recipient, kind: str, doc: Document, *, dedupe: str, **extra: Any
 ) -> None:

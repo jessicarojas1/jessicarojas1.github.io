@@ -17,7 +17,18 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.exceptions import HTTPException
 
-from app.api import admin, auth, documents, sending, signing, verify, workflows
+from app.api import (
+    admin,
+    auth,
+    documents,
+    platform,
+    reports,
+    sending,
+    signing,
+    templates,
+    verify,
+    workflows,
+)
 from app.core.config import settings
 from app.core.context import correlation_id
 from app.core.db import engine
@@ -159,7 +170,18 @@ def ready() -> JSONResponse:
     return JSONResponse({"status": "ok"})
 
 
-for module in (auth, documents, sending, signing, workflows, verify, admin):
+for module in (
+    auth,
+    documents,
+    sending,
+    signing,
+    workflows,
+    templates,
+    reports,
+    verify,
+    platform,
+    admin,
+):
     app.include_router(module.router)
 
 if settings.static_dir:

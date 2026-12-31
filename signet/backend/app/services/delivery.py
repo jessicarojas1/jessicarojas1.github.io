@@ -32,7 +32,7 @@ from app.models import (
 )
 from app.workflow.lifecycle import IN_PROGRESS
 
-from . import jobs, notify
+from . import integrations, jobs, notify
 
 
 @jobs.handler("email")
@@ -56,7 +56,10 @@ def send_email(db: Session, job: Job) -> None:
     message["Auto-Submitted"] = "auto-generated"
     message.set_content(mail["body"] + (f"\n\n{link}\n" if link else "\n"))
     message.add_alternative(notify.html_email(org, mail["body"], link), subtype="html")
-    deliver(message)
+    if (row := integrations.find(db, org.id, "graph_mail")) is not None:
+        integrations.send_mail(row, message.as_bytes())
+    else:
+        deliver(message)
 
 
 def _link_expiry(org: Organization, doc: Document) -> datetime:

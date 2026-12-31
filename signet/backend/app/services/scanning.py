@@ -93,6 +93,13 @@ def signature_image(data: bytes) -> bytes:
         rgba.getchannel("A").getextrema()[0] == 255 and all(lo == hi for lo, hi in colors)
     ):
         raise invalid("image_blank", "The signature is blank.")
+    # Cut the empty margin, so the mark fills its field instead of printing tiny.
+    ink = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+    ink.alpha_composite(rgba)
+    box = ink.convert("L").point(lambda v: 255 if v < 245 else 0).getbbox()
+    if box is None:
+        raise invalid("image_blank", "The signature is blank.")
+    rgba = rgba.crop(box)
     rgba.thumbnail((1200, 600))
     out = io.BytesIO()
     rgba.save(out, "PNG")

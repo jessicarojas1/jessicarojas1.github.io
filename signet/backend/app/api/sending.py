@@ -37,8 +37,14 @@ from app.workflow.lifecycle import IN_PROGRESS, move
 
 from .deps import CurrentActor, Db, requires, scoped
 from .documents import detail, recipient_out, summary
+from .idempotency import IdempotentRoute
 
-router = APIRouter(prefix="/api/v1", tags=["sending"], dependencies=[Depends(scoped("documents"))])
+router = APIRouter(
+    prefix="/api/v1",
+    tags=["sending"],
+    dependencies=[Depends(scoped("documents"))],
+    route_class=IdempotentRoute,
+)
 EMAIL = re.compile(r"^[^@\s,;<>\"]+@[^@\s,;<>\"]+\.[^@\s,;<>\"]+$")
 
 

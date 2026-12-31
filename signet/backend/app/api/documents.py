@@ -33,9 +33,13 @@ from app.pdf import sandbox
 from app.services import access, audit, documents, scanning, storage
 
 from .deps import CurrentActor, Db, scoped
+from .idempotency import IdempotentRoute
 
 router = APIRouter(
-    prefix="/api/v1", tags=["documents"], dependencies=[Depends(scoped("documents"))]
+    prefix="/api/v1",
+    tags=["documents"],
+    dependencies=[Depends(scoped("documents"))],
+    route_class=IdempotentRoute,
 )
 SORTS = {
     "updated": Document.updated_at, "created": Document.created_at, "title": Document.title,

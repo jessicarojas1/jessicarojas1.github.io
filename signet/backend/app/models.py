@@ -681,6 +681,7 @@ class TemplateVersion(Tenant, Base):
     roles: Mapped[list[Any]] = arr()
     fields: Mapped[list[Any]] = arr()
     defaults: Mapped[dict[str, Any]] = obj()
+    created_by: Mapped[uuid.UUID | None] = fk("users.id")
     submitted_by: Mapped[uuid.UUID | None] = fk("users.id")
     published_by: Mapped[uuid.UUID | None] = fk("users.id")
     published_at: Mapped[datetime | None]
@@ -717,10 +718,32 @@ class Recurrence(Tenant, Base):
     created_by: Mapped[uuid.UUID] = fk("users.id")
     cron: Mapped[str]
     timezone: Mapped[str]
-    recipients: Mapped[list[Any]] = arr()
+    recipients: Mapped[dict[str, Any]] = obj()
     active: Mapped[bool] = flag(True)
     next_run_at: Mapped[datetime] = mapped_column(index=True)
     last_error: Mapped[str | None]
+
+
+class ReportSchedule(Tenant, Base):
+    __tablename__ = "report_schedules"
+    user_id: Mapped[uuid.UUID] = fk("users.id", "CASCADE")
+    name: Mapped[str]
+    report: Mapped[str]
+    format: Mapped[str]
+    filters: Mapped[dict[str, Any]] = obj()
+    cron: Mapped[str]
+    timezone: Mapped[str]
+    active: Mapped[bool] = flag(True)
+    next_run_at: Mapped[datetime] = mapped_column(index=True)
+
+
+class ReportFile(Tenant, Base):
+    __tablename__ = "report_files"
+    user_id: Mapped[uuid.UUID] = fk("users.id", "CASCADE")
+    schedule_id: Mapped[uuid.UUID | None] = fk("report_schedules.id", "SET NULL")
+    filename: Mapped[str]
+    blob_id: Mapped[uuid.UUID] = fk("blobs.id")
+    blob: Mapped[Blob] = relationship()
 
 
 # ---------------------------------------------------------------- messaging, jobs, audit

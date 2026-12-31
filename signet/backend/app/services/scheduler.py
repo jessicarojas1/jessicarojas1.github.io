@@ -27,7 +27,7 @@ from app.workflow import engine
 from app.workflow.calendar import org_zone
 from app.workflow.lifecycle import IN_PROGRESS
 
-from . import jobs, storage
+from . import integrations, jobs, reports, storage, templates
 
 log = logging.getLogger("signet.scheduler")
 DAY = timedelta(days=1)
@@ -56,6 +56,9 @@ def tick(now: datetime | None = None) -> None:
         for doc in db.execute(late.limit(500)):
             jobs.enqueue(db, "expire", doc.org_id, document_id=str(doc.id),
                          dedupe=f"expire:{doc.id}:{minute}")  # fmt: skip
+        templates.due_recurrences(db, now)
+        reports.due_schedules(db, now)
+        integrations.enqueue_exports(db, now)
         jobs.enqueue(db, "cleanup", None, dedupe=f"cleanup:{now:%Y%m%d}")
         jobs.enqueue(db, "storage_sweep", None, dedupe=f"sweep:{now:%Y%m%d}")
 

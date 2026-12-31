@@ -39,7 +39,18 @@ from app.workflow.engine import Engine
 from app.workflow.graph import Graph, simple, validate
 from app.workflow.lifecycle import IN_PROGRESS, move
 
-from . import audit, certificate, documents, jobs, notify, scanning, storage, trust, values
+from . import (
+    audit,
+    certificate,
+    documents,
+    integrations,
+    jobs,
+    notify,
+    scanning,
+    storage,
+    trust,
+    values,
+)
 
 DEFAULT_CONSENT = (
     "I agree to use electronic records and signatures for this document. I can open and keep a "
@@ -587,6 +598,7 @@ def finalize(db: Session, job: Job) -> None:
             continue
         notify.to_recipient(db, r, "completed", doc, dedupe=f"completed:{doc.id}")
     notify.emit(db, doc.org_id, "document.completed", doc, sha256=final.sha256)
+    integrations.after_completion(db, doc)
     archive = db.scalar(
         select(WorkflowInstance.context["archive_on_completion"].as_boolean()).where(
             WorkflowInstance.document_id == doc.id, WorkflowInstance.round == doc.round

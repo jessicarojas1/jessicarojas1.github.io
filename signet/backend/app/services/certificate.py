@@ -34,6 +34,24 @@ ACTIONS = {
 }  # fmt: skip
 
 
+LABELS = {
+    "document.created": "Created", "document.viewed": "Opened", "document.sign": "Signed",
+    "document.approve": "Approved", "document.review": "Reviewed",
+    "document.acknowledge": "Acknowledged", "document.delegated": "Delegated",
+    "document.reject": "Rejected", "document.decline": "Declined",
+    "document.request_changes": "Changes requested", "document.return": "Returned a step",
+    "document.downloaded": "Downloaded", "document.reminded": "Reminder sent",
+    "document.shared": "Shared", "document.transferred": "Ownership transferred",
+    "document.attachment_added": "Attachment added", "document.round_started": "New round started",
+    "document.recipient_corrected": "Recipient corrected",
+    "signer.code_sent": "One-time code sent", "signer.code_rejected": "Wrong code entered",
+    "signer.authenticated": "Identity confirmed", "signer.consented": "Agreed to sign electronically",
+    "signer.certificate_presented": "Certificate presented", "sign.requested": "Signature requested",
+    "approve.requested": "Approval requested", "review.requested": "Review requested",
+    "acknowledge.requested": "Acknowledgement requested", "workflow.escalated": "Escalated",
+}  # fmt: skip
+
+
 def build(db: Session, doc: Document, final: DocumentVersion, completed: datetime) -> bytes:
     register_fonts()
     org = db.get_one(Organization, doc.org_id)
@@ -107,12 +125,17 @@ def build(db: Session, doc: Document, final: DocumentVersion, completed: datetim
     story.append(p("Activity", head))
     log = db.scalars(
         select(AuditEvent).where(AuditEvent.org_id == doc.org_id, AuditEvent.target_id == str(doc.id),
-                                 AuditEvent.action.not_in(["document.fields_saved"]))
+                                 AuditEvent.action.in_([*LABELS, "document.status"]))
         .order_by(AuditEvent.seq)
     ).all()  # fmt: skip
     for e in log[-250:]:
-        story.append(p(f"{e.occurred_at:%Y-%m-%d %H:%M:%S} UTC  {e.action}  "
-                       f"{e.actor_label or e.actor_type}", small))  # fmt: skip
+        if e.action == "document.status":
+            what = f"Status changed to {str(e.data.get('after')).replace('_', ' ')}"
+        else:
+            what = LABELS[e.action]
+        who = e.data.get("recipient") if e.action.endswith(".requested") else e.actor_label
+        story.append(p(f"{e.occurred_at:%Y-%m-%d %H:%M:%S} UTC   {what}   {who or e.actor_type}",
+                       small))  # fmt: skip
     story += [
         p("How to verify", head),
         p(f"Open {verify} or scan the code, then compare the SHA-256 of your file with the final "

@@ -309,6 +309,25 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 	CONSTRAINT fk_idempotency_keys_user_id FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS report_schedules (
+	user_id UUID NOT NULL,
+	name TEXT NOT NULL,
+	report TEXT NOT NULL,
+	format TEXT NOT NULL,
+	filters JSONB DEFAULT '{}'::jsonb NOT NULL,
+	cron TEXT NOT NULL,
+	timezone TEXT NOT NULL,
+	active BOOLEAN DEFAULT true NOT NULL,
+	next_run_at TIMESTAMP WITH TIME ZONE NOT NULL,
+	org_id UUID NOT NULL,
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	id UUID DEFAULT gen_random_uuid() NOT NULL,
+	CONSTRAINT pk_report_schedules PRIMARY KEY (id),
+	CONSTRAINT fk_report_schedules_user_id FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+	CONSTRAINT fk_report_schedules_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
+);
+
 CREATE TABLE IF NOT EXISTS saved_views (
 	user_id UUID NOT NULL,
 	name TEXT NOT NULL,
@@ -436,7 +455,7 @@ CREATE TABLE IF NOT EXISTS recurrences (
 	created_by UUID NOT NULL,
 	cron TEXT NOT NULL,
 	timezone TEXT NOT NULL,
-	recipients JSONB DEFAULT '[]'::jsonb NOT NULL,
+	recipients JSONB DEFAULT '{}'::jsonb NOT NULL,
 	active BOOLEAN DEFAULT true NOT NULL,
 	next_run_at TIMESTAMP WITH TIME ZONE NOT NULL,
 	last_error TEXT,
@@ -450,6 +469,22 @@ CREATE TABLE IF NOT EXISTS recurrences (
 	CONSTRAINT fk_recurrences_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS report_files (
+	user_id UUID NOT NULL,
+	schedule_id UUID,
+	filename TEXT NOT NULL,
+	blob_id UUID NOT NULL,
+	org_id UUID NOT NULL,
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	id UUID DEFAULT gen_random_uuid() NOT NULL,
+	CONSTRAINT pk_report_files PRIMARY KEY (id),
+	CONSTRAINT fk_report_files_user_id FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+	CONSTRAINT fk_report_files_schedule_id FOREIGN KEY(schedule_id) REFERENCES report_schedules (id) ON DELETE SET NULL,
+	CONSTRAINT fk_report_files_blob_id FOREIGN KEY(blob_id) REFERENCES blobs (id) ON DELETE RESTRICT,
+	CONSTRAINT fk_report_files_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
+);
+
 CREATE TABLE IF NOT EXISTS template_versions (
 	template_id UUID NOT NULL,
 	number INTEGER NOT NULL,
@@ -460,6 +495,7 @@ CREATE TABLE IF NOT EXISTS template_versions (
 	roles JSONB DEFAULT '[]'::jsonb NOT NULL,
 	fields JSONB DEFAULT '[]'::jsonb NOT NULL,
 	defaults JSONB DEFAULT '{}'::jsonb NOT NULL,
+	created_by UUID,
 	submitted_by UUID,
 	published_by UUID,
 	published_at TIMESTAMP WITH TIME ZONE,
@@ -472,6 +508,7 @@ CREATE TABLE IF NOT EXISTS template_versions (
 	CONSTRAINT uq_template_versions_template_id_number UNIQUE (template_id, number),
 	CONSTRAINT fk_template_versions_template_id FOREIGN KEY(template_id) REFERENCES templates (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_template_versions_blob_id FOREIGN KEY(blob_id) REFERENCES blobs (id) ON DELETE RESTRICT,
+	CONSTRAINT fk_template_versions_created_by FOREIGN KEY(created_by) REFERENCES users (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_template_versions_submitted_by FOREIGN KEY(submitted_by) REFERENCES users (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_template_versions_published_by FOREIGN KEY(published_by) REFERENCES users (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_template_versions_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
@@ -935,6 +972,9 @@ CREATE INDEX IF NOT EXISTS ix_group_members_org_id ON group_members (org_id);
 CREATE INDEX IF NOT EXISTS ix_group_members_user_id ON group_members (user_id);
 CREATE INDEX IF NOT EXISTS ix_idempotency_keys_created_at ON idempotency_keys (created_at);
 CREATE INDEX IF NOT EXISTS ix_idempotency_keys_org_id ON idempotency_keys (org_id);
+CREATE INDEX IF NOT EXISTS ix_report_schedules_next_run_at ON report_schedules (next_run_at);
+CREATE INDEX IF NOT EXISTS ix_report_schedules_org_id ON report_schedules (org_id);
+CREATE INDEX IF NOT EXISTS ix_report_schedules_user_id ON report_schedules (user_id);
 CREATE INDEX IF NOT EXISTS ix_saved_views_org_id ON saved_views (org_id);
 CREATE INDEX IF NOT EXISTS ix_saved_views_user_id ON saved_views (user_id);
 CREATE INDEX IF NOT EXISTS ix_signature_profiles_blob_id ON signature_profiles (blob_id);
@@ -956,7 +996,12 @@ CREATE INDEX IF NOT EXISTS ix_recurrences_created_by ON recurrences (created_by)
 CREATE INDEX IF NOT EXISTS ix_recurrences_next_run_at ON recurrences (next_run_at);
 CREATE INDEX IF NOT EXISTS ix_recurrences_org_id ON recurrences (org_id);
 CREATE INDEX IF NOT EXISTS ix_recurrences_template_id ON recurrences (template_id);
+CREATE INDEX IF NOT EXISTS ix_report_files_blob_id ON report_files (blob_id);
+CREATE INDEX IF NOT EXISTS ix_report_files_org_id ON report_files (org_id);
+CREATE INDEX IF NOT EXISTS ix_report_files_schedule_id ON report_files (schedule_id);
+CREATE INDEX IF NOT EXISTS ix_report_files_user_id ON report_files (user_id);
 CREATE INDEX IF NOT EXISTS ix_template_versions_blob_id ON template_versions (blob_id);
+CREATE INDEX IF NOT EXISTS ix_template_versions_created_by ON template_versions (created_by);
 CREATE INDEX IF NOT EXISTS ix_template_versions_org_id ON template_versions (org_id);
 CREATE INDEX IF NOT EXISTS ix_template_versions_published_by ON template_versions (published_by);
 CREATE INDEX IF NOT EXISTS ix_template_versions_submitted_by ON template_versions (submitted_by);
@@ -1232,6 +1277,18 @@ ALTER TABLE recurrences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE recurrences FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant ON recurrences;
 CREATE POLICY tenant ON recurrences USING (
+  current_setting('app.system', true) = 'on'
+  OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
+ALTER TABLE report_files ENABLE ROW LEVEL SECURITY;
+ALTER TABLE report_files FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant ON report_files;
+CREATE POLICY tenant ON report_files USING (
+  current_setting('app.system', true) = 'on'
+  OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
+ALTER TABLE report_schedules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE report_schedules FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant ON report_schedules;
+CREATE POLICY tenant ON report_schedules USING (
   current_setting('app.system', true) = 'on'
   OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
 ALTER TABLE retention_policies ENABLE ROW LEVEL SECURITY;
