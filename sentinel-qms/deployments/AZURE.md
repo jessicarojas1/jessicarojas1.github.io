@@ -140,8 +140,8 @@ Key Vault keys (Premium/HSM, purge protection + soft delete): `rds-cmk`
 | `ADMIN_AUTO_CREATE` | `false` | `false` | No auto admin. |
 | `WEB_CONCURRENCY` | `4` | `4` | gunicorn workers. |
 
-> The **most common Gov mistakes**: forgetting the Blob `EndpointSuffix=
-> core.usgovcloudapi.net`, and using the Commercial Entra host
+> The **most common Gov mistakes**: using a Blob URL without
+> `core.usgovcloudapi.net`, and using the Commercial Entra host
 > `login.microsoftonline.com` instead of `login.microsoftonline.us`.
 
 ---
