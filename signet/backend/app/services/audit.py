@@ -10,7 +10,7 @@ import hashlib
 import hmac
 import json
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy import select
@@ -22,6 +22,7 @@ from app.core.context import Actor, correlation_id
 from app.models import AuditEvent, AuditHead
 
 GENESIS = "0" * 64
+VIEW_WINDOW = timedelta(minutes=30)
 FIELDS = (
     "id", "org_id", "seq", "occurred_at", "actor_type", "actor_id", "actor_label", "action",
     "target_type", "target_id", "ip", "auth_context", "correlation_id", "data", "prev_hash",
@@ -46,6 +47,12 @@ def event_hash(e: AuditEvent) -> str:
     return hmac.new(key, body.encode(), hashlib.sha256).hexdigest()
 
 
+def head_mac(org_id: uuid.UUID, seq: int, last: str) -> str:
+    """Without the key nobody can cut off the newest events and make the rest look complete."""
+    key = decode_key(settings.audit_key, "SIGNET_AUDIT_KEY")
+    return hmac.new(key, f"head|{org_id}|{seq}|{last}".encode(), hashlib.sha256).hexdigest()
+
+
 def record(
     db: Session, actor: Actor, action: str, target_type: str | None = None,
     target_id: Any = None, **data: Any,
@@ -53,7 +60,9 @@ def record(
     """Append an event in the caller's transaction, so an action and its record commit together."""
     db.flush()
     db.execute(
-        insert(AuditHead).values(org_id=actor.org_id, seq=0, hash=GENESIS).on_conflict_do_nothing()
+        insert(AuditHead)
+        .values(org_id=actor.org_id, seq=0, hash=GENESIS, mac=head_mac(actor.org_id, 0, GENESIS))
+        .on_conflict_do_nothing()
     )
     head = db.execute(
         select(AuditHead).where(AuditHead.org_id == actor.org_id).with_for_update(),
@@ -68,9 +77,25 @@ def record(
     )  # fmt: skip
     event.hash = event_hash(event)
     head.seq, head.hash = event.seq, event.hash
+    head.mac = head_mac(actor.org_id, event.seq, event.hash)
     db.add(event)
     db.flush()
     return event
+
+
+def record_view(db: Session, actor: Actor, document_id: uuid.UUID) -> None:
+    """Record that somebody opened a document, once per person and half hour.
+
+    An open page asks for news every few seconds. Recording each request would bury the log.
+    """
+    recent = select(AuditEvent.id).where(
+        AuditEvent.org_id == actor.org_id, AuditEvent.target_type == "document",
+        AuditEvent.target_id == str(document_id), AuditEvent.action == "document.viewed",
+        AuditEvent.actor_id == actor.id,
+        AuditEvent.occurred_at > datetime.now(UTC) - VIEW_WINDOW,
+    )  # fmt: skip
+    if db.scalar(recent.limit(1)) is None:
+        record(db, actor, "document.viewed", "document", document_id)
 
 
 def verify(db: Session, org_id: uuid.UUID) -> dict[str, Any]:
@@ -86,6 +111,12 @@ def verify(db: Session, org_id: uuid.UUID) -> dict[str, Any]:
             return {"ok": False, "checked": count, "broken_at": e.seq, "reason": "altered"}
         prev, expected, count = e.hash, expected + 1, count + 1
     head = db.get(AuditHead, org_id, populate_existing=True)
-    if head and (head.seq != count or head.hash != prev):
+    if count and head is None:
+        return {"ok": False, "checked": count, "broken_at": expected, "reason": "truncated"}
+    if head and (
+        head.seq != count
+        or head.hash != prev
+        or not hmac.compare_digest(head.mac, head_mac(org_id, head.seq, head.hash))
+    ):
         return {"ok": False, "checked": count, "broken_at": expected, "reason": "truncated"}
     return {"ok": True, "checked": count, "head": prev}

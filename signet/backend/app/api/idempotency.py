@@ -63,7 +63,7 @@ class IdempotentRoute(APIRoute):
 
         async def handler(request: Request) -> Response:
             key = request.headers.get("idempotency-key")
-            if request.method != "POST" or not key:
+            if request.method != "POST" or not key or request.url.path.endswith("/me/signatures"):
                 return await inner(request)
             if len(key) > 200:
                 raise invalid("idempotency_key", "Use a key of at most 200 characters.")

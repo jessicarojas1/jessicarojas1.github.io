@@ -15,6 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError, OperationalError
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
 from app.api import (
@@ -29,10 +30,12 @@ from app.api import (
     verify,
     workflows,
 )
+from app.api.deps import has_valid_token
 from app.core.config import settings
 from app.core.context import correlation_id
 from app.core.db import engine
 from app.core.errors import AppError
+from app.core.hardening import protect_process
 
 log = logging.getLogger("signet")
 _STANDARD = set(vars(logging.makeLogRecord({})))
@@ -60,6 +63,7 @@ def configure_logging() -> None:
 
 
 configure_logging()
+protect_process()
 app = FastAPI(
     title="Signet API", version="1.0.0", openapi_url="/api/v1/openapi.json", docs_url=None,
     redoc_url=None,
@@ -82,16 +86,32 @@ HEADERS = {
 }
 
 
+ANONYMOUS_BYTES = 64 * 1024  # sign-in, links and codes are small
+JSON_BYTES = 10 * 1024 * 1024  # two signature images and all values of a long form
+
+
+async def _refuse_body(request: Request, size: int) -> JSONResponse | None:
+    """Bodies are read before a route checks who is calling, so check that here for large ones."""
+    if size <= ANONYMOUS_BYTES:
+        return None
+    if not await run_in_threadpool(has_valid_token, request.headers.get("authorization", "")):
+        return _error(413, "too_large", "Sign in before you send this much data.")
+    upload = request.headers.get("content-type", "").startswith("multipart/form-data")
+    if size > ((settings.max_upload_mb + 2) * 1024 * 1024 if upload else JSON_BYTES):
+        message = f"Files can be at most {settings.max_upload_mb} MB."
+        return _error(413, "too_large", message if upload else "This request is too large.")
+    return None
+
+
 @app.middleware("http")
 async def wrap(request: Request, call_next: Any) -> Response:
     cid = uuid.uuid4().hex
     correlation_id.set(cid)
-    limit = (settings.max_upload_mb + 2) * 1024 * 1024
     length = request.headers.get("content-length", "")
     started = time.monotonic()
-    if length.isdigit() and int(length) > limit:
-        message = f"Files can be at most {settings.max_upload_mb} MB."
-        response: Response = _error(413, "too_large", message)
+    response: Response
+    if length.isdigit() and (refusal := await _refuse_body(request, int(length))):
+        response = refusal
     elif not length and "transfer-encoding" in request.headers:  # the size limit needs a length
         response = _error(411, "length_required", "Send a Content-Length header.")
     else:

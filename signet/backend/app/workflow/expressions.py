@@ -44,6 +44,11 @@ def lookup(context: dict[str, Any], path: str) -> Any:
     return node
 
 
+def _reasonable(value: Decimal) -> bool:
+    """1e999999999 is a short text and a gigabyte of digits. Real amounts need far less."""
+    return value.is_finite() and abs(value.adjusted()) <= 30 and len(value.as_tuple().digits) <= 60
+
+
 def number(value: Any) -> Decimal | None:
     if isinstance(value, bool) or value is None:
         return None
@@ -51,7 +56,7 @@ def number(value: Any) -> Decimal | None:
         out = Decimal(re.sub(r"[,\s$€£]", "", str(value)))
     except DecimalException:
         return None
-    return out if out.is_finite() else None
+    return out if _reasonable(out) else None
 
 
 def _day(value: Any) -> str | None:
@@ -169,6 +174,9 @@ def calculate(formula: str, values: dict[str, Any]) -> Decimal | None:
         raise CalcError("The formula is not valid.")
 
     try:
-        return run(tree)
+        result = run(tree)
+        if not _reasonable(result):
+            raise CalcError("The result of the formula is too large.")
+        return result
     except DecimalException as exc:
         raise CalcError("The formula divides by zero or overflows.") from exc

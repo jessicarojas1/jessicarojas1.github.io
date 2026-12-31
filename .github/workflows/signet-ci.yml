@@ -84,7 +84,8 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - uses: hadolint/hadolint-action@2332a7b74a6de0dda2e2221d575162eba76ba5e5 # v3.3.0
         with: { dockerfile: signet/Dockerfile }
-      - run: docker build -t signet:ci .
+      - run: docker build -t signet:ci . && docker build -t signet-backup:ci -f deploy/backup.Dockerfile .
+      - run: cp .env.example .env && POSTGRES_PASSWORD=x SIGNET_DB_PASSWORD=x docker compose --profile scan --profile backup config --quiet
       - name: Start the image as in production, then rehearse a restore
         run: |
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE signet_app LOGIN NOSUPERUSER NOBYPASSRLS" -c "CREATE DATABASE signet OWNER signet_app"
@@ -108,6 +109,13 @@ jobs:
           chmod +x /tmp/py
           PYTHON=/tmp/py ADMIN_URL=postgresql://postgres@127.0.0.1:5432/postgres OBJECTS_DIR=/tmp/objects \
             SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet scripts/restore_drill.sh
+      - name: The backup container writes a backup
+        run: |
+          openssl req -x509 -newkey rsa:3072 -days 1 -nodes -subj /CN=ci -keyout /tmp/backup.key -out /tmp/backup.crt
+          mkdir /tmp/backups && chmod 777 /tmp/backups && chmod 644 /tmp/backup.crt
+          docker run --rm --network host --read-only --tmpfs /tmp --user 10001:70 -v /tmp/backups:/backups -v /tmp/backup.crt:/backup.crt:ro \
+            -e BACKUP_CERT=/backup.crt -e SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet signet-backup:ci backup.sh /backups
+          sudo ls /tmp/backups/signet-*/database.dump.cms
       - run: docker logs signet
         if: failure()
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0

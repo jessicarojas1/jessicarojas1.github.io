@@ -126,6 +126,12 @@ def level(db: Session, actor: Actor, doc: Document) -> Level:
     return "none"
 
 
+def may_download(actor: Actor, doc: Document) -> None:
+    """A classification can forbid files. People can still read, so this deters copies only."""
+    if doc.classification.policy.get("block_download") and doc.owner_id != actor.user_id:
+        raise forbidden(f"“{doc.classification.name}” documents cannot be downloaded.")
+
+
 def document(
     db: Session, actor: Actor, doc_id: uuid.UUID, need: Level = "view", *, lock: bool = False
 ) -> Document:

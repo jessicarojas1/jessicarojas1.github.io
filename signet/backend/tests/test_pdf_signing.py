@@ -22,7 +22,7 @@ from cryptography.x509.oid import NameOID
 from tests.conftest import make_pdf
 
 
-def certificate(name, issuer=None, *, ca=False, ecdsa=False, days=365):
+def certificate(name, issuer=None, *, ca=False, ecdsa=False, days=365, email=None):
     key = (
         ec.generate_private_key(ec.SECP256R1())
         if ecdsa
@@ -31,7 +31,7 @@ def certificate(name, issuer=None, *, ca=False, ecdsa=False, days=365):
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, name)])
     parent_key, parent = issuer or (key, None)
     now = datetime.now(UTC)
-    cert = (
+    builder = (
         x509.CertificateBuilder()
         .subject_name(subject)
         .issuer_name(parent.subject if parent else subject)
@@ -47,9 +47,12 @@ def certificate(name, issuer=None, *, ca=False, ecdsa=False, days=365):
         .add_extension(
             x509.AuthorityKeyIdentifier.from_issuer_public_key(parent_key.public_key()), False
         )
-        .sign(parent_key, hashes.SHA256())
     )
-    return key, cert
+    if email:
+        builder = builder.add_extension(
+            x509.SubjectAlternativeName([x509.RFC822Name(email)]), False
+        )
+    return key, builder.sign(parent_key, hashes.SHA256())
 
 
 @pytest.fixture(scope="module")

@@ -19,6 +19,7 @@ from sqlalchemy.orm import selectinload
 from app.core.errors import conflict, forbidden, invalid, not_found
 from app.models import (
     Blob,
+    Department,
     Document,
     DocumentShare,
     DocumentVersion,
@@ -84,6 +85,7 @@ def detail(doc: Document, level: str) -> dict[str, Any]:
         "workflow_version_id": doc.workflow_version_id,
         "certificate_version_id": doc.certificate_version_id, "round": doc.round,
         "closed_reason": doc.closed_reason, "retain_until": doc.retain_until,
+        "block_download": bool(doc.classification.policy.get("block_download")),
     }  # fmt: skip
     return out
 
@@ -200,7 +202,7 @@ def get_document(doc_id: uuid.UUID, actor: CurrentActor, db: Db) -> dict[str, An
     doc = access.document(db, actor, doc_id, "metadata")
     level = access.level(db, actor, doc)
     if level != "metadata":
-        audit.record(db, actor, "document.viewed", "document", doc.id)
+        audit.record_view(db, actor, doc.id)
     return detail(doc, level)
 
 
@@ -234,6 +236,10 @@ def patch_document(
         changes["classification_id"] = found.id
     if "metadata" in changes:
         changes["doc_metadata"] = changes.pop("metadata") or {}
+    if changes.get("department_id"):
+        dept = db.get(Department, changes["department_id"])
+        if dept is None or dept.org_id != doc.org_id:
+            raise not_found("Department")
     if changes.get("due_at") and changes["due_at"].tzinfo is None:
         raise invalid("due_at", "The deadline needs a time zone.")
     before = {k: getattr(doc, k) for k in changes}
@@ -266,6 +272,7 @@ def extract(doc_id: uuid.UUID, body: PagesBody, actor: CurrentActor, db: Db) -> 
     """Copy selected pages to a new draft. The source document does not change."""
     actor.require("document.create")
     doc = access.document(db, actor, doc_id, "view")
+    access.may_download(actor, doc)  # the copy would belong to the caller
     assert doc.current_version is not None
     data = storage.load(doc.current_version.blob)
     _, out = sandbox.run("edit_pages", data, pages=[p.model_dump() for p in body.pages],
@@ -375,10 +382,11 @@ def content(
     if version is None:
         raise not_found("Version")
     if download:
-        if doc.classification.policy.get("block_download") and doc.owner_id != actor.user_id:
-            raise forbidden(f"“{doc.classification.name}” documents cannot be downloaded.")
+        access.may_download(actor, doc)
         audit.record(db, actor, "document.downloaded", "document", doc.id, version=number,
                      sha256=version.sha256)  # fmt: skip
+    else:
+        audit.record_view(db, actor, doc.id)
     return pdf_response(version.blob, f"{doc.title}.pdf", range_header=range_header,
                         inline=not download)  # fmt: skip
 

@@ -46,11 +46,11 @@ from . import (
     integrations,
     jobs,
     notify,
-    scanning,
     storage,
     trust,
     values,
 )
+from .branding import uploaded_logo
 
 DEFAULT_CONSENT = (
     "I agree to use electronic records and signatures for this document. I can open and keep a "
@@ -198,12 +198,8 @@ def send(db: Session, doc: Document, actor: Actor) -> None:
 
 
 def _stamp(org: Organization, f: DocumentField) -> str | None:
-    logo = (org.settings.get("branding") or {}).get("logo_url") or ""
-    if f.type == "stamp" and logo.startswith(("data:image/png", "data:image/jpeg")):
-        return base64.b64encode(
-            scanning.signature_image(base64.b64decode(logo.split(",", 1)[1]))
-        ).decode()
-    return None
+    logo = uploaded_logo(org) if f.type == "stamp" else None
+    return base64.b64encode(logo).decode() if logo else None
 
 
 def reopen(db: Session, doc: Document, actor: Actor) -> None:
@@ -421,6 +417,12 @@ def refuse(db: Session, doc: Document, s: Signer, action: str, comment: str,
     _finish(db, doc, s, task, action, None, sub, sha, sha, now, outcome=DECISIONS[action])
 
 
+def is_mandated(db: Session, doc: Document, r: Recipient) -> bool:
+    """True when the workflow, and not the sender, chose this person."""
+    graph = Engine.load(db, doc, system_actor(doc.org_id)).graph
+    return any(p.key == r.role_key and p.resolve != "ask" for p in graph.participants)
+
+
 def delegate(db: Session, doc: Document, r: Recipient, to: User, actor: Actor, reason: str) -> None:
     """Hand an open task to a colleague, who signs in their own name."""
     task = open_task(db, r)
@@ -462,6 +464,7 @@ def digital_prepare(
     open_task(db, s.recipient)
     now = values.utcnow()
     evidence = trust.check_signer(db, doc.org_id, cert, chain)
+    match = _certificate_match(db, doc, s.recipient, cert)
     with db.begin_nested() as undo:
         drawn, method, field = _collect(db, doc, s, sub, now)
         filled = {str(f.id): f.value for f in doc.fields if f.filled_at == now}
@@ -495,13 +498,38 @@ def digital_prepare(
             "evidence": vars(evidence),
             "info": {"subject": subject, "issuer": cert.issuer.rfc4514_string(),
                      "serial": format(cert.serial_number, "x"),
-                     "not_after": cert.not_valid_after_utc.isoformat()},
+                     "not_after": cert.not_valid_after_utc.isoformat(), "email_match": match},
+            "attachments": _attached(db, s.recipient),
         },
     )  # fmt: skip
     db.add(row)
     db.flush()
     return {"session_id": row.id, "to_be_signed": base64.b64encode(attrs).decode(),
             "hash_algorithm": "SHA-256", "expires_at": row.expires_at}  # fmt: skip
+
+
+def _attached(db: Session, r: Recipient) -> dict[str, str]:
+    rows = db.scalars(select(DocumentAttachment).where(DocumentAttachment.recipient_id == r.id))
+    return {str(a.field_id): str(a.blob_id) for a in rows}
+
+
+def _certificate_match(db: Session, doc: Document, r: Recipient, cert: x509.Certificate) -> str:
+    """Compare the addresses in the certificate with the person who was asked to sign.
+
+    A trusted authority says who owns the certificate, not that this is the invited person.
+    """
+    names = trust.addresses(cert)
+    if not names:
+        return "not_stated"
+    if r.email.lower() in names:
+        return "same"
+    org = db.get_one(Organization, doc.org_id)
+    if org.settings.get("certificate_email_must_match", True):
+        raise invalid(
+            "certificate_other_person",
+            f"This certificate belongs to {names[0]}, but {r.email} was asked to sign.",
+        )
+    return "different"
 
 
 def _prepared(doc: Document) -> bool:
@@ -525,6 +553,8 @@ def digital_complete(
     if row.base_version_id != base.id:
         raise conflict("document_changed", "Someone else signed in the meantime. Start again.")
     st = row.state
+    if st["attachments"] != _attached(db, s.recipient):
+        raise conflict("document_changed", "An attachment was changed meanwhile. Start again.")
     place = cms.Placeholder(bytes.fromhex(st["digest"]), st["start"], st["end"])
     prepared = storage.load(row.blob)
     if cms.digest_file(prepared, place) != place.document_digest:

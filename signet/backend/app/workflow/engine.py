@@ -69,13 +69,21 @@ def build_context(db: Session, doc: Document) -> dict[str, Any]:
 
 
 def resolve_participants(db: Session, doc: Document, graph: Graph) -> None:
-    """Turn dynamic participants (manager, department head, group) into recipients."""
-    have = {r.role_key for r in doc.recipients if r.status not in GONE}
+    """Turn dynamic participants (manager, department head, group) into recipients.
+
+    The sender chooses people only for "ask". Everybody else is decided here, on every round, so
+    nobody can put a friend in the place of the approver that the workflow demands.
+    """
+    have: dict[str, list[Recipient]] = {}
+    for r in doc.recipients:
+        if r.status not in GONE:
+            have.setdefault(r.role_key, []).append(r)
     actions = {
         key: ACTION[n.type] for n in graph.nodes if n.type in HUMAN for key in n.config.participants
     }
     for position, p in enumerate(graph.participants, 1):
-        if p.key in have:
+        present = have.get(p.key, [])
+        if p.resolve == "ask" and present:
             continue
         users: list[User | None] = []
         if p.resolve == "requestor":
@@ -96,7 +104,16 @@ def resolve_participants(db: Session, doc: Document, graph: Graph) -> None:
         found = [u for u in users if u and u.org_id == doc.org_id and u.status == "active"]
         if not found:
             raise invalid("participant_missing", f"Choose a person for “{p.label}”.")
+        demanded = {u.id for u in found}
+        if wrong := [r.name for r in present if r.user_id not in demanded]:
+            raise invalid(
+                "participant_fixed",
+                f"The workflow decides who acts as “{p.label}”. Remove {', '.join(wrong)}.",
+            )
+        already = {r.user_id for r in present}
         for u in found:
+            if u.id in already:
+                continue
             db.add(
                 Recipient(
                     org_id=doc.org_id, document_id=doc.id, role_key=p.key, name=u.full_name,

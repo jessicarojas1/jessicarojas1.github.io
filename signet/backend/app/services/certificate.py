@@ -22,6 +22,8 @@ from app.models import AuditEvent, Document, DocumentVersion, Organization, Sign
 from app.pdf.render import FONT, FONT_BOLD, register_fonts
 from app.workflow.calendar import org_zone
 
+from .branding import DEFAULT_ACCENT, heading_on_white, pdf_logo
+
 METHODS = {
     "account": "Signed in to an account", "password": "Password sign-in", "sso": "Single sign-on",
     "emergency": "Emergency account", "link": "Personal emailed link only",
@@ -52,12 +54,19 @@ LABELS = {
 }  # fmt: skip
 
 
+MATCHES = {
+    "same": "The certificate names the invited email address",
+    "different": "The certificate names another email address than the invited one",
+    "not_stated": "The certificate names no email address",
+}
+
+
 def build(db: Session, doc: Document, final: DocumentVersion, completed: datetime) -> bytes:
     register_fonts()
     org = db.get_one(Organization, doc.org_id)
     zone = org_zone(org)
     brand = org.settings.get("branding") or {}
-    accent = colors.HexColor(brand.get("accent") or "#1d4ed8")
+    accent = colors.HexColor(heading_on_white(brand.get("accent") or DEFAULT_ACCENT))
     base = ParagraphStyle("b", fontName=FONT, fontSize=8, leading=11)
     small = ParagraphStyle("s", parent=base, fontSize=7, leading=9.5)
     head = ParagraphStyle("h", parent=base, fontName=FONT_BOLD, fontSize=10.5, leading=15,
@@ -84,8 +93,10 @@ def build(db: Session, doc: Document, final: DocumentVersion, completed: datetim
     qrcode.make(verify, box_size=6, border=1).save(qr, "PNG")
     qr.seek(0)
     name = brand.get("display_name") or org.name
+    logo = pdf_logo(org, 60 * mm, 12 * mm)
     top = Table([[p("Certificate of Completion", title), Image(qr, 24 * mm, 24 * mm)],
-                 [p(name), ""]], colWidths=[148 * mm, 26 * mm])  # fmt: skip
+                 [[*([logo, Spacer(1, 4)] if logo else []), p(name)], ""]],
+                colWidths=[148 * mm, 26 * mm])  # fmt: skip
     top.setStyle([("SPAN", (1, 0), (1, 1)), ("VALIGN", (0, 0), (-1, -1), "TOP")])
     story: list[Any] = [
         top, p("Document", head),
@@ -112,6 +123,8 @@ def build(db: Session, doc: Document, final: DocumentVersion, completed: datetim
         if e.certificate:
             items += [("Certificate", e.certificate["subject"]),
                       ("Issued by", e.certificate["issuer"])]  # fmt: skip
+            if (match := e.certificate.get("email_match")) in MATCHES:
+                items.append(("Address check", MATCHES[match]))
         if e.consent_hash:
             items.append(("Electronic consent", f"Given. Disclosure SHA-256 {e.consent_hash}"))
         if e.comment:

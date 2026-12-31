@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import logging
+import re
 import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -12,7 +14,7 @@ from urllib.parse import urlencode
 from zoneinfo import available_timezones
 
 import jwt
-from fastapi import APIRouter, Cookie, Header, Request, Response
+from fastapi import APIRouter, Cookie, Header, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import delete, func, select
@@ -40,6 +42,8 @@ from .deps import CurrentActor, Db, client_ip, rate_limit, recorded_ip
 router = APIRouter(prefix="/api/v1", tags=["auth"])
 COOKIE = "__Host-signet_refresh" if settings.secure_cookies else "signet_refresh"
 PASSWORD_MIN = 14
+SSO_ERRORS = {"sso_off", "sso_unavailable", "sso_mfa", "sso_link", "sso_no_account", "sso_disabled"}
+log = logging.getLogger("signet.auth")
 
 
 def _set_cookie(response: Response, token: str) -> None:
@@ -141,17 +145,36 @@ def _discover() -> dict[str, Any]:
     return got.json()
 
 
+def _sso_failed(exc: AppError) -> RedirectResponse:
+    """People see these answers in the address bar's page, so show the sign-in page instead."""
+    log.warning("single sign-on failed", extra={"code": exc.code})
+    code = exc.code if exc.code in SSO_ERRORS else "sso"
+    return RedirectResponse(f"/login?error={code}", 303)
+
+
+def _inside(path: str) -> str:
+    """Only a path of this app. Anything a browser could read as another site becomes "/"."""
+    return path if re.fullmatch(r"/(?![/\\\\])[\w\-./?=&%]*", path) else "/"
+
+
 @router.get("/auth/sso/start")
-def sso_start(request: Request, db: Db) -> RedirectResponse:
+def sso_start(
+    request: Request, db: Db, then: Annotated[str, Query(max_length=500)] = "/"
+) -> RedirectResponse:
     rate_limit(f"sso:{client_ip(request)}", 30)
-    meta = _discover()
+    try:
+        meta = _discover()
+    except AppError as exc:
+        return _sso_failed(exc)
     state, nonce, verifier = new_token(), new_token(), secrets.token_urlsafe(48)
     now = datetime.now(UTC)
     db.execute(delete(LoginState).where(LoginState.expires_at < now))
     db.add(
         LoginState(
             state_hash=digest(state), expires_at=now + timedelta(minutes=10),
-            secret=seal_json({"nonce": nonce, "verifier": verifier}, "oidc-state"),
+            secret=seal_json(
+                {"nonce": nonce, "verifier": verifier, "then": _inside(then)}, "oidc-state"
+            ),
         )
     )  # fmt: skip
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=")
@@ -183,7 +206,17 @@ def sso_callback(
         return RedirectResponse("/login?error=sso", 303)
     assert row is not None
     saved = open_json(row.secret, "oidc-state")
-    db.delete(row)
+    db.delete(row)  # used once, also when the rest fails
+    try:
+        with db.begin_nested():
+            return _finish_sso(request, db, saved, code)
+    except AppError as exc:
+        return _sso_failed(exc)
+
+
+def _finish_sso(
+    request: Request, db: Session, saved: dict[str, Any], code: str
+) -> RedirectResponse:
     meta = _discover()
     got = outbound.request(
         "POST", meta["token_endpoint"], trusted=True,
@@ -194,7 +227,7 @@ def sso_callback(
         },
     )  # fmt: skip
     if got.status_code != 200:
-        return RedirectResponse("/login?error=sso", 303)
+        raise AppError(502, "sso_unavailable", "The identity provider refused the sign-in.")
     keys = outbound.request("GET", meta["jwks_uri"], trusted=True).json()
     claims = verify_id_token(got.json().get("id_token", ""), keys, meta["issuer"], saved["nonce"])
     user = _sso_user(db, claims, request)
@@ -204,7 +237,7 @@ def sso_callback(
     del token  # the page exchanges the refresh cookie, so no token is placed in a URL
     audit.record(db, _attempt_actor(user, request, "sso"), "auth.signed_in", "user", user.id,
                  amr=claims.get("amr"))  # fmt: skip
-    response = RedirectResponse("/", 303)
+    response = RedirectResponse(_inside(saved.get("then", "/")), 303)
     _set_cookie(response, refresh_token)
     response.delete_cookie("signet_sso", path="/api/v1/auth/sso")
     return response
@@ -225,7 +258,7 @@ def verify_id_token(token: str, jwks: dict[str, Any], issuer: str, nonce: str) -
         raise sessions.unauthorized("Single sign-on could not be verified.")
     need = settings.oidc_required_amr
     if need and need not in (claims.get("amr") or []):
-        raise sessions.unauthorized("Your organization requires multifactor authentication.")
+        raise AppError(401, "sso_mfa", "Your organization requires multifactor authentication.")
     return claims
 
 
@@ -236,16 +269,25 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
     if user is None and email:
         user = db.scalars(select(User).where(func.lower(User.email) == email)).first()
         if user is not None:
+            if claims.get("email_verified") is False:
+                raise AppError(403, "sso_link", "The identity provider did not verify this email.")
             # An existing local account is linked only when an administrator allowed it.
             if user.external_subject or not user.prefs.get("sso_link_allowed"):
-                raise forbidden(
-                    "This email already has an account. Ask an administrator to link it."
-                )
+                raise AppError(
+                    403, "sso_link",
+                    "This email already has an account. Ask an administrator to link it.",
+                )  # fmt: skip
             user.external_subject = subject
+            audit.record(
+                db, _attempt_actor(user, request, "sso"), "user.sso_linked", "user", user.id
+            )
     if user is None:
         orgs = db.scalars(select(Organization).limit(2)).all()
         if not settings.oidc_auto_provision or not email or len(orgs) != 1:
-            raise forbidden("You do not have an account here. Ask an administrator for access.")
+            raise AppError(
+                403, "sso_no_account",
+                "You do not have an account here. Ask an administrator for access.",
+            )  # fmt: skip
         user = User(org_id=orgs[0].id, email=email, full_name=claims.get("name") or email,
                     first_name=claims.get("given_name"), last_name=claims.get("family_name"),
                     job_title=claims.get("jobTitle"), external_subject=subject)  # fmt: skip
@@ -256,14 +298,16 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
             db.add(UserRole(org_id=user.org_id, user_id=user.id, role_id=role))
         audit.record(db, _attempt_actor(user, request, "sso"), "user.provisioned", "user", user.id)
     if user.status != "active":
-        raise forbidden("This account is disabled.")
-    _sync_groups(db, user, claims.get(settings.oidc_groups_claim))
+        raise AppError(403, "sso_disabled", "This account is disabled.")
+    if changed := _sync_groups(db, user, claims.get(settings.oidc_groups_claim)):
+        audit.record(db, _attempt_actor(user, request, "sso"), "user.groups_synced", "user",
+                     user.id, **changed)  # fmt: skip
     return user
 
 
-def _sync_groups(db: Session, user: User, names: Any) -> None:
+def _sync_groups(db: Session, user: User, names: Any) -> dict[str, list[str]] | None:
     if not isinstance(names, list):
-        return  # the claim is missing or too large to be included: keep what we have
+        return None  # the claim is missing or too large to be included: keep what we have
     linked = {
         g.id: g.external_id
         for g in db.scalars(
@@ -281,6 +325,10 @@ def _sync_groups(db: Session, user: User, names: Any) -> None:
                 GroupMember.user_id == user.id, GroupMember.group_id.in_(gone)
             )
         )
+    joined = wanted - current
+    if not joined and not gone:
+        return None
+    return {"joined": sorted(map(str, joined)), "left": sorted(map(str, gone))}
 
 
 # ------------------------------------------------------------------ own account
@@ -338,6 +386,34 @@ def check_password_strength(password: str, user: User) -> None:
     lowered = password.lower()
     if len(set(password)) < 6 or user.email.split("@")[0].lower() in lowered:
         raise invalid("weak_password", "Choose a password that is harder to guess.")
+
+
+class PasswordLink(BaseModel):
+    token: str = Field(max_length=2000)
+    new: str = Field(min_length=PASSWORD_MIN, max_length=256)
+
+
+@router.post("/auth/password", status_code=204)
+def choose_password(body: PasswordLink, request: Request, db: Db) -> None:
+    """Set a password with an emailed link."""
+    rate_limit(f"password-link:{client_ip(request)}", 10)
+    expired = AppError(410, "link_expired", "This link was used or has expired. Ask for a new one.")
+    try:
+        claims = sessions.decode("password", body.token)
+    except AppError as exc:
+        raise expired from exc
+    user = db.scalars(
+        select(User).where(User.id == uuid.UUID(claims["sub"])).with_for_update()
+    ).first()
+    if (user is None or user.status != "active" or user.external_subject
+            or not settings.local_login or claims.get("state") != sessions.password_state(user)):  # fmt: skip
+        raise expired
+    check_password_strength(body.new, user)
+    user.password_hash, user.must_change_password = hash_password(body.new), False
+    user.failed_logins, user.locked_until = 0, None
+    sessions.revoke_all(db, user.id)
+    audit.record(db, _attempt_actor(user, request, "password_link"), "user.password_changed",
+                 "user", user.id)  # fmt: skip
 
 
 @router.post("/me/password", status_code=204)

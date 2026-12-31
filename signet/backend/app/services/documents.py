@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import re
 import secrets
 import uuid
 from datetime import UTC, date, datetime
 from typing import Any
 
+import re2
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -27,7 +27,7 @@ from app.models import (
 )
 from app.pdf import sandbox
 
-from . import audit, scanning, storage
+from . import audit, scanning, storage, values
 
 EDITABLE = {"draft", "preparing", "ready_to_send", "changes_requested", "returned", "recalled"}
 
@@ -207,14 +207,12 @@ def check_field(field: dict[str, Any], pages: list[Any]) -> None:
 
 
 def check_pattern(pattern: str, label: str) -> None:
-    """Refuse patterns that could take exponential time on the server."""
-    risky = re.search(r"\([^)]*[+*}][^)]*\)\s*[+*{]", pattern) or re.search(r"\\\d", pattern)
     try:
-        re.compile(pattern)
-    except re.error as exc:
+        values.matches(pattern, "")
+    except re2.error as exc:
         raise invalid("field_pattern", f"The pattern of “{label}” is not valid.") from exc
-    if len(pattern) > 200 or risky:
-        raise invalid("field_pattern", f"The pattern of “{label}” is too complex.")
+    if len(pattern) > 200:
+        raise invalid("field_pattern", f"The pattern of “{label}” is too long.")
 
 
 def replace_fields(

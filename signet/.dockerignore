@@ -12,4 +12,7 @@
 !frontend/public/**
 !frontend/src/**
 !deploy/entrypoint.sh
+!deploy/backup-loop.sh
+!scripts/backup.sh
+!scripts/restore.sh
 **/__pycache__

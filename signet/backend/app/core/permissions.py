@@ -92,7 +92,7 @@ def _module(*names: str) -> set[str]:
 ROLES: dict[str, tuple[str, str, set[str]]] = {
     "super_administrator": (
         "Super Administrator", "Everything except opening other people's documents",
-        set(ALL) - {"document.view_all"},
+        set(ALL) - {"document.view_all", "document.view_department"},
     ),
     "system_administrator": (
         "System Administrator", "Runs the platform: health, jobs, settings, integrations",

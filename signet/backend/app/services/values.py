@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
+import re2
 from pydantic import ValidationError
 
 from app.core.errors import invalid
@@ -17,6 +17,15 @@ DATE_FORMATS = {
     "iso": "%Y-%m-%d", "us": "%m/%d/%Y", "eu": "%d/%m/%Y", "medium": "%d %b %Y",
     "long": "%d %B %Y",
 }  # fmt: skip
+
+
+QUIET = re2.Options()
+QUIET.log_errors = False  # patterns may contain customer data
+
+
+def matches(pattern: str, text: str) -> bool:
+    """RE2 needs time in proportion to the text, whatever the pattern is."""
+    return re2.compile(pattern, QUIET).fullmatch(text) is not None
 
 
 def logic_of(config: dict[str, Any], name: str) -> Logic | None:
@@ -109,7 +118,7 @@ def clean(field: DocumentField, raw: Any) -> str | None:
             raise bad("enter a valid date.") from exc
     if field.type == "dropdown" and text not in config.get("options", []):
         raise bad("choose one of the options.")
-    if (pattern := config.get("pattern")) and not re.fullmatch(pattern, text[:500]):
+    if (pattern := config.get("pattern")) and not matches(pattern, text):
         raise bad(config.get("pattern_message") or "this is not in the expected format.")
     return text
 
@@ -147,7 +156,8 @@ def collect(
                 total = calculate(str(f.config.get("formula") or ""), values)
             except CalcError as exc:
                 raise invalid("field_formula", f"“{f.label or f.key}”: {exc}") from exc
-            places = int(f.config.get("decimals", 2))
+            places = f.config.get("decimals", 2)
+            places = min(max(places, 0), 10) if isinstance(places, int) else 2
             result[str(f.id)] = values[f.key] = None if total is None else f"{total:,.{places}f}"
     for f in fields:
         fid = str(f.id)

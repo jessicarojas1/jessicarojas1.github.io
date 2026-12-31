@@ -149,7 +149,7 @@ def test_existing_form_fields_are_detected(org, pdf):
 @pytest.mark.parametrize("bad, code", [
     ({"page": 7}, "field_page"), ({"x": 0.9}, "field_bounds"), ({"w": 0}, "field_bounds"),
     ({"type": "nonsense"}, "field_type"), ({"type": "dropdown"}, "field_options"),
-    ({"config": {"pattern": "(a+)+$"}}, "field_pattern"),
+    ({"config": {"pattern": "(a)\\1"}}, "field_pattern"),
     ({"config": {"pattern": "("}}, "field_pattern"),
     ({"recipient_id": "00000000-0000-0000-0000-000000000000"}, "field_recipient"),
 ])  # fmt: skip

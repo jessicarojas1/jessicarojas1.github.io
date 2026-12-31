@@ -10,7 +10,9 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
+from asn1crypto import core as asn1_core
 from asn1crypto import crl as asn1_crl
 from asn1crypto import ocsp as asn1_ocsp
 from asn1crypto import tsp
@@ -116,6 +118,20 @@ def der64(cert: x509.Certificate) -> str:
     return base64.b64encode(cert.public_bytes(Encoding.DER)).decode()
 
 
+def addresses(cert: x509.Certificate) -> list[str]:
+    """Email addresses and user principal names in the certificate, in lower case."""
+    out = [str(a.value) for a in cert.subject.get_attributes_for_oid(x509.NameOID.EMAIL_ADDRESS)]
+    try:
+        san = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+    except x509.ExtensionNotFound:
+        return [a.lower() for a in out]
+    out += san.get_values_for_type(x509.RFC822Name)
+    for other in san.get_values_for_type(x509.OtherName):
+        if other.type_id.dotted_string == "1.3.6.1.4.1.311.20.2.3":  # user principal name
+            out.append(str(asn1_core.UTF8String.load(other.value).native))
+    return [a.lower() for a in out]
+
+
 def anchors(db: Session, org_id: uuid.UUID) -> tuple[list[x509.Certificate], ...]:
     rows = db.scalars(select(TrustedCertificate).where(TrustedCertificate.org_id == org_id)).all()
 
@@ -186,7 +202,10 @@ def check_signer(
 def _collect(child: x509.Certificate, parent: x509.Certificate, out: Evidence) -> None:
     def fetch(method: str, url: str, **kw: Any) -> bytes | None:
         try:
-            got = outbound.request(method, url, trusted=True, schemes=("https", "http"),
+            # The addresses come from certificates, so private hosts need the operator's consent.
+            host = (urlsplit(url).hostname or "").lower()
+            internal = host in settings.internal_pki_hosts.lower().replace(" ", "").split(",")
+            got = outbound.request(method, url, trusted=internal, schemes=("https", "http"),
                                    timeout=10, **kw)  # fmt: skip
         except Exception as exc:  # any failure means unknown; the mode decides what follows
             log.warning("revocation source unavailable", extra={"error": type(exc).__name__})

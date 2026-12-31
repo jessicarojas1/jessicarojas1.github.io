@@ -43,6 +43,8 @@ def _out(d: WorkflowDefinition, *, graphs: bool = False) -> dict[str, Any]:
         "active": d.active, "updated_at": d.updated_at,
         "published": {"id": live.id, "number": live.number, "at": live.published_at}
         if live else None,
+        "asks": [{"key": p["key"], "label": p["label"]} for p in live.graph["participants"]
+                 if p["resolve"] == "ask"] if live else [],
         "has_draft": draft is not None,
     }  # fmt: skip
     if graphs:

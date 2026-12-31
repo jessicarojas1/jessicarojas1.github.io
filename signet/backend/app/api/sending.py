@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -17,8 +18,9 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
+from app.core.context import Actor
 from app.core.crypto import keyed_digest
-from app.core.errors import conflict, forbidden, invalid, not_found
+from app.core.errors import AppError, conflict, forbidden, invalid, not_found
 from app.models import (
     GONE,
     AuditEvent,
@@ -30,12 +32,13 @@ from app.models import (
     User,
     WorkflowInstance,
     WorkflowTask,
+    WorkflowVersion,
 )
 from app.services import access, audit, documents, notify, signing, storage, trust
 from app.workflow.engine import day
 from app.workflow.lifecycle import IN_PROGRESS, move
 
-from .deps import CurrentActor, Db, requires, scoped
+from .deps import CurrentActor, Db, scoped
 from .documents import detail, recipient_out, summary
 from .idempotency import IdempotentRoute
 
@@ -109,7 +112,8 @@ def set_recipients(db: Db, doc: Document, body: list[RecipientBody]) -> None:
                             status="waiting", session_epoch=0)  # fmt: skip
             db.add(row)
         key = item.role_key or row.role_key or f"r_{row.id.hex[:12]}"
-        if key in keys:
+        same_before = item.id in current and current[item.id].role_key == key
+        if key in keys and not same_before:  # a group puts several people in one role
             raise invalid("duplicate_role", "Two recipients have the same role.")
         keys.add(key)
         if row.email and row.email != item.email:
@@ -151,7 +155,7 @@ def send(
         raise forbidden("This API credential needs the documents:send scope.")
     doc = access.document(db, actor, doc_id, "manage", lock=True)
     if body and body.workflow_version_id:
-        doc.workflow_version_id = body.workflow_version_id
+        _set_workflow(db, doc, actor, body.workflow_version_id)
     signing.send(db, doc, actor)
     return detail(doc, "manage")
 
@@ -172,20 +176,26 @@ class WorkflowBody(BaseModel):
     workflow_version_id: uuid.UUID | None
 
 
+def _set_workflow(db: Db, doc: Document, actor: Actor, version_id: uuid.UUID | None) -> None:
+    if version_id and version_id != doc.workflow_version_id:
+        version = db.get(WorkflowVersion, version_id)
+        if version is None or version.org_id != doc.org_id:
+            raise not_found("Workflow")
+        if version.status != "published":
+            raise conflict(
+                "workflow_inactive", "This workflow is no longer active. Choose another."
+            )
+        actor.require("workflow.view")
+    doc.workflow_version_id = version_id
+
+
 @router.put("/documents/{doc_id}/workflow")
 def choose_workflow(
     doc_id: uuid.UUID, body: WorkflowBody, actor: CurrentActor, db: Db
 ) -> dict[str, Any]:
-    from app.models import WorkflowVersion
-
     doc = access.document(db, actor, doc_id, "manage", lock=True)
     documents.require_editable(doc)
-    if body.workflow_version_id:
-        version = db.get(WorkflowVersion, body.workflow_version_id)
-        if version is None or version.org_id != doc.org_id or version.status != "published":
-            raise not_found("Workflow")
-        actor.require("workflow.view")
-    doc.workflow_version_id = body.workflow_version_id
+    _set_workflow(db, doc, actor, body.workflow_version_id)
     audit.record(db, actor, "document.workflow_chosen", "document", doc.id,
                  version=body.workflow_version_id)  # fmt: skip
     return detail(doc, "manage")
@@ -254,6 +264,8 @@ def reassign(
     r, to = db.get(Recipient, rid), db.get(User, body.user_id)
     if r is None or r.document_id != doc.id or to is None:
         raise not_found("Recipient")
+    if not actor.can("workflow.administer") and signing.is_mandated(db, doc, r):
+        raise forbidden("The workflow decides who does this. Ask a workflow administrator.")
     signing.delegate(db, doc, r, to, actor, body.reason)
     return detail(doc, access.level(db, actor, doc))
 
@@ -270,6 +282,8 @@ def correct(
     doc_id: uuid.UUID, rid: uuid.UUID, body: CorrectBody, actor: CurrentActor, db: Db
 ) -> dict[str, Any]:
     """Fix the address of an external recipient who has not opened the document yet."""
+    if actor.scopes is not None and "documents:send" not in actor.scopes:
+        raise forbidden("This API credential needs the documents:send scope.")
     access.document(db, actor, doc_id, "manage")
     doc = signing.lock(db, doc_id)
     r = db.get(Recipient, rid)
@@ -354,6 +368,8 @@ def validate(doc_id: uuid.UUID, actor: CurrentActor, db: Db) -> dict[str, Any]:
     doc = access.document(db, actor, doc_id, "view")
     assert doc.current_version is not None
     data = storage.load(doc.current_version.blob)  # fails when the bytes do not match the hash
+    if hashlib.sha256(data).hexdigest() != doc.current_version.sha256:
+        raise AppError(500, "integrity", "The stored file is not the one that was recorded.")
     result = trust.validate_pdf(db, doc.org_id, data)
     audit.record(db, actor, "document.validated", "document", doc.id)
     return {"sha256": doc.current_version.sha256, "stored_file_intact": True, **result}
@@ -365,8 +381,7 @@ def evidence(doc_id: uuid.UUID, actor: CurrentActor, db: Db) -> Response:
     doc = access.document(db, actor, doc_id, "view")
     if doc.completed_at is None:
         raise conflict("not_completed", "Evidence is available once the document is completed.")
-    if doc.classification.policy.get("block_download") and doc.owner_id != actor.user_id:
-        raise forbidden(f"“{doc.classification.name}” documents cannot be downloaded.")
+    access.may_download(actor, doc)
     signed = db.scalars(select(SignatureEvent).where(SignatureEvent.document_id == doc.id)
                         .order_by(SignatureEvent.occurred_at))  # fmt: skip
     events = [{c.name: getattr(e, c.name) for c in SignatureEvent.__table__.columns}
@@ -526,10 +541,11 @@ def mark_read(body: ReadBody, actor: CurrentActor, db: Db) -> None:
 
 @router.get("/people")
 def people(
-    actor: Annotated[Any, Depends(requires("signing.act"))], db: Db,
-    q: Annotated[str, Query(min_length=2, max_length=100)],
-) -> list[dict[str, Any]]:  # fmt: skip
-    """Find colleagues to add as recipients. Only what a recipient picker needs."""
+    actor: CurrentActor, db: Db, q: Annotated[str, Query(min_length=2, max_length=100)]
+) -> list[dict[str, Any]]:
+    """Find colleagues for a recipient picker or a report filter. Only what these need."""
+    if not actor.can("report.view"):
+        actor.require("signing.act")
     pattern = "%" + q.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
     rows = db.scalars(
         select(User).where(User.org_id == actor.org_id, User.status == "active",

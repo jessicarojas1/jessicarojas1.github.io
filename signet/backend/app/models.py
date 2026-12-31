@@ -785,6 +785,7 @@ class AuditHead(Base):
     org_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organizations.id"), primary_key=True)
     seq: Mapped[int] = mapped_column(BigInteger)
     hash: Mapped[str]
+    mac: Mapped[str]
 
 
 class AuditEvent(Id, Base):

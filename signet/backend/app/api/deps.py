@@ -25,7 +25,11 @@ Db = Annotated[Session, Depends(get_db, scope="function")]
 def client_ip(request: Request) -> str | None:
     """Take the address our own proxies saw. Values further left are set by the client."""
     if settings.trusted_proxies:
-        chain = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p]
+        chain = [
+            p.strip()
+            for p in ",".join(request.headers.getlist("x-forwarded-for")).split(",")
+            if p.strip()
+        ]
         if len(chain) >= settings.trusted_proxies:
             return chain[-settings.trusted_proxies]
     return request.client.host if request.client else None
@@ -75,6 +79,20 @@ def current_actor(request: Request, db: Db) -> Actor:
         rate_limit(f"user:{user.id}", settings.rate_limit_per_minute)
     scope_to_org(db, actor.org_id)
     return actor
+
+
+def has_valid_token(authorization: str) -> bool:
+    """A cheap check before a large body is read. The route still authorizes the request."""
+    scheme, _, token = authorization.partition(" ")
+    if token.startswith("sgn_"):
+        with system_session() as db:
+            row = db.query(ApiCredential).filter_by(token_hash=digest(token)).one_or_none()
+            return row is not None and not row.revoked_at and row.expires_at > datetime.now(UTC)
+    try:
+        sessions.decode("signer" if scheme.lower() == "signer" else "access", token)
+    except AppError:
+        return False
+    return True
 
 
 def _api_actor(db: Session, token: str, info: dict[str, str | None]) -> Actor:

@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-import io
 import re
 import socket
 import struct
 
-from PIL import Image
-
 from app.core.config import settings
 from app.core.errors import AppError, invalid
+from app.pdf import sandbox
 
 ATTACHMENT_TYPES: dict[str, tuple[str, tuple[bytes, ...]]] = {
     "pdf": ("application/pdf", (b"%PDF-",)),
@@ -78,29 +76,9 @@ def malware(data: bytes) -> None:
 
 
 def signature_image(data: bytes) -> bytes:
-    """Decode and re-encode an image, which drops metadata and anything hidden in the file."""
+    """A clean PNG of an uploaded signature or logo. Decoding happens in the sandbox."""
     if len(data) > 2 * 1024 * 1024:
-        raise invalid("image_size", "Signature images can be at most 2 MB.")
-    try:
-        with Image.open(io.BytesIO(data), formats=["PNG", "JPEG"]) as img:
-            if img.width > 4000 or img.height > 4000 or img.width < 10 or img.height < 5:
-                raise invalid("image_size", "Use an image between 10 and 4000 pixels wide.")
-            rgba = img.convert("RGBA")
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
-        raise invalid("image_type", "Use a PNG or JPEG image.") from exc
-    colors = rgba.convert("RGB").getextrema()
-    if rgba.getchannel("A").getextrema()[1] == 0 or (
-        rgba.getchannel("A").getextrema()[0] == 255 and all(lo == hi for lo, hi in colors)
-    ):
-        raise invalid("image_blank", "The signature is blank.")
-    # Cut the empty margin, so the mark fills its field instead of printing tiny.
-    ink = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
-    ink.alpha_composite(rgba)
-    box = ink.convert("L").point(lambda v: 255 if v < 245 else 0).getbbox()
-    if box is None:
-        raise invalid("image_blank", "The signature is blank.")
-    rgba = rgba.crop(box)
-    rgba.thumbnail((1200, 600))
-    out = io.BytesIO()
-    rgba.save(out, "PNG")
-    return out.getvalue()
+        raise invalid("image_size", "Images can be at most 2 MB.")
+    _, out = sandbox.run("clean_image", data, want_output=True)
+    assert out is not None
+    return out

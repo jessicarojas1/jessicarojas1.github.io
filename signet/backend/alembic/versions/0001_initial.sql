@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS audit_heads (
 	org_id UUID NOT NULL,
 	seq BIGINT NOT NULL,
 	hash TEXT NOT NULL,
+	mac TEXT NOT NULL,
 	CONSTRAINT pk_audit_heads PRIMARY KEY (org_id),
 	CONSTRAINT fk_audit_heads_org_id FOREIGN KEY(org_id) REFERENCES organizations (id)
 );

@@ -11,9 +11,12 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.context import Actor
 from app.core.crypto import digest, new_token
 from app.core.errors import AppError
 from app.models import AuthSession, User
+
+from . import audit
 
 ALGORITHM = "HS256"
 ROTATION_GRACE = timedelta(seconds=10)
@@ -40,6 +43,11 @@ def decode(kind: str, token: str) -> dict[str, Any]:
         )  # fmt: skip
     except jwt.InvalidTokenError as exc:
         raise unauthorized() from exc
+
+
+def password_state(user: User) -> str:
+    """Changes with the password and the address, which ends every link sent before."""
+    return digest(f"{user.id}|{user.email}|{user.password_hash or ''}")[:32]
 
 
 def open_session(
@@ -83,6 +91,10 @@ def rotate(db: Session, refresh: str) -> tuple[User, str, str]:
         # Two tabs refreshing together are normal; the same token much later is theft.
         if row.rotated_at is None or now - row.rotated_at > ROTATION_GRACE:
             row.revoked_at = row.revoked_at or now
+            owner = db.get_one(User, row.user_id)
+            audit.record(db, Actor(org_id=owner.org_id, type="user", id=str(owner.id),
+                                   label=owner.email, user_id=owner.id, ip=row.ip, auth="refresh"),
+                         "auth.stolen_token_refused", "user", owner.id, session=row.id)  # fmt: skip
             db.commit()
             raise unauthorized("Your session has ended. Sign in again.")
         raise AppError(409, "refresh_race", "Another tab refreshed this session. Retry.")

@@ -126,6 +126,10 @@ def _find_active(pdf: pikepdf.Pdf, remove: bool = False) -> list[str]:
                 found.add(key[1:])
                 if remove:
                     del obj[key]
+        if "/EF" in obj:  # a file specification with contents, wherever it hangs
+            found.add("EmbeddedFiles")
+            if remove:
+                del obj["/EF"]
         if "/XFA" in obj:
             found.add("XFA")
             if remove:
@@ -722,10 +726,37 @@ def extract_text(d: Path, *, max_chars: int = 400_000) -> dict[str, Any]:
     return {"text": " ".join(parts)[:max_chars].replace("\x00", "")}
 
 
+def clean_image(d: Path) -> None:
+    """Decode and re-encode a picture, which drops metadata and anything hidden in the file."""
+    from PIL import Image
+
+    try:
+        with Image.open(d / "in.pdf", formats=["PNG", "JPEG"]) as img:
+            if img.width > 4000 or img.height > 4000 or img.width < 10 or img.height < 5:
+                raise PdfProblem("image_size", "Use an image between 10 and 4000 pixels wide.")
+            rgba = img.convert("RGBA")
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise PdfProblem("image_type", "Use a PNG or JPEG image.") from exc
+    colors = rgba.convert("RGB").getextrema()
+    if rgba.getchannel("A").getextrema()[1] == 0 or (
+        rgba.getchannel("A").getextrema()[0] == 255 and all(lo == hi for lo, hi in colors)
+    ):
+        raise PdfProblem("image_blank", "The image is blank.")
+    # Cut the empty margin, so the mark fills its field instead of printing tiny.
+    ink = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+    ink.alpha_composite(rgba)
+    box = ink.convert("L").point(lambda v: 255 if v < 245 else 0).getbbox()
+    if box is None:
+        raise PdfProblem("image_blank", "The image is blank.")
+    rgba = rgba.crop(box)
+    rgba.thumbnail((1200, 600))
+    rgba.save(d / "out.pdf", "PNG")
+
+
 OPERATIONS = {
     f.__name__: f
     for f in (
         inspect, edit_pages, merge, prepare, fill, check_text, prepare_signature, add_dss,
-        validate, flatten, extract_text,
+        validate, flatten, extract_text, clean_image,
     )
 }  # fmt: skip

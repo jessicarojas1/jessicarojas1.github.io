@@ -41,12 +41,12 @@ from app.models import (
     UserPermission,
     UserRole,
 )
-from app.services import access, audit, documents, sessions
+from app.services import access, audit, documents, notify, sessions
 from app.services.notify import TEMPLATES
 from app.services.signing import DEFAULT_CONSENT
 
 from .auth import PASSWORD_MIN, check_password_strength
-from .deps import CurrentActor, Db, people_only, requires
+from .deps import CurrentActor, Db, people_only, rate_limit, requires
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"], dependencies=[Depends(people_only)])
 SUPER = "super_administrator"
@@ -73,6 +73,7 @@ def user_out(u: User) -> dict[str, Any]:
         "department_id": u.department_id, "department": u.department.name if u.department else None,
         "manager_id": u.manager_id, "status": u.status, "kind": u.kind, "timezone": u.timezone,
         "last_login_at": u.last_login_at, "sso": u.external_subject is not None,
+        "sso_link_allowed": bool(u.prefs.get("sso_link_allowed")),
         "roles": [{"id": r.id, "key": r.key, "name": r.name} for r in u.roles],
     }  # fmt: skip
 
@@ -148,6 +149,14 @@ def update_user(user_id: uuid.UUID, body: UserBody, actor: can("user.manage"), d
     user = _own(db, User, user_id, actor, "User")
     _guard_super(db, actor, user)
     _check_refs(db, actor, body, user.id)
+    if (body.email.lower(), body.kind) != (user.email, user.kind) or (
+        body.allow_sso_link and not user.prefs.get("sso_link_allowed")
+    ):
+        _guard_identity(db, actor, user)
+    if user.id == actor.user_id and body.department_id != user.department_id and actor.can(
+            "document.view_department"):  # fmt: skip
+        raise conflict("self", "Your department decides which documents you can open. Ask another "
+                               "administrator to change it.")  # fmt: skip
     before = user_out(user)
     for key, value in body.model_dump(exclude={"allow_sso_link"}).items():
         setattr(user, key, value.lower() if key == "email" else value)
@@ -165,6 +174,13 @@ def _is_super(db: Session, user_id: uuid.UUID) -> bool:
 def _guard_super(db: Session, actor: Actor, user: User) -> None:
     if _is_super(db, user.id) and SUPER not in actor.role_keys:
         raise forbidden("Only a super administrator can change a super administrator.")
+
+
+def _guard_identity(db: Session, actor: Actor, user: User) -> None:
+    """Whoever sets the password, address or sign-in method of an account can become its owner."""
+    if SUPER not in actor.role_keys and access.effective(db, user)[0] - actor.permissions:
+        raise forbidden("This account has permissions that you do not have. Ask a super "
+                        "administrator to change how it signs in.")  # fmt: skip
 
 
 def _keep_one_super(db: Session, actor: Actor, losing: uuid.UUID) -> None:
@@ -212,11 +228,28 @@ def reset_password(user_id: uuid.UUID, body: ResetBody, actor: can("user.manage"
     if user.id == actor.user_id:
         raise conflict("self", "Change your own password from your profile.")
     _guard_super(db, actor, user)
+    _guard_identity(db, actor, user)
+    if user.external_subject:
+        raise conflict("sso_account", "This person signs in through your identity provider. Reset "
+                                      "the password there.")  # fmt: skip
     check_password_strength(body.temporary_password, user)
     user.password_hash, user.must_change_password = hash_password(body.temporary_password), True
     user.failed_logins, user.locked_until = 0, None
     sessions.revoke_all(db, user.id)
     audit.record(db, actor, "user.password_reset", "user", user.id)
+
+
+@router.post("/users/{user_id}/password-link", status_code=204)
+def send_password_link(user_id: uuid.UUID, actor: can("user.manage"), db: Db) -> None:
+    """Let the person choose a password through their own mailbox, so nobody else learns it."""
+    user = _own(db, User, user_id, actor, "User")
+    if user.external_subject or user.kind == "service" or not settings.local_login:
+        raise conflict("sso_account", "This account does not sign in with a password.")
+    if user.status != "active":
+        raise conflict("disabled", "This account is disabled.")
+    rate_limit(f"password-link:{user.id}", 3)
+    notify.password_link(db, user, new=user.password_hash is None)
+    audit.record(db, actor, "user.password_link_sent", "user", user.id)
 
 
 @router.delete("/users/{user_id}/sessions", status_code=204)
@@ -327,6 +360,7 @@ class ClassificationBody(BaseModel):
     allow_link_auth: bool = False
     restrict_to_participants: bool = False
     block_download: bool = False
+    block_export: bool = False
     allowed_departments: list[uuid.UUID] = Field(default_factory=list, max_length=200)
     confirm_cui_authorized: bool = False
 
@@ -398,6 +432,9 @@ def save_department(body: DepartmentBody, actor: can("user.structure"), db: Db,
         _own(db, BusinessUnit, body.business_unit_id, actor, "Business unit")
     if body.head_user_id:
         _own(db, User, body.head_user_id, actor, "User")
+        old = _own(db, Department, item_id, actor, "Department").head_user_id if item_id else None
+        if body.head_user_id == actor.user_id != old and not actor.can("user.roles"):
+            raise conflict("self", "You cannot make yourself the head of a department.")
     return {"id": _save(db, actor, Department, item_id, body.model_dump(), "Department").id}
 
 
@@ -434,6 +471,12 @@ def save_group(body: GroupBody, actor: can("user.structure"), db: Db,
             raise forbidden("You can only grant permissions that you have yourself.")
         if actor.user_id in body.member_ids:
             raise conflict("self", "You cannot add yourself to a group that has a role.")
+    if actor.user_id in body.member_ids and not actor.can("user.roles"):
+        # Documents can be shared with groups, so joining one can open documents.
+        joined = select(GroupMember.user_id).where(GroupMember.group_id == item_id,
+                                              GroupMember.user_id == actor.user_id)  # fmt: skip
+        if item_id is None or db.scalar(joined) is None:
+            raise conflict("self", "You cannot add yourself to a group.")
     people = set(db.scalars(select(User.id).where(User.org_id == actor.org_id,
                                                   User.id.in_(body.member_ids))))  # fmt: skip
     if people != set(body.member_ids):
@@ -694,6 +737,7 @@ class PolicyBody(BaseModel):
     public_verification: bool | None = None
     template_four_eyes: bool | None = None
     allow_bulk_send: bool | None = None
+    certificate_email_must_match: bool | None = None
     link_days: int | None = Field(None, ge=1, le=90)
     consent_text: str | None = Field(None, min_length=40, max_length=10_000)
     reminders: Reminders | None = None
@@ -705,6 +749,7 @@ def get_policy(actor: can("security.settings"), db: Db) -> dict[str, Any]:
     s = db.get_one(Organization, actor.org_id).settings
     return {
         "external_signing": s.get("external_signing", True),
+        "certificate_email_must_match": s.get("certificate_email_must_match", True),
         "public_verification": s.get("public_verification", True),
         "template_four_eyes": s.get("template_four_eyes", True),
         "allow_bulk_send": s.get("allow_bulk_send", True), "link_days": s.get("link_days") or 14,
@@ -839,8 +884,16 @@ def revoke_credential(item_id: uuid.UUID, actor: can("security.api"), db: Db) ->
 @router.get("/health")
 def system_health(actor: can("system.health"), db: Db) -> dict[str, Any]:
     now = datetime.now(UTC)
-    counts = dict(db.execute(select(Job.status, func.count()).group_by(Job.status)).all())
-    oldest = db.scalar(select(func.min(Job.run_at)).where(Job.status == "queued", Job.run_at < now))
+    counts = dict(
+        db.execute(
+            select(Job.status, func.count()).where(Job.org_id == actor.org_id).group_by(Job.status)
+        ).all()
+    )
+    oldest = db.scalar(
+        select(func.min(Job.run_at)).where(
+            Job.org_id == actor.org_id, Job.status == "queued", Job.run_at < now
+        )
+    )
     active = db.scalar(
         select(func.count()).select_from(AuthSession)
         .where(AuthSession.org_id == actor.org_id, AuthSession.revoked_at.is_(None),

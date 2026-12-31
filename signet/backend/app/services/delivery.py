@@ -6,7 +6,6 @@ import hashlib
 import hmac
 import json
 import smtplib
-import ssl
 import uuid
 from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
@@ -76,7 +75,7 @@ def deliver(message: EmailMessage) -> None:
         return
     if not settings.smtp_host:
         raise AppError(503, "email_not_configured", "Email is not set up (SIGNET_SMTP_HOST).")
-    context = ssl.create_default_context()
+    context = outbound.tls()
     if settings.smtp_security == "tls":
         client: smtplib.SMTP = smtplib.SMTP_SSL(settings.smtp_host, settings.smtp_port, timeout=30,
                                                 context=context)  # fmt: skip

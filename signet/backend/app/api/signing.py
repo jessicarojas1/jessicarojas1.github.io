@@ -196,7 +196,8 @@ def state(s: CurrentSigner, db: Db) -> dict[str, Any]:
         "document": {"id": doc.id, "title": doc.title, "message": doc.message,
                      "status": doc.status, "sender": doc.owner.full_name,
                      "pages": doc.current_version.pages, "sha256": doc.current_version.sha256,
-                     "completed": doc.completed_at is not None, "finalizing": doc.finalizing},
+                     "completed": doc.completed_at is not None, "finalizing": doc.finalizing,
+                     "can_download": not doc.classification.policy.get("block_download")},
         "task": {"id": task.id, "kind": task.kind, "due_at": task.due_at} if task else None,
         "fields": [field_out(f) | {"automatic": filled.get(str(f.id)) or None} for f in mine]
                   if task else [],

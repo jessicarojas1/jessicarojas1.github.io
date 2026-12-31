@@ -62,6 +62,14 @@ def find(db: Session, org_id: uuid.UUID, kind: str) -> Integration | None:
     return row
 
 
+# A secret is only ever sent to the place it was entered for.
+DESTINATION = ("cloud", "tenant_id", "client_id", "url", "endpoint", "sender")
+
+
+def moved(old: dict[str, Any], new: dict[str, Any]) -> bool:
+    return any(old.get(k) != new.get(k) for k in DESTINATION)
+
+
 def check_config(kind: str, config: dict[str, Any]) -> None:
     spec = KINDS[kind]
     if unknown := set(config) - {*spec["required"], *spec["optional"]}:
@@ -147,7 +155,11 @@ def download(row: Integration, item_id: str) -> tuple[str, bytes]:
 
 def after_completion(db: Session, doc: Document) -> None:
     row = find(db, doc.org_id, "sharepoint")
-    if row and row.config.get("auto_export") and not doc.classification.policy.get("block_export"):
+    policy = doc.classification.policy
+    kept = any(
+        policy.get(k) for k in ("block_export", "block_download", "restrict_to_participants")
+    )
+    if row and row.config.get("auto_export") and not kept:
         jobs.enqueue(db, "sharepoint_export", doc.org_id, document_id=str(doc.id), max_attempts=8,
                      dedupe=f"sharepoint:{doc.id}")  # fmt: skip
 

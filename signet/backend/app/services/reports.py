@@ -46,6 +46,7 @@ from app.pdf.render import FONT, FONT_BOLD, register_fonts
 from app.workflow.lifecycle import IN_PROGRESS
 
 from . import access, jobs, notify, storage
+from .branding import DEFAULT_ACCENT, ink_on, pdf_logo
 from .schedule import next_run
 
 LIMIT = 10_000
@@ -348,23 +349,27 @@ def _pdf(db: Session, actor: Actor, title: str, names: list[str], cells: list[An
     org = db.get_one(Organization, actor.org_id)
     brand = org.settings.get("branding") or {}
     base = ParagraphStyle("b", fontName=FONT, fontSize=7.5, leading=10)
-    head = ParagraphStyle("h", parent=base, fontName=FONT_BOLD, textColor=colors.white)
+    accent = brand.get("accent") or DEFAULT_ACCENT
+    head = ParagraphStyle("h", parent=base, fontName=FONT_BOLD,
+                          textColor=colors.HexColor(ink_on(accent)))  # fmt: skip
     big = ParagraphStyle("t", parent=base, fontName=FONT_BOLD, fontSize=15, leading=20)
     body = [[Paragraph(escape(n), head) for n in names]]
     body += [[Paragraph(escape(str(v)[:300]), base) for v in r] for r in cells[:3000]]
     table = LongTable(body, repeatRows=1, colWidths=[257 * mm / len(names)] * len(names))
     table.setStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(brand.get("accent") or "#1d4ed8")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(accent)),
         ("LINEBELOW", (0, 1), (-1, -1), 0.25, colors.HexColor("#d1d5db")),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ])  # fmt: skip
     note = f"{brand.get('display_name') or org.name}. {datetime.now(UTC):%Y-%m-%d %H:%M} UTC."
     if len(cells) > 3000:
         note += f" First 3,000 of {len(cells):,} rows. Export as Excel for all rows."
+    logo = pdf_logo(org, 60 * mm, 12 * mm)
     out = io.BytesIO()
     SimpleDocTemplate(out, pagesize=landscape(A4), leftMargin=20 * mm, rightMargin=20 * mm,
                       topMargin=15 * mm, bottomMargin=15 * mm, title=title).build(
-        [Paragraph(escape(title), big), Paragraph(escape(note), base), Spacer(1, 8), table]
+        [*([logo, Spacer(1, 6)] if logo else []), Paragraph(escape(title), big),
+         Paragraph(escape(note), base), Spacer(1, 8), table]
     )  # fmt: skip
     return out.getvalue()
 

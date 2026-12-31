@@ -308,7 +308,8 @@ def remind(item_id: uuid.UUID, actor: Bulk, db: Db) -> dict[str, int]:
     b = _batch(db, actor, item_id)
     found = db.execute(
         select(WorkflowTask, Document).join(Document, Document.id == WorkflowTask.document_id)
-        .where(Document.batch_id == b.id, WorkflowTask.status == "open")
+        .where(Document.batch_id == b.id, WorkflowTask.status == "open",
+               access.visible(actor))
     ).all()  # fmt: skip
     for t, doc in found:
         notify.to_recipient(db, t.recipient, "reminder", doc, due=day(t.due_at),
@@ -322,6 +323,7 @@ def export(item_id: uuid.UUID, actor: Bulk, db: Db) -> Response:
     b = _batch(db, actor, item_id)
     docs = db.scalars(select(Document).where(
         Document.batch_id == b.id, Document.completed_at.is_not(None),
+        access.visible(actor, contents=True),  # a document may have a new owner by now
         Document.status != "disposed").order_by(Document.title).limit(500)).all()  # fmt: skip
     if not docs:
         raise conflict("nothing_completed", "No document of this batch is completed yet.")
@@ -330,6 +332,7 @@ def export(item_id: uuid.UUID, actor: Bulk, db: Db) -> Response:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as z:
         for d in docs:
+            access.may_download(actor, d)
             assert d.current_version is not None
             safe = "".join(c for c in d.title if c.isalnum() or c in " -_.()")[:100]
             z.writestr(f"{safe} {str(d.id)[:8]}.pdf", storage.load(d.current_version.blob))

@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     scratch_dir: str | None = None
     pdf_timeout_seconds: int = 90
     pdf_memory_mb: int = 1536
+    pdf_parallel: int = Field(4, ge=1, description="PDF processes at a time, per web process")
 
     clamav_host: str = ""
     clamav_port: int = 3310
@@ -80,6 +81,10 @@ class Settings(BaseSettings):
         "", description="Comma separated hosts. When set, all other outbound HTTP is refused"
     )
     allow_private_webhooks: bool = False
+    internal_pki_hosts: str = Field(
+        "", description="Comma separated OCSP and CRL hosts that may have private addresses"
+    )
+    ca_file: str = Field("", description="PEM file with internal authorities to trust as well")
 
     oidc_issuer: str = ""
     oidc_client_id: str = ""

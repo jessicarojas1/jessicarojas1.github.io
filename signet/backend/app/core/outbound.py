@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ipaddress
 import socket
+import ssl
+from functools import lru_cache
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -15,6 +17,15 @@ from .errors import invalid
 
 def _allowed_hosts() -> set[str]:
     return {h.strip().lower() for h in settings.outbound_allowlist.split(",") if h.strip()}
+
+
+@lru_cache(maxsize=1)
+def tls() -> ssl.SSLContext:
+    """Public authorities, plus the organization's own ones when SIGNET_CA_FILE is set."""
+    context = httpx.create_ssl_context(trust_env=False)
+    if settings.ca_file:
+        context.load_verify_locations(cafile=settings.ca_file)
+    return context
 
 
 def _public(ip: str) -> bool:
@@ -58,7 +69,9 @@ def request(
     headers = {**kw.pop("headers", {}), "Host": target.netloc.decode()}
     pinned = target.copy_with(host=ip)
     with (
-        httpx.Client(timeout=timeout, follow_redirects=False, trust_env=False) as client,
+        httpx.Client(
+            timeout=timeout, follow_redirects=False, trust_env=False, verify=tls()
+        ) as client,
         client.stream(
             method, pinned, headers=headers, extensions={"sni_hostname": target.host}, **kw
         ) as response,

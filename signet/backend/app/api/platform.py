@@ -70,6 +70,8 @@ def save_integration(
 ) -> None:
     if kind not in integrations.KINDS:
         raise not_found("Integration")
+    if kind in ("siem", "sentinel"):
+        actor.require("compliance.audit_export")  # these receive the whole audit log
     row = db.scalars(select(Integration).where(
         Integration.org_id == actor.org_id, Integration.kind == kind)).first()  # fmt: skip
     if row is None:
@@ -77,6 +79,8 @@ def save_integration(
         db.add(row)
     if body.enabled:
         integrations.check_config(kind, body.config)
+        if row.secret and not body.secret and integrations.moved(row.config or {}, body.config):
+            raise invalid("integration", "Enter the secret again, because the destination changed.")
         if not body.secret and not row.secret:
             raise invalid("integration", "Enter the secret.")
         if kind == "teams" and body.secret:

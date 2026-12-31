@@ -13,6 +13,7 @@ from .config import settings
 
 engine = create_engine(
     settings.database_url, pool_size=settings.db_pool_size, max_overflow=5, pool_pre_ping=True,
+    hide_parameters=True,  # errors must not carry document data into logs
     connect_args={"options": "-c timezone=UTC -c lock_timeout=15000 -c statement_timeout=60000"},
 )  # fmt: skip
 SessionLocal = sessionmaker(engine, expire_on_commit=False)

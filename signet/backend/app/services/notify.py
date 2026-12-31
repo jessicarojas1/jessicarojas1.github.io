@@ -15,7 +15,8 @@ from app.core.config import settings
 from app.core.crypto import digest, new_token, seal_json
 from app.models import Document, Integration, Notification, Organization, Recipient, User, Webhook
 
-from . import jobs
+from . import jobs, sessions
+from .branding import DEFAULT_ACCENT, ink_on
 
 # kind -> (subject, message). An organization can override both.
 TEMPLATES: dict[str, tuple[str, str]] = {
@@ -47,6 +48,7 @@ TEMPLATES: dict[str, tuple[str, str]] = {
     "message": ("About “{title}”", "{comment}"),
     "attention": ("Attention needed: “{title}”", "{comment}"),
 }  # fmt: skip
+PASSWORD_LINK_MINUTES = 24 * 60
 TO_SIGNING = {"sign_request", "approve_request", "review_request", "acknowledge_request",
               "reminder", "overdue", "delegated"}  # fmt: skip
 
@@ -119,6 +121,18 @@ def to_recipient(
           recipient_id=r.id if signing or kind == "completed" else None)  # fmt: skip
 
 
+def password_link(db: Session, user: User, *, new: bool) -> None:
+    """Email a link for choosing a password. It stops working once a password was chosen."""
+    org = db.get_one(Organization, user.org_id)
+    token = sessions.encode("password", str(user.id), PASSWORD_LINK_MINUTES,
+                            state=sessions.password_state(user))  # fmt: skip
+    subject = "Choose your password" if new else "Choose a new password"
+    lead = "An account was created for you." if new else "An administrator sent you this link."
+    email(db, org, user.email, subject,
+          f"{lead} Use the button to choose a password. It works once, within 24 hours.",
+          dedupe=f"password:{digest(token)[:32]}", link=f"{settings.base_url}/password#{token}")  # fmt: skip
+
+
 def signing_link(db: Session, r: Recipient, expires: datetime) -> str:
     """Issue a link that replaces the previous one. Only its hash is stored."""
     token = new_token("sl_")
@@ -143,7 +157,7 @@ def email(
 def html_email(org: Organization, body: str, link: str | None) -> str:
     brand = org.settings.get("branding") or {}
     name = html.escape(brand.get("display_name") or org.name)
-    accent = html.escape(brand.get("accent") or "#1d4ed8", quote=True)
+    accent = brand.get("accent") or DEFAULT_ACCENT
     logo = brand.get("logo_url") or ""
     mark = f'<strong style="font-size:18px">{name}</strong>'
     if logo.startswith("https://"):
@@ -152,7 +166,7 @@ def html_email(org: Organization, body: str, link: str | None) -> str:
     if link:
         action = (
             f'<p style="margin:28px 0"><a href="{html.escape(link, quote=True)}" '
-            f'style="background:{accent};color:#fff;padding:12px 20px;border-radius:6px;'
+            f'style="background:{accent};color:{ink_on(accent)};padding:12px 20px;border-radius:6px;'
             'text-decoration:none;font-weight:600">Open document</a></p>'
         )
     text = "<br>".join(html.escape(body).split("\n"))

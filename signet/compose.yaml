@@ -12,6 +12,7 @@ x-app: &app
     SIGNET_DATABASE_URL: postgresql://signet_app:${SIGNET_DB_PASSWORD:?Set SIGNET_DB_PASSWORD in .env}@db:5432/signet
     SIGNET_TRUSTED_PROXIES: "1"
     SIGNET_SCRATCH_DIR: /tmp
+    POSTGRES_PASSWORD: ""  # only the db service needs it
     SIGNET_CLAMAV_HOST: ${SIGNET_CLAMAV_HOST:-}
   volumes: ["objects:/data"]
   read_only: true
@@ -83,6 +84,34 @@ services:
     profiles: [scan]
     volumes: ["clamav:/var/lib/clamav"]
     networks: [internal, outside]
+    restart: unless-stopped
+
+  # Encrypted backups. Put backup.crt next to this file, set BACKUP_DIR to a folder on another disk
+  # that user id 10001 can write to, then add "--profile backup". See docs/DISASTER_RECOVERY.md.
+  backup:
+    image: signet-backup:latest
+    build: { context: ., dockerfile: deploy/backup.Dockerfile }
+    profiles: [backup]
+    environment:
+      SIGNET_DATABASE_URL: postgresql://signet_app:${SIGNET_DB_PASSWORD:?Set SIGNET_DB_PASSWORD in .env}@db:5432/signet
+      OBJECTS_DIR: /data
+      BACKUP_CERT: /backup.crt
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      BACKUP_EVERY_HOURS: ${BACKUP_EVERY_HOURS:-24}
+    user: "10001:70" # the owner of the stored documents
+    volumes:
+      - objects:/data:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+      - ./backup.crt:/backup.crt:ro
+    networks: [internal]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "test", "!", "-e", "/tmp/failed"]
+    depends_on:
+      db: { condition: service_healthy }
     restart: unless-stopped
 
 networks:

@@ -75,6 +75,7 @@ def delete_schedule(item_id: uuid.UUID, actor: CurrentActor, db: Db) -> None:
     if row is None or row.user_id != actor.user_id:
         raise not_found("Schedule")
     db.delete(row)
+    audit.record(db, actor, "report.unscheduled", "report_schedule", item_id, report=row.report)
 
 
 @router.get("/files/{file_id}")
@@ -82,6 +83,7 @@ def report_file(file_id: uuid.UUID, actor: CurrentActor, db: Db) -> Response:
     row = db.get(ReportFile, file_id)
     if row is None or row.user_id != actor.user_id:
         raise not_found("File")
+    audit.record(db, actor, "report.downloaded", "report_file", file_id, filename=row.filename)
     name = quote(row.filename, safe="")
     return Response(storage.load(row.blob), media_type=row.blob.content_type,
                     headers={"Content-Disposition": f"attachment; filename*=UTF-8''{name}"})  # fmt: skip
