@@ -79,7 +79,7 @@ All runtime configuration is environment-driven (see
 | `JWT_SECRET` | Token signing secret (≥32 chars; use KMS-backed asymmetric key in prod) |
 | `STORAGE_BACKEND` | `s3` \| `azure_blob` \| `local` |
 | `S3_BUCKET` / `S3_REGION` | Object storage in GovCloud (`us-gov-west-1`) |
-| `AZURE_STORAGE_CONNECTION_STRING` / `AZURE_STORAGE_CONTAINER` | Object storage in Azure Gov |
+| `AZURE_STORAGE_ACCOUNT_URL` (managed identity) or `AZURE_STORAGE_CONNECTION_STRING` / `AZURE_STORAGE_CONTAINER` | Object storage in Azure Gov |
 | `OIDC_ISSUER` / `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Federal SSO |
 | `CORS_ORIGINS` | Allowed SPA origins |
 | `MAX_UPLOAD_BYTES` | Upload size cap (default 50 MiB) |

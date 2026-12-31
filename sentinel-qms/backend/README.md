@@ -64,7 +64,7 @@ See [`.env.example`](./.env.example). Key variables:
 | `CORS_ORIGINS` | Comma-separated allowed origins |
 | `STORAGE_BACKEND` | `s3` \| `azure_blob` \| `local` |
 | `S3_BUCKET` / `S3_REGION` | AWS GovCloud S3 (e.g. `us-gov-west-1`) |
-| `AZURE_STORAGE_CONNECTION_STRING` / `AZURE_STORAGE_CONTAINER` | Azure Gov Blob |
+| `AZURE_STORAGE_ACCOUNT_URL` (managed identity) or `AZURE_STORAGE_CONNECTION_STRING` / `AZURE_STORAGE_CONTAINER` | Azure Gov Blob |
 | `OIDC_ISSUER` / `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Federal SSO (stub) |
 
 ## Database migrations (Alembic)

@@ -12,7 +12,7 @@ serviceAccount:
 
 config:
   STORAGE_BACKEND: azure_blob
-  AZURE_STORAGE_ACCOUNT: sentinelqmsst
+  AZURE_STORAGE_ACCOUNT_URL: https://sentinelqmsst.blob.core.usgovcloudapi.net
   AZURE_STORAGE_CONTAINER: uploads
   AZURE_AUTHORITY_HOST: https://login.microsoftonline.us/
 

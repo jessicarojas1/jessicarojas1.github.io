@@ -106,8 +106,9 @@ Run Alembic migrations as a Job before shifting traffic (deployment guide §8).
   - **CMK** encryption (`blob-cmk`)
   - Blob **versioning** + soft delete
   - `Secure transfer required` (TLS) and minimum TLS 1.2
-- App config: `STORAGE_BACKEND=azure_blob`, `AZURE_STORAGE_CONNECTION_STRING` (from Key Vault),
-  `AZURE_STORAGE_CONTAINER=sentinel-qms`. Keys namespaced per tenant; filenames randomized.
+- App config: `STORAGE_BACKEND=azure_blob`,
+  `AZURE_STORAGE_ACCOUNT_URL=https://<account>.blob.core.usgovcloudapi.net` (managed identity,
+  no key), `AZURE_STORAGE_CONTAINER=sentinel-qms`. Keys namespaced per tenant; filenames randomized.
 
 ---
 

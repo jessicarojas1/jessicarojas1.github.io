@@ -98,7 +98,8 @@ All configuration is environment-driven (`app/core/config.py`). Full reference:
 | `STORAGE_BACKEND` | `s3` | `s3` \| `azure_blob` \| `local` |
 | `S3_BUCKET` / `S3_REGION` | `qms-cui` / `us-gov-west-1` | S3 target (GovCloud region for CUI) |
 | `S3_ENDPOINT_URL` | *(blank; or MinIO/FIPS endpoint)* | Custom endpoint; use FIPS endpoints in GovCloud |
-| `AZURE_STORAGE_CONNECTION_STRING` / `AZURE_STORAGE_CONTAINER` | *(secret)* / `sentinel-qms` | Azure Blob target |
+| `AZURE_STORAGE_ACCOUNT_URL` / `AZURE_STORAGE_CONTAINER` | `https://<acct>.blob.core.usgovcloudapi.net` / `sentinel-qms` | Azure Blob target, using the managed identity |
+| `AZURE_STORAGE_CONNECTION_STRING` | *(secret)* | Alternative to the account URL, with a key or SAS; wins when both are set |
 | `MAX_UPLOAD_BYTES` | `52428800` | Max upload size (50 MiB) |
 
 ### Identity / SSO (all optional; fail closed when unset)

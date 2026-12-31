@@ -210,7 +210,7 @@ module "compute" {
     LOG_LEVEL                       = var.log_level
     CORS_ORIGINS                    = var.cors_origins
     STORAGE_BACKEND                 = "azure_blob"
-    AZURE_STORAGE_ACCOUNT           = module.storage.storage_account_name
+    AZURE_STORAGE_ACCOUNT_URL       = module.storage.blob_endpoint
     AZURE_STORAGE_CONTAINER         = module.storage.container_name
     AZURE_CLIENT_ID                 = azurerm_user_assigned_identity.app.client_id
     OIDC_ISSUER                     = var.oidc_issuer

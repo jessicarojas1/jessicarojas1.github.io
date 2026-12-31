@@ -24,6 +24,7 @@ dependencies = [
     "email-validator>=2.1",
     "boto3>=1.34",
     "azure-storage-blob>=12.20",
+    "azure-identity>=1.19",
     "python-json-logger>=2.0",
     # Branded PDF/report generation (pure-Python; Pillow ships manylinux wheels).
     "fpdf2>=2.7",

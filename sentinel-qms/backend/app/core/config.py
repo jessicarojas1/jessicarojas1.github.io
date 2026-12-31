@@ -160,6 +160,10 @@ class Settings(BaseSettings):
     S3_REGION: str = "us-gov-west-1"
     # Custom S3 endpoint (e.g. MinIO for local dev). Empty = default AWS endpoint.
     S3_ENDPOINT_URL: str = ""
+    # Blob endpoint, e.g. https://<account>.blob.core.usgovcloudapi.net. Signs in with
+    # the workload/managed identity, so no storage key is needed (preferred).
+    AZURE_STORAGE_ACCOUNT_URL: str = ""
+    # Alternative with an account key or SAS; takes precedence when set.
     AZURE_STORAGE_CONNECTION_STRING: str = ""
     AZURE_STORAGE_CONTAINER: str = "sentinel-qms"
 
@@ -255,6 +259,24 @@ class Settings(BaseSettings):
                 "JWT_SECRET must be set to a strong value (>=32 chars) when "
                 "ENVIRONMENT=production; refusing to start with the insecure default."
             )
+        return self
+
+    @model_validator(mode="after")
+    def _guard_storage(self) -> Settings:
+        """Refuse to boot when the chosen upload storage is not configured.
+
+        Falling back to local disk would lose uploads when the container restarts.
+        """
+        if self.STORAGE_BACKEND == "s3" and not self.S3_BUCKET:
+            raise ValueError("STORAGE_BACKEND=s3 requires S3_BUCKET.")
+        if self.STORAGE_BACKEND == "azure_blob" and not self.AZURE_STORAGE_CONNECTION_STRING:
+            if not self.AZURE_STORAGE_ACCOUNT_URL:
+                raise ValueError(
+                    "STORAGE_BACKEND=azure_blob requires AZURE_STORAGE_ACCOUNT_URL "
+                    "or AZURE_STORAGE_CONNECTION_STRING."
+                )
+            if not self.AZURE_STORAGE_ACCOUNT_URL.startswith("https://"):
+                raise ValueError("AZURE_STORAGE_ACCOUNT_URL must start with https://.")
         return self
 
 

@@ -146,12 +146,13 @@ Legend: ✅ done · 🟡 partial / config-dependent · ⬜ outstanding
   frontend NetworkPolicy in the chart.
 - 🟡 **Terraform scan is report-only.** One HIGH finding: the AWS load balancer is public.
   - *Action:* accept it, or make the load balancer internal, then set `exit-code: '1'`.
-- ⬜ **Azure uploads are not wired up in the Kubernetes and Terraform setups.** They set
-  `AZURE_STORAGE_ACCOUNT`, but the app only reads `AZURE_STORAGE_CONNECTION_STRING`, and
-  without it silently falls back to local disk.
-  - *Impact:* uploads fail on Kubernetes (read-only disk) or are lost on restart elsewhere.
-  - *Action:* supply the connection string from Key Vault, or add managed-identity support;
-    make the app refuse to start when the chosen storage is not configured.
+- ✅ **Azure uploads use the managed identity** (2026-12-31). The app now reads
+  `AZURE_STORAGE_ACCOUNT_URL` and signs in with its own identity; the Azure Terraform,
+  overlay and chart set it. (The storage account disables keys, so a connection string
+  could not have worked there.) CI uploads and downloads against the Azurite emulator.
+  The app also refuses to start when the chosen storage is not configured, instead of
+  silently using local disk.
+  - 🟡 Not tested against a real Azure storage account or a real Entra sign-in.
 - 🟡 **Backend pods can restart once on first start.** In the CI cluster, two of three pods
   restarted once and then ran normally, most likely because all three apply the database
   migrations at the same time (not confirmed from their logs).
