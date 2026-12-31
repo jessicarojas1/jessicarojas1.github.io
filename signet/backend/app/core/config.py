@@ -60,6 +60,7 @@ class Settings(BaseSettings):
     smtp_username: str = ""
     smtp_password: str = ""
     mail_from: str = "signet@localhost"
+    mail_dir: str = Field("", description="Development only: write emails to this folder")
 
     seal_p12_path: str = ""
     seal_p12_password: str = ""
@@ -101,6 +102,8 @@ class Settings(BaseSettings):
                 "SIGNET_MASTER_KEY, SIGNET_AUDIT_KEY and SIGNET_JWT_SECRET must differ"
             )
         if self.is_production:
+            if self.mail_dir:
+                raise ValueError("SIGNET_MAIL_DIR is for development only")
             if not self.base_url.startswith("https://"):
                 raise ValueError("SIGNET_BASE_URL must use https:// in production")
             if self.smtp_host and self.smtp_security == "none" and self.smtp_password:

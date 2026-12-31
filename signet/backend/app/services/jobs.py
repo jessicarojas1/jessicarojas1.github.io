@@ -56,6 +56,11 @@ def enqueue(
     return done is not None
 
 
+def load_handlers() -> None:
+    """Import every module that registers a handler."""
+    from app.services import delivery, scheduler, signing  # noqa: F401
+
+
 def _claim() -> uuid.UUID | None:
     now = datetime.now(UTC)
     with system_session() as db:
@@ -104,6 +109,7 @@ def _execute(job_id: uuid.UUID) -> None:
 
 def run_pending(limit: int = 1000) -> int:
     """Run due jobs until none are left. Used by the worker loop, tests and the CLI."""
+    load_handlers()
     count = 0
     while count < limit and (job_id := _claim()) is not None:
         _execute(job_id)

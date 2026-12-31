@@ -377,7 +377,15 @@ class Recipient(Tenant, Base):
     __table_args__ = (
         one_of("action", "sign", "approve", "review", "acknowledge", "cc", "observe"),
         one_of(
-            "status", "waiting", "active", "viewed", "completed", "declined", "skipped", "delegated"
+            "status",
+            "waiting",
+            "active",
+            "viewed",
+            "completed",
+            "declined",
+            "skipped",
+            "delegated",
+            "removed",
         ),
         one_of("auth_method", "account", "link", "email_otp", "access_code"),
     )
@@ -396,7 +404,6 @@ class Recipient(Tenant, Base):
     session_epoch: Mapped[int] = num()
     otp_hash: Mapped[str | None]
     otp_expires_at: Mapped[datetime | None]
-    otp_failures: Mapped[int] = num()
     due_days: Mapped[int | None]
     viewed_at: Mapped[datetime | None]
     completed_at: Mapped[datetime | None]
@@ -843,5 +850,7 @@ class IdempotencyKey(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now(), index=True)
 
 
+# Recipients that no longer take part. They stay for the history of earlier rounds.
+GONE = ("delegated", "removed")
 NOT_TENANT = {"organizations", "login_states", "rate_counters", "jobs"}
 IMMUTABLE = ("audit_events", "signature_events")

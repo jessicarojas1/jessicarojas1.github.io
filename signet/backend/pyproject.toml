@@ -61,3 +61,6 @@ ignore = ["B008", "B904", "UP042", "UP046", "UP047", "SIM108"]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
 filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 110

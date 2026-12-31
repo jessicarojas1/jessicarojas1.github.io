@@ -25,6 +25,7 @@ os.environ |= {
     "SIGNET_AUDIT_KEY": base64.b64encode(bytes(range(32, 64))).decode(),
     "SIGNET_JWT_SECRET": "test-only-jwt-secret-not-for-any-deployment",
     "SIGNET_STORAGE_PATH": tempfile.mkdtemp(prefix="signet-test-"),
+    "SIGNET_MAIL_DIR": tempfile.mkdtemp(prefix="signet-mail-"),
     "SIGNET_LOG_LEVEL": "CRITICAL",
     "SIGNET_LOGIN_RATE_PER_MINUTE": "100000",
     "SIGNET_RATE_LIMIT_PER_MINUTE": "100000",

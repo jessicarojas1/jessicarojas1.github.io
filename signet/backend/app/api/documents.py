@@ -24,6 +24,7 @@ from app.models import (
     DocumentVersion,
     Favorite,
     Group,
+    Recipient,
     SavedView,
     SignatureProfile,
     User,
@@ -75,8 +76,22 @@ def detail(doc: Document, level: str) -> dict[str, Any]:
         "current_version": version_out(doc.current_version) if doc.current_version else None,
         "versions": [version_out(v) for v in doc.versions],
         "fields": [field_out(f) for f in doc.fields],
+        "recipients": [recipient_out(r) for r in doc.recipients if r.status != "removed"],
+        "workflow_version_id": doc.workflow_version_id,
+        "certificate_version_id": doc.certificate_version_id, "round": doc.round,
+        "closed_reason": doc.closed_reason, "retain_until": doc.retain_until,
     }  # fmt: skip
     return out
+
+
+def recipient_out(r: Recipient) -> dict[str, Any]:
+    return {
+        "id": r.id, "role_key": r.role_key, "name": r.name, "email": r.email, "user_id": r.user_id,
+        "position": r.position, "action": r.action, "status": r.status, "due_days": r.due_days,
+        "auth_method": r.auth_method, "has_access_code": r.access_code_hash is not None,
+        "viewed_at": r.viewed_at, "completed_at": r.completed_at,
+        "delegated_from_id": r.delegated_from_id,
+    }  # fmt: skip
 
 
 def field_out(f: Any) -> dict[str, Any]:

@@ -12,6 +12,7 @@ from app.core.context import Actor
 from app.core.errors import forbidden, not_found
 from app.core.permissions import ALL, SCOPES
 from app.models import (
+    GONE,
     Classification,
     Document,
     DocumentShare,
@@ -77,7 +78,7 @@ def _participant(actor: Actor) -> ColumnElement[bool]:
     return exists().where(
         Recipient.document_id == Document.id,
         Recipient.user_id == actor.user_id,
-        Recipient.status.not_in(["waiting", "delegated"]),
+        Recipient.status.not_in(["waiting", *GONE]),
     )
 
 

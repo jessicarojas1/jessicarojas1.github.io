@@ -202,7 +202,7 @@ def test_signing_out_and_disabling_take_effect_at_once(org):
 
 def test_production_refuses_weak_configuration():
     good = {k: getattr(settings, k) for k in ("master_key", "audit_key", "jwt_secret")}
-    Settings(environment="production", base_url="https://sign.example.com", **good)
+    Settings(environment="production", base_url="https://sign.example.com", mail_dir="", **good)
     for change in ({"base_url": "http://x"}, {"jwt_secret": "short"}, {"master_key": ""},
                    {"audit_key": good["master_key"]}):  # fmt: skip
         with pytest.raises(ValueError):
