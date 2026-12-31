@@ -1,0 +1,54 @@
+"""Operator commands: python -m app.cli <command>."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import getpass
+import os
+import sys
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="signet")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("gen-key", help="Print a random 32-byte key, base64 encoded")
+    boot = sub.add_parser("bootstrap", help="Create the organization and first administrator")
+    boot.add_argument("--organization", required=True)
+    boot.add_argument("--email", required=True)
+    boot.add_argument("--name", required=True)
+    sub.add_parser("verify-audit", help="Check the audit chain of every organization")
+    args = parser.parse_args()
+    if args.command == "gen-key":
+        print(base64.b64encode(os.urandom(32)).decode())
+        return 0
+
+    from sqlalchemy import select
+
+    from app.core.db import system_session
+    from app.models import Organization
+    from app.services import audit
+    from app.services.bootstrap import create_organization
+
+    if args.command == "bootstrap":
+        password = os.environ.get("SIGNET_BOOTSTRAP_PASSWORD") or getpass.getpass(
+            "Temporary password (at least 14 characters): "
+        )
+        if len(password) < 14:
+            print("The password needs at least 14 characters.", file=sys.stderr)
+            return 1
+        with system_session() as db:
+            create_organization(db, args.organization, args.email, args.name, password)
+        print(f"Created {args.organization}. {args.email} must change the password at sign-in.")
+        return 0
+    failed = False
+    with system_session() as db:
+        for org in db.scalars(select(Organization)):
+            result = audit.verify(db, org.id)
+            failed |= not result["ok"]
+            print(f"{org.name}: {result}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

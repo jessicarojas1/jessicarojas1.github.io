@@ -1,0 +1,177 @@
+"""Application entry point: middleware, error format, routers and the built frontend."""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, Response
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, OperationalError
+from starlette.exceptions import HTTPException
+
+from app.api import admin, auth, documents
+from app.core.config import settings
+from app.core.context import correlation_id
+from app.core.db import engine
+from app.core.errors import AppError
+
+log = logging.getLogger("signet")
+_STANDARD = set(vars(logging.makeLogRecord({})))
+
+
+class JsonFormatter(logging.Formatter):
+    """Structured logs. Messages carry identifiers only, never document contents or tokens."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        out: dict[str, Any] = {
+            "time": datetime.now(UTC).isoformat(), "level": record.levelname,
+            "logger": record.name, "message": record.getMessage(),
+            "correlation_id": correlation_id.get(),
+        }  # fmt: skip
+        out |= {k: v for k, v in vars(record).items() if k not in _STANDARD}
+        if record.exc_info:
+            out["exception"] = self.formatException(record.exc_info)
+        return json.dumps(out, default=str)
+
+
+def configure_logging() -> None:
+    handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter())
+    logging.basicConfig(level=settings.log_level, handlers=[handler], force=True)
+
+
+configure_logging()
+app = FastAPI(
+    title="Signet API", version="1.0.0", openapi_url="/api/v1/openapi.json", docs_url=None,
+    redoc_url=None,
+)  # fmt: skip
+
+CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; "
+    "img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; "
+    "worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; "
+    "form-action 'self'; object-src 'none'"
+)
+HEADERS = {
+    "Content-Security-Policy": CSP,
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",  # signing links must not leak through Referer
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
+
+
+@app.middleware("http")
+async def wrap(request: Request, call_next: Any) -> Response:
+    cid = uuid.uuid4().hex
+    correlation_id.set(cid)
+    limit = (settings.max_upload_mb + 2) * 1024 * 1024
+    length = request.headers.get("content-length", "")
+    started = time.monotonic()
+    if length.isdigit() and int(length) > limit:
+        message = f"Files can be at most {settings.max_upload_mb} MB."
+        response: Response = _error(413, "too_large", message)
+    else:
+        response = await call_next(request)
+    for key, value in HEADERS.items():
+        response.headers.setdefault(key, value)
+    if settings.secure_cookies:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["X-Correlation-Id"] = cid
+    if request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-store")
+        route = request.scope.get("route")
+        log.info("request", extra={
+            "method": request.method, "route": getattr(route, "path", "unmatched"),
+            "status": response.status_code, "ms": round((time.monotonic() - started) * 1000),
+        })  # fmt: skip
+    return response
+
+
+def _error(status: int, code: str, message: str, details: Any = None) -> JSONResponse:
+    body = {"error": {"code": code, "message": message, "details": details,
+                      "correlation_id": correlation_id.get()}}  # fmt: skip
+    headers = {}
+    if status == 429 and isinstance(details, dict):
+        headers["Retry-After"] = str(details.get("retry_after", 60))
+    return JSONResponse(json.loads(json.dumps(body, default=str)), status, headers)
+
+
+@app.exception_handler(AppError)
+def on_app_error(_: Request, exc: AppError) -> JSONResponse:
+    return _error(exc.status, exc.code, exc.message, exc.details)
+
+
+@app.exception_handler(RequestValidationError)
+def on_validation(_: Request, exc: RequestValidationError) -> JSONResponse:
+    # Do not echo the input: it can contain passwords or document data.
+    items = [{"field": ".".join(str(p) for p in e["loc"][1:]), "message": e["msg"]}
+             for e in exc.errors()]  # fmt: skip
+    return _error(422, "validation", "Check the highlighted values.", items)
+
+
+@app.exception_handler(HTTPException)
+def on_http(_: Request, exc: HTTPException) -> JSONResponse:
+    return _error(exc.status_code, "http_error", str(exc.detail))
+
+
+@app.exception_handler(IntegrityError)
+def on_integrity(_: Request, exc: IntegrityError) -> JSONResponse:
+    log.warning("constraint", extra={"constraint": getattr(exc.orig, "diag", None)
+                                     and exc.orig.diag.constraint_name})  # fmt: skip
+    return _error(409, "conflict", "This conflicts with existing data. Reload and try again.")
+
+
+@app.exception_handler(OperationalError)
+def on_database(_: Request, exc: OperationalError) -> JSONResponse:
+    log.error("database unavailable", exc_info=exc)
+    return _error(503, "database", "The service is busy or unavailable. Try again shortly.")
+
+
+@app.exception_handler(Exception)
+def on_unexpected(_: Request, exc: Exception) -> JSONResponse:
+    log.error("unhandled error", exc_info=exc)
+    return _error(500, "internal", "Something went wrong. Use the reference to report it.")
+
+
+@app.get("/health", include_in_schema=False)
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/health/ready", include_in_schema=False)
+def ready() -> JSONResponse:
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1 FROM alembic_version"))
+    except Exception:
+        return JSONResponse({"status": "database unavailable"}, 503)
+    return JSONResponse({"status": "ok"})
+
+
+for module in (auth, documents, admin):
+    app.include_router(module.router)
+
+if settings.static_dir:
+    root = Path(settings.static_dir).resolve()
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str) -> FileResponse:
+        if path.startswith("api/"):
+            raise AppError(404, "not_found", "This API route does not exist.")
+        target = (root / path).resolve()
+        if path and target.is_file() and target.is_relative_to(root):
+            hashed = path.startswith("assets/")
+            cache = "public, max-age=31536000, immutable" if hashed else "no-cache"
+            return FileResponse(target, headers={"Cache-Control": cache})
+        return FileResponse(root / "index.html", headers={"Cache-Control": "no-cache"})
