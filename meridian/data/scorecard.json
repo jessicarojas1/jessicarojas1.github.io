@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": {
     "correct": 96,
     "incorrect": 99,
     "partial": 18,
-    "pending": 77,
-    "note": "2026-12-30: Two forecasts resolved this cycle, both INCORRECT. fc-2026-12-24-s6088-signature graded INCORRECT -- Trump's 27 Dec refusal to sign (without a veto) forecloses the 'formal signature' test even though S.6088 remains on track to become law via the ten-day rule (~1-2 Jan 2027); this is the second of two parallel S.6088-signature forecasts now resolved INCORRECT on the same underlying facts. fc-2026-12-18-nk-further-test-14d graded INCORRECT -- the 14-day window from the 16 Dec West Sea launch closed today with no further North Korean missile/weapons test identified, the first break in the resumed December testing cadence. Two new PENDING forecasts added: fc-2026-12-30-cyber-effects-service-solicitation (tests whether DoD's newly surfaced 'Cyber Effects as a Service' strategy produces an actual RFI/solicitation within 60 days) and fc-2026-12-30-ukraine-newyear-ceasefire-contested (tests whether the 30 Dec-1 Jan New Year ceasefire window repeats the Christmas truce's pattern of contested violation claims). The dominant development this cycle: DoD's 2026 Cyber Strategy surfaced, proposing to outsource government-directed offensive/defensive cyber missions to private industry, while three independent Jan 1, 2027 deadlines (S.6088 enactment, the Pentagon's own magnet-sourcing ban, and Iran's Israeli-port Hormuz transit ban) converge within 48 hours, none with finished implementing guidance.",
-    "updated": "2026-12-30"
+    "pending": 79,
+    "note": "2026-12-31: No forecasts resolved this cycle (holiday-week lull; no windows closed). Two new PENDING forecasts added: fc-2026-12-31-s6088-enactment-confirmed (tests whether a primary Congress.gov record confirms S.6088's enactment date within 7 days) and fc-2026-12-31-kevdec28-dib-victim (tests whether the newly identified 28 Dec SonicWall/Movable Type CVE-2026-139968 KEV batch breaks the standing zero-named-DIB-victim pattern). The cycle's substantive new information was narrow: a second, distinct Movable Type CVE and a SonicWall flaw added to KEV on 28 Dec per secondary reporting (primary cisa.gov access blocked), and IMO's corroboration of 2 killed/3 injured in the 24 Dec Hormuz tanker strike, upgrading that casualty claim from single-outlet to multiply-sourced. The dominant backdrop: three independently dated Jan 1, 2027 deadlines (S.6088 enactment, EO 14415 magnet-sourcing rules, Iran's Israeli-port Hormuz transit ban) converge within hours, and the 120th Congress convenes in 3 days with the FY27 NDAA still unenacted.",
+    "updated": "2026-12-31"
   },
   "forecasts": [
     {
@@ -2610,6 +2610,24 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether the established pattern (holding procedurally while generating contested violation claims) repeats for the second of three scheduled holiday-period ceasefire windows. Tracked on the Ukraine Ceasefire Diplomacy / Zaporizhzhia thread."
+    },
+    {
+      "id": "fc-2026-12-31-s6088-enactment-confirmed",
+      "date": "2026-12-31",
+      "forecast": "A primary Congress.gov/GovInfo record will confirm S.6088's enactment into law (via the constitutional ten-day rule, without Trump's signature) within 7 days, pinning the exact enactment date.",
+      "horizon": "0-7 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Opened this cycle because no primary enactment record could be located despite multiply-corroborated secondary reporting of the expected ~1-2 Jan 2027 date. Tracked on the DoD/Federal AI Governance & Vendor Policy thread."
+    },
+    {
+      "id": "fc-2026-12-31-kevdec28-dib-victim",
+      "date": "2026-12-31",
+      "forecast": "A named DIB/federal-contractor victim of the 28 Dec 2026 SonicWall authentication-bypass or Movable Type (CVE-2026-139968) KEV entries will be publicly identified within 30 days.",
+      "horizon": "0-30 days",
+      "outcome": "PENDING",
+      "resolvedDate": "",
+      "note": "Tests whether this newest KEV batch breaks the persistent zero-named-DIB-victim pattern tracked across 20+ CVE families since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
     }
   ]
 }

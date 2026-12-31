@@ -1,0 +1,905 @@
+{
+  "version": 2,
+  "date": "2026-12-31",
+  "reportingWindow": "~29-31 Dec 2026 (approx. 60 hours, year-end holiday period)",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": {
+    "generatedBy": "scheduled",
+    "model": "claude-sonnet-5",
+    "generatedAt": "2026-12-31T10:33:00Z",
+    "webSearch": true
+  },
+  "subject": "Executive Intelligence Brief | 2026-12-31 | Three Jan 1 Deadlines Converge + New SonicWall/Movable Type KEV Batch",
+  "preheader": "S.6088 chip-export law, the EO 14415 magnet-sourcing rule, and Iran's Israeli-port Hormuz ban all bind within hours; CISA adds a new SonicWall/Movable Type KEV batch ahead of a 31 Dec federal deadline.",
+  "barometer": [
+    {
+      "category": "Global Security",
+      "status": "ELEVATED",
+      "direction": "FLAT",
+      "confidence": "MODERATE",
+      "reason": "New Year ceasefire window opens tonight (Dec 31-Jan 2) under the same contested-violation pattern as the Christmas truce; no new kinetic escalation identified."
+    },
+    {
+      "category": "Cyber",
+      "status": "ELEVATED",
+      "direction": "UP",
+      "confidence": "MODERATE",
+      "reason": "CISA's 28 Dec KEV batch (SonicWall auth bypass, a second Movable Type code-injection flaw distinct from the 23 Dec entry) carries a 31 Dec federal remediation deadline -- today."
+    },
+    {
+      "category": "Aerospace & Defense",
+      "status": "STABLE",
+      "direction": "FLAT",
+      "confidence": "MODERATE",
+      "reason": "No material award news identified; a classified SpaceX USSF-494 launch and Vega-C's IRIDE 1 success are routine cadence, not program-level change."
+    },
+    {
+      "category": "Defense Industrial Base",
+      "status": "CRITICAL",
+      "direction": "UP",
+      "confidence": "HIGH",
+      "reason": "EO 14415's waiver-cessation regime and the stricter DFARS upstream magnet-sourcing rule both take effect within hours, with DoW mitigation-plan acceptance criteria still unpublished."
+    },
+    {
+      "category": "Supply Chain",
+      "status": "CRITICAL",
+      "direction": "FLAT",
+      "confidence": "MODERATE",
+      "reason": "The three independent 1 Jan deadlines (chip-export statute, magnet sourcing, Israeli-port transit ban) remain on track to bind simultaneously; no deferral or guidance identified this cycle."
+    },
+    {
+      "category": "AI / Emerging Tech",
+      "status": "ELEVATED",
+      "direction": "FLAT",
+      "confidence": "MODERATE",
+      "reason": "S.6088 remains on track to become law without Trump's signature (~1-2 Jan 2027 via the ten-day rule); no primary Congress.gov presentment record located this cycle to pin the exact date."
+    },
+    {
+      "category": "Government Contracting",
+      "status": "WATCH",
+      "direction": "FLAT",
+      "confidence": "MODERATE",
+      "reason": "FY27 NDAA remains unenacted; 120th Congress convenes in 3 days with a 'skinny' fallback bill still unintroduced."
+    },
+    {
+      "category": "Regulatory / Compliance",
+      "status": "ELEVATED",
+      "direction": "UP",
+      "confidence": "MODERATE",
+      "reason": "Three separate Jan 1 regulatory/statutory deadlines bind within hours, none with finished implementing guidance published this cycle."
+    }
+  ],
+  "bigPicture": "The year closes on a convergence rather than a single event: three independently dated 1 Jan deadlines (the S.6088 chip-export statute, EO 14415's critical-minerals waiver cessation plus the stricter upstream magnet-sourcing rule, and Iran's Israeli-port Hormuz transit ban) all bind within hours of each other, none with finished implementing guidance, while the 120th Congress's 3 Jan convening resets the clock on the unenacted FY27 NDAA and Golden Dome's funding/reorganization question. Against that backdrop, this cycle's genuinely new information is narrow and holiday-depressed: a second, distinct CISA KEV batch (SonicWall authentication bypass; a new Movable Type code-injection flaw) carrying a remediation deadline that lands today, and an IMO-corroborated casualty count (2 killed, 3 injured) for the 24 Dec Hormuz tanker strike that upgrades that specific claim from single-outlet reporting toward multiply-sourced fact. No thread moved categorically; the dominant pattern is deadlines approaching faster than the guidance needed to operate under them.",
+  "oneThing": "Three unrelated Jan 1 deadlines -- a chip-export statute, a critical-minerals sourcing rule, and an Iranian shipping ban -- bind within the same 24-48 hours, and in all three cases the body enforcing the rule has not yet published how it will be enforced. Treat 1-3 Jan as a compliance-exposure window, not a settled transition.",
+  "bluf": [
+    {
+      "what": "S.6088 (Export Controls Modernization Act) remains on track to become law without Trump's signature via the constitutional ten-day rule, expected ~1-2 Jan 2027.",
+      "matters": "Extends export controls to remote/cloud access of AI-chip compute and raises civil penalties to $1.2M; China is reportedly weighing rare-earth retaliation tied to its enactment.",
+      "changes": "Converts a reported-intent trade/tech-policy risk into a binding statute within days.",
+      "needToKnow": "No primary Congress.gov presentment record was located this cycle to confirm the exact enactment date; treat ~1-2 Jan as the working assumption, not a confirmed fact."
+    },
+    {
+      "what": "EO 14415's waiver-cessation regime and the separate, stricter DFARS upstream (mined/refined/separated) rare-earth-magnet sourcing rule both take effect 1 Jan 2027.",
+      "matters": "DoW mitigation-plan acceptance criteria remain unpublished; contractors face a hard compliance date with incomplete guidance.",
+      "changes": "Moves from a known future deadline to a live compliance obligation within hours of this brief.",
+      "needToKnow": "Map upstream (not just final-assembly) magnet sourcing now; the waiver pathway and FCA exposure both remain operationally undefined."
+    },
+    {
+      "what": "Iran's 24-month Israeli-port-call Hormuz transit ban also takes effect 1 Jan 2027, layered atop a record attack tempo (JMIC: 251+ cumulative incidents since 1 Mar 2026).",
+      "matters": "A third independent compliance/operational deadline converging on the same 48-hour window as the other two.",
+      "needToKnow": "Enforcement mechanics remain unpublished; watch for the first detention/turn-back incident as the real test of whether this is enforced or declaratory."
+    },
+    {
+      "what": "CISA added a new KEV batch on 28 Dec: a SonicWall authentication-bypass flaw and a second, distinct Movable Type code-injection vulnerability (CVE-2026-139968), separate from the 23 Dec Movable Type/Quantum CatDV batch.",
+      "matters": "Federal civilian remediation deadline lands 31 Dec 2026 -- today -- per secondary reporting of Binding Operational Directive 26-04 (primary cisa.gov access was blocked this cycle).",
+      "needToKnow": "No named DIB/federal-contractor victim has been identified for any tracked CVE family since September; that pattern persists into a seventh-plus month across 20+ vendor families."
+    },
+    {
+      "what": "The International Maritime Organization confirmed 2 seafarers killed and 3 injured when a Nicaragua-flagged tanker was struck off Oman on 24 Dec.",
+      "matters": "Upgrades a previously single-outlet (gCaptain) casualty claim to IMO-corroborated fact, raising confidence on the severity (not just frequency) of the current Hormuz attack wave.",
+      "changes": "First IMO-sourced casualty confirmation this program has logged for the current December tempo spike.",
+      "needToKnow": "Attribution for the strike remains unestablished."
+    },
+    {
+      "what": "A second scheduled Ukraine-Russia holiday ceasefire window opens tonight (Dec 31-Jan 2, per Russia's Defense Ministry) following the Christmas truce's contested aftermath.",
+      "matters": "Tests whether the Christmas truce's pattern (procedural holding, contested violation claims) repeats for a second consecutive window.",
+      "needToKnow": "Casualty/violation figures from the Christmas truce still range 2-13+ by outlet; treat any New Year's figures with the same caution."
+    },
+    {
+      "what": "The 120th Congress convenes 3 Jan 2027 with the FY27 NDAA still unenacted -- the first calendar year without an enacted NDAA since 1961 -- and a floated 'skinny' fallback bill not yet introduced.",
+      "matters": "Defers Golden Dome's funding/reorganization question, the AI-chip export rider fight, and program authorizations to a Congress with different political arithmetic.",
+      "needToKnow": "Incoming HASC Chair Smith's openness to a skinny bill is the next concrete near-term vehicle to watch for."
+    },
+    {
+      "what": "No further North Korean missile/weapons test has been identified since the 16 Dec West Sea launch, now a 15-day-plus pause.",
+      "matters": "Breaks the resumed December testing cadence this program tracked; the plenum's 'additional decisive measures' remain unspecified.",
+      "needToKnow": "Too short a pause to assess as de-escalation rather than a lull."
+    }
+  ],
+  "top3": [
+    {
+      "development": "Three independently dated, unrelated Jan 1, 2027 deadlines -- the S.6088 chip-export statute (effective on enactment, expected ~1-2 Jan via the ten-day rule), EO 14415's critical-minerals waiver-cessation regime plus the separate, stricter DFARS upstream (mined/refined/separated) magnet-sourcing rule, and Iran's 24-month Israeli-port-call Hormuz transit ban -- all bind within the same 24-48 hours, none with finished implementing guidance published as of this cycle.",
+      "assessment": "KNOWN (multiple law-firm analyses, MOFCOM/Thomson Reuters/Al Jazeera primary and near-primary sourcing): all three deadlines and their statutory/executive bases are confirmed. ASSESSED: the simultaneity is coincidental (three unrelated policy tracks), not a coordinated policy rollout, but it compounds operational exposure for any organization touching AI-chip exports, defense-grade magnets, or Gulf-adjacent shipping at the same moment.",
+      "whyMatters": "Each deadline individually is significant; together they create a compressed, multi-domain compliance-exposure window with incomplete guidance across all three, raising the odds that at least one produces a visible enforcement or non-compliance incident in the first days of January.",
+      "orgImpact": "Any organization with AI-chip export exposure, defense-grade-magnet-dependent hardware BOMs, or Gulf-adjacent shipping/logistics should treat 1-3 Jan as a compliance-exposure window requiring active monitoring, not a settled transition.",
+      "myImpact": "Expect questions from counsel, compliance, and supply-chain leads simultaneously across three unrelated regulatory tracks in the same week; prioritize which of the three actually touches the organization's own exposure.",
+      "recommendation": "PREPARE/WATCH: confirm upstream magnet-sourcing BOM mapping and the DoW waiver pathway now; monitor Congress.gov for S.6088's formal presentment/enactment record; watch for the first Israeli-port-ban enforcement incident (detention/turn-back) as the real test of enforcement versus declaration.",
+      "confidence": "MODERATE",
+      "status": "DEVELOPING",
+      "region": "United States / China / Iran-Gulf",
+      "category": "Cross-domain: trade policy, supply chain, maritime security",
+      "timeHorizon": "IMMEDIATE",
+      "impactProbability": {
+        "impact": "HIGH",
+        "probability": "HIGH"
+      },
+      "owner": "Compliance",
+      "actionThreshold": "PREPARE",
+      "impactChain": [
+        "S.6088 becomes law without signature (~1-2 Jan); EO 14415 waiver cessation and upstream magnet rule take effect 1 Jan; Iran's Israeli-port transit ban takes effect 1 Jan",
+        "None of the three enforcing bodies has published complete implementing guidance",
+        "Contractors/exporters/shippers must act against incomplete rules in the first days of January",
+        "China's reported rare-earth-retaliation weighing adds a fourth, linked variable to the magnet-sourcing track",
+        "First enforcement incidents (FCA referral, waiver denial, port-ban detention) become the real test of how strictly each rule binds",
+        "WATCH for the first concrete enforcement action under any of the three regimes"
+      ],
+      "thirtySeconds": "Three separate rules -- a chip-export law, a defense-magnet sourcing rule, and an Iranian shipping ban -- all take effect within the same day or two, and none of the agencies enforcing them has finished telling anyone exactly how. If we touch any of the three (AI chips, defense-grade magnets, Gulf shipping), the first week of January is a real compliance-exposure window, not a formality.",
+      "sources": [
+        {
+          "title": "Orrick - Defense Supply Chain Compliance: Critical Minerals Waiver Cessation Takes Effect January 1, 2027",
+          "url": "https://www.orrick.com/en/Insights/2026/09/Defense-Supply-Chain-Compliance-Critical-Minerals-Waiver-Cessation-Takes-Effect-January-1-2027"
+        },
+        {
+          "title": "Thomson Reuters - Export Controls Modernization Act 2026 (S.6088)",
+          "url": "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/december-22th/export-controls-modernization-act-2026-s6088"
+        },
+        {
+          "title": "Al Jazeera - Iran's 24-month Hormuz ban on ships visiting Israeli ports: What we know",
+          "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know"
+        }
+      ]
+    },
+    {
+      "development": "CISA added a new KEV batch on 28 Dec 2026: a SonicWall authentication-bypass flaw and a second, distinct Movable Type code-injection vulnerability (CVE-2026-139968), separate from the 23 Dec Movable Type (CVE-2026-125615/144980)/Quantum CatDV batch already tracked. Secondary reporting ties a 31 Dec 2026 federal civilian remediation deadline to the addition under Binding Operational Directive 26-04; primary cisa.gov access was blocked to this program this cycle, so the catalog's own listing could not be directly verified.",
+      "assessment": "REPORTED (cryptobriefing, legalinsurrection-adjacent trackers): the 28 Dec addition and its CVE identifiers, pending direct catalog confirmation. ASSESSED: this continues an unbroken multi-month pattern -- 20+ vendor families added to KEV since September with zero named DIB/federal-contractor victims publicly identified for any of them, now extending into a seventh-plus month.",
+      "whyMatters": "Each new KEV addition is individually routine; the persistence of the zero-named-victim pattern across so many vendor families and months is itself the more consequential fact, raising the odds that undetected compromise exists but goes undetected or unreported rather than that no compromise occurred.",
+      "orgImpact": "Patch/forensic-triage priority should extend to SonicWall and Movable Type deployments ahead of the 31 Dec deadline; continue treating the absence of a named victim as inconclusive, not reassuring.",
+      "myImpact": "If asked whether the organization has been affected by any tracked 2026 KEV-listed CVE, the honest answer remains 'no named victim has surfaced for any of 20+ vendor families in over six months' -- a fact about public reporting, not necessarily about actual exposure.",
+      "recommendation": "VALIDATE/REVIEW: confirm current patch status against the 28 Dec SonicWall/Movable Type entries directly via the KEV catalog once network access allows; do not rely on the zero-named-victim pattern as evidence of safety.",
+      "confidence": "MODERATE",
+      "status": "NEW",
+      "region": "United States",
+      "category": "Cyber / Vulnerability management",
+      "timeHorizon": "IMMEDIATE",
+      "impactProbability": {
+        "impact": "MODERATE",
+        "probability": "MODERATE"
+      },
+      "owner": "Cybersecurity",
+      "actionThreshold": "REVIEW",
+      "sources": [
+        {
+          "title": "CryptoBriefing - CISA adds SonicWall, Movable Type, Rocket Software flaws to KEV catalog",
+          "url": "https://cryptobriefing.com/cisa-kev-sonicwall-movable-type-rocket/"
+        }
+      ]
+    },
+    {
+      "development": "The 120th Congress convenes 3 Jan 2027 with the FY27 NDAA unenacted for the first time since 1961, following the Senate's 56-42 cloture failure (20 Dec); a 'skinny' fallback bill covering pay raises and expiring authorities, floated by incoming HASC Chair Adam Smith, remains unintroduced. Separately, the International Maritime Organization confirmed 2 seafarers killed and 3 injured in the 24 Dec Nicaragua-flagged tanker strike off Oman, upgrading that specific casualty claim from single-outlet (gCaptain) sourcing to IMO-corroborated fact, even as JMIC's 27 Dec advisory (251+ cumulative incidents since 1 Mar) remains the most recent primary Hormuz tempo data point.",
+      "assessment": "KNOWN (Senate daily record, multiple outlets; IMO statement): both the NDAA's historic non-enactment and the IMO casualty confirmation are independently corroborated. ASSESSED: the NDAA lapse defers Golden Dome funding/reorganization and the AI-chip-export rider fight to a Congress with different political arithmetic; the IMO confirmation does not change the Hormuz threat assessment (already RED/ESCALATING) but strengthens its evidentiary base.",
+      "whyMatters": "A historic legislative failure and an independently verified casualty event both land in the same cycle without displacing each other as the top story -- a sign of how compressed the current news environment is, not that either is individually more significant than previously assessed.",
+      "orgImpact": "Treat Golden Dome's funding/reorganization timeline as pushed into Q1 2027 or later under new congressional leadership; maintain elevated Gulf-adjacent shipping/insurance/logistics exposure assumptions through the holiday period and into the new ban regime.",
+      "myImpact": "Internal messaging should reflect a settled historical fact (no 2026 NDAA) rather than an open risk, while continuing to flag the live open question of whether a skinny bill or full NDAA moves first in the 120th Congress.",
+      "recommendation": "WATCH: monitor for the skinny NDAA's actual introduction in the first 30 days of the 120th Congress and for any further JMIC/UKMTO primary advisory on Hormuz tempo.",
+      "confidence": "HIGH",
+      "status": "DEVELOPING",
+      "region": "United States / Gulf",
+      "category": "Government contracting / Maritime security",
+      "timeHorizon": "NEAR",
+      "impactProbability": {
+        "impact": "HIGH",
+        "probability": "HIGH"
+      },
+      "owner": "Executive Leadership",
+      "actionThreshold": "WATCH",
+      "sources": [
+        {
+          "title": "S&P Global - Energy-heavy US defense authorization bill stalls, leaving fate to next Congress",
+          "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/12/energy-heavy-us-defense-authorization-bill-stalls-leaving-fate-to-next-congress-113330197"
+        },
+        {
+          "title": "Gulf News - 251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
+          "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724"
+        }
+      ]
+    }
+  ],
+  "watchboard": [
+    {
+      "issue": "U.S.-Iran Conflict / Strait of Hormuz",
+      "status": "JMIC holds threat at 'severe' (251+ cumulative incidents since 1 Mar); IMO confirms 2 killed/3 injured in the 24 Dec tanker strike; Israeli-port transit ban takes effect within hours.",
+      "direction": "ESCALATING",
+      "risk": "Enforcement of the new transit ban atop record attack tempo could become a fresh flashpoint.",
+      "opportunity": "Continued demand signal for maritime ISR/escort and war-risk underwriting capability.",
+      "confidence": "HIGH",
+      "nextIndicator": "First enforcement incident under the Israeli-port ban after 1 Jan; any further JMIC/UKMTO advisory."
+    },
+    {
+      "issue": "Critical Minerals / Rare-Earth Magnets",
+      "status": "EO 14415 waiver cessation and the stricter DFARS upstream sourcing rule both take effect 1 Jan with DoW mitigation-plan criteria still unpublished; China's rare-earth-retaliation threat remains at the reported 'weighing' stage.",
+      "direction": "ESCALATING",
+      "risk": "Contractors file against incomplete guidance; FCA exposure for mitigation-plan filings is a new, untested mechanism.",
+      "opportunity": "Domestic/allied magnet refining and separation capacity expansion.",
+      "confidence": "MODERATE",
+      "nextIndicator": "DoW publication of mitigation-plan acceptance criteria; any formal MOFCOM/GACC retaliatory measure."
+    },
+    {
+      "issue": "CMMC Implementation / FY27 NDAA",
+      "status": "FY27 NDAA remains unenacted (first lapse since 1961); 120th Congress convenes in 3 days; skinny-bill fallback still unintroduced; CMMC Reform Task Force report remains unpublished.",
+      "direction": "UNCERTAIN",
+      "risk": "Extended authorities/pay-raise uncertainty and continued CMMC assessment-scaling limbo into 2027.",
+      "opportunity": "A narrower, faster-moving skinny bill could restore lapsed authorities sooner than a full NDAA fight.",
+      "confidence": "HIGH",
+      "nextIndicator": "120th Congress's 3 Jan convening; any skinny-bill introduction."
+    },
+    {
+      "issue": "DoD/Federal AI Governance & Vendor Policy",
+      "status": "S.6088 remains on track to become law without Trump's signature (~1-2 Jan); Japan/EU objections to its MATCH Act allied-coordination provisions remain unresolved; Nvidia's multi-track SEC/DOJ/board exposure continues unchanged.",
+      "direction": "ESCALATING",
+      "risk": "China rare-earth retaliation tied to enactment; allied friction over extraterritorial coordination provisions.",
+      "opportunity": "Clearer compute-access export rules for compliant vendors once guidance publishes.",
+      "confidence": "MODERATE",
+      "nextIndicator": "Primary Congress.gov enactment record; any Japan/EU formal diplomatic step."
+    },
+    {
+      "issue": "Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs",
+      "status": "New 28 Dec KEV batch (SonicWall, second Movable Type CVE) carries a 31 Dec federal deadline; zero-named-DIB-victim pattern persists across 20+ vendor families since September.",
+      "direction": "STABLE",
+      "risk": "Undetected compromise accumulating beneath an unbroken zero-victim reporting pattern.",
+      "opportunity": "Continued demand for DIB-focused forensic triage and patch-management services.",
+      "confidence": "HIGH",
+      "nextIndicator": "Any named DIB/federal victim on any tracked CVE family; the next new KEV addition."
+    },
+    {
+      "issue": "Golden Dome Procurement & FY27 Reconciliation Funding Risk",
+      "status": "No new SDA/MDA award this cycle; funding/reorganization certainty remains confirmed to slip to Q1 2027 or later given the NDAA impasse.",
+      "direction": "ESCALATING",
+      "risk": "Extended funding/organizational ambiguity under a new Congress with different arithmetic.",
+      "opportunity": "Continued R&D/integration contracting (e.g., prior SB-AMTI-adjacent awards) proceeds on its own track.",
+      "confidence": "MODERATE",
+      "nextIndicator": "House conference treatment of Section 8127 and the AMTI dollar figure under the 120th Congress."
+    },
+    {
+      "issue": "DoD Cyber Strategy / Private-Sector Offensive Cyber Role",
+      "status": "No new movement since the 24 Dec unclassified-summary surfacing of 'Cyber Effects as a Service'; no RFI/solicitation identified yet.",
+      "direction": "ESCALATING",
+      "risk": "Unresolved authorities/liability questions as the concept matures toward a contracting vehicle.",
+      "opportunity": "New DIB cyber-contracting category for capable, cleared firms.",
+      "confidence": "MODERATE",
+      "nextIndicator": "Any RFI or solicitation operationalizing the model within its 60-day test window."
+    }
+  ],
+  "sections": [
+    {
+      "id": "strategic",
+      "title": "STRATEGIC INTELLIGENCE (GEOPOLITICS)",
+      "items": [
+        {
+          "headline": "Second holiday ceasefire window opens Dec 31-Jan 2 after Christmas truce's contested aftermath",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "KNOWN (Russia's Defense Ministry; Kyiv Independent): a 'New Year' ceasefire window runs roughly 00:01 31 Dec to 00:01 2 Jan 2027, the second of three Trump-brokered holiday pauses (Christmas, New Year, Orthodox Christmas 6-8 Jan). The Christmas truce's aftermath remains contested: Ukraine's General Staff cites 7,383 Russian violations 24-25 Dec; Russia's MoD cites 3,556 Ukrainian violations since the truce began; Russian strikes resumed on Kyiv within roughly an hour of the Christmas truce's end, killing at least 1 and injuring 13 in one district alone, with a broader wave killing at least 13 across Ukraine by 27 Dec.",
+          "context": "Continues the pattern this program has tracked since September: ceasefires hold procedurally while generating contested violation claims from both sides rather than a clean halt.",
+          "change": "A second window opens tonight; fc-2026-12-30-ukraine-newyear-ceasefire-contested specifically tests whether this pattern repeats.",
+          "significance": "Tests whether the holiday-truce framework has any durable de-escalatory value or is purely tactical/symbolic.",
+          "indicators": {
+            "level": "YELLOW",
+            "list": [
+              "Any large-scale strike during the Dec31-Jan2 window",
+              "Independently reported violation claims from either side",
+              "Whether the Epiphany (6-8 Jan) window is confirmed to proceed"
+            ]
+          },
+          "takeaway": "Expect the same pattern as Christmas: procedural holding, contested claims, no durable halt.",
+          "recommendation": "WATCH",
+          "sources": [
+            {
+              "title": "Al Jazeera - Russian attacks kill at least 13 across Ukraine",
+              "url": "https://www.aljazeera.com/amp/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine"
+            },
+            {
+              "title": "Times of Israel - Russian missiles strike Kyiv as Christmas truce ends",
+              "url": "https://www.timesofisrael.com/russian-missiles-strike-kyiv-as-christmas-truce-ends/amp/"
+            }
+          ]
+        },
+        {
+          "headline": "No material change: Taiwan-China pressure track quiet this cycle",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "No new PLA exercise near Taiwan or new primary-source development on the US-China tariff truce (extended to 10 Jan 2027) was identified this cycle.",
+          "takeaway": "Thread remains GREEN/DEESCALATING per continuity; the 10 Jan truce-expiry date remains the next concrete test."
+        }
+      ]
+    },
+    {
+      "id": "usdefense",
+      "title": "U.S. DEFENSE & NATIONAL SECURITY",
+      "items": [
+        {
+          "headline": "120th Congress convenes 3 Jan 2027 with FY27 NDAA unenacted -- first lapse since 1961",
+          "priority": "HIGH",
+          "confidence": "HIGH",
+          "observation": "KNOWN (Senate daily record; S&P Global, Cato, multiple outlets): the Senate's 56-42 cloture failure (20 Dec) and subsequent adjournment confirm 2026 as the first calendar year without an enacted NDAA since 1961. Incoming HASC Chair Adam Smith has floated a 'skinny' bill covering troop pay raises and otherwise-lapsing authorities as a fallback; it remains unintroduced. A Cato Institute commentary (21 Dec) frames congressional leaders as already eyeing a skinny version early in the 120th Congress.",
+          "context": "Three consecutive House floor-vote failures by three different procedural mechanisms (10/15/16 Dec) preceded the Senate's own cloture failure.",
+          "change": "No new vote or introduction since the 28-30 Dec cycles; the 3 Jan convening is now the next concrete trigger rather than a distant one.",
+          "significance": "Defers program authorizations, Golden Dome's reorganization, and the AI-chip-export rider fight to a Congress with different political arithmetic (Democrats control both chambers in 2027).",
+          "orgImpact": "Correct any internal messaging implying a blanket pay-disruption risk; track the skinny bill as the realistic near-term vehicle for restoring lapsed special-pay authorities.",
+          "takeaway": "This is now a settled historical fact, not an open risk; the live question is which vehicle (skinny bill vs. full NDAA) moves first under the new Congress.",
+          "recommendation": "WATCH",
+          "sources": [
+            {
+              "title": "S&P Global - Energy-heavy US defense authorization bill stalls",
+              "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/12/energy-heavy-us-defense-authorization-bill-stalls-leaving-fate-to-next-congress-113330197"
+            }
+          ]
+        },
+        {
+          "headline": "No material change: Cyber Command/software-factory breach reporting remains unresolved",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "Carried forward from prior cycles: NBC/Reuters reporting (anonymously sourced, ~Dec 11) describes a foreign-adversary breach of two internal Cyber Command networks and a separate decision to take several DoD software factories (including Iron Bank) offline, with contractors losing access. DoD's on-record framing continues to describe routine operations; no further primary confirmation or denial identified this cycle.",
+          "takeaway": "Unresolved contradiction between anonymous sourcing and DoD's on-record framing persists; treat as an open question, not confirmed fact."
+        }
+      ]
+    },
+    {
+      "id": "aerospace",
+      "title": "AEROSPACE & DEFENSE INDUSTRY",
+      "items": [
+        {
+          "headline": "No material change: ULA Vulcan FAA mishap investigation remains open; routine launch cadence continues",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observation": "No new FAA mishap-report status or return-to-flight date identified since ULA's preliminary finding (inadequate first-stage fuel supply, independent of the earlier solid-rocket-motor nozzle issue). Separately, Avio's Vega-C successfully launched the IRIDE 1 Earth-observation mission (6 Italian satellites) on 28 Dec from French Guiana, and SpaceX's classified USSF-494 Falcon 9 mission was listed 'go for launch' from Vandenberg around 30 Dec; no post-launch confirmation was identified this cycle.",
+          "takeaway": "Routine launch cadence continues; the Vulcan mishap investigation and fc-2026-11-20-vulcan-no-return-90days remain the substantive open items.",
+          "recommendation": "WATCH",
+          "sources": [
+            {
+              "title": "Astronomy.com - Vega-C opens launch week after Starship double catch",
+              "url": "https://www.astronomy.com/whats-launching-this-week/vega-c-opens-launch-week-after-starship-double-catch/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyber",
+      "title": "CYBER THREAT INTELLIGENCE",
+      "items": [
+        {
+          "headline": "New 28 Dec KEV batch: SonicWall auth bypass + second Movable Type CVE; 31 Dec federal deadline lands today",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "threat": "Actively exploited authentication-bypass and code-injection vulnerabilities in internet-facing/CMS infrastructure.",
+          "observedActivity": "REPORTED (secondary trackers; primary cisa.gov access blocked this cycle): CISA added a SonicWall authentication-bypass flaw (reported CVSS ~9.8) and a second, distinct Movable Type code-injection vulnerability (CVE-2026-139968) to the KEV catalog on 28 Dec 2026, separate from the already-tracked 23 Dec Movable Type (CVE-2026-125615/144980)/Quantum CatDV (CVE-2026-156441/156442) batch.",
+          "affected": "SonicWall network/security appliances; Six Apart Movable Type CMS deployments.",
+          "exploitation": "Actively exploited",
+          "defenseRelevance": "Extends an unbroken, 20+-vendor-family pattern of KEV additions since September with zero named DIB/federal-contractor victims publicly identified for any of them.",
+          "posture": "Patch SonicWall and Movable Type deployments against the 31 Dec 2026 federal civilian remediation deadline (per secondary BOD 26-04 reporting); treat the absence of a named victim as inconclusive.",
+          "context": "Continues the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread tracked since 6 Sep 2026.",
+          "change": "A second, distinct Movable Type CVE and a new SonicWall entry not previously captured in continuity.",
+          "significance": "Individually routine; the persistence of the zero-named-victim pattern across so many vendor families and months is the more consequential fact.",
+          "indicators": {
+            "level": "RED",
+            "list": [
+              "Any named DIB/federal victim for any tracked CVE family",
+              "Further KEV additions in the same product families",
+              "Direct cisa.gov confirmation of the 28 Dec batch once network access allows"
+            ]
+          },
+          "takeaway": "A new, holiday-week KEV batch with a deadline landing today; treat as routine patch-priority work, not evidence of a new campaign.",
+          "recommendation": "REVIEW",
+          "sources": [
+            {
+              "title": "CryptoBriefing - CISA adds SonicWall, Movable Type, Rocket Software flaws to KEV catalog",
+              "url": "https://cryptobriefing.com/cisa-kev-sonicwall-movable-type-rocket/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & EMERGING TECHNOLOGY",
+      "items": [
+        {
+          "headline": "S.6088 chip-export statute remains on track to become law without Trump's signature (~1-2 Jan 2027)",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "KNOWN: Trump's 27 Dec statement confirms he will neither sign nor veto S.6088 (Export Controls Modernization Act of 2026), passed 331-0 House / unanimous consent Senate on 20-21 Dec. ASSESSED: under the ten-day constitutional rule, it is expected to become law ~1-2 Jan 2027, though no primary Congress.gov presentment record was located this cycle to confirm the exact date.",
+          "context": "The fc-2026-12-24-s6088-signature forecast (Trump signs) was already graded INCORRECT on 30 Dec; the live question now is the enactment date and downstream effects, not whether Trump will sign.",
+          "change": "No material change since 30 Dec; carried forward with the deadline now imminent.",
+          "significance": "Extends export controls to remote/cloud access of AI-chip compute and raises civil penalties to $1.2M; triggers China's reported rare-earth-retaliation deliberation and unresolved Japan/EU objections to the bill's MATCH Act allied-coordination provisions.",
+          "orgImpact": "AI/GPU vendor-governance risk assessments should treat this as a near-certain, imminent statutory change rather than a pending proposal.",
+          "takeaway": "Watch Congress.gov directly in the first days of January for the formal enactment record.",
+          "recommendation": "WATCH",
+          "sources": [
+            {
+              "title": "Quantumrun - Trump says he won't sign chip export control bill but will let it become law",
+              "url": "https://www.quantumrun.com/trump-says-he-wont-sign-chip-export-control-bill-but-will-let-it-become-law/"
+            }
+          ]
+        },
+        {
+          "headline": "No material change: Nvidia/Huang multi-track SEC/DOJ/board exposure continues",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "No new development beyond the already-tracked board investigation, DOJ grand-jury subpoena/indictment of a third individual, SEC 'discussions,' and the 17 Dec Senate Banking testimony identified this cycle.",
+          "takeaway": "Multi-track exposure remains open and unresolved; no new forcing event this cycle."
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "title": "SPACE & STRATEGIC SYSTEMS",
+      "items": [
+        {
+          "headline": "Routine launch cadence continues; China closes 2026 with a reported record 99 orbital launch attempts",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "REPORTED (SpaceNews-sourced secondary reporting, not independently opened this cycle): China is reported to have closed out 2026 with a record 99 orbital launch attempts. Separately, SpaceX's classified USSF-494 Falcon 9 mission for Space Force was listed 'go for launch' from Vandenberg around 30 Dec, with no post-launch confirmation identified this cycle.",
+          "significance": "A sustained Chinese launch-cadence increase is a weak signal of accelerating space-industrial capacity relevant to the competitive/space-architecture threads, though this specific figure could not be corroborated against a primary source this cycle.",
+          "takeaway": "Treat the 99-launch figure as unverified pending primary-source confirmation; no change to U.S. launch-cadence assessment."
+        }
+      ]
+    },
+    {
+      "id": "dib",
+      "title": "DEFENSE INDUSTRIAL BASE",
+      "items": [
+        {
+          "headline": "Magnet-sourcing/waiver-cessation deadline and 'Cyber Effects as a Service' open two new DIB compliance/contracting tracks simultaneously",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "ASSESSED: the convergence of EO 14415's waiver cessation, the stricter DFARS upstream magnet-sourcing rule (both effective 1 Jan 2027), and DoD's still-nascent 'Cyber Effects as a Service' concept (surfaced 24 Dec, no RFI yet) together open two distinct new DIB exposure/opportunity tracks in the same month: a compliance-cost track (magnets) and a contracting-opportunity track (cyber).",
+          "orgImpact": "Firms with magnet-dependent hardware BOMs face near-term compliance cost and FCA exposure; cyber-capable firms face a near-term business-development decision window on the cyber-effects model.",
+          "takeaway": "Treat these as two separate, non-overlapping DIB-relevant tracks requiring different internal owners (supply chain/compliance vs. cyber BD/legal).",
+          "recommendation": "PREPARE"
+        }
+      ]
+    },
+    {
+      "id": "contracting",
+      "title": "CONTRACTING / REGULATORY INTELLIGENCE",
+      "items": [
+        {
+          "headline": "No material change: DoW mitigation-plan acceptance criteria under EO 14415 remain unpublished ahead of the 1 Jan deadline",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observation": "Carried forward: no DoW publication of mitigation-plan acceptance criteria identified this cycle, despite the regime taking effect within hours of this brief.",
+          "takeaway": "Contractors will file against incomplete guidance at the deadline; fc-2026-12-23-magnet-mitigation-plan-criteria and fc-2026-12-24-magnet-fca-referral remain the operative forecasts to watch.",
+          "recommendation": "PREPARE"
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "title": "STRATEGIC COMPETITOR WATCH",
+      "items": [
+        {
+          "headline": "China's rare-earth-retaliation threat remains at the reported 'weighing' stage; no formal measure identified",
+          "priority": "HIGH",
+          "confidence": "MODERATE",
+          "observedAction": "REPORTED (Reuters-sourced secondary reporting): China's Commerce Ministry threatened countermeasures on 22 Dec and is reported weighing broad rare-earth export restrictions, up to an outright ban, tied to S.6088's chip-export provisions, with no formal MOFCOM/GACC measure identified as of this cycle.",
+          "likelyObjective": "Deterrence/leverage ahead of the 10 Jan 2027 tariff-truce and rare-earth-suspension expiry dates, preserving optionality rather than committing to immediate retaliation.",
+          "capability": "Demonstrated (China has repeatedly used entity-list and export-control mechanisms against this sector in 2026); the specific threatened measure remains claimed/reported rather than implemented.",
+          "intentAssessment": "ASSESSED: consistent with a tactical, truce-linked escalation-signaling pattern rather than a confirmed decision to break the trade truce outright.",
+          "takeaway": "Watch for a primary MOFCOM/GACC text as the decisive confirming indicator; current reporting remains anonymously sourced.",
+          "recommendation": "WATCH",
+          "sources": [
+            {
+              "title": "OilPrice.com - China Eyes Rare Earth Export Ban as US Chip War Escalates",
+              "url": "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html"
+            }
+          ]
+        },
+        {
+          "headline": "North Korea: 15-day-plus pause since 16 Dec West Sea launch; plenum 'decisive measures' remain unspecified",
+          "priority": "MEDIUM",
+          "confidence": "MODERATE",
+          "observedAction": "No further missile/weapons test identified since 16 Dec, breaking the resumed December testing cadence this program tracked (fc-2026-12-18-nk-further-test-14d graded INCORRECT on 30 Dec).",
+          "likelyObjective": "Unclear whether this reflects a genuine pause or routine holiday-period lull; too short a window to assess intent.",
+          "capability": "Unchanged from prior cycles.",
+          "intentAssessment": "ASSESSED: insufficient basis to characterize as de-escalation.",
+          "takeaway": "Watch for any specification of the plenum's 'additional decisive measures' on nuclear forces (fc-2026-12-28-nk-decisive-measures-specified).",
+          "recommendation": "WATCH"
+        }
+      ]
+    },
+    {
+      "id": "allies",
+      "title": "ALLIES & PARTNERS",
+      "items": [
+        {
+          "headline": "No material change: Japan/EU objections to S.6088's MATCH Act provisions and Romania's reported NATO counter-drone fielding remain unresolved",
+          "priority": "MEDIUM",
+          "confidence": "LOW",
+          "observation": "Carried forward: Japan's Trade Minister Akazawa and EU Commissioner Sefcovic's objections to S.6088's allied-coordination provisions remain at the rhetorical/process-objection stage (fc-2026-12-25-s6088-japan-eu-response, PENDING). Separately, the single-sourced Reuters report of NATO counter-drone jamming/interception systems fielded in Romania remains uncorroborated on the record (fc-2026-12-23-nato-counterdrone-operational, PENDING).",
+          "takeaway": "Both items remain open; no new primary-source movement this cycle."
+        }
+      ]
+    }
+  ],
+  "crossDomain": [
+    {
+      "a": "S.6088's expected enactment without Trump's signature (~1-2 Jan)",
+      "b": "China's reported rare-earth-retaliation deliberation",
+      "implication": "A US AI-chip export statute and a Chinese critical-minerals response are now plausibly linked escalation tracks converging on the same 10-day window as the separate 10 Jan tariff-truce/rare-earth-suspension expiries."
+    },
+    {
+      "a": "EO 14415 magnet waiver cessation + upstream DFARS sourcing rule (1 Jan)",
+      "b": "DoD's new 'Cyber Effects as a Service' concept (24 Dec)",
+      "implication": "Two unrelated DoD-adjacent policy shifts land in the same month, each opening a new DIB compliance or contracting track that requires a different internal owner and timeline."
+    },
+    {
+      "a": "The 28 Dec SonicWall/Movable Type KEV batch",
+      "b": "The 6-month-plus zero-named-DIB-victim pattern",
+      "implication": "Each new KEV addition is routine; their accumulation without a single named victim across 20+ vendor families is the more strategically relevant signal about either detection gaps or genuine resilience."
+    }
+  ],
+  "resurfaced": [
+    {
+      "issue": "24 Dec Hormuz tanker casualty count",
+      "originalEvent": "A Nicaragua-flagged tanker was struck off Oman on 24 Dec 2026, reported initially via Iranian state media and secondary (gCaptain) sourcing with unverified casualty figures.",
+      "previousAssessment": "REPORTED/unverified; CENTCOM and independent corroboration pending.",
+      "newInfo": "The International Maritime Organization confirmed 2 seafarers killed and 3 injured in the strike.",
+      "whyNow": "IMO is a neutral international body, distinct from both Iranian state sourcing and US military sourcing, providing the first non-partisan corroboration of this specific incident's human toll.",
+      "whatChanged": "Casualty figures move from REPORTED/single-outlet to KNOWN/multiply-corroborated; attribution remains unestablished.",
+      "updatedAssessment": "KNOWN (casualties); UNKNOWN (attribution). Raises confidence in the severity, not just frequency, of the current Hormuz attack tempo."
+    }
+  ],
+  "weakSignals": [
+    {
+      "signal": "China reported closing 2026 with a record 99 orbital launch attempts",
+      "whyUnusual": "A substantial year-over-year increase in launch cadence if confirmed.",
+      "potentialTrend": "Accelerating Chinese space-industrial throughput relevant to the space-architecture-proliferation competitive picture.",
+      "evidence": "Secondary SpaceNews-sourced reporting, not independently opened this cycle.",
+      "confirm": "A primary Chinese space-agency or SpaceNews primary-source count.",
+      "disconfirm": "A lower, reconciled figure from an independent tracker (e.g., Jonathan McDowell's launch log).",
+      "confidence": "LOW"
+    },
+    {
+      "signal": "Cato Institute and other think-tank commentary converging on a January 'skinny NDAA' timeline",
+      "whyUnusual": "Analyst consensus forming around a specific fallback mechanism before any bill text exists.",
+      "potentialTrend": "The skinny bill may become the default 2027 vehicle rather than a true fallback, reshaping how FY27 defense authorities are eventually restored.",
+      "evidence": "Cato Institute blog commentary (21 Dec); incoming HASC Chair Smith's own stated openness.",
+      "confirm": "Actual introduction of a skinny bill within the first 30 days of the 120th Congress.",
+      "disconfirm": "A full NDAA re-emerging as the primary vehicle instead.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "adImpact": "The aerospace & defense sector enters January 2027 with three unrelated, independently dated compliance deadlines landing simultaneously (AI-chip export controls, critical-minerals/magnet sourcing, and an Iranian shipping restriction with Gulf logistics implications), none with finished implementing guidance -- a genuine near-term operational burden for any DIB firm touching AI hardware, defense-grade magnets, or Gulf-adjacent shipping. Separately, the FY27 NDAA's historic non-enactment defers Golden Dome's funding/reorganization and program-authorization questions to a new Congress, while DoD's emerging 'Cyber Effects as a Service' concept and a new SonicWall/Movable Type KEV batch keep the cyber-contracting and vulnerability-management pictures both active. No single development this cycle is a clean escalation or de-escalation; the dominant pattern is multiple deadlines and open questions converging without resolution.",
+  "orgImpact": {
+    "immediate": [
+      "Confirm patch status for SonicWall and the new Movable Type CVE-2026-139968 ahead of the 31 Dec federal deadline.",
+      "Flag the 1-3 Jan compliance-exposure window across AI-chip export, magnet-sourcing, and Gulf-shipping tracks to relevant internal owners."
+    ],
+    "nearTerm": [
+      "Monitor Congress.gov for S.6088's formal enactment record and effective date.",
+      "Map upstream (mined/refined/separated) magnet sourcing and identify the DoW waiver pathway ahead of enforcement.",
+      "Assess fit/exposure for DoD's 'Cyber Effects as a Service' concept if cyber-capable."
+    ],
+    "strategic": [
+      "Track whether a skinny NDAA or full FY27 bill becomes the primary vehicle for restoring lapsed defense authorities under the 120th Congress.",
+      "Maintain elevated Gulf-adjacent shipping/insurance/logistics exposure assumptions through the new Israeli-port-ban enforcement period."
+    ],
+    "none": [
+      "No developments this cycle requiring no organizational attention beyond standard monitoring."
+    ]
+  },
+  "appliesToMe": [
+    {
+      "topic": "Three converging Jan 1 deadlines",
+      "understand": "A chip-export statute, a critical-minerals sourcing rule, and an Iranian shipping ban all bind within the same 24-48 hours, none with finished guidance.",
+      "care": "Any of the three could touch AI-hardware, defense-magnet, or Gulf-shipping exposure.",
+      "couldBeAsked": "Are we ready for the magnet-sourcing rule / S.6088 / the Hormuz ban?",
+      "investigate": "Which of the three actually applies to current programs/contracts.",
+      "discuss": "Prioritization across compliance, supply chain, and legal given the compressed timeline.",
+      "monitor": "Congress.gov, DoW guidance releases, and Iranian port-authority enforcement reporting.",
+      "consider": "Pre-positioning waiver/mitigation-plan filings ahead of any enforcement action."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "category": "WATCH",
+      "recommendation": "Monitor Congress.gov/GovInfo for S.6088's formal presentment and enactment record in the first days of January.",
+      "rationale": "No primary source confirming the exact enactment date was located this cycle; the statute's effects (and China's reported retaliation calculus) hinge on it.",
+      "evidence": "Multiple secondary sources agree Trump will not sign but disagree on exact mechanics and dates.",
+      "timing": "By 3 Jan 2027",
+      "owner": "Compliance / Legal",
+      "trigger": "Congress.gov record publication",
+      "riskOfAction": "Low",
+      "riskOfInaction": "Operating on an unconfirmed enactment date for export-control compliance.",
+      "confidence": "MODERATE"
+    },
+    {
+      "priority": 2,
+      "category": "PREPARE",
+      "recommendation": "Map upstream (mined/refined/separated) rare-earth-magnet sourcing across hardware BOMs and identify the DoW waiver/mitigation-plan pathway now.",
+      "rationale": "The stricter DFARS upstream rule and EO 14415 waiver cessation both take effect 1 Jan 2027 with acceptance criteria still unpublished.",
+      "evidence": "Orrick, Steptoe, Clark Hill legal analyses of EO 14415; no DoW criteria identified this cycle.",
+      "timing": "Immediate",
+      "owner": "Supply Chain / Compliance",
+      "trigger": "DoW publication of mitigation-plan acceptance criteria",
+      "riskOfAction": "Low",
+      "riskOfInaction": "Filing against incomplete guidance or facing FCA exposure on a late/incomplete mitigation plan.",
+      "confidence": "HIGH"
+    },
+    {
+      "priority": 3,
+      "category": "REVIEW",
+      "recommendation": "Confirm patch/mitigation status for SonicWall and the new Movable Type CVE-2026-139968 against the 31 Dec 2026 federal remediation deadline.",
+      "rationale": "A new KEV batch with an immediate deadline landed this cycle via secondary reporting while primary cisa.gov access was blocked.",
+      "evidence": "CryptoBriefing and other secondary trackers report the 28 Dec addition and BOD 26-04 deadline.",
+      "timing": "Today",
+      "owner": "Cybersecurity",
+      "trigger": "Direct cisa.gov confirmation once accessible",
+      "riskOfAction": "Low",
+      "riskOfInaction": "Missing a federally-mandated remediation deadline for actively exploited flaws.",
+      "confidence": "MODERATE"
+    },
+    {
+      "priority": 4,
+      "category": "VALIDATE",
+      "recommendation": "Treat the six-month-plus zero-named-DIB-victim pattern across 20+ KEV-listed vendor families as inconclusive, not reassuring, when assessing own exposure.",
+      "rationale": "Absence of public reporting is not evidence of absence of compromise; this program has logged this pattern since September without a single break.",
+      "evidence": "Scorecard tracks 10+ distinct forecasts testing this pattern, all resolved INCORRECT (no victim surfaced) or still PENDING.",
+      "timing": "Ongoing",
+      "owner": "Cybersecurity",
+      "trigger": "N/A - standing posture",
+      "riskOfAction": "Low",
+      "riskOfInaction": "False confidence from an absence-of-evidence pattern.",
+      "confidence": "MODERATE"
+    },
+    {
+      "priority": 5,
+      "category": "WATCH",
+      "recommendation": "Monitor for the skinny NDAA's actual introduction and Sen. Duckworth's Iran-rider precondition in the first 30 days of the 120th Congress.",
+      "rationale": "Determines whether lapsed defense authorities and Golden Dome's funding/reorganization question are resolved quickly or re-deadlock.",
+      "evidence": "Incoming HASC Chair Smith's stated openness; Cato Institute commentary naming January as the likely window.",
+      "timing": "By early Feb 2027",
+      "owner": "Government Relations",
+      "trigger": "Bill introduction or Duckworth floor-vote decision",
+      "riskOfAction": "Low",
+      "riskOfInaction": "Being caught unprepared by either outcome.",
+      "confidence": "MODERATE"
+    }
+  ],
+  "decisionMemos": [],
+  "questionsToAsk": [
+    {
+      "audience": "Compliance",
+      "question": "Do any of our current contracts or BOMs touch AI-chip export, defense-grade magnets, or Gulf-adjacent shipping in a way that the three Jan 1 deadlines directly affect?"
+    },
+    {
+      "audience": "Cyber",
+      "question": "Have we confirmed patch status for SonicWall and Movable Type deployments against the 31 Dec federal deadline?"
+    }
+  ],
+  "questionsAsked": [],
+  "watch2472h": [
+    "First enforcement incident (or absence of one) under Iran's Israeli-port Hormuz transit ban after it takes effect 1 Jan.",
+    "Congress.gov presentment/enactment record for S.6088.",
+    "Whether the Dec 31-Jan 2 Ukraine ceasefire window generates a contested violation claim like the Christmas truce."
+  ],
+  "watch730d": [
+    "DoW publication of EO 14415 mitigation-plan acceptance criteria.",
+    "Any formal MOFCOM/GACC rare-earth retaliatory measure tied to S.6088.",
+    "Skinny NDAA introduction in the 120th Congress's opening days."
+  ],
+  "watch312mo": [
+    "Resolution of Golden Dome's funding/reorganization question under the 120th Congress.",
+    "Whether 'Cyber Effects as a Service' produces an actual RFI/solicitation within its 60-day test window.",
+    "Whether the zero-named-DIB-victim pattern across KEV-listed CVE families finally breaks."
+  ],
+  "strategicSurprise": [
+    {
+      "development": "China announces a formal, broad rare-earth export ban (not just case-by-case restrictions) within days of S.6088's enactment.",
+      "why": "Current reporting places China at the 'weighing' stage; a swift, broad formal measure would be faster and more severe than the established tit-for-tat pattern.",
+      "impact": "Would immediately strain the nominally-active US-China tariff truce ahead of its own 10 Jan expiry and sharply escalate the magnet-sourcing compliance picture already converging on 1 Jan."
+    },
+    {
+      "development": "A detention or seizure incident under Iran's Israeli-port transit ban occurs within the first 48 hours of its taking effect.",
+      "why": "Would be unusually fast enforcement given the pattern of largely declaratory Iranian maritime measures tracked since September.",
+      "impact": "Would mark a genuine escalation in enforcement posture atop an already-record attack tempo."
+    }
+  ],
+  "wrongAbout": [
+    "This brief assumes S.6088 will in fact become law via the ten-day constitutional rule; if a pocket-veto technicality or a procedural wrinkle in Congress's adjournment posture instead blocks enactment, the AI-governance/export-control framing in this and recent cycles would need to reverse."
+  ],
+  "redTeam": [
+    {
+      "issue": "Treating the Jan 1 triple-deadline convergence as a top-tier item",
+      "objection": "Each of the three deadlines (S.6088, EO 14415 magnets, Israeli-port ban) was already individually tracked in prior cycles; packaging them together as 'convergence' may overstate novelty for what is, substantively, three previously known dates simply arriving on schedule.",
+      "response": "Fair point on novelty -- none of the three dates is new information. The item is ranked for operational compression (three unrelated compliance obligations binding in the same 48 hours with incomplete guidance on all three), not for new facts; confidence is held at MODERATE and the recommended actions are WATCH/PREPARE rather than ACT, reflecting that this is a timing observation, not a new development."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "S.6088 will become law without Trump's signature, expected ~1-2 Jan 2027",
+      "source": "Quantumrun / AP reporting",
+      "pubDate": "2026-12-27",
+      "eventDate": "2026-12-27",
+      "type": "secondary",
+      "corroborating": [
+        "https://www.quantumrun.com/trump-says-he-wont-sign-chip-export-control-bill-but-will-let-it-become-law/"
+      ],
+      "reliability": "MODERATE",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "EO 14415 waiver cessation and DFARS upstream magnet rule take effect 1 Jan 2027",
+      "source": "Orrick client alert",
+      "pubDate": "2026-09",
+      "eventDate": "2027-01-01",
+      "type": "secondary",
+      "corroborating": [
+        "https://www.orrick.com/en/Insights/2026/09/Defense-Supply-Chain-Compliance-Critical-Minerals-Waiver-Cessation-Takes-Effect-January-1-2027"
+      ],
+      "reliability": "HIGH",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Iran's 24-month Israeli-port Hormuz transit ban takes effect 1 Jan 2027",
+      "source": "Al Jazeera",
+      "pubDate": "2026-12-11",
+      "eventDate": "2026-12-10",
+      "type": "original",
+      "corroborating": [
+        "https://thedefensepost.com/2026/12/11/iran-isreali-port-hormuz-ban/"
+      ],
+      "reliability": "HIGH",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "CISA added a SonicWall and a second Movable Type CVE to KEV on 28 Dec 2026 with a 31 Dec deadline",
+      "source": "CryptoBriefing",
+      "pubDate": "2026-12-28",
+      "eventDate": "2026-12-28",
+      "type": "secondary",
+      "corroborating": [],
+      "reliability": "MODERATE",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "IMO confirmed 2 killed, 3 injured in the 24 Dec Hormuz tanker strike off Oman",
+      "source": "IMO statement via Gulf News/JMIC reporting",
+      "pubDate": "2026-12-27",
+      "eventDate": "2026-12-24",
+      "type": "original",
+      "corroborating": [
+        "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724"
+      ],
+      "reliability": "HIGH",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "FY27 NDAA is unenacted for the first calendar year since 1961",
+      "source": "S&P Global Market Intelligence",
+      "pubDate": "2026-12-22",
+      "eventDate": "2026-12-20",
+      "type": "secondary",
+      "corroborating": [
+        "https://www.washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak"
+      ],
+      "reliability": "HIGH",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "A second Ukraine-Russia holiday ceasefire window runs ~Dec 31-Jan 2, 2027",
+      "source": "Kyiv Independent / Al Jazeera",
+      "pubDate": "2026-12-24",
+      "eventDate": "2026-12-31",
+      "type": "secondary",
+      "corroborating": [
+        "https://kyivindependent.com/russia-confirms-ceasefire-for-christmas-new-year-holidays/"
+      ],
+      "reliability": "MODERATE",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "China is weighing broad rare-earth export restrictions tied to S.6088",
+      "source": "Reuters via OilPrice.com",
+      "pubDate": "2026-12-23",
+      "eventDate": "2026-12-22",
+      "type": "secondary",
+      "corroborating": [
+        "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html"
+      ],
+      "reliability": "MODERATE",
+      "confidence": "MODERATE"
+    }
+  ],
+  "gaps": {
+    "confirmedFacts": [
+      "Trump's 27 Dec statement declining to sign or veto S.6088 (multiply corroborated).",
+      "The FY27 NDAA's non-enactment in calendar year 2026 and the Senate's 56-42 cloture failure (20 Dec), confirmed by the Senate's own record.",
+      "Iran's 24-month Israeli-port-call Hormuz transit ban, announced 10 Dec, effective 1 Jan 2027.",
+      "IMO's confirmation of 2 killed/3 injured in the 24 Dec Nicaragua-flagged tanker strike off Oman."
+    ],
+    "assumptions": [
+      {
+        "assumption": "S.6088 will become law via the ten-day constitutional rule on the ~1-2 Jan timeline rather than via a different mechanism or date.",
+        "whyRequired": "No primary Congress.gov presentment record was located this cycle.",
+        "impactIfWrong": "Would shift the exact start date of the new export-control regime and the timing of China's retaliation calculus."
+      },
+      {
+        "assumption": "The 28 Dec CISA KEV addition (SonicWall, second Movable Type CVE) is accurately described by secondary reporting.",
+        "whyRequired": "Primary cisa.gov access was blocked this cycle (DNS resolution failure in this program's network environment).",
+        "impactIfWrong": "Could misstate the exact CVE identifiers, affected products, or deadline."
+      }
+    ],
+    "intelGaps": [
+      "No primary Congress.gov/GovInfo record confirming S.6088's exact presentment and enactment date.",
+      "No DoW publication of EO 14415 mitigation-plan acceptance criteria identified.",
+      "No primary cisa.gov confirmation of the 28 Dec KEV batch (network access blocked to www.cisa.gov this cycle).",
+      "No primary MOFCOM/GACC text on China's rare-earth-retaliation deliberations.",
+      "No confirmation of the SpaceX USSF-494 launch's outcome."
+    ],
+    "competing": [
+      "Secondary reporting disagrees on whether S.6088 becomes law 1 Jan or 2 Jan, depending on the unconfirmed presentment date.",
+      "The IRGC/Iranian framing of Hormuz attacks as effective blockade versus JMIC/UKMTO's 'severe but ongoing transit' framing remain only partially reconciled."
+    ],
+    "confidenceLimits": [
+      "The 28 Dec KEV batch rests on secondary trackers only; this program's attempt to fetch cisa.gov directly failed (network access blocked).",
+      "China's rare-earth-retaliation threat remains at the reported 'weighing' stage via anonymous/secondary Reuters sourcing only."
+    ],
+    "whatWouldChange": [
+      "A primary Congress.gov presentment-date record would confirm S.6088's exact enactment date.",
+      "Direct cisa.gov access would allow primary-source verification of the 28 Dec KEV batch's CVE identifiers and deadline.",
+      "A formal MOFCOM/GACC announcement would convert China's rare-earth-retaliation item from REPORTED to KNOWN.",
+      "DoW's publication of mitigation-plan acceptance criteria would resolve the open compliance-guidance gap."
+    ],
+    "collectionPriorities": [
+      "Monitor Congress.gov for S.6088's formal enactment record.",
+      "Monitor cisa.gov directly (once accessible) for the authoritative 28 Dec KEV catalog listing.",
+      "Monitor MOFCOM/GACC announcements for any formal rare-earth retaliatory measure.",
+      "Monitor DoW/DoD releases for EO 14415 mitigation-plan criteria publication.",
+      "Monitor Iranian port-authority and CENTCOM statements for the first Israeli-port-ban enforcement incident."
+    ]
+  },
+  "forecastReview": [
+    {
+      "priorForecast": "fc-2026-12-29-china-rareearth-retaliation-chipbill: tests whether China's reported rare-earth-retaliation threat converts into a formal measure within 21 days.",
+      "date": "2026-12-29",
+      "outcome": "PENDING",
+      "note": "No formal MOFCOM/GACC measure identified this cycle; remains at the reported 'weighing' stage."
+    },
+    {
+      "priorForecast": "fc-2026-12-30-ukraine-newyear-ceasefire-contested: tests whether the Dec 30-Jan 1 New Year ceasefire window generates a contested violation claim like the Christmas truce.",
+      "date": "2026-12-30",
+      "outcome": "PENDING",
+      "note": "Window opens tonight (per Russia's MoD, actually Dec31-Jan2); too early to grade."
+    },
+    {
+      "priorForecast": "fc-2026-12-18-nk-further-test-14d (already graded INCORRECT 30 Dec): North Korea's pause since 16 Dec now extends to 15-plus days.",
+      "date": "2026-12-18",
+      "outcome": "INCORRECT",
+      "note": "No new test identified this cycle either; pause continues but remains too short to assess as durable de-escalation."
+    },
+    {
+      "priorForecast": "fc-2026-12-31-s6088-enactment-confirmed (new this cycle): a primary Congress.gov/GovInfo record will confirm S.6088's enactment into law (via the ten-day rule, without Trump's signature) within 7 days.",
+      "date": "2026-12-31",
+      "outcome": "PENDING",
+      "note": "New forecast opened this cycle given the absence of a primary enactment record despite multiply-corroborated secondary reporting of the expected ~1-2 Jan date."
+    },
+    {
+      "priorForecast": "fc-2026-12-31-kevdec28-dib-victim (new this cycle): a named DIB/federal-contractor victim of the 28 Dec SonicWall or Movable Type (CVE-2026-139968) KEV entries will be publicly identified within 30 days.",
+      "date": "2026-12-31",
+      "outcome": "PENDING",
+      "note": "New forecast opened this cycle; tests whether this newest KEV batch breaks the persistent zero-named-DIB-victim pattern."
+    }
+  ]
+}
