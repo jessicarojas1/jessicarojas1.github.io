@@ -1,0 +1,56 @@
+# Signet on Render: one web service that also runs the worker, and a database.
+#
+# The web process and the worker share one disk, and Render attaches a disk to one service only.
+# That is why both run in one container here ("all"). To scale out, set SIGNET_STORAGE_BACKEND=s3
+# and run "web" and "worker" as separate services.
+#
+# Copy SIGNET_MASTER_KEY and SIGNET_AUDIT_KEY from the dashboard to a safe place after the first
+# deployment. Without the master key, stored documents cannot be read.
+#
+# After the first deployment, create the administrator in the service's shell:
+#   python -m app.cli bootstrap --organization "Your company" --email you@example.com --name "You"
+services:
+  - type: web
+    name: signet
+    runtime: docker
+    rootDir: signet
+    dockerfilePath: ./Dockerfile
+    dockerCommand: /entrypoint.sh all
+    plan: standard
+    healthCheckPath: /health/ready
+    autoDeploy: false
+    disk:
+      name: objects
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: SIGNET_DATABASE_URL
+        fromDatabase: { name: signet-db, property: connectionString }
+      - key: SIGNET_BASE_URL
+        sync: false # https address of this service
+      - key: SIGNET_TRUSTED_PROXIES
+        sync: false # number of proxies in front of the service, see docs/DEPLOYMENT.md
+      - key: SIGNET_MASTER_KEY
+        generateValue: true
+      - key: SIGNET_AUDIT_KEY
+        generateValue: true
+      - key: SIGNET_JWT_SECRET
+        generateValue: true
+      - key: WEB_WORKERS
+        value: "1"
+      - key: SIGNET_PDF_MEMORY_MB
+        value: "768"
+      - key: SIGNET_SMTP_HOST
+        sync: false
+      - key: SIGNET_SMTP_USERNAME
+        sync: false
+      - key: SIGNET_SMTP_PASSWORD
+        sync: false
+      - key: SIGNET_MAIL_FROM
+        sync: false
+
+databases:
+  - name: signet-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+    ipAllowList: []

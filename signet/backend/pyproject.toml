@@ -1,6 +1,6 @@
 [project]
 name = "signet-api"
-version = "0.1.0"
+version = "1.0.0"
 description = "Signet: self-hosted PDF signing, approval and workflow platform (API and worker)"
 requires-python = ">=3.12"
 license = { text = "Proprietary" }
@@ -12,7 +12,6 @@ dependencies = [
     "cryptography>=51",
     "email-validator>=2.2",
     "fastapi>=0.170,<1",
-    "gunicorn>=23",
     "httpx>=0.29,<1",
     "openpyxl>=3.1.5",
     "pikepdf>=10.21",
@@ -35,7 +34,6 @@ dependencies = [
 [project.optional-dependencies]
 azure = ["azure-identity>=1.27", "azure-storage-blob>=12.31", "azure-keyvault-keys>=4.12"]
 s3 = ["boto3>=1.45"]
-hsm = ["pyhanko[pkcs11]>=0.38,<0.39"]
 dev = ["pytest>=8.3", "pytest-xdist>=3.6", "ruff==0.15.20"]
 
 [build-system]

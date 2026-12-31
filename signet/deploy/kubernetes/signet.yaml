@@ -1,0 +1,135 @@
+# Signet on Kubernetes. See deployments/KUBERNETES.md before you apply this.
+# Replace: the image, the host name, the storage settings and the ingress class.
+# The secret "signet" is not here on purpose. Its keys are file names: signet_master_key,
+# signet_audit_key, signet_jwt_secret, signet_database_url, signet_smtp_password.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: signet
+  labels: { pod-security.kubernetes.io/enforce: restricted }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: signet
+  namespace: signet
+  # AWS:   annotations: { eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/signet }
+  # Azure: annotations: { azure.workload.identity/client-id: <client id> }
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: signet, namespace: signet }
+data:
+  SIGNET_BASE_URL: https://sign.example.com
+  SIGNET_TRUSTED_PROXIES: "1"
+  SIGNET_STORAGE_BACKEND: s3
+  SIGNET_S3_BUCKET: example-signet
+  SIGNET_S3_REGION: us-east-1
+  SIGNET_SCRATCH_DIR: /tmp
+  SIGNET_SMTP_HOST: smtp.example.com
+  SIGNET_MAIL_FROM: signet@example.com
+---
+apiVersion: batch/v1
+kind: Job
+metadata: { name: signet-migrate, namespace: signet }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: { labels: { app: signet, part: migrate } }
+    spec:
+      serviceAccountName: signet
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: signet
+          image: registry.example.com/signet:1.0.0
+          args: [migrate]
+          envFrom: [{ configMapRef: { name: signet } }]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: secrets, mountPath: /run/secrets, readOnly: true }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 4Gi } }
+      volumes: [{ name: tmp, emptyDir: { sizeLimit: 2Gi } }, { name: secrets, secret: { secretName: signet, defaultMode: 288 } }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: signet-web, namespace: signet }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: signet, part: web } }
+  template:
+    metadata: { labels: { app: signet, part: web } }
+    spec:
+      serviceAccountName: signet
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: signet
+          image: registry.example.com/signet:1.0.0
+          args: [web]
+          envFrom: [{ configMapRef: { name: signet } }]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: secrets, mountPath: /run/secrets, readOnly: true }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 4Gi } }
+          ports: [{ containerPort: 8000, name: http }]
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 20, failureThreshold: 5 }
+      volumes: [{ name: tmp, emptyDir: { sizeLimit: 2Gi } }, { name: secrets, secret: { secretName: signet, defaultMode: 288 } }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: signet-worker, namespace: signet }
+spec:
+  replicas: 2 # jobs are locked in the database, so several workers are safe
+  selector: { matchLabels: { app: signet, part: worker } }
+  template:
+    metadata: { labels: { app: signet, part: worker } }
+    spec:
+      serviceAccountName: signet
+      terminationGracePeriodSeconds: 120
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: signet
+          image: registry.example.com/signet:1.0.0
+          args: [worker]
+          envFrom: [{ configMapRef: { name: signet } }]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: secrets, mountPath: /run/secrets, readOnly: true }]
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 4Gi } }
+      volumes: [{ name: tmp, emptyDir: { sizeLimit: 2Gi } }, { name: secrets, secret: { secretName: signet, defaultMode: 288 } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: signet, namespace: signet }
+spec:
+  selector: { app: signet, part: web }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: signet-web, namespace: signet }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: signet, part: web } }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: signet, namespace: signet }
+spec:
+  podSelector: { matchLabels: { app: signet } }
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{ port: 8000 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: signet
+  namespace: signet
+  annotations: { nginx.ingress.kubernetes.io/proxy-body-size: 102m }
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: [sign.example.com], secretName: signet-tls }]
+  rules:
+    - host: sign.example.com
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: signet, port: { name: http } } } }] }

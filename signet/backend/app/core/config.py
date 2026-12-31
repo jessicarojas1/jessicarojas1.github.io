@@ -4,14 +4,21 @@ from __future__ import annotations
 
 import base64
 import binascii
+import re
+from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Docker and Kubernetes can mount secrets as files, named like the variables in lower case
+# (signet_master_key). An environment variable wins over a file.
+SECRETS = Path("/run/secrets")
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="SIGNET_", env_file=None, extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="SIGNET_", env_file=None, extra="ignore",
+                                      secrets_dir=SECRETS if SECRETS.is_dir() else None)  # fmt: skip
 
     environment: Literal["development", "test", "production"] = "production"
     database_url: str = "postgresql+psycopg://signet_app@localhost/signet"
@@ -82,6 +89,12 @@ class Settings(BaseSettings):
     oidc_groups_claim: str = "groups"
     oidc_auto_provision: bool = True
     local_login: bool = True
+
+    @field_validator("database_url")
+    @classmethod
+    def _driver(cls, value: str) -> str:
+        """Hosting services hand out postgres:// addresses without the driver's name."""
+        return re.sub(r"^postgres(ql)?://", "postgresql+psycopg://", value)
 
     @property
     def is_production(self) -> bool:

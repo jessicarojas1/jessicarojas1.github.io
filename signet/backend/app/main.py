@@ -92,6 +92,8 @@ async def wrap(request: Request, call_next: Any) -> Response:
     if length.isdigit() and int(length) > limit:
         message = f"Files can be at most {settings.max_upload_mb} MB."
         response: Response = _error(413, "too_large", message)
+    elif not length and "transfer-encoding" in request.headers:  # the size limit needs a length
+        response = _error(411, "length_required", "Send a Content-Length header.")
     else:
         response = await call_next(request)
     for key, value in HEADERS.items():

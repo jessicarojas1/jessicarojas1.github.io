@@ -1,0 +1,96 @@
+# Signet on one server: database, migrations, web, worker and a TLS proxy.
+#   cp .env.example .env   (fill it in)
+#   docker compose up -d --build
+#   docker compose run --rm web python -m app.cli bootstrap --organization "…" --email … --name "…"
+name: signet
+
+x-app: &app
+  image: signet:latest
+  build: .
+  env_file: .env
+  environment: &env
+    SIGNET_DATABASE_URL: postgresql://signet_app:${SIGNET_DB_PASSWORD:?Set SIGNET_DB_PASSWORD in .env}@db:5432/signet
+    SIGNET_TRUSTED_PROXIES: "1"
+    SIGNET_SCRATCH_DIR: /tmp
+    SIGNET_CLAMAV_HOST: ${SIGNET_CLAMAV_HOST:-}
+  volumes: ["objects:/data"]
+  read_only: true
+  tmpfs: ["/tmp:size=2g,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+  mem_limit: 4g
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SIGNET_DB_PASSWORD: ${SIGNET_DB_PASSWORD:?Set SIGNET_DB_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    networks: [internal]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "signet_app", "-d", "signet", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: migrate
+    healthcheck: { disable: true }
+    networks: [internal]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  web:
+    <<: *app
+    command: web
+    networks: [internal, outside]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: worker
+    healthcheck: { disable: true }
+    networks: [internal, outside]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SIGNET_DOMAIN: ${SIGNET_DOMAIN:?Set SIGNET_DOMAIN in .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy:/data
+    networks: [outside]
+    depends_on:
+      web: { condition: service_healthy }
+    restart: unless-stopped
+
+  # Malware scanning: set SIGNET_CLAMAV_HOST=clamav in .env, then add "--profile scan".
+  clamav:
+    image: clamav/clamav:stable
+    profiles: [scan]
+    volumes: ["clamav:/var/lib/clamav"]
+    networks: [internal, outside]
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }
+  outside: {}
+
+volumes:
+  db:
+  objects:
+  proxy:
+  clamav:

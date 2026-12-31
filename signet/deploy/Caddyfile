@@ -1,0 +1,11 @@
+{
+	admin off
+}
+
+{$SIGNET_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 102MB
+	}
+	reverse_proxy web:8000
+}
