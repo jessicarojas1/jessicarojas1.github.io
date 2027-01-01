@@ -512,10 +512,45 @@ def test_pdf_work_does_not_hold_the_audit_chain(org, pdf, monkeypatch):
         return real(op, *args, **kw)
 
     monkeypatch.setattr(sandbox, "run", run)
-    owner = org.user()
+    owner = org.user("document_manager")
     draft = Draft(owner, pdf, [person(owner)])
     draft.send()
     Signer.internal(owner, draft).done()
     work()
     assert draft.get()["status"] == "completed"
     assert {"inspect", "extract_text", "prepare", "fill"} <= set(seen)
+
+    tid = template(org, owner, pdf)
+    a, b = owner.user.email, org.user().user.email
+    people = {"vendor": {"name": "x", "email": a}, "legal_team": {"name": "x", "email": b}}
+    seen.clear()
+    ok(
+        owner.post(f"/templates/{tid}/use", json={"title": "T", "people": people, "send": True}),
+        201,
+    )
+    head = "vendor_name,vendor_email,legal_team_name,legal_team_email"
+    ok(bulk(owner, tid, [head, f"Ann,{a},L,{b}"]), 201)
+    work()
+    assert seen.count("prepare") == 2
+
+
+def test_gathered_audit_events_follow_their_changes(org):
+    """A failed block leaves nothing behind, and a good one keeps the order and the chain."""
+    from app.core.context import system_actor
+    from app.models import AuditEvent
+    from app.services import audit
+
+    actor = system_actor(org.id)
+    with system_session() as db:
+        with pytest.raises(ZeroDivisionError), db.begin_nested(), audit.gathered(db):
+            audit.record(db, actor, "test.lost")
+            raise ZeroDivisionError
+        with audit.gathered(db), audit.gathered(db):
+            audit.record(db, actor, "test.first")
+            audit.record(db, actor, "test.second")
+        audit.record(db, actor, "test.third")
+    with system_session() as db:
+        found = db.scalars(select(AuditEvent.action).where(AuditEvent.action.like("test.%"))
+                           .where(AuditEvent.org_id == org.id).order_by(AuditEvent.seq))  # fmt: skip
+        assert found.all() == ["test.first", "test.second", "test.third"]
+        assert audit.verify(db, org.id)["ok"]

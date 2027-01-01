@@ -70,7 +70,7 @@ spec:
           envFrom: [{ configMapRef: { name: signet } }]
           securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
           volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: secrets, mountPath: /run/secrets, readOnly: true }]
-          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 4Gi } }
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { memory: 8Gi } }
           ports: [{ containerPort: 8000, name: http }]
           readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 10 }
           livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 20, failureThreshold: 5 }
@@ -117,9 +117,22 @@ kind: NetworkPolicy
 metadata: { name: signet, namespace: signet }
 spec:
   podSelector: { matchLabels: { app: signet } }
-  policyTypes: [Ingress]
+  policyTypes: [Ingress, Egress]
   ingress:
     - ports: [{ port: 8000 }]
+  # Outgoing: name service, web addresses (storage, sign-in, webhooks; 80 for OCSP, CRLs and
+  # timestamps), email, PostgreSQL, ClamAV. Ports are those of the target pod or host. Add a "to"
+  # with the addresses of your network to narrow this, and other ports that your services use.
+  egress:
+    - ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+        - { port: 80 }
+        - { port: 443 }
+        - { port: 465 }
+        - { port: 587 }
+        - { port: 3310 }
+        - { port: 5432 }
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

@@ -256,7 +256,7 @@ def send_row(db: Session, job: Job) -> None:
     version = db.get_one(TemplateVersion, batch.template_version_id)
     actor = access.actor_for(db, db.get_one(User, batch.created_by), auth=f"bulk:{batch.id}")
     try:
-        with db.begin_nested():
+        with db.begin_nested(), audit.gathered(db):
             if db.get_one(User, batch.created_by).status != "active":
                 raise conflict("sender_disabled", "The sender's account was disabled.")
             _credential_valid(db, batch.credential_id)
@@ -305,7 +305,7 @@ def run_recurrence(db: Session, job: Job) -> None:
     owner = db.get_one(User, r.created_by)
     actor = access.actor_for(db, owner, auth=f"recurrence:{r.id}")
     try:
-        with db.begin_nested():
+        with db.begin_nested(), audit.gathered(db):
             if owner.status != "active":
                 raise conflict("sender_disabled", "The sender's account was disabled.")
             _credential_valid(db, r.credential_id)

@@ -27,15 +27,15 @@ test("the first administrator has to choose a password", async ({ page }) => {
   await page.getByLabel(/^New password/).fill(PASSWORD);
   await page.getByLabel("Repeat the new password").fill(PASSWORD);
   await page.getByRole("button", { name: "Save and continue" }).click();
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Set up two-step sign-in" })).toBeVisible();
 });
 
-test("two-step sign-in can be set up and is then asked for", async ({ page }) => {
+test("two-step sign-in has to be set up and is then asked for", async ({ page }) => {
   await signIn(page);
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Set up", exact: true }).click();
-  const dialog = page.getByRole("dialog");
+  await expect(page.getByRole("heading", { name: "Set up two-step sign-in" })).toBeVisible();
+  await page.goto("/documents");
+  const dialog = page.getByRole("main");
+  await expect(dialog.getByRole("heading", { name: "Set up two-step sign-in" })).toBeVisible();
   await dialog.getByLabel("Your password").fill(PASSWORD);
   await dialog.getByRole("button", { name: "Continue" }).click();
   await dialog.getByText("Cannot scan it?").click();
@@ -47,6 +47,7 @@ test("two-step sign-in can be set up and is then asked for", async ({ page }) =>
   keepCodes(await dialog.getByRole("listitem").allTextContents());
   await accessible(page, "recovery codes");
   await dialog.getByRole("button", { name: "I have saved them" }).click();
+  await expect(page.getByRole("heading", { name: "Set up two-step sign-in" })).toBeHidden();
 
   await page.context().clearCookies();
   await signIn(page);

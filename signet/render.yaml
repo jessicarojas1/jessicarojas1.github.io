@@ -40,6 +40,11 @@ services:
         value: "1"
       - key: SIGNET_PDF_MEMORY_MB
         value: "768"
+      # Web and worker share 2 GB here: one PDF process for each.
+      - key: SIGNET_PDF_PARALLEL
+        value: "1"
+      - key: SIGNET_WORKER_THREADS
+        value: "2"
       - key: SIGNET_SMTP_HOST
         sync: false
       - key: SIGNET_SMTP_USERNAME

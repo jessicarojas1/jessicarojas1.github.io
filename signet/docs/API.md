@@ -57,7 +57,7 @@ Errors:
 3. `PUT /documents/{id}/fields` with the whole list.
 4. `POST /documents/{id}/send`, with `{"workflow_version_id": …}` to use a workflow.
 5. Wait for the webhook `document.completed`.
-6. `GET /documents/{id}/versions/{number}/content` for `current_version`, and for the certificate.
+6. `GET /documents/{id}/versions/{number}/content`, with the `number` of `current_version`, and for the certificate.
 
 Shorter, from a template: `POST /templates/{id}/use`
 

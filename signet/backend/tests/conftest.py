@@ -98,6 +98,7 @@ class Org:
                 db, name, f"admin-{tag}@example.com", "Ada Admin", None
             )
             admin.password_hash = HASH
+            org.settings = {**org.settings, "require_mfa": False}  # has its own tests
             self.id, self.tag = org.id, tag
             self.admin_user = SimpleNamespace(id=admin.id, email=admin.email)
         self.admin = Client(self.admin_user)

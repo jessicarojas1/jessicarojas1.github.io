@@ -58,7 +58,9 @@ class Settings(BaseSettings):
     scratch_dir: str | None = None
     pdf_timeout_seconds: int = 90
     pdf_memory_mb: int = 1536
-    pdf_parallel: int = Field(4, ge=1, description="PDF processes at a time, per web process")
+    pdf_parallel: int = Field(
+        2, ge=1, description="PDF processes at a time, per web or worker process"
+    )
 
     worker_threads: int = Field(4, ge=1, le=32, description="Background jobs at a time, per worker")
 

@@ -12,6 +12,7 @@ from app.core.db import system_session
 from app.main import app
 from app.models import AuditEvent, GroupMember, Job, Recurrence, User
 from app.services import jobs, mfa
+from app.services.bootstrap import create_organization
 from cryptography.hazmat.primitives.hashes import SHA1
 from cryptography.hazmat.primitives.twofactor.totp import TOTP
 from fastapi.testclient import TestClient
@@ -149,6 +150,12 @@ def test_enabling_ends_other_sessions(org):
     http = TestClient(app, headers={"Authorization": f"Bearer {other}"})
     assert http.get("/api/v1/me").status_code == 401
     assert who.get("/me").status_code == 200
+
+
+def test_new_organizations_require_two_step_sign_in():
+    with system_session() as db:
+        new, _ = create_organization(db, "New", f"{uuid.uuid4().hex}@example.com", "N", None)
+        assert new.settings["require_mfa"] is True
 
 
 def test_policy_blocks_everything_until_two_step_is_set_up(org):

@@ -10,6 +10,8 @@ import hashlib
 import hmac
 import json
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -53,34 +55,62 @@ def head_mac(org_id: uuid.UUID, seq: int, last: str) -> str:
     return hmac.new(key, f"head|{org_id}|{seq}|{last}".encode(), hashlib.sha256).hexdigest()
 
 
+@contextmanager
+def gathered(db: Session) -> Iterator[None]:
+    """Hold back events during slow work and append them together at the end of the block.
+
+    Appending locks the organization's chain until the commit. The events still belong to the
+    caller's transaction: if the block fails, neither they nor the changes remain.
+    """
+    if "audit_gathered" in db.info:
+        yield
+        return
+    events: list[AuditEvent] = []
+    db.info["audit_gathered"] = events
+    try:
+        yield
+    finally:
+        del db.info["audit_gathered"]
+    db.flush()
+    for event in events:
+        _append(db, event)
+
+
 def record(
     db: Session, actor: Actor, action: str, target_type: str | None = None,
     target_id: Any = None, **data: Any,
-) -> AuditEvent:  # fmt: skip
+) -> None:  # fmt: skip
     """Append an event in the caller's transaction, so an action and its record commit together."""
-    db.flush()
-    db.execute(
-        insert(AuditHead)
-        .values(org_id=actor.org_id, seq=0, hash=GENESIS, mac=head_mac(actor.org_id, 0, GENESIS))
-        .on_conflict_do_nothing()
-    )
-    head = db.execute(
-        select(AuditHead).where(AuditHead.org_id == actor.org_id).with_for_update(),
-        execution_options={"populate_existing": True},
-    ).scalar_one()
     event = AuditEvent(
-        id=uuid.uuid4(), org_id=actor.org_id, seq=head.seq + 1, occurred_at=datetime.now(UTC),
+        id=uuid.uuid4(), org_id=actor.org_id, occurred_at=datetime.now(UTC),
         actor_type=actor.type, actor_id=actor.id, actor_label=actor.label, action=action,
         target_type=target_type, target_id=str(target_id) if target_id is not None else None,
         ip=actor.ip, auth_context=actor.auth, correlation_id=correlation_id.get(),
-        data=json.loads(json.dumps(data, default=str)), prev_hash=head.hash,
+        data=json.loads(json.dumps(data, default=str)),
     )  # fmt: skip
+    db.flush()
+    if (held := db.info.get("audit_gathered")) is not None:
+        held.append(event)
+    else:
+        _append(db, event)
+
+
+def _append(db: Session, event: AuditEvent) -> None:
+    db.execute(
+        insert(AuditHead)
+        .values(org_id=event.org_id, seq=0, hash=GENESIS, mac=head_mac(event.org_id, 0, GENESIS))
+        .on_conflict_do_nothing()
+    )
+    head = db.execute(
+        select(AuditHead).where(AuditHead.org_id == event.org_id).with_for_update(),
+        execution_options={"populate_existing": True},
+    ).scalar_one()
+    event.seq, event.prev_hash = head.seq + 1, head.hash
     event.hash = event_hash(event)
     head.seq, head.hash = event.seq, event.hash
-    head.mac = head_mac(actor.org_id, event.seq, event.hash)
+    head.mac = head_mac(event.org_id, event.seq, event.hash)
     db.add(event)
     db.flush()
-    return event
 
 
 def record_view(db: Session, actor: Actor, document_id: uuid.UUID) -> None:

@@ -207,10 +207,11 @@ class UseBody(BaseModel):
 @router.post("/templates/{item_id}/use", status_code=201)
 def use(item_id: uuid.UUID, body: UseBody, actor: can("template.view"), db: Db) -> dict[str, Any]:
     version = templates.usable(db, actor, item_id)
-    doc = templates.instantiate(db, actor, version, title=body.title, people=body.people,
-                                data=body.values, partial=not body.send)  # fmt: skip
-    if body.send:
-        signing.send(db, doc, actor)
+    with audit.gathered(db):
+        doc = templates.instantiate(db, actor, version, title=body.title, people=body.people,
+                                    data=body.values, partial=not body.send)  # fmt: skip
+        if body.send:
+            signing.send(db, doc, actor)
     return detail(doc, "manage")
 
 
