@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "summary": {
-    "correct": 96,
-    "incorrect": 99,
-    "partial": 18,
-    "pending": 79,
-    "note": "2026-12-31: No forecasts resolved this cycle (holiday-week lull; no windows closed). Two new PENDING forecasts added: fc-2026-12-31-s6088-enactment-confirmed (tests whether a primary Congress.gov record confirms S.6088's enactment date within 7 days) and fc-2026-12-31-kevdec28-dib-victim (tests whether the newly identified 28 Dec SonicWall/Movable Type CVE-2026-139968 KEV batch breaks the standing zero-named-DIB-victim pattern). The cycle's substantive new information was narrow: a second, distinct Movable Type CVE and a SonicWall flaw added to KEV on 28 Dec per secondary reporting (primary cisa.gov access blocked), and IMO's corroboration of 2 killed/3 injured in the 24 Dec Hormuz tanker strike, upgrading that casualty claim from single-outlet to multiply-sourced. The dominant backdrop: three independently dated Jan 1, 2027 deadlines (S.6088 enactment, EO 14415 magnet-sourcing rules, Iran's Israeli-port Hormuz transit ban) converge within hours, and the 120th Congress convenes in 3 days with the FY27 NDAA still unenacted.",
-    "updated": "2026-12-31"
+    "correct": 99,
+    "incorrect": 101,
+    "partial": 19,
+    "pending": 75,
+    "note": "2027-01-01: Six forecasts resolved this cycle. CORRECT (3): no PLA exercise tied to Taiwan's election by 31 Dec (fc-2026-12-01-taiwan-pla-drill-yearend); no confirmed US-Iran kinetic retaliation tied to the late-Nov/early-Dec CENTCOM interdictions (fc-2026-12-07-hormuz-no-iran-retaliation); DoW did not publish magnet mitigation-plan criteria before the 1 Jan 2027 deadline (fc-2026-12-23-magnet-mitigation-plan-criteria). INCORRECT (2): no named DIB/federal victim emerged for the Rejetto/Check Point or TYPO3/Check Point KEV chains within their 30-day windows, continuing the standing zero-named-victim pattern. PARTIAL (1): the FY27 NDAA Iran-rider forecast was rendered moot by the bill's total non-enactment rather than a clean resolution. Two new PENDING forecasts added: fc-2027-01-01-cisa-kevdec30-confirmation (tests whether a primary CISA record confirms or corrects this cycle's inconsistent secondary KEV reporting) and fc-2027-01-01-ndaa-120th-first-action (tests early floor/committee action once the 120th Congress convenes 3 Jan). The cycle's dominant fact: three independently dated deadlines -- S.6088's chip-export enactment, the DFARS upstream magnet-sourcing rule/EO 14415 waiver cessation, and Iran's Israeli-port Hormuz transit ban -- all take effect on 1 Jan 2027, none with complete implementing guidance published; congress.gov and cisa.gov were both unreachable from this research environment, leaving primary-source confirmation of several facts outstanding.",
+    "updated": "2027-01-01"
   },
   "forecasts": [
     {
@@ -266,9 +266,9 @@
       "date": "2026-12-02",
       "forecast": "The FY27 NDAA will NOT include Sen. Duckworth's Iran-offensive-operations funding-restriction amendment as a condition of final passage, within 30 days, given House Republican and White House opposition to broad restrictions on military action.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the newly explicit funding-restriction demand (Duckworth on the NDAA, Bennet on the CR) survives into final text or is stripped/deferred. Tracked on the CMMC Implementation thread."
+      "outcome": "PARTIAL",
+      "resolvedDate": "2027-01-01",
+      "note": "The FY27 NDAA never reached final passage within the window at all (Senate cloture failed 56-42 on 20 Dec), making the literal 'condition of final passage' test moot; no evidence the Iran rider was the specific blocking condition, but the forecast's implicit premise of eventual passage did not hold."
     },
     {
       "id": "fc-2026-12-02-cr-february-punt",
@@ -284,9 +284,9 @@
       "date": "2026-12-02",
       "forecast": "A named DIB/federal-contractor victim of the TYPO3 CMS (CVE-2026-125160) or Rejetto HFS (CVE-2026-61500)/Check Point exploitation chains will be publicly identified within 30 days.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether these newest KEV entries, including one reaching into security-management infrastructure, break the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2027-01-01",
+      "note": "No named DIB/federal-contractor victim of the TYPO3 CMS or Rejetto HFS/Check Point chains was identified through the 1 Jan 30-day window; same standing pattern."
     },
     {
       "id": "fc-2026-12-01-poland-noflyzone",
@@ -302,9 +302,9 @@
       "date": "2026-12-01",
       "forecast": "A named U.S. defense-industrial-base or federal-contractor victim of the CVE-2026-61500 (Rejetto HTTP File Server) exploitation chain, reported tied to Check Point security-management-server attacks, will be publicly identified within 30 days.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether this newest, higher-consequence KEV entry (reaching into security-management infrastructure) breaks the persistent zero-named-DIB-victim pattern tracked since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+      "outcome": "INCORRECT",
+      "resolvedDate": "2027-01-01",
+      "note": "No named DIB/federal-contractor victim of the Rejetto HFS/Check Point exploitation chain was identified through the ~31 Dec 30-day window; consistent with the standing zero-named-victim pattern."
     },
     {
       "id": "fc-2026-12-01-huang-senate-banking-dateset",
@@ -320,9 +320,9 @@
       "date": "2026-12-01",
       "forecast": "China will NOT name or announce a large-scale PLA exercise explicitly tied to Taiwan's 28 Nov election by 31 Dec 2026, despite a single unconfirmed report of a warning from Taiwan's intelligence chief of a possible year-end drill, consistent with the established unannounced-pressure pattern.",
       "horizon": "0-30 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Extends the standing 7-day fc-2026-11-25-taiwan-election-pla-response test to a year-end horizon specifically anchored to the intelligence-chief warning. Tracked on the China-Taiwan Pressure / Trump-Xi Summit thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2027-01-01",
+      "note": "No PLA exercise tied to Taiwan's 28 Nov election was announced through the 31 Dec deadline; consistent with the established unannounced-pressure pattern."
     },
     {
       "id": "fc-2026-11-30-huang-senate-banking-appears",
@@ -590,9 +590,9 @@
       "date": "2026-12-07",
       "forecast": "Iran will NOT conduct a confirmed kinetic retaliation against US forces specifically tied to the 29 Nov or 3 Dec CENTCOM mine-laying-drone interdictions within 21 days, consistent with the established pattern of unanswered US strikes on this axis.",
       "horizon": "0-21 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether the two confirmed, unanswered CENTCOM interdictions this week break the standing pattern of no confirmed Iranian retaliation for prior US strikes on mine-laying assets. Tracked on the U.S.-Iran Conflict / Strait of Hormuz thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2027-01-01",
+      "note": "No confirmed US-Iran kinetic exchange specifically tied to the 29 Nov/3 Dec CENTCOM mine-laying-drone interdictions was identified through the ~28 Dec window; the broader commercial-shipping attack tempo continued on its own separate track."
     },
     {
       "id": "fc-2026-12-07-cr-nolapse-by-dec11",
@@ -2472,9 +2472,9 @@
       "date": "2026-12-23",
       "forecast": "The Department of War will NOT publish formal mitigation-plan approval criteria for the EO 14415 critical-minerals waiver-cessation regime before the 1 Jan 2027 DFARS upstream magnet rule takes effect, leaving contractors to file against incomplete guidance.",
       "horizon": "0-9 days",
-      "outcome": "PENDING",
-      "resolvedDate": "",
-      "note": "Tests whether DoW provides operational clarity before the deadline it is enforcing. Tracked on the Critical Minerals / Rare-Earth Magnets thread."
+      "outcome": "CORRECT",
+      "resolvedDate": "2027-01-01",
+      "note": "DoW had not published mitigation-plan acceptance criteria for the EO 14415 waiver-cessation regime as the 1 Jan 2027 DFARS upstream magnet rule took effect, confirming the forecast."
     },
     {
       "id": "fc-2026-12-23-nato-counterdrone-operational",
@@ -2628,6 +2628,18 @@
       "outcome": "PENDING",
       "resolvedDate": "",
       "note": "Tests whether this newest KEV batch breaks the persistent zero-named-DIB-victim pattern tracked across 20+ CVE families since September. Tracked on the Actively Exploited Edge/DevOps/Identity/AI-Infra CVEs thread."
+    },
+    {
+      "id": "fc-2027-01-01-cisa-kevdec30-confirmation",
+      "date": "2027-01-01",
+      "forecast": "A primary cisa.gov Known Exploited Vulnerabilities catalog record will confirm (or materially correct) the secondarily-reported ~30 Dec 2026 KEV batch (~8 CVEs, incl. CVE-2026-13403/94182/107101) within 14 days, given inconsistent CVE identifiers across secondary aggregators and blocked primary access this cycle.",
+      "outcome": "PENDING"
+    },
+    {
+      "id": "fc-2027-01-01-ndaa-120th-first-action",
+      "date": "2027-01-01",
+      "forecast": "The 120th Congress, convening 3 Jan 2027, will take at least one formal floor or committee action (a markup, vote, or bill introduction) on defense authorization within its first 14 days (by 17 Jan 2027).",
+      "outcome": "PENDING"
     }
   ]
 }
