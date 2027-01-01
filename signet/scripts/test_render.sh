@@ -68,7 +68,7 @@ login() {
     -d "{\"email\":\"admin@example.com\",\"password\":\"$1\"}"
 }
 login "$password" 203.0.113.9 | grep -q '"must_change_password":true' || fail "the first administrator cannot sign in"
-seen=$(psql "$ADMIN_URL" -d signet_render -Atc "SELECT ip FROM auth_sessions")
+seen=$(psql "${ADMIN_URL%/*}/signet_render" -Atc "SELECT ip FROM auth_sessions")
 [ "$seen" = 203.0.113.9 ] || fail "the visitor's address was recorded as $seen"
 
 docker restart -t 30 "$name" >/dev/null

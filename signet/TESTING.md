@@ -4,8 +4,8 @@
 
 | What | Where | When (UTC) | Result |
 |---|---|---|---|
-| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | CINUM passed, none skipped |
-| Backend tests | macOS | 2027-01-01 | LOCNUM passed, 1 skipped (needs Linux) |
+| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 264 passed, none skipped |
+| Backend tests | macOS | 2027-01-01 | 263 passed, 1 skipped (needs Linux) |
 | Linter; migrations, models and `schema.sql` agree | GitHub Actions | 2027-01-01 | Passed |
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
