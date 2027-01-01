@@ -1,0 +1,271 @@
+{
+  "kind": "weekly",
+  "weekOf": "2026-12-26 to 2027-01-01",
+  "classification": "PUBLIC / OPEN-SOURCE / NON-CLASSIFIED",
+  "meta": {
+    "generatedBy": "scheduled",
+    "model": "claude-sonnet-5",
+    "generatedAt": "2027-01-01T11:05:00Z",
+    "webSearch": true
+  },
+  "executiveSummary": "The year turned on a calendar accident rather than a single decision: three independently negotiated deadlines -- the S.6088 chip-export statute, the Pentagon's EO 14415/DFARS rare-earth-magnet waiver-cessation regime, and Iran's Israeli-port Hormuz transit ban -- all bound within the same 24-48 hours spanning 31 Dec-1 Jan, none with finished implementing guidance from the body enforcing it. The week's defining storyline was Trump's double reversal on S.6088: noncommittal (22-23 Dec) to an affirmative 'I'm going to sign it' (24 Dec) to a final 27 Dec refusal to sign or veto, letting a near-unanimous Congress's bill become law anyway via the constitutional ten-day rule -- converting this program's standing 'policy resolves by default, not decision' thesis from a recurring observation into its clearest single-week demonstration, now tripled by the coincident magnet-waiver and Hormuz-ban deadlines. Substantively, nothing material de-escalated: Hormuz attack tempo held at a record, JMIC-rated 'severe' pace (251+ cumulative incidents since 1 March, with IMO now independently confirming casualties in the 24 Dec strike), DoW never published the mitigation-plan criteria contractors need to comply with the magnet rule, and China's reported rare-earth-retaliation threat over S.6088 sat unresolved at the 'weighing' stage all week. Two genuinely new developments emerged: DoD's previously-untracked 2026 Cyber Strategy surfaced, proposing that private firms deliver government-directed offensive and defensive cyber mission outcomes as a service -- the most significant doctrinal shift on this program's cyber thread since tracking began -- and North Korea's testing cadence broke its resumed-December pattern with a clean pause through the standing 14-day forecast window, even as the year-end plenum's rhetorical commitment to unspecified 'decisive measures' stood unspecified. Leadership should treat 1-3 January as an active compliance-exposure window across AI-chip export, defense-magnet sourcing, and Gulf-logistics tracks simultaneously, not a settled transition, while watching whether DoD's new cyber-contracting model and a genuinely contested NDAA-authorities gap both resolve once the 120th Congress convenes in two days.",
+  "whatChanged": [
+    "Trump reversed course twice on S.6088 within five days: stated intent to sign (24 Dec) then refused to sign while declining to veto (27 Dec), letting the bill become law without his signature via the constitutional ten-day rule, expected ~1-2 Jan 2027.",
+    "Three independently dated Jan 1, 2027 deadlines -- S.6088's enactment, EO 14415/DFARS's rare-earth-magnet waiver-cessation and upstream-sourcing rule, and Iran's 24-month Israeli-port Hormuz transit ban -- converged within the same 24-48 hours, none with finished implementing guidance published by week's end.",
+    "DoD's previously untracked 2026 Cyber Strategy (signed by memo 20 Nov, unclassified summary released 24 Dec) surfaced this week, proposing 'Cyber Effects as a Service': private firms delivering government-directed offensive and defensive cyber mission outcomes under DoD target selection and oversight.",
+    "The IMO independently confirmed 2 seafarers killed and 3 injured in the 24 Dec Hormuz tanker strike off Oman, upgrading that specific casualty claim from single-outlet reporting to neutral-body-corroborated fact.",
+    "North Korea's resumed December missile-testing cadence broke cleanly: the standing 14-day no-further-test forecast window (from the 16 Dec West Sea launch) closed 30 Dec with no new test identified, a first pause after weeks of resumed activity.",
+    "Ukraine's and Russia's Christmas ceasefire expired with both sides trading sharply escalating violation tallies (Russia's MoD count rose from 346 to 3,556; Ukraine's General Staff cited 7,383 alleged Russian violations), and a second 'New Year' truce window opened 31 Dec after Zelensky said Russia launched 50+ missiles and ~350 drones in the hours beforehand.",
+    "China's rare-earth-retaliation threat over S.6088, first reported 22 Dec, remained entirely unconverted into a formal MOFCOM/GACC measure through the full week, despite the chip law's enactment arriving on schedule."
+  ],
+  "trendsEmerging": [
+    {
+      "trend": "Consequential U.S. policy is increasingly resolving by calendar default rather than affirmative decision, and for the first time three unrelated instances of this pattern converged in the same 48-hour window.",
+      "evidence": "Congress let the FY27 NDAA lapse by exhausting its calendar in December; Trump let S.6088 become law by declining both signature and veto; DoW let its own EO 14415 waiver-cessation deadline arrive without publishing mitigation-plan acceptance criteria.",
+      "soWhat": "Organizations should treat announced regulatory/statutory deadlines as binding on schedule regardless of whether a ceremony, signature, or finished guidance ever appears -- waiting for paperwork is no longer a safe compliance posture.",
+      "confidence": "HIGH"
+    },
+    {
+      "trend": "A persistent, multi-week gap between U.S. official messaging and independent ground-truth indicators on the Hormuz tempo has now been joined by a parallel gap on KEV/cyber reporting reliability itself.",
+      "evidence": "JMIC holds the Strait at 'severe' with 251+ cumulative incidents while CENTCOM continues to frame the campaign as having 'little strategic effect'; separately, this week's secondary CISA KEV reporting produced inconsistent CVE identifiers across aggregators, including at least one implausible entry, while primary cisa.gov access was blocked from this program's research environment for multiple consecutive cycles.",
+      "soWhat": "Leadership should weight independent trackers (JMIC, UKMTO, IMO) over official messaging on Hormuz, and should treat any single-sourced KEV claim this week as unconfirmed pending direct CISA verification.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "DoD is advancing contested cyber-authorities questions administratively, through strategy documents, rather than waiting for Congress to legislate them.",
+      "evidence": "'Cyber Effects as a Service' proposes a more expansive private-sector offensive-cyber role than a narrower pilot Congress considered earlier in 2026 and never enacted; it proceeds via a signed departmental strategy, not statute.",
+      "soWhat": "Cyber-capable DIB firms face a live positioning decision ahead of any RFI, and should not assume congressional inaction means the authorities question is dormant.",
+      "confidence": "MODERATE"
+    },
+    {
+      "trend": "Holiday ceasefires in the Ukraine conflict have now established a durable, repeatable pattern -- procedural observance paired with immediate, escalating mutual violation claims -- rather than producing any genuine de-escalatory trend.",
+      "evidence": "The Christmas truce's violation tallies grew by roughly an order of magnitude within 48 hours of its expiry on both sides' own accounting, and the New Year truce opened after an unusually intense pre-truce strike (50+ missiles, ~350 drones per Zelensky).",
+      "soWhat": "Treat each scheduled holiday pause (the 6-8 Jan Epiphany window is next) as a contested-claims data point, not a negotiating breakthrough, for planning purposes.",
+      "confidence": "HIGH"
+    }
+  ],
+  "gotWorse": [
+    "S.6088/AI-chip export policy: moved from 'stated presidential intent to sign' to enactment-without-signature, a less politically owned but equally binding outcome that leaves Japan/EU MATCH Act objections and China's rare-earth-retaliation threat both still unresolved at the moment of enactment.",
+    "Rare-earth-magnet DIB compliance: the 1 Jan 2027 deadline arrived with DoW's mitigation-plan acceptance criteria never published, converting a previously anticipated guidance gap into an active, live compliance problem for magnet-dependent contractors.",
+    "Strait of Hormuz: record attack tempo persisted through the full week (JMIC 'severe,' 251+ cumulative incidents since 1 Mar) and is now compounded by Iran's Israeli-port transit ban taking effect 1 Jan with unpublished enforcement mechanics.",
+    "Cyber threat-intelligence collection quality: this program's own secondary-source KEV reporting degraded visibly this week (inconsistent CVE identifiers, blocked primary cisa.gov access across multiple cycles), reducing confidence in near-term vulnerability-management recommendations."
+  ],
+  "gotBetter": [
+    "North Korea's testing cadence: a clean, if short, pause through the standing 14-day forecast window is a genuine (if reversible) de-escalatory data point after weeks of resumed launches.",
+    "Hormuz casualty reporting: IMO's independent confirmation of the 24 Dec tanker-strike casualties moves that specific claim from single-outlet reporting to a neutral, corroborated fact, modestly improving this program's evidentiary base on the thread even though the underlying threat assessment is unchanged.",
+    "U.S.-China trade relationship: Beijing confirmed it is working with Washington to extend the trade truce ahead of its 10 Jan 2027 expiry, a continuity signal that reduces (without eliminating) near-term tariff-cliff risk even as the separate rare-earth-retaliation threat over S.6088 remains open."
+  ],
+  "newsCycleMissed": [
+    "DoD's 2026 Cyber Strategy and its 'Cyber Effects as a Service' proposal -- arguably the week's most consequential doctrinal development -- was signed by memo in November and surfaced publicly on 24 Dec but drew comparatively thin coverage against the louder S.6088 and Hormuz stories.",
+    "The degradation of this program's own secondary-source cyber-intelligence collection (conflicting KEV identifiers, blocked primary CISA access) is itself a notable data point about the reliability of open-source cyber reporting during a holiday-staffing period, independent of any single vulnerability.",
+    "China's quiet confirmation that it is working with Washington to extend the trade truce ahead of 10 Jan received far less attention than the parallel, more dramatic rare-earth-retaliation threat, even though the truce-extension signal is the more load-bearing fact for near-term tariff risk."
+  ],
+  "assumptionsChanged": [
+    {
+      "was": "S.6088's near-unanimous congressional passage meant a presidential signature was the realistic path to enactment, with a veto as the main alternative risk.",
+      "now": "A third outcome -- enactment without either signature or veto -- materialized instead, via the constitutional ten-day rule, with no primary Congress.gov record available by week's end to confirm the exact enactment date or Public Law number.",
+      "implication": "Compliance planning should rely on the statute's substance and the secondary-source consensus on timing, while treating the exact legal enactment date as still provisionally unconfirmed until a primary record surfaces."
+    },
+    {
+      "was": "The Pentagon's rare-earth waiver posture for 1 Jan 2027 would be clarified one way or the other (either a hard FCA-exposed cutoff or a flexible renewable-waiver regime) before the deadline arrived.",
+      "now": "DoW reached the deadline itself having published neither outcome -- mitigation-plan acceptance criteria simply never appeared, leaving contractors to file against a standard that does not yet exist in published form.",
+      "implication": "Treat the magnet-compliance guidance gap as an open-ended execution risk into Q1 2027 rather than a question that resolves at the deadline itself."
+    },
+    {
+      "was": "A quiet December testing lull from North Korea would likely be followed by renewed activity given the year-end plenum's nuclear-expansion rhetoric.",
+      "now": "The pause held cleanly through the full 14-day forecast window with no specification of the plenum's 'decisive measures' commitment.",
+      "implication": "Capability-vs-intent tracking should continue treating the pause as ambiguous -- consistent with either genuine restraint or deliberate ambiguity ahead of an unannounced reveal -- rather than updating toward de-escalation."
+    }
+  ],
+  "threatsAccelerating": [
+    "Strait of Hormuz tanker-attack campaign, now compounded by a new, unenforced-as-yet Israeli-port transit ban atop record kinetic tempo",
+    "DIB rare-earth-magnet compliance exposure, now live rather than anticipated given the 1 Jan deadline's arrival without published mitigation-plan criteria",
+    "Degradation of open-source cyber-vulnerability collection reliability during the holiday-staffing period, raising the odds that real exploitation activity is going under-tracked, not just under-attributed"
+  ],
+  "opportunitiesEmerging": [
+    "DoD's 'Cyber Effects as a Service' model opens a new, higher-consequence DIB cyber-contracting category for firms with relevant capability, clearances, and risk tolerance for offensive-adjacent work, ahead of any formal solicitation.",
+    "Continued domestic/allied rare-earth-magnet refining and separation capacity build-out (MP Materials, Vulcan Elements) remains a durable demand signal independent of how the waiver-cessation compliance gap resolves.",
+    "China's confirmed work toward extending the trade truce ahead of 10 Jan, if it holds, would remove a near-term tariff-cliff risk that had been compounding with the chip-export and rare-earth-retaliation threads."
+  ],
+  "threadMovement": [
+    {
+      "thread": "DoD/Federal AI Governance & Vendor Policy",
+      "from": "RED -- genuinely contested (Trump noncommittal, formal allied objections, live pocket-veto/override scenario)",
+      "to": "RED -- resolved into enactment-without-signature via a second Trump reversal; S.6088 becomes law ~1-2 Jan 2027 with no primary enactment record yet confirmed and Japan/EU MATCH Act objections plus China's rare-earth-retaliation threat both still unresolved",
+      "note": "Trump stated intent to sign (24 Dec), then reversed to neither-sign-nor-veto (27 Dec); the bill became binding regardless of either reversal."
+    },
+    {
+      "thread": "Critical Minerals / Rare-Earth Magnets",
+      "from": "RED -- narrowing confirmed, but with a countervailing 25 Dec report of likely flexible administration",
+      "to": "RED -- the 1 Jan deadline arrived with DoW's mitigation-plan acceptance criteria never published, converting an anticipated guidance gap into a live, immediate compliance-execution risk",
+      "note": "Neither the stricter FCA-exposed reading nor the flexible-waiver reading was resolved by DoW before the deadline bound."
+    },
+    {
+      "thread": "U.S.-Iran Conflict / Strait of Hormuz",
+      "from": "RED -- confirmed new record tempo, with a widening CENTCOM-vs-ground-truth messaging gap",
+      "to": "RED -- tempo persists at a JMIC-rated 'severe' pace (251+ cumulative incidents since 1 Mar) with IMO-confirmed casualties, now layered with Iran's Israeli-port transit ban taking effect 1 Jan with unpublished enforcement mechanics",
+      "note": "A new compliance/administrative-exposure dimension now sits atop the unchanged kinetic threat; the two are additive, not substitutable."
+    },
+    {
+      "thread": "CMMC Implementation / FY27 NDAA",
+      "from": "YELLOW -- non-enactment now a confirmed historical fact",
+      "to": "YELLOW -- unchanged; the 120th Congress convenes in 2 days (3 Jan) under Democratic control with no skinny-bill fallback yet introduced",
+      "note": "No new legislative vehicle or floor action occurred this week; the 3 Jan convening is now the nearest concrete trigger."
+    },
+    {
+      "thread": "Ukraine Ceasefire Diplomacy / Zaporizhzhia",
+      "from": "YELLOW -- contested-claim pattern confirmed for a third holiday pause",
+      "to": "YELLOW -- pattern now testing a fourth iteration; the New Year truce opened after unusually intense pre-truce strikes (50+ missiles, ~350 drones per Zelensky), with no independent reporting yet on the window's own compliance",
+      "note": "Violation tallies from the Christmas truce grew roughly tenfold within 48 hours of its expiry on both sides' own counts."
+    },
+    {
+      "thread": "DoD Cyber Strategy / Private-Sector Offensive Cyber Role",
+      "from": "Not previously tracked",
+      "to": "NEW -- ESCALATING: DoD's 2026 Cyber Strategy surfaced this week, proposing 'Cyber Effects as a Service' -- a genuine doctrinal shift toward contracted, government-directed offensive/defensive cyber outcomes",
+      "note": "Signed by memo 20 Nov; unclassified summary released 24 Dec; no RFI or solicitation yet identified."
+    },
+    {
+      "thread": "Korean Peninsula Missile-Testing Cadence",
+      "from": "UNCERTAIN -- plenum vows 'decisive measures'; no test since 16 Dec",
+      "to": "UNCERTAIN -- the standing 14-day no-further-test forecast resolved INCORRECT (pause held); plenum's 'decisive measures' remain entirely unspecified",
+      "note": "First clean break in the resumed December testing cadence; too short a pause to assess as de-escalation."
+    }
+  ],
+  "decisionsApproaching": [
+    {
+      "decision": "DoW's actual administration and eventual publication of rare-earth-magnet mitigation-plan acceptance criteria under EO 14415",
+      "by": "Expected reactively over coming weeks of January 2027",
+      "why": "Contractors are now filing against a standard that does not yet exist in published form; the first mitigation-plan approval, denial, or FCA referral will be the real test of how strictly DoW enforces the new regime."
+    },
+    {
+      "decision": "Whether China converts its 'weighing' rare-earth-retaliation posture into a formal MOFCOM/GACC measure, and its timing relative to the 10 Jan 2027 trade-truce expiry",
+      "by": "Within the next 1-2 weeks",
+      "why": "A formal measure would compound the DFARS upstream magnet-sourcing rule's own tightening at precisely the moment contractors have the least waiver flexibility."
+    },
+    {
+      "decision": "Whether the 120th Congress introduces a 'skinny' NDAA fallback or reopens the full bill's contested provisions (including Golden Dome's Section 8127 SpaceX sole-source restriction)",
+      "by": "First 30-45 days after the 3 Jan 2027 convening",
+      "why": "Determines whether lapsed pay/bonus authorities and Golden Dome's funding/reorganization question are resolved quickly under new political arithmetic or remain gated behind the same disputes that killed the FY27 NDAA."
+    }
+  ],
+  "leadershipDiscussion": [
+    "Readiness to file rare-earth-magnet mitigation-plan documentation against incomplete DoW guidance, and the False Claims Act exposure that attaches to any inaccurate filing made under that ambiguity.",
+    "AI-chip export/re-export licensing posture now that S.6088 is expected to be binding law, including contingency planning for a Chinese rare-earth countermeasure that has not yet materialized but remains live.",
+    "Whether the organization has capability, clearances, and risk appetite relevant to DoD's emerging 'Cyber Effects as a Service' contracting model, and whether business development should engage before any formal solicitation appears.",
+    "Gulf-adjacent shipping, insurance, and logistics exposure given both the unchanged record Hormuz attack tempo and the new, unenforced Israeli-port transit restriction."
+  ],
+  "forecastLedger": [
+    {
+      "forecast": "President Trump will sign S.6088 into law, rather than veto it or allow it to lapse, within 14 days.",
+      "outcome": "INCORRECT",
+      "note": "Trump's 27 Dec statement explicitly ruled out signing while also declining to veto -- the bill became law without his signature via the constitutional ten-day rule instead."
+    },
+    {
+      "forecast": "North Korea will conduct at least one further missile or weapons test within 14 days of the 16 Dec West Sea launch.",
+      "outcome": "INCORRECT",
+      "note": "The window closed 30 Dec with no further test identified, breaking the resumed December testing cadence for this specific window."
+    },
+    {
+      "forecast": "Independent corroboration of Iran's 13 Dec five-tanker mine claim or its claimed MQ-9 drone downing will emerge within 14 days.",
+      "outcome": "INCORRECT",
+      "note": "The window closed with no independent (non-US-government, non-Iranian-government) corroboration of either claim ever identified."
+    },
+    {
+      "forecast": "China will NOT name or announce a large-scale PLA exercise explicitly tied to Taiwan's 28 Nov election by 31 Dec 2026.",
+      "outcome": "CORRECT",
+      "note": "No PLA exercise tied to the election was announced through the deadline, consistent with the established unannounced-pressure pattern."
+    },
+    {
+      "forecast": "Iran will NOT conduct a confirmed kinetic retaliation against US forces specifically tied to the 29 Nov or 3 Dec CENTCOM mine-laying-drone interdictions within 21 days.",
+      "outcome": "CORRECT",
+      "note": "No confirmed US-Iran kinetic exchange tied to those specific interdictions was identified through the window; the broader commercial-shipping attack tempo continued on its own separate track."
+    },
+    {
+      "forecast": "The Department of War will NOT publish formal mitigation-plan approval criteria for the EO 14415 waiver-cessation regime before the 1 Jan 2027 deadline takes effect.",
+      "outcome": "CORRECT",
+      "note": "No DoW criteria publication was identified as the deadline arrived, confirming the guidance gap this program tracked through the full week."
+    },
+    {
+      "forecast": "A named DIB/federal-contractor victim of the TYPO3 CMS or Rejetto HFS/Check Point exploitation chains will be publicly identified within 30 days.",
+      "outcome": "INCORRECT",
+      "note": "No named victim surfaced through the window, extending the standing zero-named-victim pattern into a new year."
+    }
+  ],
+  "outlookNextWeek": [
+    "The 120th Congress convenes 3 Jan 2027 under Democratic control; watch for a skinny-NDAA introduction or renewed floor action reopening contested FY27 provisions.",
+    "A primary Congress.gov/GovInfo record should eventually confirm S.6088's exact enactment date and Public Law number, resolving this week's largest single confidence gap.",
+    "Watch for the first concrete test of Iran's Israeli-port Hormuz transit ban -- a detention or turn-back incident -- as the real measure of enforcement versus declaration.",
+    "DoW's mitigation-plan acceptance criteria may begin to appear reactively now that the EO 14415 deadline has bound; watch for the first approval, denial, or FCA referral.",
+    "The 6-8 Jan 'Epiphany' Ukraine ceasefire window is the next test of whether the contested-claims pattern repeats a fourth time.",
+    "Watch whether China converts its rare-earth-retaliation 'weighing' posture into a formal measure ahead of the 10 Jan trade-truce expiry, and whether any RFI operationalizes DoD's 'Cyber Effects as a Service' model."
+  ],
+  "gaps": {
+    "assumptions": [
+      "Assumes S.6088 in fact became law via the ten-day constitutional rule on the ~1-2 Jan timeline rather than failing via an unreported procedural technicality; no primary Congress.gov record was reachable this week to confirm.",
+      "Assumes DoW's eventual mitigation-plan guidance, once published, will be knowable within days rather than remaining ambiguous for weeks as implementing guidance for EO 14415 has been throughout."
+    ],
+    "intelGaps": [
+      "No primary Congress.gov/GovInfo record confirming S.6088's exact presentment date, enactment date, or Public Law number was reachable this week.",
+      "Primary cisa.gov access was blocked across multiple cycles this week, leaving several KEV-catalog claims resting on inconsistent secondary sourcing.",
+      "No independent reporting yet confirms whether the 31 Dec-2 Jan Ukraine New Year truce held, was contested, or collapsed."
+    ],
+    "whatWouldChange": [
+      "A primary Congress.gov record confirming S.6088's enactment date and Public Law number.",
+      "DoW's publication of EO 14415 mitigation-plan acceptance criteria.",
+      "A formal MOFCOM/GACC announcement converting China's rare-earth-retaliation threat from REPORTED to KNOWN.",
+      "Restored primary cisa.gov access to verify this week's disputed KEV-catalog claims."
+    ]
+  },
+  "sources": [
+    {
+      "claim": "Trump told NBC News (24 Dec) he would sign S.6088 and would not veto it, then reversed on 27 Dec, stating he would neither sign nor veto it, letting it become law via the constitutional ten-day rule.",
+      "url": "https://gulfnews.com/world/americas/trump-says-he-wont-sign-chip-export-control-bill-but-will-allow-it-to-become-law-1.500797713",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "DoD's 2026 Cyber Strategy, signed by memo 20 Nov and summarized 24 Dec, proposes 'Cyber Effects as a Service,' under which private firms deliver government-directed offensive and defensive cyber mission outcomes.",
+      "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "JMIC's advisory holds the Strait of Hormuz threat assessment at 'severe' with cumulative maritime-security incidents above 251 since 1 March 2026.",
+      "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The International Maritime Organization confirmed 2 seafarers killed and 3 injured when a Nicaragua-flagged tanker was struck off Oman on 24 Dec.",
+      "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Iran's Persian Gulf Strait Authority's 24-month ban on Hormuz transit for vessels that called at Israeli ports takes effect 1 Jan 2027.",
+      "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "The FY27 NDAA failed a Senate cloture vote 56-42 on 20 Dec 2026; the 120th Congress convenes 3 Jan 2027 under Democratic control with no skinny-bill fallback yet introduced.",
+      "url": "https://www.militarytimes.com/2026/12/21/defense-bill-stalls-in-senate/",
+      "confidence": "HIGH"
+    },
+    {
+      "claim": "Ukraine's and Russia's Christmas ceasefire expired with both sides trading sharply escalating violation tallies, and a second 'New Year' truce window opened 31 Dec after heavy pre-truce strikes on Kyiv.",
+      "url": "https://united24media.com/war-in-ukraine/as-new-years-ceasefire-approaches-kyiv-comes-under-renewed-russian-attack-25680",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "China is weighing a rare-earth-export retaliatory measure tied to S.6088's enactment, with no formal MOFCOM/GACC action identified through week's end.",
+      "url": "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "China confirmed it is working with the U.S. to extend the trade truce ahead of its 10 Jan 2027 expiry.",
+      "url": "https://fortune.com/2026/12/18/china-confirms-its-working-with-the-u-s-to-extend-fragile-trade-truce-ahead-of-jan-10-deadline/",
+      "confidence": "MODERATE"
+    },
+    {
+      "claim": "DFARS's upstream rare-earth-magnet sourcing restriction and EO 14415's waiver-cessation regime both take effect 1 Jan 2027, with DoW's mitigation-plan acceptance criteria unpublished as the deadline arrived.",
+      "url": "https://www.orrick.com/en/Insights/2026/09/Defense-Supply-Chain-Compliance-Critical-Minerals-Waiver-Cessation-Takes-Effect-January-1-2027",
+      "confidence": "HIGH"
+    }
+  ]
+}
