@@ -107,7 +107,8 @@ jobs:
           exec docker run --rm --network host --env-file /tmp/env -e SIGNET_DATABASE_URL signet:ci python "$@"
           EOF
           chmod +x /tmp/py
-          # The runner's default client is newer than the server; the scripts refuse that.
+          # The runner's own client is newer than the server; the scripts refuse that.
+          sudo apt-get update -q && sudo apt-get install -yq postgresql-client-16
           export PATH=/usr/lib/postgresql/16/bin:$PATH
           PYTHON=/tmp/py ADMIN_URL=postgresql://postgres@127.0.0.1:5432/postgres OBJECTS_DIR=/tmp/objects \
             SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet scripts/restore_drill.sh
