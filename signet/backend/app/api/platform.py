@@ -207,7 +207,7 @@ def delete_webhook(item_id: uuid.UUID, actor: can("security.api"), db: Db) -> No
     audit.record(db, actor, "webhook.deleted", "webhook", row.id, url=row.url)
 
 
-@router.get("/integrations/available")
+@router.get("/integrations/available", dependencies=[Depends(people_only)])
 def available(actor: CurrentActor, db: Db) -> dict[str, bool]:
     row = integrations.find(db, actor.org_id, "sharepoint")
     return {"sharepoint_import": bool(row and row.config.get("import_folder"))}

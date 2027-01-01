@@ -26,6 +26,8 @@ from .branding import DEFAULT_ACCENT, heading_on_white, pdf_logo
 
 METHODS = {
     "account": "Signed in to an account", "password": "Password sign-in", "sso": "Single sign-on",
+    "password+totp": "Password and authenticator app",
+    "emergency+totp": "Emergency account and authenticator app",
     "emergency": "Emergency account", "link": "Personal emailed link only",
     "email_otp": "Emailed link and one-time code", "access_code": "Emailed link and access code",
 }  # fmt: skip

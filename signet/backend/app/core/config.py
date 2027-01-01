@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     base_url: str = "http://localhost:8000"
     static_dir: str | None = None
     log_level: str = "INFO"
+    metrics_token: str = Field("", description="Turns on /metrics for callers with this token")
     trusted_proxies: int = Field(0, description="How many reverse proxies set X-Forwarded-For")
     record_ip: bool = True
 
@@ -119,6 +120,8 @@ class Settings(BaseSettings):
             raise ValueError(
                 "SIGNET_MASTER_KEY, SIGNET_AUDIT_KEY and SIGNET_JWT_SECRET must differ"
             )
+        if self.metrics_token and len(self.metrics_token) < 24:
+            raise ValueError("SIGNET_METRICS_TOKEN must be at least 24 characters")
         if self.is_production:
             if self.mail_dir:
                 raise ValueError("SIGNET_MAIL_DIR is for development only")

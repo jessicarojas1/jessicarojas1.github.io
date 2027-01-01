@@ -35,13 +35,14 @@ from app.models import (
     Job,
     LegalHold,
     Organization,
+    Recurrence,
     RetentionPolicy,
     Role,
     User,
     UserPermission,
     UserRole,
 )
-from app.services import access, audit, documents, notify, sessions
+from app.services import access, audit, documents, mfa, notify, sessions
 from app.services.notify import TEMPLATES
 from app.services.signing import DEFAULT_CONSENT
 
@@ -72,7 +73,8 @@ def user_out(u: User) -> dict[str, Any]:
         "last_name": u.last_name, "job_title": u.job_title, "employee_number": u.employee_number,
         "department_id": u.department_id, "department": u.department.name if u.department else None,
         "manager_id": u.manager_id, "status": u.status, "kind": u.kind, "timezone": u.timezone,
-        "last_login_at": u.last_login_at, "sso": u.external_subject is not None,
+        "last_login_at": u.last_login_at, "mfa": u.totp_enabled_at is not None,
+        "provisioned": u.external_id is not None, "sso": u.external_subject is not None,
         "sso_link_allowed": bool(u.prefs.get("sso_link_allowed")),
         "roles": [{"id": r.id, "key": r.key, "name": r.name} for r in u.roles],
     }  # fmt: skip
@@ -117,7 +119,13 @@ class NewUser(UserBody):
 def _check_refs(db: Session, actor: Actor, body: UserBody, user_id: uuid.UUID | None) -> None:
     if body.department_id:
         _own(db, Department, body.department_id, actor, "Department")
-    seen, current = {user_id}, body.manager_id
+    check_manager(db, actor, body.manager_id, user_id)
+
+
+def check_manager(
+    db: Session, actor: Actor, manager_id: uuid.UUID | None, user_id: uuid.UUID | None
+) -> None:
+    seen, current = {user_id}, manager_id
     while current:
         if current in seen:
             raise invalid("manager_loop", "This manager reports to the same person.")
@@ -205,17 +213,23 @@ def set_status(user_id: uuid.UUID, body: StatusBody, actor: can("user.manage"), 
     if user.id == actor.user_id:
         raise conflict("self", "You cannot change the status of your own account.")
     _guard_super(db, actor, user)
-    if body.status == "disabled":
+    change_status(db, actor, user, body.status)
+    return user_out(user)
+
+
+def change_status(db: Session, actor: Actor, user: User, status: str) -> None:
+    if status == "disabled":
         if _is_super(db, user.id):
             _keep_one_super(db, actor, user.id)
         sessions.revoke_all(db, user.id)
         for credential in db.scalars(select(ApiCredential).where(
                 ApiCredential.user_id == user.id, ApiCredential.revoked_at.is_(None))):  # fmt: skip
             credential.revoked_at = datetime.now(UTC)
-    before, user.status = user.status, body.status
+    else:
+        user.deprovisioned_at = None
+    before, user.status = user.status, status
     user.failed_logins, user.locked_until = 0, None
-    audit.record(db, actor, "user.status", "user", user.id, before=before, after=body.status)
-    return user_out(user)
+    audit.record(db, actor, "user.status", "user", user.id, before=before, after=status)
 
 
 class ResetBody(BaseModel):
@@ -250,6 +264,24 @@ def send_password_link(user_id: uuid.UUID, actor: can("user.manage"), db: Db) ->
     rate_limit(f"password-link:{user.id}", 3)
     notify.password_link(db, user, new=user.password_hash is None)
     audit.record(db, actor, "user.password_link_sent", "user", user.id)
+
+
+@router.delete("/users/{user_id}/mfa", status_code=204)
+def reset_mfa(user_id: uuid.UUID, actor: can("user.manage"), db: Db) -> None:
+    """For somebody who lost their phone and their recovery codes."""
+    user = _own(db, User, user_id, actor, "User")
+    if user.id == actor.user_id:
+        raise conflict("self", "Turn off your own two-step sign-in from your profile.")
+    _guard_super(db, actor, user)
+    _guard_identity(db, actor, user)
+    if not user.totp_enabled_at:
+        raise conflict("mfa_off", "This person does not use two-step sign-in.")
+    mfa.clear(user)
+    sessions.revoke_all(db, user.id)
+    audit.record(db, actor, "user.mfa_reset", "user", user.id)
+    notify.alert(db, user, "Your two-step sign-in was reset",
+                 "An administrator reset it. If you did not ask for this, tell them at once.",
+                 "/profile", dedupe=f"mfa:{uuid.uuid4()}")  # fmt: skip
 
 
 @router.delete("/users/{user_id}/sessions", status_code=204)
@@ -413,7 +445,8 @@ def structure(actor: CurrentActor, db: Db) -> dict[str, Any]:
         "departments": [{"id": d.id, "name": d.name, "business_unit_id": d.business_unit_id,
                          "head_user_id": d.head_user_id} for d in rows(Department)],
         "business_units": [{"id": b.id, "name": b.name} for b in rows(BusinessUnit)],
-        "groups": [{"id": g.id, "name": g.name, "external_id": g.external_id, "role_id": g.role_id,
+        "groups": [{"id": g.id, "name": g.name, "external_id": g.external_id,
+                    "provisioned": g.provisioned, "role_id": g.role_id,
                     "member_ids": members.get(g.id, [])} for g in rows(Group)],
         "classifications": [
             {"id": c.id, "key": c.key, "name": c.name, "rank": c.rank, "enabled": c.enabled,
@@ -481,6 +514,8 @@ def save_group(body: GroupBody, actor: can("user.structure"), db: Db,
                                                   User.id.in_(body.member_ids))))  # fmt: skip
     if people != set(body.member_ids):
         raise not_found("User")
+    if current and current.provisioned and body.name != current.name:
+        raise conflict("provisioned", "Your identity provider manages the name of this group.")
     row = _save(db, actor, Group, item_id, body.model_dump(exclude={"member_ids"}), "Group")
     db.execute(delete(GroupMember).where(GroupMember.group_id == row.id))
     for user_id in people:
@@ -737,6 +772,7 @@ class PolicyBody(BaseModel):
     public_verification: bool | None = None
     template_four_eyes: bool | None = None
     allow_bulk_send: bool | None = None
+    require_mfa: bool | None = None
     certificate_email_must_match: bool | None = None
     link_days: int | None = Field(None, ge=1, le=90)
     consent_text: str | None = Field(None, min_length=40, max_length=10_000)
@@ -752,6 +788,7 @@ def get_policy(actor: can("security.settings"), db: Db) -> dict[str, Any]:
         "certificate_email_must_match": s.get("certificate_email_must_match", True),
         "public_verification": s.get("public_verification", True),
         "template_four_eyes": s.get("template_four_eyes", True),
+        "require_mfa": s.get("require_mfa", False),
         "allow_bulk_send": s.get("allow_bulk_send", True), "link_days": s.get("link_days") or 14,
         "consent_text": s.get("consent_text") or DEFAULT_CONSENT,
         "reminders": s.get("reminders") or {},
@@ -875,7 +912,13 @@ def create_credential(body: CredentialBody, actor: can("security.api"), db: Db) 
 def revoke_credential(item_id: uuid.UUID, actor: can("security.api"), db: Db) -> None:
     row = _own(db, ApiCredential, item_id, actor, "Credential")
     row.revoked_at = row.revoked_at or datetime.now(UTC)
-    audit.record(db, actor, "api_credential.revoked", "api_credential", row.id, name=row.name)
+    schedules = db.scalars(select(Recurrence).where(
+        Recurrence.credential_id == row.id, Recurrence.active)).all()  # fmt: skip
+    for schedule in schedules:
+        schedule.active = False
+        schedule.last_error = "Stopped, because its API credential was revoked."
+    audit.record(db, actor, "api_credential.revoked", "api_credential", row.id, name=row.name,
+                 stopped_schedules=[str(s.id) for s in schedules])  # fmt: skip
 
 
 # ------------------------------------------------------------------ operations

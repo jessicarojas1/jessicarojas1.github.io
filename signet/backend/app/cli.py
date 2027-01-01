@@ -17,17 +17,20 @@ def main() -> int:
     boot.add_argument("--organization", required=True)
     boot.add_argument("--email", required=True)
     boot.add_argument("--name", required=True)
+    lost = sub.add_parser("reset-mfa", help="Turn off two-step sign-in for a locked-out account")
+    lost.add_argument("--email", required=True)
     sub.add_parser("verify-audit", help="Check the audit chain of every organization")
     args = parser.parse_args()
     if args.command == "gen-key":
         print(base64.b64encode(os.urandom(32)).decode())
         return 0
 
-    from sqlalchemy import select
+    from sqlalchemy import func, select
 
+    from app.core.context import Actor
     from app.core.db import system_session
-    from app.models import Organization
-    from app.services import audit
+    from app.models import Organization, User
+    from app.services import audit, mfa, sessions
     from app.services.bootstrap import create_organization
 
     if args.command == "bootstrap":
@@ -40,6 +43,20 @@ def main() -> int:
         with system_session() as db:
             create_organization(db, args.organization, args.email, args.name, password)
         print(f"Created {args.organization}. {args.email} must change the password at sign-in.")
+        return 0
+    if args.command == "reset-mfa":
+        with system_session() as db:
+            user = db.scalars(
+                select(User).where(func.lower(User.email) == args.email.lower())
+            ).first()
+            if user is None or not user.totp_enabled_at:
+                print("No account with this email uses two-step sign-in.", file=sys.stderr)
+                return 1
+            mfa.clear(user)
+            sessions.revoke_all(db, user.id)
+            audit.record(db, Actor(org_id=user.org_id, type="system", label="Command line"),
+                         "user.mfa_reset", "user", user.id)  # fmt: skip
+        print(f"Two-step sign-in is off for {args.email}. They can sign in with their password.")
         return 0
     failed = False
     with system_session() as db:

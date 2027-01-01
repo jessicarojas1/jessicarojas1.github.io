@@ -224,3 +224,8 @@ tbody tr:last-child td { border-bottom: 0; } tbody tr:hover { background: color-
 .textLayer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
 .textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
 .textLayer .markedContent { display: contents; } .textLayer ::selection { background: rgb(29 78 216 / .28); }
+
+/* Two-step sign-in. The code stays black on white in dark mode, or phones cannot read it. */
+.qr { display: block; width: 220px; max-width: 100%; margin: 0 auto 12px; border-radius: 8px; background: #fff; }
+.codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+code.wrap { overflow-wrap: anywhere; }

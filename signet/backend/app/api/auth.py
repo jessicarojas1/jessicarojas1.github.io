@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 from zoneinfo import available_timezones
 
 import jwt
-from fastapi import APIRouter, Cookie, Header, Query, Request, Response
+from fastapi import APIRouter, Cookie, Depends, Header, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import delete, func, select
@@ -35,9 +35,9 @@ from app.models import (
     User,
     UserRole,
 )
-from app.services import audit, sessions
+from app.services import audit, mfa, notify, sessions
 
-from .deps import CurrentActor, Db, client_ip, rate_limit, recorded_ip
+from .deps import CurrentActor, Db, client_ip, people_only, rate_limit, recorded_ip
 
 router = APIRouter(prefix="/api/v1", tags=["auth"])
 COOKIE = "__Host-signet_refresh" if settings.secure_cookies else "signet_refresh"
@@ -64,8 +64,9 @@ class Login(BaseModel):
 
 
 class Token(BaseModel):
-    access_token: str
+    access_token: str | None = None
     must_change_password: bool = False
+    mfa_token: str | None = None  # present when a code is needed to finish
 
 
 @router.get("/auth/options")
@@ -91,22 +92,72 @@ def login(body: Login, request: Request, response: Response, db: Db) -> Token:
         if user is not None:
             reason = "locked" if locked else "disabled" if user.status != "active" else "password"
             if not good and not locked:
-                user.failed_logins += 1
-                if user.failed_logins >= settings.login_max_failures:
-                    user.locked_until = now + timedelta(minutes=settings.login_lock_minutes)
-                    user.failed_logins = 0
+                _count_failure(user, now)
             audit.record(db, _attempt_actor(user, request, "password"), "auth.failed", "user",
                          user.id, reason=reason)  # fmt: skip
             db.commit()  # the failure has to be kept although the request is refused
         raise sessions.unauthorized("The email or password is not correct.")
-    user.failed_logins, user.locked_until = 0, None
     method = "emergency" if user.kind == "emergency" else "password"
+    if user.totp_enabled_at:
+        # The failure count stays, or a known password would allow unlimited guesses at codes.
+        return Token(mfa_token=sessions.encode(
+            "mfa", str(user.id), 5, state=sessions.password_state(user)))  # fmt: skip
+    return _signed_in(db, user, method, request, response)
+
+
+def _signed_in(
+    db: Session, user: User, method: str, request: Request, response: Response, **data: Any
+) -> Token:
+    user.failed_logins, user.locked_until = 0, None
     token, refresh = sessions.open_session(
         db, user, method, recorded_ip(request), request.headers.get("user-agent")
     )
-    audit.record(db, _attempt_actor(user, request, method), "auth.signed_in", "user", user.id)
+    audit.record(db, _attempt_actor(user, request, method), "auth.signed_in", "user", user.id,
+                 **data)  # fmt: skip
     _set_cookie(response, refresh)
     return Token(access_token=token, must_change_password=user.must_change_password)
+
+
+class SecondStep(BaseModel):
+    token: str = Field(max_length=2000)
+    code: str = Field(min_length=6, max_length=40)
+
+
+@router.post("/auth/mfa")
+def second_step(body: SecondStep, request: Request, response: Response, db: Db) -> Token:
+    """Finish a password sign-in with a code from the app or a recovery code."""
+    rate_limit(f"login:{client_ip(request)}", settings.login_rate_per_minute)
+    claims = sessions.decode("mfa", body.token)
+    user = db.scalars(
+        select(User).where(User.id == uuid.UUID(claims["sub"])).with_for_update()
+    ).first()
+    now = datetime.now(UTC)
+    if (user is None or user.status != "active" or not user.totp_enabled_at
+            or not settings.local_login or claims.get("state") != sessions.password_state(user)):  # fmt: skip
+        raise sessions.unauthorized("Start again with your email and password.")
+    method = ("emergency" if user.kind == "emergency" else "password") + "+totp"
+    locked = bool(user.locked_until and user.locked_until > now)
+    used = None if locked else mfa.check(user, body.code)
+    if used is None:
+        if not locked:
+            _count_failure(user, now)
+        audit.record(db, _attempt_actor(user, request, method), "auth.failed", "user", user.id,
+                     reason="locked" if locked else "code")  # fmt: skip
+        db.commit()  # kept although the request is refused
+        raise sessions.unauthorized("The code is not correct, or it was used before.")
+    if used == "recovery":
+        notify.alert(db, user, "A recovery code was used to sign in",
+                     f"{len(user.recovery_codes)} recovery codes are left. If this was not you, "
+                     "tell your administrator at once.", "/profile",
+                     dedupe=f"recovery:{uuid.uuid4()}")  # fmt: skip
+    return _signed_in(db, user, method, request, response, second_factor=used)
+
+
+def _count_failure(user: User, now: datetime) -> None:
+    user.failed_logins += 1
+    if user.failed_logins >= settings.login_max_failures:
+        user.locked_until = now + timedelta(minutes=settings.login_lock_minutes)
+        user.failed_logins = 0
 
 
 @router.post("/auth/refresh")
@@ -345,6 +396,10 @@ def me(actor: CurrentActor, db: Db) -> dict[str, Any]:
         "must_change_password": user.must_change_password,
         "max_upload_mb": settings.max_upload_mb,
         "has_password": user.password_hash is not None,
+        "mfa": {"available": mfa.applies(user), "enabled": user.totp_enabled_at is not None,
+                "required": bool(org.settings.get("require_mfa")),
+                "setup_required": mfa.setup_required(db, user, actor.auth or ""),
+                "recovery_codes_left": len(user.recovery_codes)},
         "permissions": sorted(actor.permissions), "roles": sorted(actor.role_keys),
         "organization": {
             "id": org.id, "name": org.name, "branding": org.settings.get("branding") or {},
@@ -427,6 +482,88 @@ def change_password(body: PasswordChange, actor: CurrentActor, db: Db) -> None:
     user.password_hash, user.must_change_password = hash_password(body.new), False
     sessions.revoke_all(db, user.id, keep=actor.session_id)
     audit.record(db, actor, "user.password_changed", "user", user.id)
+
+
+# ------------------------------------------------------------------ own second factor
+
+
+class Password(BaseModel):
+    password: str = Field(max_length=256)
+
+
+class Code(BaseModel):
+    code: str = Field(min_length=6, max_length=40)
+
+
+class PasswordAndCode(Password, Code):
+    pass
+
+
+def _own_account(db: Session, actor: Actor, password: str | None = None) -> User:
+    """The caller's account, locked. A stolen session alone must not change the second factor."""
+    rate_limit(f"mfa:{actor.user_id}", 10)
+    user = db.scalars(select(User).where(User.id == actor.user_id).with_for_update()).one()
+    if not mfa.applies(user):
+        raise AppError(409, "mfa_not_used", "Your account does not sign in with a password here.")
+    if password is not None and not verify_password(password, user.password_hash):
+        raise invalid("wrong_password", "Your current password is not correct.")
+    return user
+
+
+@router.post("/me/mfa/setup", dependencies=[Depends(people_only)])
+def mfa_setup(body: Password, actor: CurrentActor, db: Db) -> dict[str, str]:
+    user = _own_account(db, actor, body.password)
+    if user.totp_enabled_at:
+        raise AppError(409, "mfa_on", "Two-step sign-in is already on. Turn it off first.")
+    org = db.get_one(Organization, actor.org_id)
+    return mfa.begin(user, (org.settings.get("branding") or {}).get("display_name") or org.name)
+
+
+@router.post("/me/mfa/enable", dependencies=[Depends(people_only)])
+def mfa_enable(body: Code, actor: CurrentActor, db: Db) -> dict[str, list[str]]:
+    user = _own_account(db, actor)
+    if user.totp_enabled_at:
+        raise AppError(409, "mfa_on", "Two-step sign-in is already on.")
+    if not mfa.check_app_code(user, "".join(body.code.split())):
+        raise invalid("wrong_code", "This code is not correct. Check the time on your phone.")
+    user.totp_enabled_at = datetime.now(UTC)
+    codes = mfa.new_recovery_codes(user)
+    sessions.revoke_all(db, user.id, keep=actor.session_id)  # they used only the password
+    if actor.session_id and actor.auth in mfa.SINGLE_FACTOR:
+        db.get_one(AuthSession, actor.session_id).auth_method = f"{actor.auth}+totp"
+    audit.record(db, actor, "user.mfa_enabled", "user", user.id)
+    _mfa_notice(db, user, "Two-step sign-in was turned on")
+    return {"recovery_codes": codes}
+
+
+@router.post("/me/mfa/recovery-codes", dependencies=[Depends(people_only)])
+def mfa_recovery(body: PasswordAndCode, actor: CurrentActor, db: Db) -> dict[str, list[str]]:
+    user = _confirmed(db, actor, body)
+    codes = mfa.new_recovery_codes(user)
+    audit.record(db, actor, "user.mfa_recovery_codes", "user", user.id)
+    return {"recovery_codes": codes}
+
+
+@router.post("/me/mfa/disable", status_code=204, dependencies=[Depends(people_only)])
+def mfa_disable(body: PasswordAndCode, actor: CurrentActor, db: Db) -> None:
+    if db.get_one(Organization, actor.org_id).settings.get("require_mfa"):
+        raise AppError(409, "mfa_policy", "Your organization requires two-step sign-in.")
+    user = _confirmed(db, actor, body)
+    mfa.clear(user)
+    audit.record(db, actor, "user.mfa_disabled", "user", user.id)
+    _mfa_notice(db, user, "Two-step sign-in was turned off")
+
+
+def _confirmed(db: Session, actor: Actor, body: PasswordAndCode) -> User:
+    user = _own_account(db, actor, body.password)
+    if not user.totp_enabled_at or mfa.check(user, body.code) is None:
+        raise invalid("wrong_code", "The code is not correct, or it was used before.")
+    return user
+
+
+def _mfa_notice(db: Session, user: User, what: str) -> None:
+    notify.alert(db, user, what, "If this was not you, tell your administrator at once.",
+                 "/profile", dedupe=f"mfa:{uuid.uuid4()}")  # fmt: skip
 
 
 @router.get("/me/sessions")

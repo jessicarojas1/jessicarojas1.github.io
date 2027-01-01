@@ -151,4 +151,5 @@ SCOPES: dict[str, set[str]] = {
     "webhooks:manage": {"security.api"},
     "audit:read": {"compliance.audit_view", "compliance.audit_export"},
     "reports:read": {"report.view", "report.export"},
+    "scim:manage": {"user.view", "user.manage", "user.structure"},
 }

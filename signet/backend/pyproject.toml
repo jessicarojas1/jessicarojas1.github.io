@@ -17,6 +17,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pikepdf>=10.21",
     "pillow>=13",
+    "prometheus-client>=0.22,<1",
     "psycopg[binary]>=3.3",
     "pydantic>=2.12",
     "pydantic-settings>=2.12",

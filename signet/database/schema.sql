@@ -205,6 +205,7 @@ CREATE TABLE IF NOT EXISTS departments (
 CREATE TABLE IF NOT EXISTS groups (
 	name TEXT NOT NULL,
 	external_id TEXT,
+	provisioned BOOLEAN DEFAULT false NOT NULL,
 	role_id UUID,
 	org_id UUID NOT NULL,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
@@ -231,6 +232,12 @@ CREATE TABLE IF NOT EXISTS users (
 	password_hash TEXT,
 	must_change_password BOOLEAN DEFAULT false NOT NULL,
 	external_subject TEXT,
+	external_id TEXT,
+	deprovisioned_at TIMESTAMP WITH TIME ZONE,
+	totp_secret TEXT,
+	totp_enabled_at TIMESTAMP WITH TIME ZONE,
+	totp_step BIGINT DEFAULT '0' NOT NULL,
+	recovery_codes JSONB DEFAULT '[]'::jsonb NOT NULL,
 	failed_logins INTEGER DEFAULT 0 NOT NULL,
 	locked_until TIMESTAMP WITH TIME ZONE,
 	last_login_at TIMESTAMP WITH TIME ZONE,
@@ -454,6 +461,7 @@ CREATE TABLE IF NOT EXISTS recurrences (
 	name TEXT NOT NULL,
 	template_id UUID NOT NULL,
 	created_by UUID NOT NULL,
+	credential_id UUID,
 	cron TEXT NOT NULL,
 	timezone TEXT NOT NULL,
 	recipients JSONB DEFAULT '{}'::jsonb NOT NULL,
@@ -467,6 +475,7 @@ CREATE TABLE IF NOT EXISTS recurrences (
 	CONSTRAINT pk_recurrences PRIMARY KEY (id),
 	CONSTRAINT fk_recurrences_template_id FOREIGN KEY(template_id) REFERENCES templates (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_recurrences_created_by FOREIGN KEY(created_by) REFERENCES users (id) ON DELETE RESTRICT,
+	CONSTRAINT fk_recurrences_credential_id FOREIGN KEY(credential_id) REFERENCES api_credentials (id) ON DELETE SET NULL,
 	CONSTRAINT fk_recurrences_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
 );
 
@@ -554,6 +563,7 @@ CREATE TABLE IF NOT EXISTS send_batches (
 	name TEXT NOT NULL,
 	template_version_id UUID NOT NULL,
 	created_by UUID NOT NULL,
+	credential_id UUID,
 	total INTEGER NOT NULL,
 	org_id UUID NOT NULL,
 	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
@@ -562,6 +572,7 @@ CREATE TABLE IF NOT EXISTS send_batches (
 	CONSTRAINT pk_send_batches PRIMARY KEY (id),
 	CONSTRAINT fk_send_batches_template_version_id FOREIGN KEY(template_version_id) REFERENCES template_versions (id) ON DELETE RESTRICT,
 	CONSTRAINT fk_send_batches_created_by FOREIGN KEY(created_by) REFERENCES users (id) ON DELETE RESTRICT,
+	CONSTRAINT fk_send_batches_credential_id FOREIGN KEY(credential_id) REFERENCES api_credentials (id) ON DELETE SET NULL,
 	CONSTRAINT fk_send_batches_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
 );
 
@@ -960,6 +971,7 @@ CREATE INDEX IF NOT EXISTS ix_groups_external_id ON groups (external_id);
 CREATE INDEX IF NOT EXISTS ix_groups_org_id ON groups (org_id);
 CREATE INDEX IF NOT EXISTS ix_groups_role_id ON groups (role_id);
 CREATE INDEX IF NOT EXISTS ix_users_department_id ON users (department_id);
+CREATE INDEX IF NOT EXISTS ix_users_external_id ON users (external_id);
 CREATE INDEX IF NOT EXISTS ix_users_manager_id ON users (manager_id);
 CREATE INDEX IF NOT EXISTS ix_users_org_id ON users (org_id);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_users_email_lower ON users (lower(email));
@@ -994,6 +1006,7 @@ CREATE INDEX IF NOT EXISTS ix_webhooks_org_id ON webhooks (org_id);
 CREATE INDEX IF NOT EXISTS ix_workflow_definitions_created_by ON workflow_definitions (created_by);
 CREATE INDEX IF NOT EXISTS ix_workflow_definitions_org_id ON workflow_definitions (org_id);
 CREATE INDEX IF NOT EXISTS ix_recurrences_created_by ON recurrences (created_by);
+CREATE INDEX IF NOT EXISTS ix_recurrences_credential_id ON recurrences (credential_id);
 CREATE INDEX IF NOT EXISTS ix_recurrences_next_run_at ON recurrences (next_run_at);
 CREATE INDEX IF NOT EXISTS ix_recurrences_org_id ON recurrences (org_id);
 CREATE INDEX IF NOT EXISTS ix_recurrences_template_id ON recurrences (template_id);
@@ -1014,6 +1027,7 @@ CREATE INDEX IF NOT EXISTS ix_workflow_versions_org_id ON workflow_versions (org
 CREATE INDEX IF NOT EXISTS ix_workflow_versions_published_by ON workflow_versions (published_by);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_workflow_versions_one_draft ON workflow_versions (definition_id) WHERE status = 'draft';
 CREATE INDEX IF NOT EXISTS ix_send_batches_created_by ON send_batches (created_by);
+CREATE INDEX IF NOT EXISTS ix_send_batches_credential_id ON send_batches (credential_id);
 CREATE INDEX IF NOT EXISTS ix_send_batches_org_id ON send_batches (org_id);
 CREATE INDEX IF NOT EXISTS ix_send_batches_template_version_id ON send_batches (template_version_id);
 CREATE INDEX IF NOT EXISTS ix_documents_batch_id ON documents (batch_id);

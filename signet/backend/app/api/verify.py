@@ -19,7 +19,7 @@ from app.core.errors import AppError, invalid, not_found
 from app.models import Document, DocumentVersion, Organization, SignatureEvent, TrustedCertificate
 from app.services import access, audit, scanning, trust
 
-from .deps import CurrentActor, Db, client_ip, rate_limit, requires
+from .deps import CurrentActor, Db, client_ip, needs_scope, rate_limit, requires
 from .signing import branding
 
 router = APIRouter(prefix="/api/v1", tags=["verification"])
@@ -58,7 +58,7 @@ def verify(
             "completed_steps": signed if doc.completed_at else None, "match": match}  # fmt: skip
 
 
-@router.post("/verify-file")
+@router.post("/verify-file", dependencies=[Depends(needs_scope("documents:read"))])
 def verify_file(file: Annotated[UploadFile, File()], actor: CurrentActor, db: Db) -> dict[str, Any]:
     """Check any PDF: its signatures, and whether it is a version this organization holds."""
     data = file.file.read()

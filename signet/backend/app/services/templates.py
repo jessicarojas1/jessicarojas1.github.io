@@ -17,6 +17,7 @@ from app.core.context import Actor
 from app.core.errors import AppError, conflict, invalid, not_found
 from app.models import (
     GONE,
+    ApiCredential,
     Classification,
     Document,
     DocumentField,
@@ -258,11 +259,18 @@ def send_row(db: Session, job: Job) -> None:
         with db.begin_nested():
             if db.get_one(User, batch.created_by).status != "active":
                 raise conflict("sender_disabled", "The sender's account was disabled.")
+            _credential_valid(db, batch.credential_id)
             actor.require("document.bulk_send")
             row.document_id = _from_row(db, actor, version, batch, row).id
         row.status = "sent"
     except AppError as exc:  # a problem with the data: repeating would not help
         row.document_id, row.status, row.error = None, "failed", exc.message
+
+
+def _credential_valid(db: Session, credential_id: uuid.UUID | None) -> None:
+    """Work that an API credential started ends with its revocation, but not when it expires."""
+    if credential_id and db.get_one(ApiCredential, credential_id).revoked_at:
+        raise conflict("credential_revoked", "The API credential that started this was revoked.")
 
 
 def _from_row(db: Session, actor: Actor, version: TemplateVersion, batch: SendBatch,
@@ -300,6 +308,7 @@ def run_recurrence(db: Session, job: Job) -> None:
         with db.begin_nested():
             if owner.status != "active":
                 raise conflict("sender_disabled", "The sender's account was disabled.")
+            _credential_valid(db, r.credential_id)
             version = usable(db, actor, r.template_id)
             people = {k: Person.model_validate(v) for k, v in r.recipients.items()}
             doc = instantiate(db, actor, version, people=people,

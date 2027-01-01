@@ -17,7 +17,7 @@ from app.core.crypto import digest
 from app.core.db import get_db, scope_to_org, system_session
 from app.core.errors import AppError, forbidden
 from app.models import ApiCredential, RateCounter, User
-from app.services import access, sessions
+from app.services import access, mfa, sessions
 
 Db = Annotated[Session, Depends(get_db, scope="function")]
 
@@ -75,6 +75,10 @@ def current_actor(request: Request, db: Db) -> Actor:
         open_paths = ("/api/v1/auth/", "/api/v1/me")
         if user.must_change_password and not request.url.path.startswith(open_paths):
             raise AppError(403, "password_change_required", "Choose a new password to continue.")
+        own = request.url.path == "/api/v1/me" or request.url.path.startswith(
+            ("/api/v1/auth/", "/api/v1/me/mfa/", "/api/v1/me/password"))  # fmt: skip
+        if not own and mfa.setup_required(db, user, row.auth_method):
+            raise AppError(403, "mfa_setup_required", "Set up two-step sign-in to continue.")
         actor = access.actor_for(db, user, auth=row.auth_method, session_id=row.id, **info)
         rate_limit(f"user:{user.id}", settings.rate_limit_per_minute)
     scope_to_org(db, actor.org_id)
@@ -102,7 +106,7 @@ def _api_actor(db: Session, token: str, info: dict[str, str | None]) -> Actor:
         raise sessions.unauthorized("This API credential is not valid.")
     row.last_used_at = now
     return access.actor_for(db, row.user, type="api", auth=f"api:{row.prefix}",
-                            scopes=list(row.scopes), **info)  # fmt: skip
+                            scopes=list(row.scopes), credential_id=row.id, **info)  # fmt: skip
 
 
 CurrentActor = Annotated[Actor, Depends(current_actor)]
@@ -117,6 +121,16 @@ def scoped(module: str) -> Callable[..., None]:
         need = f"{module}:{'read' if request.method in ('GET', 'HEAD') else 'write'}"
         if need not in actor.scopes:
             raise forbidden(f"This API credential needs the {need} scope.")
+
+    return dependency
+
+
+def needs_scope(scope: str) -> Callable[..., None]:
+    """One fixed scope, for routes where the HTTP method does not tell reading from writing."""
+
+    def dependency(actor: CurrentActor) -> None:
+        if actor.scopes is not None and scope not in actor.scopes:
+            raise forbidden(f"This API credential needs the {scope} scope.")
 
     return dependency
 

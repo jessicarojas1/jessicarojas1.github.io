@@ -2,7 +2,12 @@
 # web | worker | migrate | all | any other command
 set -euo pipefail
 
-web() { exec python -m uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --workers "${WEB_WORKERS:-2}" --no-access-log --no-server-header; }
+# The web processes add up their counters here. Only used when SIGNET_METRICS_TOKEN is set.
+web() {
+  PROMETHEUS_MULTIPROC_DIR=$(mktemp -d)
+  export PROMETHEUS_MULTIPROC_DIR
+  exec python -m uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --workers "${WEB_WORKERS:-2}" --no-access-log --no-server-header
+}
 
 case "${1:-web}" in
   web) web ;;

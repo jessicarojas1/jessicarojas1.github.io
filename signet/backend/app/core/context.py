@@ -25,6 +25,7 @@ class Actor:
     department_id: uuid.UUID | None = None
     group_ids: frozenset[uuid.UUID] = field(default_factory=frozenset)
     session_id: uuid.UUID | None = None
+    credential_id: uuid.UUID | None = None
     role_keys: frozenset[str] = frozenset()
     scopes: frozenset[str] | None = None
 

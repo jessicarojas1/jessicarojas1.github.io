@@ -21,6 +21,7 @@ export function SignIn() {
   const at = useLocation();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [second, setSecond] = useState<string | null>(null);
   const options = useQuery({
     queryKey: ["auth-options"],
     queryFn: () => api.get<{ local: boolean; sso: boolean; branding: Branding }>("/auth/options"),
@@ -38,16 +39,32 @@ export function SignIn() {
           {(o) => (
             <>
               <Logo brand={o.branding} />
-              <h1>Sign in</h1>
+              <h1>{second ? "Enter your code" : "Sign in"}</h1>
               {shown && <p className="notice bad" role="alert">{shown}</p>}
-              {o.sso && <a className="btn primary" href={`/api/v1/auth/sso/start?then=${encodeURIComponent(from)}`}>Continue with single sign-on</a>}
-              {o.local && (
+              {second && (
                 <form onSubmit={async (e) => {
                   const v = formValues(e);
                   setBusy(true);
                   setError(null);
                   try {
-                    await signIn((await api.post<{ access_token: string }>("/auth/login", { email: v.email ?? "", password: v.password ?? "" })).access_token);
+                    await signIn((await api.post<{ access_token: string }>("/auth/mfa", { token: second, code: v.code ?? "" })).access_token);
+                  } catch (x) { setError(message(x)); } finally { setBusy(false); }
+                }}>
+                  <Labelled label="Code" hint="Six digits from your authenticator app, or one of your recovery codes."><input name="code" autoComplete="one-time-code" autoCapitalize="off" spellCheck={false} required minLength={6} maxLength={40} autoFocus /></Labelled>
+                  <button className="btn primary" disabled={busy}>{busy ? "Checking…" : "Continue"}</button>
+                  <button type="button" className="btn quiet" onClick={() => { setSecond(null); setError(null); }}>Start again</button>
+                </form>
+              )}
+              {!second && o.sso && <a className="btn primary" href={`/api/v1/auth/sso/start?then=${encodeURIComponent(from)}`}>Continue with single sign-on</a>}
+              {!second && o.local && (
+                <form onSubmit={async (e) => {
+                  const v = formValues(e);
+                  setBusy(true);
+                  setError(null);
+                  try {
+                    const got = await api.post<{ access_token: string | null; mfa_token: string | null }>("/auth/login", { email: v.email ?? "", password: v.password ?? "" });
+                    if (got.mfa_token) setSecond(got.mfa_token);
+                    else await signIn(got.access_token!);
                   } catch (x) { setError(message(x)); } finally { setBusy(false); }
                 }}>
                   <Labelled label="Email"><input name="email" type="email" autoComplete="username" required /></Labelled>

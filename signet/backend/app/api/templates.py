@@ -248,7 +248,8 @@ def create_batch(
             raise invalid("csv_problems", "Fix the listed rows and try again.", problems[:200])
         return {"id": None, "total": len(rows), "problems": problems[:200], "preview": rows[:5]}
     batch = SendBatch(org_id=actor.org_id, name=name, template_version_id=version.id,
-                      created_by=actor.user_id, total=len(rows))  # fmt: skip
+                      created_by=actor.user_id, credential_id=actor.credential_id,
+                      total=len(rows))  # fmt: skip
     db.add(batch)
     db.flush()
     for i, r in enumerate(rows, 1):
@@ -372,7 +373,8 @@ def add_recurrence(body: RecurrenceBody, actor: can("document.send"), db: Db) ->
     zone = body.timezone or templates.zone_of(db, actor.org_id)
     row = Recurrence(
         org_id=actor.org_id, name=body.name, template_id=body.template_id, cron=body.cron,
-        timezone=zone, created_by=actor.user_id, next_run_at=next_run(body.cron, zone),
+        timezone=zone, created_by=actor.user_id, credential_id=actor.credential_id,
+        next_run_at=next_run(body.cron, zone),
         recipients={k: p.model_dump(exclude_none=True) for k, p in body.people.items()},
     )  # fmt: skip
     db.add(row)

@@ -7,6 +7,7 @@ export interface Me {
   id: Id; email: string; full_name: string; job_title: string | null; timezone: string | null;
   prefs: { theme?: "light" | "dark" | "system"; date_format?: string; email_muted?: string[] };
   department: string | null; must_change_password: boolean; max_upload_mb: number; has_password: boolean;
+  mfa: { available: boolean; enabled: boolean; required: boolean; setup_required: boolean; recovery_codes_left: number };
   permissions: string[]; roles: string[];
   organization: { id: Id; name: string; branding: Branding; timezone: string };
 }

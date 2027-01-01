@@ -167,7 +167,7 @@ def html_email(org: Organization, body: str, link: str | None) -> str:
         action = (
             f'<p style="margin:28px 0"><a href="{html.escape(link, quote=True)}" '
             f'style="background:{accent};color:{ink_on(accent)};padding:12px 20px;border-radius:6px;'
-            'text-decoration:none;font-weight:600">Open document</a></p>'
+            'text-decoration:none;font-weight:600">Continue</a></p>'
         )
     text = "<br>".join(html.escape(body).split("\n"))
     footer = html.escape(

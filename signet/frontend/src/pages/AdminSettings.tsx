@@ -74,13 +74,13 @@ export function Emails() {
 
 // ------------------------------------------------------------------ signing rules
 
-interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; certificate_email_must_match: boolean; link_days: number; consent_text: string; reminders: Record<string, number | null> }
+interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; require_mfa: boolean; certificate_email_must_match: boolean; link_days: number; consent_text: string; reminders: Record<string, number | null> }
 export function Policy() {
   const got = useQuery({ queryKey: ["admin-policy"], queryFn: () => api.get<Rules>("/admin/policy"), ...FORM });
   const client = useQueryClient();
   const [busy, run] = useAction();
   const num = (x?: string | null) => (x ? Number(x) : null);
-  const SWITCHES: [keyof Rules, string, string][] = [["external_signing", "People outside the organization can sign", "Classifications can restrict this further"], ["public_verification", "Public verification page", "Anybody with a code can check a completed document. Contents and names are never shown."], ["template_four_eyes", "Somebody else approves templates", "The author of a template cannot publish it"], ["allow_bulk_send", "Bulk sending", "People with the permission can send a template to many recipients"], ["certificate_email_must_match", "Certificates must belong to the invited person", "A certificate that names another email address is refused. Without an address in the certificate, the evidence says so."]];
+  const SWITCHES: [keyof Rules, string, string][] = [["require_mfa", "Two-step sign-in for everyone with a password", "People without it have to set it up before they can continue. Single sign-on is not affected: require the second factor at your identity provider"], ["external_signing", "People outside the organization can sign", "Classifications can restrict this further"], ["public_verification", "Public verification page", "Anybody with a code can check a completed document. Contents and names are never shown."], ["template_four_eyes", "Somebody else approves templates", "The author of a template cannot publish it"], ["allow_bulk_send", "Bulk sending", "People with the permission can send a template to many recipients"], ["certificate_email_must_match", "Certificates must belong to the invited person", "A certificate that names another email address is refused. Without an address in the certificate, the evidence says so."]];
   return <Load from={got}>{(p) => <form key={got.dataUpdatedAt} onSubmit={(e) => { const v = formValues(e); void run(async () => {
     await api.patch("/admin/policy", { ...Object.fromEntries(SWITCHES.map(([k]) => [k, v[k] === "on"])), link_days: Number(v.link_days), consent_text: v.consent_text, reminders: { every_days: num(v.every_days), before_days: num(v.before_days), escalate_after_days: num(v.escalate_after_days) } });
     await client.invalidateQueries({ queryKey: ["admin-policy"] });

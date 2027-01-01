@@ -137,6 +137,12 @@ class User(Tenant, Base):
     password_hash: Mapped[str | None]
     must_change_password: Mapped[bool] = flag()
     external_subject: Mapped[str | None]
+    external_id: Mapped[str | None] = mapped_column(index=True)  # the directory's own identifier
+    deprovisioned_at: Mapped[datetime | None]
+    totp_secret: Mapped[str | None]
+    totp_enabled_at: Mapped[datetime | None]
+    totp_step: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")
+    recovery_codes: Mapped[list[Any]] = arr()  # hashes
     failed_logins: Mapped[int] = num()
     locked_until: Mapped[datetime | None]
     last_login_at: Mapped[datetime | None]
@@ -152,6 +158,7 @@ class Group(Tenant, Base):
     __table_args__ = (UniqueConstraint("org_id", "name"),)
     name: Mapped[str]
     external_id: Mapped[str | None] = mapped_column(index=True)
+    provisioned: Mapped[bool] = flag()  # managed by the directory through SCIM
     role_id: Mapped[uuid.UUID | None] = fk("roles.id", "SET NULL")
 
 
@@ -694,6 +701,7 @@ class SendBatch(Tenant, Base):
     name: Mapped[str]
     template_version_id: Mapped[uuid.UUID] = fk("template_versions.id")
     created_by: Mapped[uuid.UUID] = fk("users.id")
+    credential_id: Mapped[uuid.UUID | None] = fk("api_credentials.id", "SET NULL")
     total: Mapped[int]
 
 
@@ -716,6 +724,7 @@ class Recurrence(Tenant, Base):
     name: Mapped[str]
     template_id: Mapped[uuid.UUID] = fk("templates.id")
     created_by: Mapped[uuid.UUID] = fk("users.id")
+    credential_id: Mapped[uuid.UUID | None] = fk("api_credentials.id", "SET NULL")
     cron: Mapped[str]
     timezone: Mapped[str]
     recipients: Mapped[dict[str, Any]] = obj()
