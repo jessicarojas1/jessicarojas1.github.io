@@ -15,7 +15,7 @@ from types import SimpleNamespace
 # With pytest-xdist every worker uses its own database: <name>_gw0, <name>_gw1 and so on.
 WORKER = os.environ.get("PYTEST_XDIST_WORKER", "")
 DATABASE = os.environ.get(
-    "SIGNET_TEST_DATABASE_URL", "postgresql+psycopg://signet_app@127.0.0.1:55432/signet_test"
+    "SIGNET_TEST_DATABASE_URL", "postgresql+psycopg://signet_app@127.0.0.1:5432/signet_test"
 )
 
 os.environ |= {

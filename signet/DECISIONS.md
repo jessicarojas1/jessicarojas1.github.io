@@ -1,23 +1,63 @@
 # Decisions
 
+## Architecture
+
 | # | Decision | Why | Consequence |
 |---|---|---|---|
 | 1 | FastAPI, PostgreSQL, React with Vite | Same stack as Sentinel QMS. pyHanko, the strongest open PAdES library, is Python | Next.js is not used: there is nothing to render on a server |
-| 2 | Modular monolith plus a worker | One team, one database, transactional consistency | PDF parsing is isolated by process, not by service |
+| 2 | Modular monolith plus a worker, one image | One team, one database, transactional consistency | PDF parsing is isolated by process, not by service |
 | 3 | Jobs in PostgreSQL, no Redis | A job commits with the change that needs it. One less system to secure and back up | Throughput is bounded by the database |
-| 4 | Create every field as a read-only form field before the first signature, then fill incrementally | Filling fields after a signature is permitted by DocMDP; adding page content is not | This is what lets several people sign in turn. Proven in `test_pdf_signing.py` |
-| 5 | Final seal is a certification signature if it is the first one, otherwise an approval signature that locks all fields | A certification signature must come first | Any later change is reported by validators |
-| 6 | Split signing: sandbox computes the digest, parent signs it | A parser exploit finds no key | The same path serves smart cards and remote keys |
-| 7 | A PDF that arrives signed only accepts certificate signature fields | Adding other fields would invalidate the existing signatures | Electronic fields will be refused with an explanation |
-| 8 | Active content is refused unless the uploader asks to remove it | Never change a document silently | The change is recorded on the version |
-| 9 | Encrypt objects in the application, one key per object | The storage provider only sees ciphertext | Losing `SIGNET_MASTER_KEY` loses every document |
-| 10 | Row-level security with `FORCE`, on top of query filters | A forgotten filter returns nothing instead of another tenant's data | The application role must not be a superuser |
-| 11 | Workflow graph stored as one validated JSON document per version | A version is immutable and always read whole | Differs from the brief, which lists node and connection tables |
-| 12 | Administrators cannot open documents by default | Separation of duties | `document.view_all` has to be granted |
+| 4 | Workflow graph stored as one validated JSON document per version | A version is immutable and always read whole | Differs from the brief, which lists node and connection tables |
+| 5 | Plain CSS with custom properties instead of Tailwind and shadcn/ui | Fewer packages, and branding is one variable | Components are our own and need our own accessibility checks |
+| 6 | Row-level security with `FORCE`, on top of query filters | A forgotten filter returns nothing instead of another tenant's data | The application role must not be a superuser |
+| 7 | PDF.js assets are served by Signet, without WebAssembly | No outside requests, strict content security policy | Some image formats decode more slowly |
+| 8 | A tab that is open during an update reloads once | Its old files no longer exist | Unsaved work in that tab can be lost |
+
+## Documents and signatures
+
+| # | Decision | Why | Consequence |
+|---|---|---|---|
+| 9 | Create every field as a read-only form field before the first signature, then fill incrementally | Filling fields after a signature is permitted by DocMDP; adding page content is not | Several people can sign in turn. Proven in `test_pdf_signing.py` |
+| 10 | The final seal is a certification signature if it is the first one, otherwise an approval signature that locks all fields | A certification signature must come first | Any later change is reported by validators |
+| 11 | Split signing: the confined process computes the digest, another process signs it | The process that parses a hostile file is never given a key | The same path serves browser-held and remote keys. An attacker who escapes the confinement is a residual risk, see the threat model |
+| 12 | Certificate signing from a .p12 or .pfx file opened in the browser | Key and password never reach the server. Browsers cannot reach smart cards or the system store | Smart cards need a local agent, which does not exist. Files with RC2 or 3DES have to be exported again |
+| 13 | The certificate's email address has to match the recipient, by default | Otherwise anybody's certificate would do | Can be switched off. The result is in the evidence either way |
+| 14 | A PDF that arrives signed only accepts certificate signature fields | Adding other fields would invalidate the existing signatures | Electronic fields are refused with an explanation |
+| 15 | Active content is refused unless the uploader asks to remove it | Never change a document silently | The change is recorded on the version |
+| 16 | A recall or change request starts a new round from the last unsigned version | Signatures of the old round belong to the old text | Everybody signs again |
+| 17 | Parallel signers get a conflict when the document changed while they were reading | Nobody signs something they have not seen | They review it again |
+| 18 | The public verification page compares hashes and never shows names or contents | Codes get passed on | Certificate details need an account |
+| 19 | Disposal destroys the object's key and keeps the history | Backups become unreadable too, except through the old database backup | Cannot be undone |
+
+## Access and sign-in
+
+| # | Decision | Why | Consequence |
+|---|---|---|---|
+| 20 | Administrators cannot open documents, not even a Super Administrator | Separation of duties | `document.view_all` has to be granted by somebody who holds it |
+| 21 | Administrators can set the password or address only of accounts whose permissions they hold | Otherwise a user manager could take over any account | For others, a link goes to the account's owner |
+| 22 | The access token stays in memory; the refresh token is an `HttpOnly` cookie that rotates | Script injection finds no lasting credential | A reload refreshes the session |
+| 23 | The token of a signing link is in the URL fragment | Fragments do not reach server logs or `Referer` headers | The page needs JavaScript |
+| 24 | Workflows decide who approves, every round; senders cannot replace them | Otherwise a sender could appoint a friend | Only `workflow.administer` can reassign |
+| 25 | Workflow administrators see people and status, no contents | They need them to unblock a document | |
+| 26 | SAML is not implemented | Entra ID and its government clouds offer OpenID Connect | Identity providers with SAML only need a bridge |
+
+## Operation
+
+| # | Decision | Why | Consequence |
+|---|---|---|---|
+| 27 | Encrypt objects in the application, one key per object | The storage provider only sees ciphertext | Losing `SIGNET_MASTER_KEY` loses every document |
+| 28 | Keyed audit chain with a protected head | Changes and a cut-off end are noticed | Independent proof needs the export to a SIEM |
+| 29 | Patterns run on RE2 | A pattern cannot block the server | No lookarounds or backreferences |
+| 30 | All dates are compared in UTC; deadlines end in the organization's time zone | One answer on every server | Retention can end a few hours from local midnight |
+| 31 | Recurring documents and reports do not catch up on missed runs | No flood after an outage | A missed run has to be started by hand |
+| 32 | Integrations choose a Microsoft cloud, never a host name | An administrator cannot redirect data by mistake | New clouds need a code change |
+| 33 | Backups are encrypted to a certificate with OpenSSL | The server cannot read its own backups | The private key has to be kept safe elsewhere |
+| 34 | Backup tools must match the server's major version | A dump of a newer client does not restore into an older server. Found by CI | The scripts refuse other versions |
+| 35 | One bucket or container per deployment | A sweep removes objects that no row refers to | After restoring only the database, reconcile before starting the worker |
+| 36 | On Render, web and worker share a container | A disk attaches to one service | Scale out with S3 instead |
 
 ## Libraries
 
-Evaluated versions and licences: pyHanko 0.38 (MIT), pikepdf 10.21 (MPL-2.0), pypdfium2 5.16
-(BSD-3/Apache-2.0), reportlab 5.2 (BSD), cryptography 51 (Apache-2.0/BSD-3), FastAPI 0.170 (MIT),
-SQLAlchemy 2.1 (MIT), psycopg 3.3 (LGPL-3.0, used unmodified as a library), DejaVu fonts (free
-licence in `backend/app/assets/fonts`). No AGPL component is used.
+Chosen for standards support, maintenance and licence: pyHanko (MIT), pikepdf (MPL-2.0), pypdfium2
+(BSD-3/Apache-2.0), reportlab (BSD), cryptography (Apache-2.0/BSD-3), PDF.js (Apache-2.0). No AGPL or
+GPL component is used. Versions: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).

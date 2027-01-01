@@ -29,7 +29,7 @@ jobs:
     env:
       LC_ALL: C.UTF-8
       PYTHONPATH: .
-      SIGNET_DATABASE_URL: postgresql://signet_app@127.0.0.1:5432/signet_test
+      SIGNET_TEST_DATABASE_URL: postgresql+psycopg://signet_app@127.0.0.1:5432/signet_test
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5

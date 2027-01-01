@@ -1,31 +1,109 @@
 # Signet
 
-Self-hosted PDF signing, approval and workflow platform.
+Self-hosted PDF signing, approval and workflow platform. It does the work an organization would
+otherwise buy from Adobe Acrobat Sign or DocuSign, on its own servers, without sending documents to
+anybody else.
 
-**Status: in development, not deployable yet.** The backend foundation and the document and
-signing cores exist and are tested. Sending, workflows, the signing pages, the web interface and
-the deployment files do not exist yet. [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) lists what
-is done and what is not.
+**Status: release candidate.** The functions below exist, are connected from end to end and have
+automated tests. Some things can only be proven outside a development computer, above all a check in
+Adobe Acrobat. [OPEN_ITEMS.md](OPEN_ITEMS.md) lists them. Read it before production use.
+
+## What it does
+
+- Upload, check, merge, split, rotate and reorder PDFs, and place 31 kinds of fields on them.
+- Collect typed, drawn or uploaded signatures, with consent and evidence, from colleagues and from
+  outsiders who have no account.
+- Collect certificate signatures (PAdES) whose key never leaves the signer's browser.
+- Route documents one after the other, in parallel, or through a workflow drawn in the browser, with
+  conditions, quorums, deadlines, reminders and escalation.
+- Templates with approval, 14 samples, bulk sending from CSV, recurring documents.
+- A seal, a Certificate of Completion, a tamper-evident audit log and a verification page.
+- Retention, legal holds, disposal, classifications, access reviews, reports, branding.
+- REST API, signed webhooks, and Microsoft 365, Sentinel and SIEM connections, including GCC High.
+
+## What it does not claim
+
+It is not certified, FedRAMP authorized or approved for CUI, and using it does not make anyone
+compliant. A self-made certificate will not appear as trusted in Adobe Acrobat. Acrobat itself has
+not been tested yet.
+
+## Deployment models
+
+| Model | Guide |
+|---|---|
+| Developer computer | [LOCAL_DEVELOPMENT](deployments/LOCAL_DEVELOPMENT.md) |
+| One Linux server, Docker Compose | [SINGLE_LINUX_SERVER](deployments/SINGLE_LINUX_SERVER.md) |
+| Kubernetes | [KUBERNETES](deployments/KUBERNETES.md) |
+| AWS Commercial and GovCloud | [AWS](deployments/AWS.md) |
+| Azure Commercial and Government | [AZURE](deployments/AZURE.md) |
+| No internet access | [AIRGAPPED](deployments/AIRGAPPED.md) |
+| Render | [`render.yaml`](render.yaml), [DEPLOYMENT](docs/DEPLOYMENT.md#deployment-models) |
+
+## Repository layout
 
 | Path | Content |
 |---|---|
-| `backend/app/core` | Configuration, crypto, database, permissions, outbound HTTP guard |
-| `backend/app/pdf` | Sandboxed PDF operations and CMS signature creation |
-| `backend/app/services` | Audit log, storage, jobs, access rules, documents, sessions |
+| `backend/app/core` | Settings, cryptography, database, permissions, outbound requests |
+| `backend/app/pdf` | PDF operations in a confined process, and signature creation |
+| `backend/app/workflow` | Workflow format, rules, engine, calendar, document states |
+| `backend/app/services` | Documents, signing, storage, jobs, audit, reports, integrations |
 | `backend/app/api` | REST API |
-| `database/schema.sql` | Complete schema, generated from the models |
+| `backend/alembic` | Database migrations |
+| `frontend/src` | React application |
+| `database/schema.sql` | Complete schema, generated |
+| `deploy`, `compose.yaml`, `Dockerfile`, `render.yaml` | Deployment files |
+| `scripts` | Development, backup, restore, restore drill |
+| `sbom` | Software bill of materials (CycloneDX) |
 
-Read next: [architecture](docs/ARCHITECTURE.md), [decisions](DECISIONS.md),
-[threat model](docs/THREAT_MODEL.md), [testing](TESTING.md).
+## Technology
 
-## Run the tests
+Python 3.12, FastAPI, SQLAlchemy, PostgreSQL 16, pyHanko, pikepdf, PDFium, React 19, TypeScript,
+Vite, PDF.js, React Flow. There is no Redis and no message broker: jobs are rows in PostgreSQL. All
+packages, versions and licences: [DEPENDENCIES](docs/DEPENDENCIES.md). No database extension and no
+system package beyond the Python image is needed.
 
-Needs Python 3.12+, PostgreSQL 16+ and an empty database owned by a role that is neither a
+## Quick start (local development)
+
+Needs Python 3.12, Node 24 and PostgreSQL 16 with an empty database whose owner is neither a
 superuser nor `BYPASSRLS`.
 
-    cd backend
-    pip install -e ".[dev]"
-    export SIGNET_TEST_DATABASE_URL=postgresql+psycopg://signet_app@127.0.0.1:5432/signet_test
-    python -m pytest
+    cd signet/backend && pip install --require-hashes -r requirements-dev.lock
+    cd ../frontend && npm ci --ignore-scripts && npm run build && cd ..
+    export SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet
+    scripts/dev.sh setup
+    scripts/dev.sh run
 
-The tests drop and recreate the `public` schema of that database.
+Open http://localhost:8000. The first password is in `backend/var/dev.env`, and emails are written to
+`backend/var/mail`.
+
+## Common commands
+
+| Command | Purpose |
+|---|---|
+| `python -m pytest -n 4` in `backend` | Backend tests, see [TESTING](TESTING.md) |
+| `npx vitest run`, `npx tsc --noEmit` in `frontend` | Frontend tests and types |
+| `python -m app.cli gen-key` | Make a key for the settings |
+| `python -m app.cli bootstrap …` | Create the organization and its first administrator |
+| `python -m app.cli verify-audit` | Check the audit log |
+| `python -m alembic upgrade head` | Apply migrations |
+| `scripts/backup.sh`, `scripts/restore.sh`, `scripts/restore_drill.sh` | [Disaster recovery](docs/DISASTER_RECOVERY.md) |
+
+## Build status
+
+`.github/workflows/signet-ci.yml` runs the linter, migrations, all tests, the image build, a start in
+production mode, a restore drill and vulnerability scans on every change. The last result that was
+looked at is in [TESTING.md](TESTING.md).
+
+## Documentation
+
+For users: [user guide](docs/USER_GUIDE.md), [workflow guide](docs/WORKFLOW_GUIDE.md).
+For administrators: [administrator guide](docs/ADMIN_GUIDE.md), [troubleshooting](docs/TROUBLESHOOTING.md),
+[GCC High](docs/GCC_HIGH.md).
+For operators: [deployment](docs/DEPLOYMENT.md), [disaster recovery](docs/DISASTER_RECOVERY.md).
+For developers: [architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md), [API](docs/API.md),
+[decisions](DECISIONS.md), [testing](TESTING.md), [project guide](CLAUDE.md).
+For reviewers: [security](docs/SECURITY.md), [threat model](docs/THREAT_MODEL.md),
+[control responsibilities](docs/COMPLIANCE_MATRIX.md), [digital signatures](docs/DIGITAL_SIGNATURES.md),
+[Acrobat compatibility](docs/ACROBAT_COMPATIBILITY.md), [dependencies](docs/DEPENDENCIES.md).
+Project state: [requirements](REQUIREMENTS.md), [plan and progress](IMPLEMENTATION_PLAN.md),
+[open items and roadmap](OPEN_ITEMS.md), [changelog](CHANGELOG.md).
