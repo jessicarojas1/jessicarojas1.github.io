@@ -5,8 +5,8 @@ otherwise buy from Adobe Acrobat Sign or DocuSign, on its own servers, without s
 anybody else.
 
 **Status: release candidate.** The functions below exist, are connected from end to end and have
-automated tests. Some things can only be proven outside a development computer, above all a check in
-Adobe Acrobat. [OPEN_ITEMS.md](OPEN_ITEMS.md) lists them. Read it before production use.
+automated tests. Sample files looked right in Adobe Acrobat in one check by hand. Some things can
+only be proven in your own environment, such as Microsoft 365 and cloud accounts. [OPEN_ITEMS.md](OPEN_ITEMS.md) lists them. Read it before production use.
 
 ## What it does
 
@@ -25,8 +25,9 @@ Adobe Acrobat. [OPEN_ITEMS.md](OPEN_ITEMS.md) lists them. Read it before product
 ## What it does not claim
 
 It is not certified, FedRAMP authorized or approved for CUI, and using it does not make anyone
-compliant. A self-made certificate will not appear as trusted in Adobe Acrobat. Acrobat itself has
-not been tested yet.
+compliant. A self-made certificate will not appear as trusted in Adobe Acrobat. Acrobat was
+checked once by hand with sample files, not in every version, see
+[ACROBAT_COMPATIBILITY](docs/ACROBAT_COMPATIBILITY.md).
 
 ## Deployment models
 

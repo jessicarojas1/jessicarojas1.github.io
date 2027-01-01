@@ -1,8 +1,12 @@
 # Adobe Acrobat compatibility
 
-**State: not tested.** Adobe Acrobat and Reader were not available during development. Signet follows
-ISO 32000 and PAdES, and OpenSSL, Poppler (`pdfsig`) and pyHanko accept its signatures. That makes problems less likely. It is not
-proof. Do not promise compatibility before the table below is filled in.
+**State: first check passed, details open.** On 2027-01-01 the project owner opened the sample files in Adobe Acrobat and
+reported that all looked right. Product, version and operating system were not recorded, nor the result of each row, so the
+table below stays open. That includes whether the test authority was imported (file 3). Rows 5, 10 and 11 were not part of it,
+and the QR code in sample 8 leads to a test address.
+
+Signet follows ISO 32000 and PAdES, and OpenSSL, Poppler (`pdfsig`) and pyHanko accept its signatures. Say "checked by hand
+with sample files", not "compatible with every Acrobat", until the table is filled in.
 
 ## Trust
 

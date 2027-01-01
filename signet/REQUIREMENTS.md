@@ -15,7 +15,7 @@ From the development brief. **Done**: works from end to end and has automated te
 | 6 | OCSP, CRL, long-term data | Untested outside | No B-LTA |
 | 6 | Azure Key Vault seal | Untested outside | RSA keys |
 | 6 | Smart cards, CAC/PIV, Windows store, HSM (PKCS#11), remote signing | Missing | The interface for a local program exists |
-| 7 | Adobe Acrobat | **Pending** | Needs a manual test, [matrix](docs/ACROBAT_COMPATIBILITY.md) |
+| 7 | Adobe Acrobat | Partly | Sample files looked right in a check by hand. Versions and some cases open, [matrix](docs/ACROBAT_COMPATIBILITY.md) |
 | 8 | Workflow engine, participant roles, actions | Done | |
 | 9 | Visual builder, conditions, simulation, versions | Done | No steps for upload, preparation and document generation; they happen before |
 | 10, 11 | Dates, business days, reminders, escalation | Done | |
@@ -41,5 +41,5 @@ From the development brief. **Done**: works from end to end and has automated te
 | 27, 28 | Architecture, database | Done | Deviations in [DECISIONS](DECISIONS.md) |
 | 29 | API, webhooks, idempotency | Done | |
 | 30 | Backup, restore, monitoring | Partly | Drill passes. Health pages and Prometheus metrics. Failover not tested |
-| 31 | Tests | Partly | Backend, frontend, browser, accessibility rules and load. Also against real storage, mail, sign-in and scanner programs and on a Kubernetes cluster. Not in Acrobat or with Microsoft 365, [TESTING](TESTING.md) |
+| 31 | Tests | Partly | Backend, frontend, browser, accessibility rules and load. Also against real storage, mail, sign-in and scanner programs and on a Kubernetes cluster. Acrobat once by hand. Not with Microsoft 365, [TESTING](TESTING.md) |
 | 32 | Documentation | Done | |

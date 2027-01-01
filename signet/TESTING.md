@@ -87,7 +87,7 @@ mode, the view of a workflow administrator, phone width of the main pages.
 
 ## Not tested
 
-- **Adobe Acrobat and Reader** ([matrix](docs/ACROBAT_COMPATIBILITY.md), pending)
+- Adobe Acrobat beyond one check by hand of the sample files ([matrix](docs/ACROBAT_COMPATIBILITY.md))
 - Real Entra ID, SharePoint, Outlook, Teams, Sentinel, AWS, Azure, Key Vault, OCSP and CRL services
 - Smart cards and HSM (not available)
 - Large files under load, load on servers, failover

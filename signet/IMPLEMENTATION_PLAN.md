@@ -8,7 +8,7 @@ Updated 2027-01-01. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 | 2 Documents | Done | |
 | 3 Electronic signing | Done | |
 | 4 Workflow | Done | |
-| 5 Digital signatures | Done for certificate files and the seal | Acrobat test; smart cards, PKCS#11, B-LTA |
+| 5 Digital signatures | Done for certificate files and the seal | Full Acrobat table; smart cards, PKCS#11, B-LTA |
 | 6 Administration | Done | |
 | 7 Integrations | Written | Trials against the real services; SAML |
 | 8 Production readiness | Partly | Penetration test, trial deployments, accessibility test with people, load on real servers |
@@ -23,10 +23,10 @@ Updated 2027-01-01. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 | 10 | Collect electronic or certificate signatures | Yes |
 | 11, 12 | Follow progress, be notified, escalate | Yes. Pages refresh by themselves; email tested with a real mail server |
 | 13, 14 | Complete and download | Yes |
-| 15 | Open it in Adobe Acrobat | **Pending** |
+| 15 | Open it in Adobe Acrobat | Yes, checked by hand by the owner. Versions and platforms still to be recorded |
 | 16 | Validate signatures independently | Yes, with OpenSSL and Poppler |
 | 17, 18 | Certificate of completion, audit history | Yes |
 | 19 | Archive according to retention | Yes |
 | 20 | Check integrity without Signet | Yes, with the seal set up, or by hash |
 
-The brief counts as fulfilled when number 15 has passed.
+Number 15 rests on one check by hand. The phases above and [OPEN_ITEMS](OPEN_ITEMS.md) say what is left.

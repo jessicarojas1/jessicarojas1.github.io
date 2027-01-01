@@ -6,11 +6,11 @@ Honest state before production. Sorted by importance.
 
 | Item | Impact | Action |
 |---|---|---|
-| **Adobe Acrobat not tested** | Acceptance criterion of the brief. Signatures could be shown differently than expected | Make the files with one command and work through the [matrix](docs/ACROBAT_COMPATIBILITY.md) |
+| Adobe Acrobat checked once by hand, without version, platform or results per case | Other versions could show something differently. Long-term validation, offline use and editing in Pro were not checked | Make the files with one command and work through the [matrix](docs/ACROBAT_COMPATIBILITY.md) |
 | No seal and no timestamp service chosen | Without a seal, completed files carry no signature of the organization | Get a document signing certificate; choose a service |
 | Entra ID, AWS S3 and KMS, Azure identities, Key Vault, SharePoint, Outlook, Teams, Sentinel never used against the real service | Errors may only appear then. Keycloak, an S3-compatible store, the Azure storage emulator, ClamAV, a mail server and a public timestamp service were used and work | Try each one you need in a test environment |
 | No independent penetration test | Reviews were done by the developing side only | Commission one, above all for PDF handling and outside signing |
-| No legal review of consent and sample texts | Could be insufficient in your country | Have them checked |
+| No legal review | Consent, sample texts or retention could be insufficient where you and your signers are | Let a lawyer check the consent text, the 14 samples, retention periods, signer data such as IP addresses, and which documents may not be signed electronically |
 | Render, AWS and Azure never deployed | May need corrections. The Kubernetes manifest runs on a local cluster in CI, without an ingress controller | Trial deployment |
 
 ## Security
@@ -33,12 +33,12 @@ Honest state before production. Sorted by importance.
 | For people who see every document, lists read all rows of the organization: about 0.1 s for 100,000 documents, 0.25 s for a search | Slower with millions of documents | Measure; separate index |
 | Accessibility was checked with automated rules only | They find a part of the problems. WCAG 2.2 AA is not proven | Test with people who use screen readers |
 | Browser tests do not cover the workflow builder, templates and certificate signing. Safari is tested with its engine (WebKit), not with the program | Regressions there are found by hand | Extend `frontend/e2e` |
-| Choosing a certificate file in the browser was not tried by hand | The signing itself is tested with the same code outside the browser | Try it during the Acrobat test |
+| Choosing a certificate file in the browser was not tried by hand | The signing itself is tested with the same code outside the browser | Try it once in Safari and Chrome |
 | Failover and large restores not tested | Recovery times are estimates | Yearly exercise |
 
 ## Roadmap
 
-1. Results of the Acrobat test, and corrections.
+1. The complete Acrobat table, with versions.
 2. Local signing program for smart cards, CAC/PIV and the Windows store.
 3. Passkeys. Accessibility test with people. Browser tests for the builder and templates.
 4. Archive timestamps (B-LTA), PKCS#11 seal, SAML, identity verification services.

@@ -36,7 +36,7 @@
   },
   {
     "title": "Signet — PDF Signing, Approvals & Workflow Automation",
-    "description": "Self-hosted platform for signing and approving PDF documents: drag-and-drop field editor, electronic signatures, and certificate-based digital signatures (X.509, PAdES, RFC 3161 timestamps) added as incremental updates. Visual workflow builder with sequential, parallel and conditional approvals, deadlines, reminders and escalations. Templates, bulk sending, external signing links with one-time codes, hash-chained audit trail, Certificates of Completion and a verification portal. Python / FastAPI, React / TypeScript and PostgreSQL. Release candidate: not yet tested in Adobe Acrobat.",
+    "description": "Self-hosted platform for signing and approving PDF documents: drag-and-drop field editor, electronic signatures, and certificate-based digital signatures (X.509, PAdES, RFC 3161 timestamps) added as incremental updates. Visual workflow builder with sequential, parallel and conditional approvals, deadlines, reminders and escalations. Templates, bulk sending, external signing links with one-time codes, hash-chained audit trail, Certificates of Completion and a verification portal. Python / FastAPI, React / TypeScript and PostgreSQL. Release candidate: sample files checked by hand in Adobe Acrobat.",
     "image": "assets/images/portfolio_site.png",
     "tags": ["PDF", "Digital Signatures", "Workflow", "FastAPI", "React", "TypeScript", "PostgreSQL", "PAdES"],
     "link": "https://github.com/jessicarojas1/jessicarojas1.github.io/tree/main/signet"
