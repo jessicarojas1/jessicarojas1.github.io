@@ -9,7 +9,7 @@ from app.models import Base
 GROUPS = {
     "Organization and access": [
         "organizations", "users", "departments", "business_units", "groups", "group_members",
-        "roles", "user_roles", "group_roles", "auth_sessions", "login_states", "api_credentials",
+        "roles", "user_roles", "group_roles", "auth_sessions", "login_states", "passkeys", "api_credentials",
     ],
     "Documents": [
         "documents", "document_versions", "document_fields", "document_shares", "blobs",

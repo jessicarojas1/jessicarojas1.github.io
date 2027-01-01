@@ -181,6 +181,10 @@ jobs:
           export PATH=/tmp/pg:$PATH
           PYTHON=/tmp/py ADMIN_URL=postgresql://postgres@127.0.0.1:5432/postgres OBJECTS_DIR=/tmp/objects \
             SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet scripts/restore_drill.sh
+      - name: Start the image as Render does
+        run: |
+          python3 -c 'import yaml' || pip install -q pyyaml
+          ADMIN_URL=postgresql://postgres@127.0.0.1:5432/postgres scripts/test_render.sh
       - name: The backup container writes a backup
         run: |
           openssl req -x509 -newkey rsa:3072 -days 1 -nodes -subj /CN=ci -keyout /tmp/backup.key -out /tmp/backup.crt

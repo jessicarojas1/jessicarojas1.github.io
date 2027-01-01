@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import os
 import re
 from pathlib import Path
 from typing import Literal
@@ -18,16 +19,20 @@ SECRETS = Path("/run/secrets")
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="SIGNET_", env_file=None, extra="ignore",
+                                      validate_default=True,
                                       secrets_dir=SECRETS if SECRETS.is_dir() else None)  # fmt: skip
 
     environment: Literal["development", "test", "production"] = "production"
     database_url: str = "postgresql+psycopg://signet_app@localhost/signet"
     db_pool_size: int = 10
-    base_url: str = "http://localhost:8000"
+    base_url: str = Field("", description="Falls back to RENDER_EXTERNAL_URL, which Render sets")
     static_dir: str | None = None
     log_level: str = "INFO"
     metrics_token: str = Field("", description="Turns on /metrics for callers with this token")
     trusted_proxies: int = Field(0, description="How many reverse proxies set X-Forwarded-For")
+    client_ip_header: str = Field(
+        "", description="Header in which the outermost proxy names the client. It must overwrite it"
+    )
     record_ip: bool = True
 
     # Secrets. 32 random bytes, base64. Generate with: python -m app.cli gen-key
@@ -105,6 +110,12 @@ class Settings(BaseSettings):
     def _driver(cls, value: str) -> str:
         """Hosting services hand out postgres:// addresses without the driver's name."""
         return re.sub(r"^postgres(ql)?://", "postgresql+psycopg://", value)
+
+    @field_validator("base_url")
+    @classmethod
+    def _address(cls, value: str) -> str:
+        value = value.strip() or os.environ.get("RENDER_EXTERNAL_URL", "")
+        return (value or "http://localhost:8000").rstrip("/")
 
     @property
     def is_production(self) -> bool:

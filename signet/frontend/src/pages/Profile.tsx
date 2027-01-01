@@ -7,6 +7,7 @@ import { SignaturePad, picture } from "../SignaturePad";
 import type { Mark, Saved } from "../SignaturePad";
 import { Actions, Check, Empty, Labelled, Load, Modal, Page, Status, useAction, useFeedback } from "../ui";
 import { PasswordForm } from "./SignIn";
+import { Passkeys } from "./Passkeys";
 import { TwoStep } from "./TwoStep";
 
 const MAILS: [string, string][] = [["reminder", "Reminders"], ["overdue", "Overdue tasks"], ["escalation", "Escalations"], ["completed", "Completed documents"], ["rejected", "Rejections"], ["declined", "Declined signatures"], ["changes_requested", "Requested changes"], ["delegated", "Delegated tasks"], ["expired", "Expired documents"], ["cancelled", "Cancelled documents"], ["message", "Messages from workflows"]];
@@ -37,6 +38,7 @@ export function Profile() {
           <p className="muted small">Only you can use them, and only after you sign in.</p><Load from={saved}>{(l) => l.length === 0 ? <Empty title="Nothing saved yet" /> : <ul className="list">{l.map((s) => <li key={s.id}><span className="mark grow"><img src={picture(s.image)} alt={s.kind === "initials" ? "Saved initials" : "Saved signature"} /></span><button className="btn btn-sm" onClick={async () => { if ((await ask({ title: "Delete this signature?", text: "Documents that you already signed do not change.", action: "Delete", danger: true })) !== null) void run(async () => { await api.del(`/me/signatures/${s.id}`); await client.invalidateQueries({ queryKey: ["my-signatures"] }); }); }}>Delete</button></li>)}</ul>}</Load></div>
         <div className="card"><header><h2>Devices signed in</h2></header><Load from={sessions}>{(l) => <ul className="list">{l.map((s) => <li key={s.id}><span className="grow"><strong>{device(s.user_agent)}</strong><span className="muted small">{[s.ip, `active ${dateTime(s.last_seen_at)}`].filter(Boolean).join(" · ")}</span></span>{s.current ? <Status value="active" label="This device" /> : <button className="btn btn-sm" onClick={() => void run(async () => { await api.del(`/me/sessions/${s.id}`); await client.invalidateQueries({ queryKey: ["my-sessions"] }); }, "Signed out.")}>Sign out</button>}</li>)}</ul>}</Load></div>
         {me.mfa.available && <TwoStep />}
+        {me.mfa.passkeys && <Passkeys />}
         {me.has_password && <div className="card"><header><h2>Password</h2></header><PasswordForm label="Change password" onDone={() => void client.invalidateQueries({ queryKey: ["my-sessions"] })} /></div>}
       </div>
       {adding && <Modal title={adding === "initials" ? "Add initials" : "Add signature"} onClose={() => setAdding(null)}><SignaturePad kind={adding} name={me.full_name} onChange={setMark} /><Actions><button className="btn" onClick={() => setAdding(null)}>Cancel</button><button className="btn primary" disabled={!mark || busy} onClick={() => void run(async () => { await api.post("/me/signatures", { kind: adding, method: mark!.method, style: mark!.style, image: mark!.image }); await client.invalidateQueries({ queryKey: ["my-signatures"] }); setAdding(null); }, "Saved.")}>Save</button></Actions></Modal>}

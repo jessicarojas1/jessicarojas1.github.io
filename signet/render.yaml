@@ -1,14 +1,10 @@
 # Signet on Render: one web service that also runs the worker, and a database.
+# Step by step: docs/RENDER.md. In Render, choose New > Blueprint and enter the Blueprint path
+#   signet/render.yaml
 #
 # The web process and the worker share one disk, and Render attaches a disk to one service only.
 # That is why both run in one container here ("all"). To scale out, set SIGNET_STORAGE_BACKEND=s3
 # and run "web" and "worker" as separate services.
-#
-# Copy SIGNET_MASTER_KEY and SIGNET_AUDIT_KEY from the dashboard to a safe place after the first
-# deployment. Without the master key, stored documents cannot be read.
-#
-# After the first deployment, create the administrator in the service's shell:
-#   python -m app.cli bootstrap --organization "Your company" --email you@example.com --name "You"
 services:
   - type: web
     name: signet
@@ -16,35 +12,25 @@ services:
     rootDir: signet
     dockerfilePath: ./Dockerfile
     dockerCommand: /entrypoint.sh all
-    plan: standard
+    plan: 1c-2g
     healthCheckPath: /health/ready
-    autoDeploy: false
+    autoDeployTrigger: "off" # an update migrates the database, so start it yourself
     disk:
       name: objects
       mountPath: /data
-      sizeGB: 10
+      sizeGB: 10 # can grow later, never shrink
     envVars:
-      - key: SIGNET_DATABASE_URL
-        fromDatabase: { name: signet-db, property: connectionString }
-      - key: SIGNET_BASE_URL
-        sync: false # https address of this service
-      - key: SIGNET_TRUSTED_PROXIES
-        sync: false # number of proxies in front of the service, see docs/DEPLOYMENT.md
-      - key: SIGNET_MASTER_KEY
-        generateValue: true
-      - key: SIGNET_AUDIT_KEY
-        generateValue: true
-      - key: SIGNET_JWT_SECRET
-        generateValue: true
-      - key: WEB_WORKERS
-        value: "1"
-      - key: SIGNET_PDF_MEMORY_MB
-        value: "768"
-      # Web and worker share 2 GB here: one PDF process for each.
-      - key: SIGNET_PDF_PARALLEL
-        value: "1"
-      - key: SIGNET_WORKER_THREADS
-        value: "2"
+      # Asked for when you create the Blueprint. The first administrator gets a temporary password
+      # of at least 14 characters. Delete it from the service's environment after signing in.
+      - key: SIGNET_BOOTSTRAP_ORGANIZATION
+        sync: false
+      - key: SIGNET_BOOTSTRAP_NAME
+        sync: false
+      - key: SIGNET_BOOTSTRAP_EMAIL
+        sync: false
+      - key: SIGNET_BOOTSTRAP_PASSWORD
+        sync: false
+      # Without email, people outside get no signing link. May stay empty at first.
       - key: SIGNET_SMTP_HOST
         sync: false
       - key: SIGNET_SMTP_USERNAME
@@ -54,8 +40,36 @@ services:
       - key: SIGNET_MAIL_FROM
         sync: false
 
+      # Made by Render once. Copy the first two to a safe place: without the master key, stored
+      # documents cannot be read.
+      - key: SIGNET_MASTER_KEY
+        generateValue: true
+      - key: SIGNET_AUDIT_KEY
+        generateValue: true
+      - key: SIGNET_JWT_SECRET
+        generateValue: true
+
+      - key: SIGNET_DATABASE_URL
+        fromDatabase: { name: signet-db, property: connectionString }
+      # Used while building: see the end of the Dockerfile.
+      - key: SIGNET_IMAGE_USER
+        value: "0"
+      # Render's edge is Cloudflare, which overwrites this header. X-Forwarded-For can be forged there.
+      - key: SIGNET_CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      # Web and worker share 2 GB here: one PDF process for each.
+      - key: WEB_WORKERS
+        value: "1"
+      - key: SIGNET_PDF_MEMORY_MB
+        value: "768"
+      - key: SIGNET_PDF_PARALLEL
+        value: "1"
+      - key: SIGNET_WORKER_THREADS
+        value: "2"
+
 databases:
   - name: signet-db
-    plan: basic-256mb
+    plan: 0.1c-256mb
+    diskSizeGB: 5 # can grow later, never shrink. Documents are on the disk above
     postgresMajorVersion: "16"
-    ipAllowList: []
+    ipAllowList: [] # no access from the internet

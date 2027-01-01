@@ -8,6 +8,7 @@ import email.policy
 import io
 import re
 from pathlib import Path
+from random import randrange
 
 from app.core.config import settings
 from app.main import app
@@ -104,7 +105,9 @@ class Signer:
     def external(cls, address):
         """Follow the newest emailed link and enter the emailed code."""
         work()
-        http = TestClient(app, raise_server_exceptions=False)
+        # Everybody has an own address, as in reality. Otherwise the limit for links counts all tests.
+        peer = (f"198.18.{randrange(256)}.{randrange(256)}", 50000)
+        http = TestClient(app, raise_server_exceptions=False, client=peer)
         link = next(m for m in reversed(mails(address)) if "/s#" in text(m))
         token = re.search(r"/s#(\S+)", text(link)).group(1)
         got = ok(http.post("/api/v1/signing/open", json={"token": token}))

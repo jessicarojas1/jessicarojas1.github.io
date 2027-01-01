@@ -32,7 +32,10 @@ ENV PATH=/venv/bin:$PATH \
     SIGNET_STATIC_DIR=/app/static \
     SIGNET_STORAGE_PATH=/data \
     PORT=8000
-USER 10001
+# Only for hosts that mount a disk owned by root, such as Render: with 0, the entrypoint prepares
+# the disk and then gives up root for good, before any code of the application runs.
+ARG SIGNET_IMAGE_USER=10001
+USER ${SIGNET_IMAGE_USER}
 EXPOSE 8000
 # The worker has no port. Its orchestrator restarts it when the process ends.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \

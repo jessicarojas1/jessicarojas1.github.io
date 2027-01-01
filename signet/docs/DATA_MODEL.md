@@ -19,6 +19,7 @@ erDiagram
   roles ||--o{ user_roles : role_id
   users ||--o{ user_roles : user_id
   users ||--o{ auth_sessions : user_id
+  users ||--o{ passkeys : user_id
   users ||--o{ api_credentials : user_id
 ```
 
@@ -149,6 +150,7 @@ erDiagram
 | `node_executions` | instance_id, node_id, node_type, label, status, outcome, due_at, ended_at, org_id, created_at, updated_at, id | organizations, workflow_instances |
 | `notifications` | user_id, kind, title, body, document_id, link, dedupe_key, read_at, org_id, created_at, updated_at, id | documents, organizations, users |
 | `organizations` | name, settings, created_at, updated_at, id |  |
+| `passkeys` | user_id, name, credential_id, public_key, sign_count, synced, last_used_at, org_id, created_at, updated_at, id | organizations, users |
 | `rate_counters` | key, window, hits |  |
 | `recipients` | document_id, role_key, name, email, user_id, position, action, status, auth_method, access_code_hash, token_hash, token_expires_at, session_epoch, otp_hash, otp_expires_at, due_days, viewed_at, completed_at, consent_at, consent_hash, delegated_from_id, org_id, created_at, updated_at, id | documents, organizations, recipients, users |
 | `recurrences` | name, template_id, created_by, credential_id, cron, timezone, recipients, active, next_run_at, last_error, org_id, created_at, updated_at, id | api_credentials, organizations, templates, users |

@@ -55,6 +55,10 @@ def send_email(db: Session, job: Job) -> None:
     message["Auto-Submitted"] = "auto-generated"
     message.set_content(mail["body"] + (f"\n\n{link}\n" if link else "\n"))
     message.add_alternative(notify.html_email(org, mail["body"], link), subtype="html")
+    transmit(db, org, message)
+
+
+def transmit(db: Session, org: Organization, message: EmailMessage) -> None:
     if (row := integrations.find(db, org.id, "graph_mail")) is not None:
         integrations.send_mail(row, message.as_bytes())
     else:

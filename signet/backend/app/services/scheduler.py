@@ -27,7 +27,7 @@ from app.workflow import engine
 from app.workflow.calendar import org_zone
 from app.workflow.lifecycle import IN_PROGRESS
 
-from . import integrations, jobs, legal, reports, storage, templates
+from . import integrations, jobs, legal, reports, selfcheck, storage, templates
 
 log = logging.getLogger("signet.scheduler")
 DAY = timedelta(days=1)
@@ -98,6 +98,7 @@ def _cleanup(db: Session, _: Job) -> None:
     db.execute(delete(LoginState).where(LoginState.expires_at < now))
     db.execute(delete(IdempotencyKey).where(IdempotencyKey.created_at < now - DAY))
     legal.purge_sessions(db, now)
+    selfcheck.remove_leftovers(db)
     db.execute(delete(Job).where(Job.status == "done", Job.updated_at < now - 60 * DAY))
     stale = select(DigitalSignSession).where(
         DigitalSignSession.expires_at < now - DAY, DigitalSignSession.blob_id == Blob.id

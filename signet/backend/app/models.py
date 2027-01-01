@@ -153,6 +153,19 @@ class User(Tenant, Base):
     )
 
 
+class Passkey(Tenant, Base):
+    """A device's public key. Exists only while the person also uses two-step sign-in."""
+
+    __tablename__ = "passkeys"
+    user_id: Mapped[uuid.UUID] = fk("users.id", "CASCADE")
+    name: Mapped[str]
+    credential_id: Mapped[str] = mapped_column(unique=True)
+    public_key: Mapped[str]
+    sign_count: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")
+    synced: Mapped[bool] = flag()  # kept in a password manager, so more than one device has it
+    last_used_at: Mapped[datetime | None]
+
+
 class Group(Tenant, Base):
     __tablename__ = "groups"
     __table_args__ = (UniqueConstraint("org_id", "name"),)
@@ -222,7 +235,7 @@ class AuthSession(Tenant, Base):
 
 
 class LoginState(Id, Base):
-    """Short-lived OIDC state. Not tenant data: the tenant is unknown before sign-in."""
+    """Short-lived state of a single sign-on or passkey. The tenant is not known yet."""
 
     __tablename__ = "login_states"
     state_hash: Mapped[str] = mapped_column(unique=True)

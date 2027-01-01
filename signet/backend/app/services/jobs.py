@@ -65,6 +65,7 @@ def load_handlers() -> None:
         integrations,
         reports,
         scheduler,
+        selfcheck,
         signing,
         templates,
     )

@@ -23,6 +23,7 @@ from app.api import (
     auth,
     documents,
     legal,
+    passkeys,
     platform,
     reports,
     scim,
@@ -222,6 +223,7 @@ def ready() -> JSONResponse:
 
 for module in (
     auth,
+    passkeys,
     documents,
     sending,
     signing,

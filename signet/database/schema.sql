@@ -330,6 +330,24 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 	CONSTRAINT fk_idempotency_keys_user_id FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS passkeys (
+	user_id UUID NOT NULL,
+	name TEXT NOT NULL,
+	credential_id TEXT NOT NULL,
+	public_key TEXT NOT NULL,
+	sign_count BIGINT DEFAULT '0' NOT NULL,
+	synced BOOLEAN DEFAULT false NOT NULL,
+	last_used_at TIMESTAMP WITH TIME ZONE,
+	org_id UUID NOT NULL,
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	id UUID DEFAULT gen_random_uuid() NOT NULL,
+	CONSTRAINT pk_passkeys PRIMARY KEY (id),
+	CONSTRAINT fk_passkeys_user_id FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+	CONSTRAINT uq_passkeys_credential_id UNIQUE (credential_id),
+	CONSTRAINT fk_passkeys_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
+);
+
 CREATE TABLE IF NOT EXISTS report_schedules (
 	user_id UUID NOT NULL,
 	name TEXT NOT NULL,
@@ -999,6 +1017,8 @@ CREATE INDEX IF NOT EXISTS ix_group_members_org_id ON group_members (org_id);
 CREATE INDEX IF NOT EXISTS ix_group_members_user_id ON group_members (user_id);
 CREATE INDEX IF NOT EXISTS ix_idempotency_keys_created_at ON idempotency_keys (created_at);
 CREATE INDEX IF NOT EXISTS ix_idempotency_keys_org_id ON idempotency_keys (org_id);
+CREATE INDEX IF NOT EXISTS ix_passkeys_org_id ON passkeys (org_id);
+CREATE INDEX IF NOT EXISTS ix_passkeys_user_id ON passkeys (user_id);
 CREATE INDEX IF NOT EXISTS ix_report_schedules_next_run_at ON report_schedules (next_run_at);
 CREATE INDEX IF NOT EXISTS ix_report_schedules_org_id ON report_schedules (org_id);
 CREATE INDEX IF NOT EXISTS ix_report_schedules_user_id ON report_schedules (user_id);
@@ -1304,6 +1324,12 @@ ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE notifications FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant ON notifications;
 CREATE POLICY tenant ON notifications USING (
+  current_setting('app.system', true) = 'on'
+  OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
+ALTER TABLE passkeys ENABLE ROW LEVEL SECURITY;
+ALTER TABLE passkeys FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant ON passkeys;
+CREATE POLICY tenant ON passkeys USING (
   current_setting('app.system', true) = 'on'
   OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
 ALTER TABLE recipients ENABLE ROW LEVEL SECURITY;

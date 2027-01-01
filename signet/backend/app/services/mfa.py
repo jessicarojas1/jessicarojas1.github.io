@@ -12,11 +12,12 @@ from urllib.parse import quote, urlencode
 import qrcode
 from cryptography.hazmat.primitives.hashes import SHA1
 from cryptography.hazmat.primitives.twofactor.totp import TOTP
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.crypto import digest, open_bytes, same, seal_bytes
-from app.models import Organization, User
+from app.models import Organization, Passkey, User
 
 STEP = 30
 RECOVERY_CODES = 10
@@ -83,6 +84,8 @@ def new_recovery_codes(user: User) -> list[str]:
     return ["-".join(c[i : i + 4] for i in range(0, 16, 4)) for c in codes]
 
 
-def clear(user: User) -> None:
+def clear(db: Session, user: User) -> None:
+    """Passkeys go too: they may be on the lost device, and depend on two-step sign-in."""
+    db.execute(delete(Passkey).where(Passkey.user_id == user.id))
     user.totp_secret, user.totp_enabled_at, user.totp_step = None, None, 0
     user.recovery_codes = []

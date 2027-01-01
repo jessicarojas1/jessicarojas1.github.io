@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { UserError, api } from "../api";
+import { signInWithPasskey, supported } from "../passkeys";
 import { Logo, applyBranding, useMe, useSession } from "../session";
 import type { Branding } from "../types";
 import { Labelled, Load, formValues, message } from "../ui";
@@ -24,7 +25,7 @@ export function SignIn() {
   const [second, setSecond] = useState<string | null>(null);
   const options = useQuery({
     queryKey: ["auth-options"],
-    queryFn: () => api.get<{ local: boolean; sso: boolean; branding: Branding }>("/auth/options"),
+    queryFn: () => api.get<{ local: boolean; sso: boolean; passkeys: boolean; branding: Branding }>("/auth/options"),
   });
   useEffect(() => { if (options.data) { applyBranding(options.data.branding); document.title = "Sign in"; } }, [options.data]);
   const wanted = (at.state as { from?: string } | null)?.from ?? "/";
@@ -71,6 +72,13 @@ export function SignIn() {
                   <Labelled label="Password"><input name="password" type="password" autoComplete="current-password" required /></Labelled>
                   <button className={`btn ${o.sso ? "" : "primary"}`} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
                 </form>
+              )}
+              {!second && o.passkeys && supported() && (
+                <button type="button" className="btn" disabled={busy} onClick={async () => {
+                  setBusy(true);
+                  setError(null);
+                  try { await signIn(await signInWithPasskey()); } catch (x) { setError(message(x)); } finally { setBusy(false); }
+                }}>Sign in with a passkey</button>
               )}
             </>
           )}

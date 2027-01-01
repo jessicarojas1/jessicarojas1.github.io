@@ -10,7 +10,7 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any, Literal
 from zoneinfo import available_timezones
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import delete, func, or_, select
@@ -42,12 +42,21 @@ from app.models import (
     UserPermission,
     UserRole,
 )
-from app.services import access, audit, documents, mfa, notify, sessions
+from app.services import (
+    access,
+    audit,
+    documents,
+    integrations,
+    mfa,
+    notify,
+    selfcheck,
+    sessions,
+)
 from app.services.legal import DEFAULT_CONSENT
 from app.services.notify import TEMPLATES
 
 from .auth import PASSWORD_MIN, check_password_strength
-from .deps import CurrentActor, Db, people_only, rate_limit, requires
+from .deps import CurrentActor, Db, client_ip, people_only, rate_limit, requires
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"], dependencies=[Depends(people_only)])
 SUPER = "super_administrator"
@@ -276,7 +285,7 @@ def reset_mfa(user_id: uuid.UUID, actor: can("user.manage"), db: Db) -> None:
     _guard_identity(db, actor, user)
     if not user.totp_enabled_at:
         raise conflict("mfa_off", "This person does not use two-step sign-in.")
-    mfa.clear(user)
+    mfa.clear(db, user)
     sessions.revoke_all(db, user.id)
     audit.record(db, actor, "user.mfa_reset", "user", user.id)
     notify.alert(db, user, "Your two-step sign-in was reset",
@@ -950,6 +959,25 @@ def system_health(actor: can("system.health"), db: Db) -> dict[str, Any]:
         "trusted_timestamps": bool(settings.tsa_url),
         "organization_seal": bool(settings.seal_p12_path or settings.seal_keyvault_url),
     }  # fmt: skip
+
+
+class SelfCheck(BaseModel):
+    email: bool = False
+
+
+@router.post("/health/check", dependencies=[Depends(people_only)])
+def self_check(
+    body: SelfCheck, request: Request, actor: can("system.health"), db: Db
+) -> list[dict[str, str]]:
+    """Try every part for real. The email goes only to the person who asks."""
+    rate_limit(f"selfcheck:{actor.org_id}", 6, 300)
+    to = db.get_one(User, actor.user_id).email if body.email else None
+    graph = integrations.find(db, actor.org_id, "graph_mail") is not None
+    found = selfcheck.run(db, actor.org_id, host=request.headers.get("host"),
+                          ip=client_ip(request), mail_to=to, graph=graph)  # fmt: skip
+    audit.record(db, actor, "system.checked", "organization", actor.org_id,
+                 problems=[f["name"] for f in found if f["status"] == "fail"])  # fmt: skip
+    return found
 
 
 @router.get("/jobs")

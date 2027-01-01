@@ -440,7 +440,7 @@ def delete_user(user_id: str, actor: Provisioner, db: Db) -> None:
         db.execute(delete(table).where(table.user_id == user.id))
     user.password_hash, user.external_subject = None, None
     user.prefs = {**user.prefs, "sso_link_allowed": True}
-    mfa.clear(user)
+    mfa.clear(db, user)
     user.deprovisioned_at = datetime.now(UTC)
     audit.record(db, actor, "user.deprovisioned", "user", user.id, roles=list(roles),
                  groups=list(groups), source="scim")  # fmt: skip

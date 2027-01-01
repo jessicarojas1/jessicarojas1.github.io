@@ -35,7 +35,7 @@ from app.models import (
     User,
     UserRole,
 )
-from app.services import audit, legal, mfa, notify, sessions
+from app.services import audit, legal, mfa, notify, passkeys, sessions
 
 from .deps import CurrentActor, Db, client_ip, people_only, rate_limit, recorded_ip
 
@@ -53,7 +53,7 @@ def _set_cookie(response: Response, token: str) -> None:
     )  # fmt: skip
 
 
-def _attempt_actor(db: Session, user: User, request: Request, method: str) -> Actor:
+def attempt_actor(db: Session, user: User, request: Request, method: str) -> Actor:
     ip, _ = legal.origin(db, user.org_id, recorded_ip(request), None)
     return Actor(org_id=user.org_id, type="user", id=str(user.id), label=user.email,
                  user_id=user.id, ip=ip, auth=method)  # fmt: skip
@@ -75,7 +75,12 @@ def options(db: Db) -> dict[str, Any]:
     """What the sign-in page needs before anyone is known."""
     orgs = db.scalars(select(Organization).limit(2)).all()
     brand = (orgs[0].settings.get("branding") or {}) if len(orgs) == 1 else {}
-    return {"local": settings.local_login, "sso": bool(settings.oidc_issuer), "branding": brand}
+    return {
+        "local": settings.local_login,
+        "sso": bool(settings.oidc_issuer),
+        "branding": brand,
+        "passkeys": passkeys.available(),
+    }
 
 
 @router.post("/auth/login")
@@ -94,7 +99,7 @@ def login(body: Login, request: Request, response: Response, db: Db) -> Token:
             reason = "locked" if locked else "disabled" if user.status != "active" else "password"
             if not good and not locked:
                 _count_failure(user, now)
-            audit.record(db, _attempt_actor(db, user, request, "password"), "auth.failed", "user",
+            audit.record(db, attempt_actor(db, user, request, "password"), "auth.failed", "user",
                          user.id, reason=reason)  # fmt: skip
             db.commit()  # the failure has to be kept although the request is refused
         raise sessions.unauthorized("The email or password is not correct.")
@@ -103,17 +108,17 @@ def login(body: Login, request: Request, response: Response, db: Db) -> Token:
         # The failure count stays, or a known password would allow unlimited guesses at codes.
         return Token(mfa_token=sessions.encode(
             "mfa", str(user.id), 5, state=sessions.password_state(user)))  # fmt: skip
-    return _signed_in(db, user, method, request, response)
+    return signed_in(db, user, method, request, response)
 
 
-def _signed_in(
+def signed_in(
     db: Session, user: User, method: str, request: Request, response: Response, **data: Any
 ) -> Token:
     user.failed_logins, user.locked_until = 0, None
     token, refresh = sessions.open_session(
         db, user, method, recorded_ip(request), request.headers.get("user-agent")
     )
-    audit.record(db, _attempt_actor(db, user, request, method), "auth.signed_in", "user", user.id,
+    audit.record(db, attempt_actor(db, user, request, method), "auth.signed_in", "user", user.id,
                  **data)  # fmt: skip
     _set_cookie(response, refresh)
     return Token(access_token=token, must_change_password=user.must_change_password)
@@ -142,7 +147,7 @@ def second_step(body: SecondStep, request: Request, response: Response, db: Db) 
     if used is None:
         if not locked:
             _count_failure(user, now)
-        audit.record(db, _attempt_actor(db, user, request, method), "auth.failed", "user", user.id,
+        audit.record(db, attempt_actor(db, user, request, method), "auth.failed", "user", user.id,
                      reason="locked" if locked else "code")  # fmt: skip
         db.commit()  # kept although the request is refused
         raise sessions.unauthorized("The code is not correct, or it was used before.")
@@ -151,7 +156,7 @@ def second_step(body: SecondStep, request: Request, response: Response, db: Db) 
                      f"{len(user.recovery_codes)} recovery codes are left. If this was not you, "
                      "tell your administrator at once.", "/profile",
                      dedupe=f"recovery:{uuid.uuid4()}")  # fmt: skip
-    return _signed_in(db, user, method, request, response, second_factor=used)
+    return signed_in(db, user, method, request, response, second_factor=used)
 
 
 def _count_failure(user: User, now: datetime) -> None:
@@ -287,7 +292,7 @@ def _finish_sso(
         db, user, "sso", recorded_ip(request), request.headers.get("user-agent")
     )
     del token  # the page exchanges the refresh cookie, so no token is placed in a URL
-    audit.record(db, _attempt_actor(db, user, request, "sso"), "auth.signed_in", "user", user.id,
+    audit.record(db, attempt_actor(db, user, request, "sso"), "auth.signed_in", "user", user.id,
                  amr=claims.get("amr"))  # fmt: skip
     response = RedirectResponse(_inside(saved.get("then", "/")), 303)
     _set_cookie(response, refresh_token)
@@ -331,7 +336,7 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
                 )  # fmt: skip
             user.external_subject = subject
             audit.record(
-                db, _attempt_actor(db, user, request, "sso"), "user.sso_linked", "user", user.id
+                db, attempt_actor(db, user, request, "sso"), "user.sso_linked", "user", user.id
             )
     if user is None:
         orgs = db.scalars(select(Organization).limit(2)).all()
@@ -349,12 +354,12 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
         if role:
             db.add(UserRole(org_id=user.org_id, user_id=user.id, role_id=role))
         audit.record(
-            db, _attempt_actor(db, user, request, "sso"), "user.provisioned", "user", user.id
+            db, attempt_actor(db, user, request, "sso"), "user.provisioned", "user", user.id
         )
     if user.status != "active":
         raise AppError(403, "sso_disabled", "This account is disabled.")
     if changed := _sync_groups(db, user, claims.get(settings.oidc_groups_claim)):
-        audit.record(db, _attempt_actor(db, user, request, "sso"), "user.groups_synced", "user",
+        audit.record(db, attempt_actor(db, user, request, "sso"), "user.groups_synced", "user",
                      user.id, **changed)  # fmt: skip
     return user
 
@@ -402,7 +407,8 @@ def me(actor: CurrentActor, db: Db) -> dict[str, Any]:
         "mfa": {"available": mfa.applies(user), "enabled": user.totp_enabled_at is not None,
                 "required": bool(org.settings.get("require_mfa")),
                 "setup_required": mfa.setup_required(db, user, actor.auth or ""),
-                "recovery_codes_left": len(user.recovery_codes)},
+                "recovery_codes_left": len(user.recovery_codes),
+                "passkeys": mfa.applies(user) and passkeys.available()},
         "permissions": sorted(actor.permissions), "roles": sorted(actor.role_keys),
         "organization": {
             "id": org.id, "name": org.name, "branding": org.settings.get("branding") or {},
@@ -471,7 +477,7 @@ def choose_password(body: PasswordLink, request: Request, db: Db) -> None:
     user.password_hash, user.must_change_password = hash_password(body.new), False
     user.failed_logins, user.locked_until = 0, None
     sessions.revoke_all(db, user.id)
-    audit.record(db, _attempt_actor(db, user, request, "password_link"), "user.password_changed",
+    audit.record(db, attempt_actor(db, user, request, "password_link"), "user.password_changed",
                  "user", user.id)  # fmt: skip
 
 
@@ -502,7 +508,7 @@ class PasswordAndCode(Password, Code):
     pass
 
 
-def _own_account(db: Session, actor: Actor, password: str | None = None) -> User:
+def own_account(db: Session, actor: Actor, password: str | None = None) -> User:
     """The caller's account, locked. A stolen session alone must not change the second factor."""
     rate_limit(f"mfa:{actor.user_id}", 10)
     user = db.scalars(select(User).where(User.id == actor.user_id).with_for_update()).one()
@@ -515,7 +521,7 @@ def _own_account(db: Session, actor: Actor, password: str | None = None) -> User
 
 @router.post("/me/mfa/setup", dependencies=[Depends(people_only)])
 def mfa_setup(body: Password, actor: CurrentActor, db: Db) -> dict[str, str]:
-    user = _own_account(db, actor, body.password)
+    user = own_account(db, actor, body.password)
     if user.totp_enabled_at:
         raise AppError(409, "mfa_on", "Two-step sign-in is already on. Turn it off first.")
     org = db.get_one(Organization, actor.org_id)
@@ -524,7 +530,7 @@ def mfa_setup(body: Password, actor: CurrentActor, db: Db) -> dict[str, str]:
 
 @router.post("/me/mfa/enable", dependencies=[Depends(people_only)])
 def mfa_enable(body: Code, actor: CurrentActor, db: Db) -> dict[str, list[str]]:
-    user = _own_account(db, actor)
+    user = own_account(db, actor)
     if user.totp_enabled_at:
         raise AppError(409, "mfa_on", "Two-step sign-in is already on.")
     if not mfa.check_app_code(user, "".join(body.code.split())):
@@ -535,7 +541,7 @@ def mfa_enable(body: Code, actor: CurrentActor, db: Db) -> dict[str, list[str]]:
     if actor.session_id and actor.auth in mfa.SINGLE_FACTOR:
         db.get_one(AuthSession, actor.session_id).auth_method = f"{actor.auth}+totp"
     audit.record(db, actor, "user.mfa_enabled", "user", user.id)
-    _mfa_notice(db, user, "Two-step sign-in was turned on")
+    mfa_notice(db, user, "Two-step sign-in was turned on")
     return {"recovery_codes": codes}
 
 
@@ -552,19 +558,19 @@ def mfa_disable(body: PasswordAndCode, actor: CurrentActor, db: Db) -> None:
     if db.get_one(Organization, actor.org_id).settings.get("require_mfa"):
         raise AppError(409, "mfa_policy", "Your organization requires two-step sign-in.")
     user = _confirmed(db, actor, body)
-    mfa.clear(user)
+    mfa.clear(db, user)
     audit.record(db, actor, "user.mfa_disabled", "user", user.id)
-    _mfa_notice(db, user, "Two-step sign-in was turned off")
+    mfa_notice(db, user, "Two-step sign-in was turned off")
 
 
 def _confirmed(db: Session, actor: Actor, body: PasswordAndCode) -> User:
-    user = _own_account(db, actor, body.password)
+    user = own_account(db, actor, body.password)
     if not user.totp_enabled_at or mfa.check(user, body.code) is None:
         raise invalid("wrong_code", "The code is not correct, or it was used before.")
     return user
 
 
-def _mfa_notice(db: Session, user: User, what: str) -> None:
+def mfa_notice(db: Session, user: User, what: str) -> None:
     notify.alert(db, user, what, "If this was not you, tell your administrator at once.",
                  "/profile", dedupe=f"mfa:{uuid.uuid4()}")  # fmt: skip
 

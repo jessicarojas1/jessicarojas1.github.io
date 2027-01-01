@@ -81,7 +81,7 @@ export function TwoStep() {
               if (open === "off") { await api.post("/me/mfa/disable", body); close(); }
               else setCodes((await api.post<{ recovery_codes: string[] }>("/me/mfa/recovery-codes", body)).recovery_codes);
             }, open === "off" ? "Two-step sign-in is off." : undefined); }}>
-              <p>{open === "off" ? "Your password alone will be enough to sign in." : "Your old recovery codes stop working."}</p>
+              <p>{open === "off" ? "Your password alone will be enough to sign in. Your passkeys are removed." : "Your old recovery codes stop working."}</p>
               <Labelled label="Your password"><input name="password" type="password" autoComplete="current-password" required /></Labelled>
               <Labelled label="Code" hint="From your app, or a recovery code."><input name="code" autoComplete="one-time-code" required minLength={6} maxLength={40} /></Labelled>
               <Actions><button className={`btn ${open === "off" ? "danger" : "primary"}`} disabled={busy}>{open === "off" ? "Turn off" : "Create codes"}</button></Actions>

@@ -22,11 +22,13 @@ from app.core.errors import AppError
 log = logging.getLogger("signet.pdf")
 SLOTS = threading.BoundedSemaphore(settings.pdf_parallel)
 _warned = False
+confined: bool | None = None  # of the last process, for the self-check
 WORKER = Path(__file__).with_name("worker.py")
 
 
 def _warn_unconfined(version: int) -> None:
-    global _warned
+    global _warned, confined
+    confined = bool(version)
     if version or _warned:
         return
     _warned = True

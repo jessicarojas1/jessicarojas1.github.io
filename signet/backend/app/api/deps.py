@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -24,6 +25,12 @@ Db = Annotated[Session, Depends(get_db, scope="function")]
 
 def client_ip(request: Request) -> str | None:
     """Take the address our own proxies saw. Values further left are set by the client."""
+    peer = request.client.host if request.client else None
+    if settings.client_ip_header:
+        try:
+            return str(ipaddress.ip_address(request.headers.get(settings.client_ip_header, "")))
+        except ValueError:
+            return peer  # not X-Forwarded-For: a client could have chosen that
     if settings.trusted_proxies:
         chain = [
             p.strip()
@@ -32,7 +39,7 @@ def client_ip(request: Request) -> str | None:
         ]
         if len(chain) >= settings.trusted_proxies:
             return chain[-settings.trusted_proxies]
-    return request.client.host if request.client else None
+    return peer
 
 
 def recorded_ip(request: Request) -> str | None:

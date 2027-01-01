@@ -2,9 +2,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { UserError, api } from "../api";
 import { date, dateTime, words } from "../format";
-import { applyBranding, safeLogo, useSession } from "../session";
+import { applyBranding, safeLogo, useMe, useSession } from "../session";
 import type { Branding, Structure } from "../types";
-import { Actions, Empty, Labelled, Load, Modal, PersonPicker, Status, formValues, useAction, useFeedback, Wide } from "../ui";
+import { Actions, Check, Empty, Labelled, Load, Modal, PersonPicker, Status, formValues, useAction, useFeedback, Wide } from "../ui";
 import { useUsers } from "./Access";
 import { zones } from "./Profile";
 import { useStructure } from "./Upload";
@@ -149,6 +149,25 @@ function StructureForm({ kind, item, s, onClose, onSaved }: { kind: Kind; item: 
 
 // ------------------------------------------------------------------ health
 
+interface Finding { name: string; status: "ok" | "warn" | "fail" | "off"; detail: string }
+const FOUND: Record<Finding["status"], [string, string]> = { ok: ["active", "Works"], warn: ["returned", "Look at this"], fail: ["rejected", "Problem"], off: ["draft", "Not set up"] };
+
+/** Tries each part for real, so a new installation does not have to be trusted blindly. */
+function SelfCheck() {
+  const me = useMe();
+  const [busy, run] = useAction();
+  const [email, setEmail] = useState(true);
+  const [found, setFound] = useState<Finding[] | null>(null);
+  return (
+    <div className="card">
+      <header><h2>Check this installation</h2><button className="btn btn-sm primary" disabled={busy} onClick={() => void run(async () => setFound(await api.post<Finding[]>("/admin/health/check", { email })))}>{busy ? "Checking…" : "Check now"}</button></header>
+      <p className="muted small">Writes a test file, runs a background job, and contacts the services that are set up. Takes up to a minute.</p>
+      <Check label={`Send a test email to ${me.email}`} checked={email} onChange={setEmail} />
+      <div role="status">{found && <ul className="list" aria-label="Results">{found.map((f) => <li key={f.name}><span className="grow"><strong>{f.name}</strong><span className="muted small">{f.detail}</span></span><Status value={FOUND[f.status][0]} label={FOUND[f.status][1]} /></li>)}</ul>}</div>
+    </div>
+  );
+}
+
 export function Health() {
   const { can } = useSession();
   const client = useQueryClient();
@@ -160,6 +179,7 @@ export function Health() {
   return <>{can("system.health") && <Load from={health}>{(h) => <>
     <div className="stats"><div><strong>{String(h.active_sessions)}</strong><span>Active sessions</span></div><div><strong>{h.jobs.queued ?? 0}</strong><span>Jobs waiting</span></div><div className={`${h.jobs.dead ? "late" : ""}`}><strong>{h.jobs.dead ?? 0}</strong><span>Jobs failed</span></div><div><strong>{String(h.queue_delay_seconds)} s</strong><span>Queue delay</span></div></div>
     {Number(h.queue_delay_seconds) > 300 && <p className="notice warn">Jobs are waiting for more than five minutes. Check that the worker is running.</p>}
+    <SelfCheck />
     <div className="card"><header><h2>Set up on the server</h2></header><ul className="list"><li><span className="grow">Storage</span><code>{String(h.storage)}</code></li>{OPTIONS.map(([k, n]) => <li key={k}><span className="grow">{n}</span><Status value={h[k] ? "active" : "draft"} label={h[k] ? "Set up" : "Not set up"} /></li>)}</ul></div></>}</Load>}
     {can("system.jobs") && <div className="card flush"><header><h2>Background jobs</h2><select aria-label="Job status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="dead">Failed</option><option value="queued">Waiting</option><option value="running">Running</option><option value="done">Done</option></select></header><Load from={jobs}>{(l) => l.length === 0 ? <Empty title="No jobs here" /> : <Wide><table><thead><tr><th>Job</th><th>Changed</th><th className="num">Attempts</th><th>Last error</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>{l.map((j) => <tr key={j.id}><td>{words(j.kind)}</td><td className="nowrap">{dateTime(j.updated_at)}</td><td className="num">{j.attempts}</td><td>{j.last_error}</td><td className="num">{j.status === "dead" && <button className="btn btn-sm" disabled={busy} onClick={() => void run(async () => { await api.post(`/admin/jobs/${j.id}/retry`); await client.invalidateQueries({ queryKey: ["jobs"] }); }, "The job runs again.")}>Retry</button>}</td></tr>)}</tbody></table></Wide>}</Load></div>}</>;
 }

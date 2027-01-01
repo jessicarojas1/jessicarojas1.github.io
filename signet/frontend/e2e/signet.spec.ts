@@ -186,6 +186,103 @@ test("legal texts, document rules and signer data are managed by an administrato
   expect(got.taken_part_in).toHaveLength(1);
 });
 
+test("unusual documents, paper copies and withdrawn consent", async ({ page, browser }) => {
+  const signer = "sam@partner.test";
+  await second(page);
+  await page.getByRole("button", { name: "New document" }).click();
+  const upload = page.getByRole("dialog");
+  await upload.locator("input[type=file]").setInputFiles({ name: "Last will of Alex.pdf", mimeType: "application/pdf", buffer: pdf("Last will") });
+  await upload.getByRole("button", { name: "Upload" }).click();
+  await expect(page).toHaveURL(/\/documents\/[0-9a-f-]{36}$/);
+  const url = page.url();
+  await page.goto(`${url}/prepare`);
+  await page.getByRole("button", { name: "Add somebody by email" }).click();
+  await page.getByLabel("Name", { exact: true }).fill("Sam Signer");
+  await page.getByLabel("Email", { exact: true }).fill(signer);
+  await page.getByRole("button", { name: "Continue to fields" }).click();
+  await expect(page.getByLabel(/^Page 1/).first()).toBeVisible();
+  await page.getByRole("button", { name: "Signature", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("All changes saved")).toBeVisible();
+  await page.getByRole("button", { name: "3. Review and send" }).click();
+
+  const send = page.getByRole("button", { name: "Send", exact: true });
+  const warning = page.getByRole("dialog", { name: "Is an electronic signature allowed?" });
+  await send.click();
+  await expect(warning).toContainText("Wills and trusts");
+  await accessible(page, "document rule warning");
+  await warning.getByRole("button", { name: "Do not send" }).click();
+  await expect(page.getByText("The document was not sent.")).toBeVisible();
+  await send.click();
+  await warning.getByRole("button", { name: "It is allowed, send" }).click();
+  await expect(page).toHaveURL(url);
+
+  const phone = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+  const theirs = await phone.newPage();
+  await theirs.goto(await mail(signer, /(http:\/\/localhost:\d+\/s#\S+)/));
+  await theirs.getByRole("button", { name: "Email me a code" }).click();
+  await theirs.getByLabel("Code from the email").fill(await mail(signer, /^\D*\b(\d{6})\b/m));
+  await theirs.getByRole("button", { name: "Continue" }).click();
+  await theirs.getByRole("button", { name: "Ask for a paper copy" }).click();
+  await accessible(theirs, "ask for paper");
+  await theirs.getByLabel("Where should it be sent, or what do you need?").fill("1 Example Street");
+  await theirs.getByRole("button", { name: "Send request" }).click();
+  await expect(theirs.getByText("The sender was told that you need a paper copy.")).toBeVisible();
+  const agree = theirs.getByLabel("I have read this and agree");
+  await agree.check();
+  await theirs.getByRole("button", { name: "Open the document" }).click();
+  await theirs.getByRole("button", { name: "Other options" }).click();
+  await theirs.getByRole("button", { name: "Withdraw consent" }).click();
+  await accessible(theirs, "withdraw consent");
+  await theirs.getByLabel("Message to the sender").fill("I prefer paper");
+  await theirs.getByRole("dialog").getByRole("button", { name: "Withdraw consent" }).click();
+  await expect(agree).toBeVisible(); // signing needs a new agreement
+  await expect(agree).not.toBeChecked();
+  await phone.close();
+});
+
+test("the administrator checks the installation", async ({ page }) => {
+  await second(page);
+  await page.goto("/admin/health");
+  await page.getByRole("button", { name: "Check now" }).click();
+  const found = page.getByRole("list", { name: "Results" }).getByRole("listitem");
+  await expect(found).toHaveCount(9, { timeout: 60_000 });
+  for (const part of ["Database account", "Background worker", "Document storage"]) await expect(found.filter({ hasText: part })).toContainText("Works");
+  await expect(found.filter({ hasText: "Organization seal" })).toContainText("Not set up");
+  await accessible(page, "installation check");
+});
+
+test("a passkey replaces password and code", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium can simulate a device");
+  const device = await page.context().newCDPSession(page);
+  await device.send("WebAuthn.enable");
+  await device.send("WebAuthn.addVirtualAuthenticator", { options: { protocol: "ctap2", transport: "internal", hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+  await second(page);
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Add passkey" }).click();
+  await accessible(page, "add passkey");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel(/^Name/).fill("Test laptop");
+  await dialog.getByLabel("Your password").fill(PASSWORD);
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText("Test laptop", { exact: true })).toBeVisible();
+  await accessible(page, "passkeys");
+
+  await page.context().clearCookies();
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Sign in with a passkey" }).click();
+  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Remove Test laptop" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByText("No passkeys yet")).toBeVisible();
+  await page.context().clearCookies();
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Sign in with a passkey" }).click();
+  await expect(page.getByRole("alert")).toContainText("Sign in with your password");
+});
+
 test("the metrics need their token", async ({ request }) => {
   expect((await request.get("/metrics")).status()).not.toBe(200);
   const got = await request.get("/metrics", { headers: { Authorization: "Bearer browser-tests-metrics-token" } });
