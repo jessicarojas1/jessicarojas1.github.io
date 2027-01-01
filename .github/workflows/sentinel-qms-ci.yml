@@ -52,6 +52,26 @@ jobs:
         if: ${{ !cancelled() }}
         run: pytest -q -n auto
 
+      # Real uploads against Microsoft's storage emulator. Entra sign-in needs HTTPS,
+      # so it gets a throwaway certificate and account key.
+      - name: Azure upload test (Azurite)
+        if: ${{ !cancelled() }}
+        run: |
+          certs=$(mktemp -d); chmod 755 "$certs"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=azurite \
+            -addext subjectAltName=IP:127.0.0.1 -keyout "$certs/key.pem" -out "$certs/cert.pem"
+          chmod 644 "$certs/key.pem"
+          key=$(openssl rand -base64 32)
+          docker run -d --name azurite -p 10000:10000 -v "$certs:/certs:ro" \
+            -e AZURITE_ACCOUNTS="devstoreaccount1:$key" \
+            mcr.microsoft.com/azure-storage/azurite:3.38.0 \
+            azurite-blob --blobHost 0.0.0.0 --oauth basic --skipApiVersionCheck \
+            --cert /certs/cert.pem --key /certs/key.pem
+          for _ in $(seq 30); do curl -sk -o /dev/null https://127.0.0.1:10000/ && break; sleep 1; done
+          REQUESTS_CA_BUNDLE="$certs/cert.pem" AZURITE_KEY="$key" \
+            AZURITE_URL=https://127.0.0.1:10000/devstoreaccount1 \
+            pytest -v tests/test_storage_azure.py || { docker logs azurite; exit 1; }
+
   secrets:
     name: Leaked secrets (gitleaks)
     runs-on: ubuntu-latest

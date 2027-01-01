@@ -105,7 +105,8 @@ Secrets Manager** / **Azure Key Vault** — never from committed files.
 | `S3_BUCKET` | `""` | Config | S3 bucket name (GovCloud). |
 | `S3_REGION` | `us-gov-west-1` | Config | S3/AWS region. Keep in GovCloud for residency. |
 | `S3_ENDPOINT_URL` | (unset) | Config | Override endpoint (used by MinIO locally). |
-| `AZURE_STORAGE_CONNECTION_STRING` | `""` | **Secret** | Azure Blob connection string. From Key Vault. |
+| `AZURE_STORAGE_ACCOUNT_URL` | `""` | Config | Blob endpoint (`https://…`). Uses the managed/workload identity; preferred. |
+| `AZURE_STORAGE_CONNECTION_STRING` | `""` | **Secret** | Alternative with an account key or SAS, from Key Vault. Wins when both are set. |
 | `AZURE_STORAGE_CONTAINER` | `sentinel-qms` | Config | Azure Blob container name. |
 
 ### Uploads

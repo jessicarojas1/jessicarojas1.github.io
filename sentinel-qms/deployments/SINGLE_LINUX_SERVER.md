@@ -124,7 +124,8 @@ Generate a strong JWT secret: `openssl rand -base64 48`.
 | `S3_REGION` | — | `us-gov-west-1` | Region (GovCloud partition `aws-us-gov`). |
 
 For Azure Blob use `STORAGE_BACKEND=azure_blob` +
-`AZURE_STORAGE_CONNECTION_STRING` + `AZURE_STORAGE_CONTAINER=sentinel-qms`.
+`AZURE_STORAGE_CONNECTION_STRING` + `AZURE_STORAGE_CONTAINER=sentinel-qms`, or on an Azure VM
+with a managed identity, `AZURE_STORAGE_ACCOUNT_URL` instead of the connection string.
 
 ---
 

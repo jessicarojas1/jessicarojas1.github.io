@@ -153,6 +153,7 @@ Non-secret keys → **ConfigMap** (`sentinel-backend-config`); secret keys →
 | `STORAGE_BACKEND` | `s3` | `azure_blob` | Upload backend. |
 | `S3_BUCKET` | `sentinel-qms-prod-uploads` | — | S3 bucket. |
 | `S3_REGION` | `us-gov-west-1` | — | GovCloud region. |
+| `AZURE_STORAGE_ACCOUNT_URL` | — | `https://<acct>.blob.core.usgovcloudapi.net` | Blob endpoint; signs in with Workload Identity. |
 | `AZURE_STORAGE_CONTAINER` | — | `sentinel-qms` | Blob container. |
 | `OIDC_ISSUER` / `OIDC_CLIENT_ID` | your IdP | your IdP (Entra Gov) | SSO. |
 | `TRUST_PROXY_HEADERS` | `true` | `true` | Behind ingress. |
@@ -172,7 +173,6 @@ Non-secret keys → **ConfigMap** (`sentinel-backend-config`); secret keys →
 | `DATABASE_URL` | `postgresql+psycopg://sentinel:***@<rds-host>:5432/sentinel_qms?sslmode=verify-full` | DB DSN. |
 | `JWT_SECRET` | *(≥ 32-char secret)* | Token signing. |
 | `OIDC_CLIENT_SECRET` | *(secret)* | SSO client secret. |
-| `AZURE_STORAGE_CONNECTION_STRING` | *(Azure only)* | Blob access. Required: the app does not support Workload Identity for Blob, and the Azure overlay and chart do not supply this yet (`OPEN_ITEMS.md` §9). |
 
 ---
 

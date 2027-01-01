@@ -17,7 +17,7 @@ with FedRAMP Moderate / NIST SP 800-171 / CMMC 2.0 Level 2 alignment.
 Backend environment variables: `DATABASE_URL`, `JWT_SECRET`,
 `OIDC_ISSUER`/`OIDC_CLIENT_ID`/`OIDC_CLIENT_SECRET`, `CORS_ORIGINS`,
 `STORAGE_BACKEND` (`s3`|`azure_blob`), `S3_BUCKET` or
-`AZURE_STORAGE_CONNECTION_STRING`/`AZURE_STORAGE_ACCOUNT`, `ENVIRONMENT`,
+`AZURE_STORAGE_ACCOUNT_URL`/`AZURE_STORAGE_CONTAINER`, `ENVIRONMENT`,
 `LOG_LEVEL`.
 
 ## Directory map
@@ -91,7 +91,7 @@ chart — see `kubernetes/README.md`.
 | `JWT_SECRET`              | Secrets Manager `…/JWT_SECRET`          | Key Vault `jwt-secret`              |
 | `OIDC_CLIENT_SECRET`      | Secrets Manager `…/OIDC_CLIENT_SECRET`  | Key Vault `oidc-client-secret`      |
 | `STORAGE_BACKEND`         | `s3` (ConfigMap/task env)               | `azure_blob`                        |
-| `S3_BUCKET` / storage acct| `module.storage.bucket_name`            | `AZURE_STORAGE_ACCOUNT` + container |
+| `S3_BUCKET` / storage acct| `module.storage.bucket_name`            | `module.storage.blob_endpoint` + container |
 | `CORS_ORIGINS`,`OIDC_*`   | task env / ConfigMap                    | Container App env / ConfigMap       |
 
 ## Security notes (compliance alignment)

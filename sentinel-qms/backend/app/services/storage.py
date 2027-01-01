@@ -179,14 +179,22 @@ class AzureBlobStorage(StorageBackend):
 
     backend_name = "azure_blob"
 
-    def __init__(self, connection_string: str, container: str):
+    def __init__(self, container: str, *, connection_string: str = "", account_url: str = ""):
         from azure.storage.blob import BlobServiceClient
 
-        self.service = BlobServiceClient.from_connection_string(connection_string)
         self.container = container
-        # Container may already exist.
-        with contextlib.suppress(Exception):
-            self.service.create_container(container)
+        if connection_string:
+            self.service = BlobServiceClient.from_connection_string(connection_string)
+            # Container may already exist.
+            with contextlib.suppress(Exception):
+                self.service.create_container(container)
+        else:
+            from azure.identity import DefaultAzureCredential
+
+            # Workload identity (AKS) or managed identity (Container Apps, App Service),
+            # chosen by the AZURE_* variables the platform sets. The container is part of
+            # the infrastructure, so the identity does not need rights to create it.
+            self.service = BlobServiceClient(account_url, credential=DefaultAzureCredential())
 
     def _client(self, key: str):
         return self.service.get_blob_client(container=self.container, blob=key)
@@ -225,15 +233,17 @@ def get_storage() -> StorageBackend:
     if _backend is not None:
         return _backend
 
-    if settings.STORAGE_BACKEND == "s3" and settings.S3_BUCKET:
+    if settings.STORAGE_BACKEND == "s3":
         _backend = S3Storage(
             settings.S3_BUCKET,
             settings.S3_REGION,
             endpoint_url=settings.S3_ENDPOINT_URL or None,
         )
-    elif settings.STORAGE_BACKEND == "azure_blob" and settings.AZURE_STORAGE_CONNECTION_STRING:
+    elif settings.STORAGE_BACKEND == "azure_blob":
         _backend = AzureBlobStorage(
-            settings.AZURE_STORAGE_CONNECTION_STRING, settings.AZURE_STORAGE_CONTAINER
+            settings.AZURE_STORAGE_CONTAINER,
+            connection_string=settings.AZURE_STORAGE_CONNECTION_STRING,
+            account_url=settings.AZURE_STORAGE_ACCOUNT_URL,
         )
     else:
         _backend = LocalStorage(os.path.abspath(settings.LOCAL_STORAGE_DIR))

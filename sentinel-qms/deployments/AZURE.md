@@ -103,12 +103,12 @@ the data subnet has no internet egress. Keep all data **in-region** (geo-disable
   **Key Vault** via the **Key Vault CSI driver** (`secret-provider-class.yaml`)
   or External Secrets — not from `secret.yaml` / values files.
 
-> The app's Azure Blob backend currently authenticates with
-> `AZURE_STORAGE_CONNECTION_STRING` (see `app/services/storage.py`). Store that
-> connection string in Key Vault and inject it as an env var; rotate the storage
-> account keys on a schedule. Where org policy forbids account keys, front Blob
-> access with the managed identity and supply a short-lived credential via Key
-> Vault rotation.
+> The app signs in to Blob with this identity when `AZURE_STORAGE_ACCOUNT_URL` is set, so
+> no storage key exists to leak or rotate. The Terraform storage account disables shared
+> keys, so there it is the only option. `AZURE_STORAGE_CONNECTION_STRING` remains for
+> accounts that allow keys or a SAS, and wins when both are set. For a **user-assigned**
+> identity outside AKS, also set `AZURE_CLIENT_ID`. The app does not create the container
+> when it uses the identity; Terraform does.
 
 Key Vault keys (Premium/HSM, purge protection + soft delete): `rds-cmk`
 (PostgreSQL CMK), `blob-cmk` (storage CMK), `jwt-signing` (asymmetric, prod).
@@ -125,7 +125,8 @@ Key Vault keys (Premium/HSM, purge protection + soft delete): `rds-cmk`
 | `DB_SCHEMA` | `sentinel_qms` | `sentinel_qms` | Dedicated schema. |
 | `JWT_SECRET` | *(Key Vault, ≥ 32 chars)* | *(Key Vault, ≥ 32 chars)* | Token signing. |
 | `STORAGE_BACKEND` | `azure_blob` | `azure_blob` | Upload backend. |
-| `AZURE_STORAGE_CONNECTION_STRING` | `...EndpointSuffix=core.windows.net` (Key Vault) | `...EndpointSuffix=core.usgovcloudapi.net` (Key Vault) | Blob access (note the **endpoint suffix differs**). |
+| `AZURE_STORAGE_ACCOUNT_URL` | `https://<acct>.blob.core.windows.net` | `https://<acct>.blob.core.usgovcloudapi.net` | Blob access with the managed identity (note the **endpoint suffix differs**). |
+| `AZURE_CLIENT_ID` | *(identity client id)* | *(identity client id)* | User-assigned identity; AKS Workload Identity sets it for you. |
 | `AZURE_STORAGE_CONTAINER` | `sentinel-qms` | `sentinel-qms` | Blob container. |
 | `CORS_ORIGINS` | `https://qms.example.com` | `https://qms.example.us` | Allowed origins. |
 | `OIDC_ISSUER` | `https://login.microsoftonline.com/<tenant>/v2.0` | `https://login.microsoftonline.us/<tenant>/v2.0` | Entra issuer (**different host in Gov**). |
@@ -139,8 +140,8 @@ Key Vault keys (Premium/HSM, purge protection + soft delete): `rds-cmk`
 | `ADMIN_AUTO_CREATE` | `false` | `false` | No auto admin. |
 | `WEB_CONCURRENCY` | `4` | `4` | gunicorn workers. |
 
-> The **most common Gov mistakes**: forgetting the Blob `EndpointSuffix=
-> core.usgovcloudapi.net`, and using the Commercial Entra host
+> The **most common Gov mistakes**: using a Blob URL without
+> `core.usgovcloudapi.net`, and using the Commercial Entra host
 > `login.microsoftonline.com` instead of `login.microsoftonline.us`.
 
 ---
@@ -223,7 +224,7 @@ az storage blob list --account-name <acct> --container-name sentinel-qms \
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| Blob 403 / `AuthorizationFailure` | Wrong endpoint suffix or missing role | Ensure `EndpointSuffix=core.usgovcloudapi.net`; grant **Storage Blob Data Contributor** to the managed identity. |
+| Blob 403 / `AuthorizationFailure` | Wrong endpoint suffix or missing role | Ensure `AZURE_STORAGE_ACCOUNT_URL` ends in `core.usgovcloudapi.net`; grant **Storage Blob Data Contributor** to the managed identity. |
 | OIDC login fails in Gov | Commercial Entra host used | Use `login.microsoftonline.us` issuer + Gov tenant app registration. |
 | Secrets not mounted | CSI SecretProviderClass / Workload Identity misconfig | Check `az aks show` OIDC issuer, federated credential, and `SecretProviderClass`. |
 | PostgreSQL SSL/connect error | Private endpoint / TLS mode | Reach the server via private endpoint; use `sslmode=verify-full` with the Azure CA. |
