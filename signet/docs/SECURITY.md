@@ -13,6 +13,10 @@
   notifies the person. Setting it up or turning it off needs the password and ends the other sessions.
   New installations require it, which *Signing rules* can change; until somebody has set it up, nothing else opens. Single sign-on is not
   affected, because there the provider asks for the second factor. Codes can be phished.
+- **Passkeys** (WebAuthn) replace password and code for people who have two-step sign-in. The browser only answers the real
+  address, and the device asks for a fingerprint, face or PIN every time. Adding one needs the password. Each challenge works
+  once. Turning two-step sign-in off, or a reset by an administrator, removes them. Password and code stay possible, so passkeys
+  lower the risk of phishing but do not end it. Signet does not check the make of the device (no attestation).
 - **Provisioning** with SCIM 2.0 creates, changes and disables accounts from the directory. Its credential
   cannot give roles, touch super administrators, or change the address of people with administrative
   permissions. It **can** decide who is in the groups it manages, so a role on such a group is given by the

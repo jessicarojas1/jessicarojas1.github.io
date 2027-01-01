@@ -14,6 +14,14 @@ default consent text is longer. **Sending can now ask for a confirmation** (`409
 matches a rule. Migration `0003` adds a table and gives the two new permissions to the built-in super and compliance
 administrators. Sign-in sessions of existing organizations are kept until a period is set; new ones use 180 days.
 
+**Render, passkeys and installation check:** the blueprint alone is enough to deploy, including the first administrator;
+[guide](docs/RENDER.md). People with two-step sign-in can add passkeys. *Check now* under Health and jobs tries database, worker,
+email, storage, PDF processing, seal, timestamps and scanner for real. New settings `SIGNET_CLIENT_IP_HEADER` and
+`SIGNET_BOOTSTRAP_*`. Migration `0004` adds one table. **If you deployed the earlier blueprint:** it used other names for the plans,
+and `SIGNET_TRUSTED_PROXIES`; compare before you apply the new one.
+
+**Fixed:** a container with both processes cut off running work when it was stopped, and reported success when one of the two had died.
+
 **Changed:** new organizations require two-step sign-in for password accounts; existing ones keep their setting. A
 process runs two PDF operations at a time instead of four (`SIGNET_PDF_PARALLEL`). The Kubernetes manifest limits outgoing
 ports: **add yours if a service uses another one**. Web containers may use 8 GB. Checking a file through the API needs `documents:read`. Revoking an API credential stops the

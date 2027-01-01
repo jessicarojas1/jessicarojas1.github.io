@@ -55,7 +55,7 @@
 | 34 | Backup tools must match the server's major version | A dump of a newer client does not restore into an older server. Found by CI | The scripts refuse other versions |
 | 35 | One bucket or container per deployment | A sweep removes objects that no row refers to | After restoring only the database, reconcile before starting the worker |
 | 36 | On Render, web and worker share a container | A disk attaches to one service | Scale out with S3 instead |
-| 37 | Authenticator app codes (TOTP) as the second factor for local accounts | Works offline and without a provider; the function comes from `cryptography` | Codes can be phished. Single sign-on stays the recommendation. Passkeys later |
+| 37 | Authenticator app codes (TOTP) as the second factor for local accounts | Works offline and without a provider; the function comes from `cryptography` | Codes can be phished. Single sign-on stays the recommendation. Passkeys: 55 |
 | 38 | Wrong codes and wrong passwords share one failure count, which only a complete sign-in resets | A known password must not allow unlimited guesses at codes | Somebody who knows the address can lock the account for a while, as before |
 | 39 | SCIM manages people and its own groups, never roles, super administrators or the address of other administrators | A leaked provisioning credential must not become an administrator | Administrators' addresses are changed by hand |
 | 40 | SCIM deletion disables the account and removes its access | Signatures and the audit log refer to the person | The name stays. The person comes back without old rights |
@@ -73,9 +73,14 @@
 | 52 | A legal warning stops people, and is only recorded for bulk, recurring and API sending | Nobody is there to answer; existing API clients keep working | Use a block where sending must stop |
 | 53 | The privacy notice is off until published | Signet must not make statements for an organization that has not read them | Administrators have to act |
 | 54 | Legal texts belong to compliance, not to security administrators | Separation of duties. `PATCH /admin/policy` still accepts `consent_text` | Security administrators lose the field on their page |
+| 55 | Passkeys are an addition to the authenticator app, never the only way in | A lost device must not lock somebody out, and there is one clear rule for resets | Code phishing stays possible. An option to allow passkeys only could follow |
+| 56 | `webauthn` (Duo Labs, BSD-3-Clause) checks passkeys | No self-written cryptography | Five small packages |
+| 57 | On Render the image starts as root, hands over the disk and gives root up for good | A mounted disk can belong to root, and the host offers no way to choose its owner | Built only with `SIGNET_IMAGE_USER=0`. All other deployments never have root. The web shell there is root |
+| 58 | The visitor's address can come from one named header | On Render, `X-Forwarded-For` can be forged and the number of proxies is not documented. Cloudflare overwrites `CF-Connecting-IP` | Wrong if somebody can reach the service around that proxy |
+| 59 | The installation check does real work instead of showing settings | "Set up" does not mean "works" | It contacts the services that are set up, and sends one email if asked |
 
 ## Libraries
 
 Chosen for standards support, maintenance and licence: pyHanko (MIT), pikepdf (MPL-2.0), pypdfium2
-(BSD-3/Apache-2.0), reportlab (BSD), cryptography (Apache-2.0/BSD-3), PDF.js (Apache-2.0). No AGPL or
+(BSD-3/Apache-2.0), reportlab (BSD), cryptography (Apache-2.0/BSD-3), webauthn (BSD-3), PDF.js (Apache-2.0). No AGPL or
 GPL component is used. Versions: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).

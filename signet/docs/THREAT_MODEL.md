@@ -19,6 +19,7 @@ Signet to outside services, operator to storage provider.
 | Stolen refresh token | Rotation; a replay ends the session and is recorded | `test_replaying_*`, `test_a_stolen_*` |
 | Password guessing | Argon2id, lockout, limit per address | `test_accounts_lock_*` |
 | Stolen password of a local account | Two-step sign-in; single-use codes that count towards the lockout | `test_password_alone_*`, `test_a_code_works_*`, `test_wrong_codes_*` |
+| Copied sign-in page, replayed or copied passkey | Bound to the address, single-use challenge, counter, the device checks the person | `test_wrong_answers_are_refused_*`, `test_an_answer_works_once` |
 | Stolen session turns the second factor off | The password is needed again | `test_changing_the_second_*` |
 | Stolen provisioning credential | No roles, no super administrators, no change of administrators' addresses, own organization only | `test_provisioning_cannot_*` |
 | Revoked API credential whose schedules go on | Revoking stops them | `test_revoking_a_credential_*` |
@@ -41,7 +42,7 @@ Signet to outside services, operator to storage provider.
   a SIEM reveals that.
 - Row-level security guards against coding mistakes, not against SQL injection, because the application
   sets its own context. Queries are parameterized throughout.
-- Codes from an authenticator app can be phished. Use single sign-on with a phishing-resistant method, and turn off
+- Codes from an authenticator app can be phished, also from people who have a passkey, because the code remains as the way back in. Use single sign-on with a phishing-resistant method, and turn off
   `SIGNET_LOCAL_LOGIN`.
 - A provisioning credential can put people into groups it manages, and so give them the roles of those groups. It can
   also disable people.

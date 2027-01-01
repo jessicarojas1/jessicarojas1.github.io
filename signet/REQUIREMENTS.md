@@ -23,7 +23,7 @@ From the development brief. **Done**: works from end to end and has automated te
 | 13 | Bulk sending, CSV, recurring | Done | |
 | 14 | Internal and external signing | Done | No connection to identity verification services |
 | 15 | OpenID Connect, roles, groups, attributes, sessions, service accounts | Done | Tested with Keycloak. Not with Entra ID |
-| 15 | Second factor for local accounts | Done | Authenticator app and recovery codes. Required on new installations. No passkeys |
+| 15 | Second factor for local accounts | Done | Authenticator app and recovery codes. Required on new installations. Passkeys as an addition |
 | 15 | Account life cycle from the directory (SCIM 2.0) | Untested outside | People and groups. Tested against the protocol, not a real provider |
 | 15 | SAML 2.0 | Missing | [Decision 26](DECISIONS.md) |
 | 16 | Life cycle, retention, holds, disposal, transfer | Done | |

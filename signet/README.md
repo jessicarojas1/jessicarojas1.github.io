@@ -19,7 +19,7 @@ only be proven in your own environment, such as Microsoft 365 and cloud accounts
 - Templates with approval, 14 samples, bulk sending from CSV, recurring documents.
 - A seal, a Certificate of Completion, a tamper-evident audit log and a verification page.
 - Retention, legal holds, disposal, classifications, access reviews, reports, branding.
-- Two-step sign-in, single sign-on, and accounts managed by your directory (SCIM).
+- Two-step sign-in, passkeys, single sign-on, and accounts managed by your directory (SCIM).
 - Prometheus metrics, REST API, signed webhooks, and Microsoft 365, Sentinel and SIEM connections, including GCC High.
 
 ## What it does not claim
@@ -39,7 +39,7 @@ checked once by hand with sample files, not in every version, see
 | AWS Commercial and GovCloud | [AWS](deployments/AWS.md) |
 | Azure Commercial and Government | [AZURE](deployments/AZURE.md) |
 | No internet access | [AIRGAPPED](deployments/AIRGAPPED.md) |
-| Render | [`render.yaml`](render.yaml), [DEPLOYMENT](docs/DEPLOYMENT.md#deployment-models) |
+| Render | [`render.yaml`](render.yaml), [step by step](docs/RENDER.md) |
 
 ## Repository layout
 

@@ -74,11 +74,11 @@ export function SignIn() {
                 </form>
               )}
               {!second && o.passkeys && supported() && (
-                <button type="button" className="btn" disabled={busy} onClick={async () => {
+                <div className="stack"><button type="button" className="btn" disabled={busy} onClick={async () => {
                   setBusy(true);
                   setError(null);
                   try { await signIn(await signInWithPasskey()); } catch (x) { setError(message(x)); } finally { setBusy(false); }
-                }}>Sign in with a passkey</button>
+                }}>Sign in with a passkey</button></div>
               )}
             </>
           )}

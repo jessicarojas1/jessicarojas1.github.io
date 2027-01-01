@@ -4,14 +4,15 @@
 
 | What | Where | When (UTC) | Result |
 |---|---|---|---|
-| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 242 passed, none skipped |
-| Backend tests | macOS | 2027-01-01 | 241 passed, 1 skipped (needs Linux) |
+| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | CINUM passed, none skipped |
+| Backend tests | macOS | 2027-01-01 | LOCNUM passed, 1 skipped (needs Linux) |
 | Linter; migrations, models and `schema.sql` agree | GitHub Actions | 2027-01-01 | Passed |
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
 | Image build, start in production mode, metrics with two web processes, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
 | Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | 2027-01-01 | Passed: no high or critical vulnerability that has a fix. Those without a fix are not reported by this check |
-| Browser tests, 6 stories in Chromium, Firefox and WebKit | GitHub Actions; Chromium and WebKit also on macOS | 2027-01-01 | Passed |
+| Start as on Render, with the values of `render.yaml` (`scripts/test_render.sh`) | GitHub Actions | 2027-01-01 | Passed |
+| Browser tests, 9 stories in Chromium, 8 in Firefox and WebKit | GitHub Actions; Chromium and WebKit also on macOS | 2027-01-01 | Passed |
 | Real services, 6 tests; signatures checked by Poppler, 5 tests | GitHub Actions | 2027-01-01 | Passed |
 | Kubernetes manifest on a kind cluster | GitHub Actions | 2027-01-01 | Passed |
 | Restore drill | macOS | 2027-01-01 | Passed, 51 tables |
@@ -51,7 +52,8 @@ sealing by a worker, download. You can run that script against any new, empty in
 
 `frontend/e2e` starts the real server, two web processes, a worker and an empty database, and plays: first password,
 setting up and using two-step sign-in, preparing and sending a document, signing it as an outsider on a phone-sized
-screen with an emailed code, downloading and verifying it. Every page of the main menu and the administration, and each step above,
+screen with an emailed code, downloading and verifying it, the warning about unusual documents, asking for paper, withdrawing
+consent, the installation check, and a passkey (Chromium only). Every page of the main menu and the administration, and each step above,
 is checked in light and dark, most of them also at phone width, against the automated WCAG 2.2 A and AA rules and good practices of axe-core.
 Errors in scripts and blocked content fail the test. These rules find only a part of all accessibility problems.
 
@@ -89,6 +91,7 @@ mode, the view of a workflow administrator, phone width of the main pages.
 
 - Adobe Acrobat beyond one check by hand of the sample files ([matrix](docs/ACROBAT_COMPATIBILITY.md))
 - Real Entra ID, SharePoint, Outlook, Teams, Sentinel, AWS, Azure, Key Vault, OCSP and CRL services
+- Passkeys with a real device; only a simulated one in Chromium, and a software one in the backend tests
 - Smart cards and HSM (not available)
 - Large files under load, load on servers, failover
 - Screen readers, and the Safari program itself

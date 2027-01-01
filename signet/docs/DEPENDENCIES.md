@@ -36,6 +36,7 @@ creates an SBOM of the finished image, including its operating system packages.
 | azure-storage-blob | 12.31.1 | MIT License |
 | boto3 | 1.45.11 | Apache-2.0 |
 | botocore | 1.45.11 | Apache-2.0 |
+| cbor2 | 6.4.0 | MIT |
 | certifi | 2026.11.20 | MPL-2.0; Mozilla Public License 2.0 (MPL 2.0) |
 | cffi | 2.1.1 | MIT-0 |
 | charset-normalizer | 3.5.3 | MIT |
@@ -70,6 +71,9 @@ creates an SBOM of the finished image, including its operating system packages.
 | psycopg | 3.3.11 | LGPL-3.0-only |
 | psycopg-binary | 3.3.11 | LGPL-3.0-only |
 | pyHanko | 0.38.3 | MIT |
+| pyOpenSSL | 26.5.1 | Apache-2.0 |
+| pyasn1 | 0.6.5 | BSD-2-Clause |
+| pyasn1-modules | 0.4.2 | BSD-2-Clause |
 | pycparser | 3.12 | BSD-3-Clause |
 | pydantic | 2.14.4 | MIT |
 | pydantic-settings | 2.16.4 | MIT |
@@ -93,6 +97,7 @@ creates an SBOM of the finished image, including its operating system packages.
 | uvicorn | 0.58.0 | BSD-3-Clause |
 | uvloop | 0.24.0 | Apache Software License; MIT License |
 | watchfiles | 1.3.0 | MIT; MIT License |
+| webauthn | 3.1.0 | BSD-3-Clause |
 | websockets | 17.4 | BSD-3-Clause |
 | yarl | 1.25.1 | Apache-2.0 |
 

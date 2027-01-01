@@ -12,6 +12,12 @@ If you use a password, turn this on under *Profile*. Scan the picture with an au
 Keep the ten recovery codes somewhere safe, not on the same phone: each replaces the app once. Most organizations
 require this; then it is the first thing you see. If you lose both, ask your administrator.
 
+### Passkeys
+
+With a passkey you sign in with your fingerprint, face or device PIN instead of password and code. Set up two-step sign-in first,
+then choose *Add passkey* under *Profile*. On the sign-in page choose *Sign in with a passkey*. Passkeys do not work on
+false websites, so a page that suddenly asks for your password and code instead deserves a second look at its address.
+
 ## Sign or approve something
 
 1. Open the link in the email, or *My tasks*.

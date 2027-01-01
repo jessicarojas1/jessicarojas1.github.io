@@ -4,6 +4,9 @@ Every error shows a reference. Search for it in the log (`correlation_id`).
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
+| Something does not work after the installation | | Administration, Health and jobs, *Check now* |
+| "cannot write to /data" | The disk belongs to another user | Make user 10001 the owner. On Render: [RENDER](RENDER.md#when-something-does-not-work) |
+| No button for passkeys | The browser does not support them, `SIGNET_BASE_URL` is a bare IP address, or local sign-in is off | Use a name |
 | Signet stops at once | A secret is missing, weak or used twice | The last log line names the variable |
 | `/health/ready` answers 503 | Database not reachable, or migration missing | Check `SIGNET_DATABASE_URL`, run `migrate` |
 | Documents stay "being sealed" | The worker does not run, or the seal cannot be used | Start it. Health and jobs shows the error; then *Retry* |
@@ -15,7 +18,7 @@ Every error shows a reference. Search for it in the log (`correlation_id`).
 | Upload: scanner unavailable | ClamAV is set up but does not answer | Start it. Uploads are refused on purpose |
 | Upload: too large | Limits of Signet and of the proxy | `SIGNET_MAX_UPLOAD_MB`, `max_size` in the Caddyfile |
 | Text cannot be written | Characters without a glyph, for example Chinese | Put the text into the PDF before the upload |
-| "Too many requests" for everybody | All requests seem to come from the proxy | `SIGNET_TRUSTED_PROXIES` |
+| "Too many requests" for everybody | All requests seem to come from the proxy | `SIGNET_TRUSTED_PROXIES` or `SIGNET_CLIENT_IP_HEADER` |
 | The code from the app is refused | The clock of the phone or server is wrong by more than 30 seconds, or the code was used | Correct the clock, wait for the next code |
 | Phone lost, no recovery codes | | An administrator resets two-step sign-in under People. For the last administrator: `python -m app.cli reset-mfa --email …` on the server |
 | Provisioning: 403 | The credential lacks `scim:manage`, its account lacks the rights, or the person is an administrator | [ADMIN_GUIDE](ADMIN_GUIDE.md#provisioning) |

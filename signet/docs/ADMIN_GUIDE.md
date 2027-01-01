@@ -4,6 +4,9 @@ Everything is in *Administration*. You only see the parts your permissions allow
 
 ## First day
 
+Open **Health and jobs** and choose *Check now* as soon as you can sign in. It writes a file, runs a job, starts a PDF process, and
+sends you an email, and says in words what is wrong.
+
 1. Sign in with the account from `bootstrap`, choose a new password and set up two-step sign-in. You need an
    authenticator app.
 2. **Settings and branding**: name, logo (address or upload), colour, time zone, date format.
@@ -44,7 +47,7 @@ Administrator cannot be removed. With single sign-on, people have no password he
 **Somebody leaves:** disable the account. Their sessions end at once. Transfer their documents on the document's
 page, and reassign open tasks.
 
-**Lost phone:** open the person and choose *Reset two-step sign-in*, after you made sure who is asking. Their
+**Lost phone:** this also removes their passkeys. Open the person and choose *Reset two-step sign-in*, after you made sure who is asking. Their
 sessions end, and the password alone is enough until they set it up again. For people with more rights than you, a super
 administrator has to do it.
 
@@ -110,7 +113,7 @@ and has to act on it: Signet sends no paper.
 - **Email texts**: words in double braces are filled in.
 - **Integrations**: each can be switched off on its own. Choose the right Microsoft cloud,
   see [GCC_HIGH](GCC_HIGH.md). When you change where data goes, enter the secret again.
-- **Health and jobs**: what is set up, the length of the queue, failed jobs and *Retry*. Look here first when
+- **Health and jobs**: *Check now* tries every part for real; what is set up, the length of the queue, failed jobs and *Retry*. Look here first when
   an email did not arrive.
 
 ## Documents that are stuck

@@ -13,5 +13,6 @@
 | 2027-01-01 | Real services, a Kubernetes cluster, Firefox and WebKit in CI; files for the Acrobat test; findings fixed |
 | 2027-01-01 | Owner opened the sample files in Adobe Acrobat: all looked right |
 | 2027-01-01 | Legal texts, document rules, signer data and requests about a person, managed by administrators |
+| 2027-01-01 | Render blueprint complete with guide and test, passkeys, installation check, browser tests for legal dialogs |
 
 Next: [OPEN_ITEMS](OPEN_ITEMS.md), starting with trials in your own environment.

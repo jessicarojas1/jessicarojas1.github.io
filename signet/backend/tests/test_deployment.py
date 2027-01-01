@@ -186,6 +186,14 @@ def test_passkeys_end_with_two_step_sign_in(org, person):
         assert not db.scalars(select(Passkey).where(Passkey.user_id == client.user.id)).all()
 
 
+def test_the_export_about_a_person_names_their_passkeys(org, person):
+    got = org.admin.post("/admin/legal/person", json={"email": person[0].user.email,
+                                                      "reason": "Request"})  # fmt: skip
+    assert got.status_code == 200, got.text
+    assert [k["name"] for k in got.json()["passkeys"]] == ["Phone"]
+    assert person[1].id.hex() not in got.text and b64(person[1].id) not in got.text
+
+
 def test_disabled_people_cannot_use_their_passkey(person):
     client, device = person
     with system_session() as db:

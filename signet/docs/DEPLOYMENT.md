@@ -18,14 +18,10 @@
 | One server | `web`, `worker`, proxy, database in Compose | Volume | [SINGLE_LINUX_SERVER](../deployments/SINGLE_LINUX_SERVER.md) |
 | Kubernetes, EKS, AKS | Two Deployments and a migration Job | S3 or Azure | [KUBERNETES](../deployments/KUBERNETES.md), [AWS](../deployments/AWS.md), [AZURE](../deployments/AZURE.md) |
 | No internet | As one server or Kubernetes | Volume or S3-compatible | [AIRGAPPED](../deployments/AIRGAPPED.md) |
-| Render | `all` in one container | Disk | Below |
+| Render | `all` in one container | Disk | [RENDER](RENDER.md) |
 
-**Render:** create a Blueprint from [`render.yaml`](../render.yaml). Set `SIGNET_BASE_URL` to the service's
-address and `SIGNET_TRUSTED_PROXIES` to the number of proxies in front of the service. To find that number,
-sign in and compare the address under Profile, Devices signed in, with your own: if it shows a proxy, raise the
-number; never set it higher than needed, because clients could then invent their address. Copy the
-generated keys to a safe place. Render is a shared public cloud, so check whether your documents may be
-stored there.
+**First administrator without a command line:** when `SIGNET_BOOTSTRAP_EMAIL` is set, `all` creates the organization and the
+administrator at the first start. Later starts change nothing. Remove the password afterwards.
 
 ## Prerequisites
 
@@ -53,7 +49,7 @@ An environment variable wins over a file.
 | Variable | Example | Purpose |
 |---|---|---|
 | `SIGNET_DATABASE_URL` | `postgresql://signet_app:…@db/signet` | Database |
-| `SIGNET_BASE_URL` | `https://sign.example.com` | Address in links |
+| `SIGNET_BASE_URL` | `https://sign.example.com` | Address in links. On Render it may stay empty: `RENDER_EXTERNAL_URL` is used |
 | `SIGNET_MASTER_KEY` | `openssl rand -base64 32` | Encrypts documents and secrets |
 | `SIGNET_AUDIT_KEY` | `openssl rand -base64 32` | Protects the audit log |
 | `SIGNET_JWT_SECRET` | `openssl rand -base64 32` | Signs access tokens |
@@ -65,6 +61,9 @@ An environment variable wins over a file.
 | `SIGNET_ENVIRONMENT` | `production` | `development` and `test` relax the checks |
 | `SIGNET_PREVIOUS_MASTER_KEYS` | | Older keys, comma separated |
 | `SIGNET_TRUSTED_PROXIES` | `0` | Number of proxies that add to `X-Forwarded-For` |
+| `SIGNET_CLIENT_IP_HEADER` | | Header in which the outermost proxy names the visitor, for example `CF-Connecting-IP`. Wins over the number of proxies. Only when that proxy **overwrites** the header and nobody can go around it |
+| `SIGNET_BOOTSTRAP_ORGANIZATION`, `_NAME`, `_EMAIL`, `_PASSWORD` | | First administrator, see above |
+| `SIGNET_IMAGE_USER` | `10001` | While building. `0` only for hosts whose disks belong to root: the start script then hands the disk over and gives up root |
 | `SIGNET_RECORD_IP` | `true` | Store addresses in evidence and audit log. `false` overrides the setting of every organization |
 | `SIGNET_DB_POOL_SIZE` | `10` | Connections per process |
 | `WEB_WORKERS`, `PORT` | `2`, `8000` | Web processes and port of the container |
@@ -188,7 +187,7 @@ Not applicable, for the same reason. PDF processing uses the CPU only.
 ### Transport & exposure
 
 - [ ] Only the proxy is reachable; HTTP redirects to HTTPS
-- [ ] `SIGNET_TRUSTED_PROXIES` is right: Profile, Devices signed in shows real addresses
+- [ ] *Check now* under Health and jobs finds no problem, and shows your real address (`SIGNET_TRUSTED_PROXIES` or `SIGNET_CLIENT_IP_HEADER`)
 - [ ] Connections to PostgreSQL leave the host only with TLS (`?sslmode=verify-full`)
 - [ ] `SIGNET_OUTBOUND_ALLOWLIST` is set where the network demands it
 

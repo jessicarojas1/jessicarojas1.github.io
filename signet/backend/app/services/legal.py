@@ -25,6 +25,7 @@ from app.models import (
     Document,
     Notification,
     Organization,
+    Passkey,
     Recipient,
     SignatureEvent,
     SignatureProfile,
@@ -266,7 +267,7 @@ def person(db: Session, org_id: uuid.UUID, email: str) -> dict[str, Any]:
     ).all()  # fmt: skip
     out: dict[str, Any] = {
         "email": email, "created_at": datetime.now(UTC),
-        "account": None, "sign_in_sessions": [], "saved_signatures": [],
+        "account": None, "sign_in_sessions": [], "saved_signatures": [], "passkeys": [],
         "taken_part_in": [
             {"document_id": d.id, "title": d.title, "status": d.status, "name": r.name,
              "email": r.email, "task": r.action, "result": r.status, "viewed_at": r.viewed_at,
@@ -305,5 +306,10 @@ def person(db: Session, org_id: uuid.UUID, email: str) -> dict[str, Any]:
         ]  # fmt: skip
         out["saved_signatures"] = [
             {"kind": p.kind, "method": p.method, "created_at": p.created_at} for p in saved
+        ]
+        keys = db.scalars(select(Passkey).where(Passkey.user_id == user.id))
+        out["passkeys"] = [
+            {"name": k.name, "created_at": k.created_at, "last_used_at": k.last_used_at}
+            for k in keys
         ]
     return out

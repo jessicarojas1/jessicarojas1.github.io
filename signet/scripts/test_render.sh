@@ -15,6 +15,7 @@ cleanup() {
   docker rm -f "$name" >/dev/null 2>&1 || true
   docker volume rm "$name" >/dev/null 2>&1 || true
   psql "$ADMIN_URL" -qc 'DROP DATABASE IF EXISTS signet_render WITH (FORCE)' || true
+  docker run --rm --user 0 --entrypoint rm -v "$work:/w" signet:render -rf /w/secrets >/dev/null 2>&1 || true
   rm -rf "$work"
 }
 trap cleanup EXIT
@@ -48,9 +49,10 @@ ready "the service did not become ready"
 
 # Nothing of the application may run as root or be able to become root again.
 docker exec "$name" python -c '
-import pathlib, re
+import os, pathlib, re
 seen = 0
 for p in pathlib.Path("/proc").glob("[0-9]*"):
+    if p.name == str(os.getpid()): continue
     try: cmd, status = (p / "cmdline").read_bytes(), (p / "status").read_text()
     except OSError: continue
     if b"app.worker" in cmd or b"uvicorn" in cmd or b"entrypoint" in cmd:
@@ -82,7 +84,8 @@ ready "the service did not start again"
 docker exec "$name" python -c '
 import os, pathlib, signal
 for p in pathlib.Path("/proc").glob("[0-9]*/cmdline"):
-    if b"app.worker" in p.read_bytes(): os.kill(int(p.parent.name), signal.SIGKILL)'
+    pid = int(p.parent.name)
+    if pid != os.getpid() and b"app.worker" in p.read_bytes(): os.kill(pid, signal.SIGKILL)'
 code=$(timeout 40 docker wait "$name") || fail "the container goes on without its worker"
 [ "$code" = 1 ] || fail "a dead worker was reported as $code"
 echo "Render start: passed"
