@@ -130,7 +130,7 @@ function UserForm({ user, onClose, onSaved }: { user: User | null; onClose: () =
       const { send_link, ...rest } = v;
       const body = { ...rest, manager_id: manager?.id ?? null, allow_sso_link: v.allow_sso_link === "on", kind: v.kind ?? user?.kind ?? "person" };
       const got = await (user ? api.put<User>(`/admin/users/${user.id}`, body) : api.post<User>("/admin/users", body));
-      if (send_link) await api.post(`/admin/users/${got.id}/password-link`);
+      if (send_link && v.kind !== "service") await api.post(`/admin/users/${got.id}/password-link`);
       await client.invalidateQueries({ queryKey: ["users"] });
       onSaved(got);
     }, "Saved."); }}>
@@ -141,7 +141,7 @@ function UserForm({ user, onClose, onSaved }: { user: User | null; onClose: () =
         <div className="field"><span className="label">Manager</span>{manager ? <div className="row"><span className="grow">{manager.name}</span><button type="button" className="btn btn-sm quiet" onClick={() => setManager(null)}>Change</button></div> : <PersonPicker label="Manager" onPick={setManager} />}</div>
         {!user && <><Labelled label="Kind of account"><select name="kind"><option value="person">Person</option><option value="service">Service account, for API credentials</option><option value="emergency">Emergency access</option></select></Labelled>
           <Labelled label="Temporary password" hint="Usually empty. At least 14 characters."><input name="temporary_password" autoComplete="off" minLength={14} maxLength={256} /></Labelled></>}</div>
-      {!user && <label className="check"><input type="checkbox" name="send_link" defaultChecked /><span>Email a link to choose a password<span className="hint">Turn this off for single sign-on and for service accounts.</span></span></label>}
+      {!user && <label className="check"><input type="checkbox" name="send_link" defaultChecked /><span>Email a link to choose a password<span className="hint">Turn this off for people who use single sign-on. Service accounts get no link.</span></span></label>}
       {!user?.sso && <label className="check"><input type="checkbox" name="allow_sso_link" defaultChecked={user?.sso_link_allowed} /><span>Connect to single sign-on at the next sign-in<span className="hint">The identity provider must confirm the same email address.</span></span></label>}
       <Actions><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn primary" disabled={busy}>Save</button></Actions>
     </form></Modal>

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from app.core.db import system_session
@@ -248,7 +248,7 @@ def test_wait_reminder_overdue_and_escalation(org, pdf):
 
 def test_expiration_closes_the_document(org, pdf):
     owner, address = org.user(), f"{org.tag}-x@partner.example"
-    draft = Draft(owner, pdf, [person(address)], expiration_date=str(date.today()))
+    draft = Draft(owner, pdf, [person(address)], expiration_date=str(datetime.now(UTC).date()))
     draft.send()
     signer = Signer.external(address)
     scheduler.tick()
@@ -256,7 +256,7 @@ def test_expiration_closes_the_document(org, pdf):
     assert draft.get()["status"] == "pending_signature", "the last day still counts"
     with system_session() as db:
         db.execute(update(Document).where(Document.id == draft.id)
-                   .values(expiration_date=date.today() - timedelta(days=2)))  # fmt: skip
+                   .values(expiration_date=datetime.now(UTC).date() - timedelta(days=2)))  # fmt: skip
         db.execute(update(Job).where(Job.kind == "expire").values(dedupe_key=None))
     scheduler.tick()
     work()
@@ -378,3 +378,20 @@ def test_message_for_each_person_once(org, pdf):
         dead = db.scalar(select(func.count()).select_from(Job).where(
             Job.org_id == org.id, Job.status == "dead"))  # fmt: skip
         assert dead == 0 and db.get(User, a.user.id).status == "active"
+
+
+def test_a_workflow_cannot_leave_a_signer_out(org, pdf):
+    owner, boss, signer = org.user(), org.user("approver"), org.user("signer")
+    _, version = publish(org, graph(
+        [node("ok", "approval", "boss"), node("sign", "signature", "signer")],
+        ["start>ok", "ok>sign", "sign>end"], ["boss", "signer"]))  # fmt: skip
+    wrong = [role(boss, "signer", "sign"), role(signer, "boss", "sign")]
+    swapped = Draft(owner, pdf, [role(boss, "boss"), role(signer, "signer", "sign")])
+    url = f"/documents/{swapped.id}/send"
+    extra = Draft(owner, pdf, [role(boss, "boss"), role(signer, "signer", "sign"),
+                               role(org.user("signer"), "nowhere", "sign")])  # fmt: skip
+    body = {"workflow_version_id": version}
+    assert code(owner.post(f"/documents/{extra.id}/send", json=body)) == "participant_unused"
+    both = Draft(owner, pdf, wrong)
+    assert code(owner.post(f"/documents/{both.id}/send", json=body)) == "participant_signature"
+    ok(owner.post(url, json=body))

@@ -4,7 +4,7 @@ import { AlignCenterHorizontal, AlignStartHorizontal, AlignStartVertical, Copy, 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent as Pointer } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ApiError, api } from "../api";
+import { UserError, ApiError, api } from "../api";
 import { words } from "../format";
 import { TYPES, freeKey, newField, place, snap, uid } from "../fields";
 import type { Draft } from "../fields";
@@ -108,7 +108,7 @@ function Prepare({ doc }: { doc: Doc }) {
   const flush = async () => (await savedPeople.flush()) && (await savedFields.flush());
   const problem = savedPeople.error ?? savedFields.error;
   const waiting = savedPeople.state !== "saved" || savedFields.state !== "saved";
-  const go = async (to: string) => { if (!(await savedPeople.flush())) return fail(savedPeople.error ?? new ApiError(422, "people", "Enter a name and a valid email address for every person.")); if (to === "send") setReviewed(true); setStep(to); };
+  const go = async (to: string) => { if (!(await savedPeople.flush())) return fail(savedPeople.error ?? new ApiError(422, "people", "Enter a name and a valid email address for every person.")); const open = people.find((p) => p.auth_method === "access_code" && !p.user_id && !p.has_access_code); if (to !== "people" && open) return fail(new UserError(`Enter an access code of at least 6 characters for ${open.name}.`)); if (to === "send") setReviewed(true); setStep(to); };
   return (
     <Page crumbs={[["Documents", "/documents"], [doc.title, `/documents/${doc.id}`]]} title={`Prepare “${doc.title}”`} actions={<span className="muted small" role="status">{problem ? "Not saved" : waiting ? "Saving…" : details ? "Details not saved yet" : "All changes saved"}</span>}>
       {doc.closed_reason && <p className="notice warn">Reason from the last round: {doc.closed_reason}</p>}
@@ -149,7 +149,7 @@ function People({ people, setPeople, doc, onNext }: { people: Person[]; setPeopl
                 <Labelled label="Days to finish"><input type="number" min={0} max={3650} value={p.due_days ?? ""} placeholder="No limit" onChange={(e) => edit(p.uid, { due_days: e.target.value === "" ? null : Number(e.target.value) })} /></Labelled>
                 {p.user_id ? <Labelled label="Identity check"><input readOnly value={AUTH.account} /></Labelled> : (
                   <Labelled label="Identity check"><select value={p.auth_method} onChange={(e) => edit(p.uid, { auth_method: e.target.value })}>{["email_otp", "access_code", "link"].map((m) => <option key={m} value={m}>{AUTH[m]}</option>)}</select></Labelled>)}
-                {p.auth_method === "access_code" && !p.user_id && <Labelled label="Access code" hint={p.has_access_code ? "A code is set. Enter a new one to replace it." : "At least 6 characters. Tell them by phone, not by email."}><CodeInput set={p.has_access_code} onSave={(access_code) => edit(p.uid, { access_code })} /></Labelled>}
+                {p.auth_method === "access_code" && !p.user_id && <Labelled label="Access code" hint={p.has_access_code ? "A code is set. Enter a new one to replace it." : "At least 6 characters. Tell them by phone, not by email."}><CodeInput set={p.has_access_code} onSave={(access_code) => edit(p.uid, { access_code, has_access_code: true })} /></Labelled>}
               </div>
               <button className="icon-btn" aria-label={`Remove ${p.name || "this person"}`} onClick={() => setPeople((l) => l.filter((x) => x.uid !== p.uid))}><Trash2 size={18} /></button>
             </li>))}

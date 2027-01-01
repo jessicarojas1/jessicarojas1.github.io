@@ -17,6 +17,15 @@ const client = new QueryClient({
   },
 });
 
+// After an update, a tab that is still open asks for files that no longer exist. Load the new version once.
+window.addEventListener("vite:preloadError", (e) => {
+  const last = Number(sessionStorage.getItem("reloaded") ?? 0);
+  if (Date.now() - last < 30_000) return; // it did not help, so let the error page explain
+  sessionStorage.setItem("reloaded", String(Date.now()));
+  e.preventDefault();
+  window.location.reload();
+});
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>

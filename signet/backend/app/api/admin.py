@@ -776,7 +776,7 @@ def patch_policy(body: PolicyBody, actor: can("security.settings"), db: Db) -> d
 def due_for_disposal(actor: can("compliance.dispose"), db: Db) -> list[dict[str, Any]]:
     rows = db.scalars(
         select(Document)
-        .where(Document.org_id == actor.org_id, Document.retain_until < func.current_date(),
+        .where(Document.org_id == actor.org_id, Document.retain_until < datetime.now(UTC).date(),
                Document.status != "disposed")
         .order_by(Document.retain_until).limit(500)
     )  # fmt: skip

@@ -399,7 +399,7 @@ def make_report(db: Session, job: Job) -> None:
     filters = dict(s.filters)
     columns = filters.pop("columns", None)
     if days := filters.pop("last_days", None):
-        filters["start"] = date.today() - timedelta(days=int(days))
+        filters["start"] = datetime.now(UTC).date() - timedelta(days=int(days))
     data = export(db, actor, s.report, Filters(**filters), s.format, columns)
     blob = storage.save(db, s.org_id, data, TYPES[s.format])
     file = ReportFile(org_id=s.org_id, user_id=user.id, schedule_id=s.id, blob_id=blob.id,

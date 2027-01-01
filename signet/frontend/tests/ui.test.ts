@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, UserError } from "../src/api";
+import { ApiError, UserError, message } from "../src/api";
 import { due, useDates } from "../src/format";
 import { inkOn, readable } from "../src/session";
-import { message } from "../src/ui";
 
 const light = (hex: string) => [1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i]!, 0);
 const contrast = (a: string, b: string) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p) as [number, number]; return (x + 0.05) / (y + 0.05); };

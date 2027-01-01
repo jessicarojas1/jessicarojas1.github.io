@@ -434,7 +434,8 @@ def test_disposition_destroys_contents_after_retention(org, pdf):
     url, body = "/admin/disposition", {"ids": [draft.id], "reason": "Retention ended"}
     assert code(compliance.post(url, json=body)) == "retention"
     with system_session() as db:
-        db.execute(sql("UPDATE documents SET retain_until = current_date - 1 WHERE id = :i"),
+        db.execute(sql("UPDATE documents SET retain_until = "
+                       "(now() at time zone 'utc')::date - 1 WHERE id = :i"),
                    {"i": draft.id})  # fmt: skip
         keys = db.scalars(select(Blob.key).join(DocumentVersion, DocumentVersion.blob_id == Blob.id)
                           .where(DocumentVersion.document_id == draft.id)).all()  # fmt: skip

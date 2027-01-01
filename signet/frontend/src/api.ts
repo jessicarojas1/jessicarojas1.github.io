@@ -1,4 +1,5 @@
 /** All traffic to the server. The access token lives in memory only, never in storage. */
+import { words } from "./format";
 
 export class ApiError extends Error {
   constructor(
@@ -14,6 +15,15 @@ export class ApiError extends Error {
 
 /** A problem whose text is meant for the person using the app. */
 export class UserError extends Error {}
+
+export function message(error: unknown): string {
+  if (error instanceof UserError) return error.message;
+  if (!(error instanceof ApiError)) return "Something went wrong. Reload the page and try again.";
+  const list = error.code === "validation" && Array.isArray(error.details) ? error.details : [];
+  const first = list[0] as { field: string; message: string } | undefined;
+  if (first) return `${words(first.field.split(".").pop() ?? "")}: ${first.message.replace(/^Value error, /, "")}`;
+  return error.status >= 500 && error.reference ? `${error.message} Reference: ${error.reference}` : error.message;
+}
 
 let access: string | null = null;
 let refreshing: Promise<boolean> | null = null;

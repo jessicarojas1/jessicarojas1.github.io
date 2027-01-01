@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import secrets
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from typing import Any
 
 import re2
@@ -175,7 +175,7 @@ def dispose(db: Session, doc: Document, actor: Actor, reason: str) -> None:
     """Destroy the contents. Without its wrapped key an object cannot be decrypted any more."""
     if on_hold(db, doc):
         raise conflict("legal_hold", f"“{doc.title}” is under a legal hold.")
-    if doc.retain_until is None or doc.retain_until >= date.today():
+    if doc.retain_until is None or doc.retain_until >= datetime.now(UTC).date():
         raise conflict("retention", f"“{doc.title}” has not reached the end of its retention.")
     from app.workflow.lifecycle import move
 

@@ -1,10 +1,10 @@
 /** Shared building blocks. */
 import { ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Inbox, X } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { ApiError, UserError, api } from "./api";
+import { ApiError, UserError, api, message } from "./api";
 import { words } from "./format";
 import type { Person } from "./types";
 
@@ -24,21 +24,18 @@ interface Feedback {
 const Context = createContext<Feedback>(null!);
 export const useFeedback = () => useContext(Context);
 
-export function message(error: unknown): string {
-  if (error instanceof UserError) return error.message;
-  if (!(error instanceof ApiError)) return "Something went wrong. Reload the page and try again.";
-  const list = error.code === "validation" && Array.isArray(error.details) ? error.details : [];
-  const first = list[0] as { field: string; message: string } | undefined;
-  if (first) return `${words(first.field.split(".").pop() ?? "")}: ${first.message.replace(/^Value error, /, "")}`;
-  return error.status >= 500 && error.reference ? `${error.message} Reference: ${error.reference}` : error.message;
-}
+export { message };
 
 // Everything outside an open dialog is hidden from assistive technology, so messages move into it.
 let dialogs: HTMLElement[] = [];
-const watchers = new Set<() => void>();
-const watchDialogs = (fn: () => void) => { watchers.add(fn); return () => void watchers.delete(fn); };
-const topDialog = () => dialogs.at(-1) ?? null;
-const setDialogs = (next: HTMLElement[]) => { dialogs = next; watchers.forEach((fn) => fn()); };
+const host = document.createElement("div");
+document.body.append(host);
+const setDialogs = (next: HTMLElement[]) => {
+  dialogs = next;
+  (dialogs.at(-1) ?? document.body).append(host);
+  const tray = host.firstElementChild as HTMLElement | null; // moving an element closes its popover
+  if (tray?.childElementCount && !tray.matches(":popover-open")) tray.showPopover();
+};
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -69,13 +66,12 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     question?.done(v);
     setQuestion(null);
   };
-  const dialog = useSyncExternalStore(watchDialogs, topDialog);
   const tray = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // Raise the messages above an open dialog, which the browser draws in its top layer.
     if (tray.current?.matches(":popover-open")) tray.current.hidePopover();
     if (toasts.length) tray.current?.showPopover();
-  }, [toasts, dialog]);
+  }, [toasts]);
   return (
     <Context value={value}>
       {children}
@@ -100,7 +96,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             <button className="icon-btn" aria-label="Dismiss" onClick={() => setToasts((x) => x.filter((y) => y.id !== t.id))}><X size={16} /></button>
           </div>
         ))}
-      </div>, dialog ?? document.body)}
+      </div>, host)}
     </Context>
   );
 }

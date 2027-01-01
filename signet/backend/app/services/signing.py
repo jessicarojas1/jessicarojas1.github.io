@@ -148,6 +148,30 @@ def graph_for(db: Session, doc: Document) -> Graph:
     return simple(people, doc.routing)
 
 
+def _match_workflow(doc: Document, graph: Graph) -> None:
+    """Everybody's task follows from the workflow. Nobody who should act may be left out.
+
+    Without this check a document could complete although a signature was never asked for.
+    """
+    steps: dict[str, list[str]] = {}
+    for n in graph.nodes:
+        if n.type in engine.HUMAN:
+            for key in n.config.participants:
+                steps.setdefault(key, []).append(engine.ACTION[n.type])
+    for r in doc.recipients:
+        if r.status in GONE or r.action in ("cc", "observe") and r.role_key not in steps:
+            continue
+        tasks = steps.get(r.role_key)
+        if not tasks:
+            raise invalid("participant_unused", f"The workflow has no task for {r.name}. Choose "
+                                                "their place in it, or let them get a copy.")  # fmt: skip
+        r.action = "sign" if "sign" in tasks else tasks[0]
+        signs = any(f.recipient_id == r.id and f.type in documents.SIGN_TYPES for f in doc.fields)
+        if signs and r.action != "sign":
+            raise invalid("participant_signature", f"{r.name} has a signature field but does not "
+                                                   "sign in this workflow.")  # fmt: skip
+
+
 def send(db: Session, doc: Document, actor: Actor) -> None:
     """Freeze the prepared document and start its workflow. The caller holds the lock."""
     actor.require("document.send")
@@ -155,6 +179,8 @@ def send(db: Session, doc: Document, actor: Actor) -> None:
     now = values.utcnow()
     graph = graph_for(db, doc)
     engine.resolve_participants(db, doc, graph)
+    if doc.workflow_version_id:
+        _match_workflow(doc, graph)
     acting = [r for r in doc.recipients if r.action not in ("cc", "observe")]
     if not acting:
         raise invalid("no_recipients", "Add at least one person who signs or approves.")

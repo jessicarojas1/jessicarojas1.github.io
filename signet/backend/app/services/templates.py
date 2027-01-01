@@ -6,7 +6,7 @@ import csv
 import io
 import re
 import uuid
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError
@@ -90,7 +90,7 @@ def new_version(
             "message": doc.message, "routing": doc.routing, "doc_type": doc.doc_type,
             "classification": doc.classification.key, "workflow_id": workflow,
             "retention_policy_id": str(doc.retention_policy_id or "") or None,
-            "due_days": (doc.due_at.date() - date.today()).days if doc.due_at else None,
+            "due_days": (doc.due_at.date() - datetime.now(UTC).date()).days if doc.due_at else None,
         },
     )  # fmt: skip
     db.add(row)
