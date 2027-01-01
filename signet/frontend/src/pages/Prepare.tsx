@@ -493,6 +493,7 @@ function Send({ doc, people, setPeople, fields, flush, onDirty }: { doc: Doc; pe
   const missing = people.filter((p) => p.action === "sign" && !fields.some((f) => f.recipient_id === p.id && ["signature", "initials", "digital_signature"].includes(f.type)));
   const loose = fields.filter((f) => !f.recipient_id && !["readonly", "stamp"].includes(f.type));
   return (
+    <>
     <form ref={form} className="split" onChange={() => onDirty(true)} onSubmit={(e) => { e.preventDefault(); void run(async () => { await save(form.current!); await api.once(`/documents/${doc.id}/send`, key.current); await client.invalidateQueries(); go(`/documents/${doc.id}`); }, "Document sent."); }}>
       <div className="card"><header><h2>Details</h2></header><div className="form-grid">
         <Labelled wide label="Title"><input name="title" defaultValue={doc.title} required maxLength={300} /></Labelled>
@@ -523,7 +524,8 @@ function Send({ doc, people, setPeople, fields, flush, onDirty }: { doc: Doc; pe
             {can("document.send") && !forTemplate && <button className="btn primary" disabled={busy}>{busy ? "Working…" : "Send"}</button>}</div>
         </div>
       </aside>
-      {templating && <SaveTemplate doc={templating} into={params.get("template")} onClose={() => setTemplating(null)} />}
     </form>
+      {templating && <SaveTemplate doc={templating} into={params.get("template")} onClose={() => setTemplating(null)} />}
+    </>
   );
 }

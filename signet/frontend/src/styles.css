@@ -135,7 +135,8 @@ tbody tr:last-child td { border-bottom: 0; } tbody tr:hover { background: color-
 
 @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .topbar form { margin-left: 8px; } }
 @media (max-width: 800px) {
-  .app { grid-template-columns: 1fr; } .menu-btn { display: inline-grid; } .main { padding: 14px 14px 48px; }
+  .toasts { inset: 68px 16px auto 16px; } .toasts:popover-open { width: auto; } .topbar .btn { white-space: nowrap; } .topbar .home { min-width: 0; flex: 0 1 auto; } .topbar .logo { max-width: 100%; } .topbar .logo img { max-width: 90px; } .topbar .logo span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .topbar .right { flex: none; }
+  .app { grid-template-columns: minmax(0, 1fr); } .menu-btn { display: inline-grid; } .main { padding: 14px 14px 48px; }
   .sidebar { position: fixed; inset: 56px auto 0 0; width: min(280px, 84vw); height: auto; transform: translateX(-105%); visibility: hidden; transition: transform .18s, visibility .18s; z-index: 25; box-shadow: var(--shadow-lg); } .sidebar.open { transform: none; visibility: visible; }
   .topbar { gap: 4px; padding: 0 8px; } .topbar form { display: none; } .menu-search { display: block; padding: 0 0 10px; } .topbar .logo { font-size: .9375rem; } .topbar .new-label { display: none; }
   .btn, .icon-btn, input:not([type="checkbox"], [type="radio"]), select { min-height: 44px; } .icon-btn { width: 44px; height: 44px; } .btn-sm { min-height: 36px; } input, select, textarea { font-size: 16px; } .thumbs { display: none; }
