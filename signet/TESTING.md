@@ -4,14 +4,16 @@
 
 | What | Where | When (UTC) | Result |
 |---|---|---|---|
-| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 217 passed, none skipped |
-| Backend tests | macOS | 2027-01-01 | 216 passed, 1 skipped (needs Linux) |
+| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 221 passed, none skipped |
+| Backend tests | macOS | 2027-01-01 | 220 passed, 1 skipped (needs Linux) |
 | Linter; migrations, models and `schema.sql` agree | GitHub Actions | 2027-01-01 | Passed |
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
 | Image build, start in production mode, metrics with two web processes, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
 | Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | 2027-01-01 | Passed: no high or critical vulnerability that has a fix. Those without a fix are not reported by this check |
-| Browser tests, 5 stories in Chromium | GitHub Actions and macOS | 2027-01-01 | Passed |
+| Browser tests, 5 stories in Chromium, Firefox and WebKit | GitHub Actions; Chromium and WebKit also on macOS | 2027-01-01 | Passed |
+| Real services, 6 tests; signatures checked by Poppler, 5 tests | GitHub Actions | 2027-01-01 | Passed |
+| Kubernetes manifest on a kind cluster | GitHub Actions | 2027-01-01 | Passed |
 | Restore drill | macOS | 2027-01-01 | Passed, 51 tables |
 | API examples in `examples/` | Against a running Signet | 2027-01-01 | Passed |
 
@@ -30,6 +32,20 @@
 | Turned pages, page sizes | `test_values_appear_where_*` |
 | Failed notifications and jobs, restarts | `test_jobs_retry_*`, `test_a_job_whose_worker_died_*`, `test_finalize_survives_a_crash` |
 | Independent check of signatures | `test_openssl_verifies_*` |
+
+## Real services and a real cluster
+
+`scripts/test_services.sh start <folder>` starts SeaweedFS (S3), the Azure storage emulator, Mailpit, ClamAV and Keycloak in
+containers. `backend/tests/real_services.py` then completes and reads back documents in both stores, sends mail with STARTTLS and
+a password, has the scanner's test file refused, signs in with OpenID Connect including groups, and gets a timestamp from
+DigiCert. The Azure emulator has no Entra ID, so the identity part is not tested.
+
+`backend/tests/acrobat_kit.py` makes the files for the [Acrobat test](docs/ACROBAT_COMPATIBILITY.md). In CI, Poppler's `pdfsig` has to
+accept all their signatures and to refuse the changed file.
+
+`scripts/test_kubernetes.sh` applies the shipped manifest to a fresh cluster with PostgreSQL and S3 storage, checks that an
+unlisted outgoing port is blocked, and runs `backend/tests/smoke.py`: first password, two-step sign-in, upload, signature,
+sealing by a worker, download. You can run that script against any new, empty installation.
 
 ## Browser tests
 
@@ -61,7 +77,7 @@ timestamp service. The simulated people never pause, so each one stands for many
 No request failed in either measurement. The people in the first measurement had a role that sees all documents, and
 those in the last one the normal role. So part of the gain in reading comes from that; with the new rules but before the
 planning change, normal people had 18 ms for the list and 293 ms for a search. Signing samples are small (3 to 16
-documents).
+documents). Repeated with two instead of four PDF processes per process: 321 requests/s for 32 people, 5.1 s for 8 uploads.
 
 ## Checked by hand in a browser
 
@@ -72,13 +88,12 @@ mode, the view of a workflow administrator, phone width of the main pages.
 ## Not tested
 
 - **Adobe Acrobat and Reader** ([matrix](docs/ACROBAT_COMPATIBILITY.md), pending)
-- Real Entra ID, SharePoint, Outlook, Teams, Sentinel, SMTP, S3, Azure, Key Vault, ClamAV, timestamp, OCSP and CRL
-  services
+- Real Entra ID, SharePoint, Outlook, Teams, Sentinel, AWS, Azure, Key Vault, OCSP and CRL services
 - Smart cards and HSM (not available)
 - Large files under load, load on servers, failover
-- Screen readers, Firefox and Safari
+- Screen readers, and the Safari program itself
 - Provisioning from a real Entra ID or Okta; a real Prometheus
-- Kubernetes, Render, AWS and Azure deployments
+- Render, AWS and Azure deployments; Kubernetes with an ingress controller
 - Choosing a certificate file in the browser dialog
 
 ## Run the tests
@@ -97,9 +112,9 @@ everything in them.
 Browser tests need an empty database and a browser that Playwright downloads once:
 
     createdb -O signet_app signet_e2e
-    npx playwright install chromium-headless-shell
+    npx playwright install chromium     # or firefox, webkit
     export SIGNET_E2E_DATABASE_URL=postgresql+psycopg://signet_app@127.0.0.1:5432/signet_e2e
-    npx playwright test        # PYTHON=… if the backend's Python is not "python"
+    npx playwright test        # SIGNET_E2E_BROWSER=firefox or webkit; PYTHON=… if the backend's Python is not "python"
 
 The load test writes 100,000 documents into a database. Its first lines explain how to run it. Never point it at an
 installation that people use.

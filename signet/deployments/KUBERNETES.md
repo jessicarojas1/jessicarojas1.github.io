@@ -60,7 +60,7 @@ They are in the ConfigMap `signet`.
 | Variable | Example | Purpose |
 |---|---|---|
 | `SIGNET_SCRATCH_DIR` | `/tmp` | An `emptyDir`; files are decrypted there while a PDF is processed |
-| `SIGNET_PDF_MEMORY_MB` | `1536` | Per PDF process. Keep the pod limit above this times the parallel work |
+| `SIGNET_PDF_MEMORY_MB` | `1536` | Per PDF process. Times `SIGNET_PDF_PARALLEL` (2) times the processes: 6 GB for web, 3 GB for a worker |
 | `WEB_WORKERS` | `2` | Processes per web pod |
 | `SIGNET_DB_POOL_SIZE` | `10` | Connections per process |
 | `SIGNET_WORKER_THREADS` | `4` | Jobs at a time per worker pod |
@@ -81,7 +81,10 @@ document, and check that the bucket has new objects.
   the Deployments.
 - Workers lock jobs in the database, so their number can change at any time.
 - Scale web pods on CPU. Watch the queue delay in Administration, Health and jobs, or `signet_job_delay_seconds`.
-- The NetworkPolicy limits incoming traffic to port 8000. Add egress rules that fit your network.
+- The NetworkPolicy lets traffic in on port 8000, and out on 53, 80, 443, 465, 587, 3310 and 5432. **A database, mail server
+  or storage on another port needs its own line.** Narrow it with the addresses of your network.
+- `scripts/test_kubernetes.sh <image>` applies the manifest to a local cluster (kind) and signs a document there. CI runs it
+  on every change, without an ingress controller, TLS or a cloud identity.
 
 ## 9. Troubleshooting
 

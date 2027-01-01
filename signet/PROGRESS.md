@@ -10,5 +10,6 @@
 | 2026-12-31 | Documentation complete |
 | 2027-01-01 | Merged to `main`, CI passed |
 | 2027-01-01 | Two-step sign-in, provisioning, metrics, stricter API credentials, browser and load tests; findings fixed |
+| 2027-01-01 | Real services, a Kubernetes cluster, Firefox and WebKit in CI; files for the Acrobat test; findings fixed |
 
 Next: [OPEN_ITEMS](OPEN_ITEMS.md), starting with the Acrobat test.

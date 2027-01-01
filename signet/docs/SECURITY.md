@@ -11,7 +11,7 @@
 - **Two-step sign-in** for local accounts uses an authenticator app (RFC 6238). Each code works once. Wrong
   codes count towards the lockout. Ten recovery codes of 80 bits are stored as hashes, and using one
   notifies the person. Setting it up or turning it off needs the password and ends the other sessions.
-  *Signing rules* can require it; until somebody has set it up, nothing else opens. Single sign-on is not
+  New installations require it, which *Signing rules* can change; until somebody has set it up, nothing else opens. Single sign-on is not
   affected, because there the provider asks for the second factor. Codes can be phished.
 - **Provisioning** with SCIM 2.0 creates, changes and disables accounts from the directory. Its credential
   cannot give roles, touch super administrators, or change the address of people with administrative
@@ -90,5 +90,6 @@ provider. The split by control is in [COMPLIANCE_MATRIX](COMPLIANCE_MATRIX.md).
 
 ## Reporting a vulnerability
 
-Do not open a public issue. Write to the operator of your installation. The project's repository has no
-private reporting channel switched on yet, see [OPEN_ITEMS](../OPEN_ITEMS.md). Include the version and the `X-Correlation-ID` of an example.
+Do not open a public issue. Use *Report a vulnerability* on the Security page of the
+[project's repository](https://github.com/jessicarojas1/jessicarojas1.github.io/security), which only the
+maintainers can read. Tell the operator of your installation as well. Include the version and the `X-Correlation-ID` of an example.

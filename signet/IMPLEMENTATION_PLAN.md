@@ -17,14 +17,14 @@ Updated 2027-01-01. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 
 | # | An authorized user can | State |
 |---|---|---|
-| 1 | Sign in securely | Yes, also in two steps. Single sign-on only against a simulated provider |
+| 1 | Sign in securely | Yes, also in two steps. Single sign-on tested with Keycloak, not with Entra ID |
 | 2-8 | Upload, prepare, assign, choose a workflow, add people, set deadlines, send | Yes |
 | 9 | Route sequential and parallel approvals | Yes |
 | 10 | Collect electronic or certificate signatures | Yes |
-| 11, 12 | Follow progress, be notified, escalate | Yes. Pages refresh by themselves; email against a real server not tested |
+| 11, 12 | Follow progress, be notified, escalate | Yes. Pages refresh by themselves; email tested with a real mail server |
 | 13, 14 | Complete and download | Yes |
 | 15 | Open it in Adobe Acrobat | **Pending** |
-| 16 | Validate signatures independently | Yes, with OpenSSL |
+| 16 | Validate signatures independently | Yes, with OpenSSL and Poppler |
 | 17, 18 | Certificate of completion, audit history | Yes |
 | 19 | Archive according to retention | Yes |
 | 20 | Check integrity without Signet | Yes, with the seal set up, or by hash |

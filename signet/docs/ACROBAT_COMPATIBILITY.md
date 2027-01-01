@@ -1,7 +1,7 @@
 # Adobe Acrobat compatibility
 
 **State: not tested.** Adobe Acrobat and Reader were not available during development. Signet follows
-ISO 32000 and PAdES, and OpenSSL and pyHanko accept its signatures. That makes problems less likely. It is not
+ISO 32000 and PAdES, and OpenSSL, Poppler (`pdfsig`) and pyHanko accept its signatures. That makes problems less likely. It is not
 proof. Do not promise compatibility before the table below is filled in.
 
 ## Trust
@@ -20,6 +20,14 @@ trusted root"), or distribute it with your device management, or on Windows let 
 Signet's own list of trusted certificates has no effect on Acrobat.
 
 ## Test matrix
+
+Make the files with this command, in `backend`, with the test database from [TESTING](../TESTING.md#run-the-tests):
+
+    SIGNET_KIT_DIR=/some/folder python -m pytest tests/acrobat_kit.py
+
+Everything in them is made up, and the signing keys are thrown away. Their numbers match the table. File 3 is file 2 after you
+imported `test-authority.cer`. **Remove that authority from Acrobat afterwards.** File 10 needs a certificate of a real
+authority, and file 5 is made in Acrobat Pro.
 
 Fill in version, date, name and result. Keep the files.
 

@@ -62,8 +62,12 @@
 | 41 | Metrics are off until a token is set, and contain no names or identifiers | They show how busy an organization is | The scraper needs the token |
 | 42 | Revoking an API credential stops what it started; expiry does not | Revocation means distrust, expiry is routine | Recreate the schedules after revoking |
 | 43 | Access rules are id lists, and every query is planned for its values | Measured: 5 times more requests with 100,000 documents | About 1 ms of planning per query |
-| 44 | Slow PDF work happens before the first audit record of a transaction | The audit chain of an organization is locked until the commit | `add_version(record=False)` where the order matters. A test watches it |
+| 44 | Slow PDF work happens before the first audit record of a transaction | The audit chain of an organization is locked until the commit | `add_version(record=False)` where the order matters. A test watches it. Bulk sending, schedules and templates collect their events with `audit.gathered` |
 | 45 | Browser tests with Playwright and axe-core, for development only | They found defects that people had missed | axe-core is MPL-2.0 and is not shipped |
+| 46 | New organizations require two-step sign-in | Secure by default; whoever uses only single sign-on is not affected | The first administrator needs an authenticator app |
+| 47 | Two PDF processes at a time per process | Four could need more memory than a container has. Measured: no difference in speed | `SIGNET_PDF_PARALLEL` |
+| 48 | Outgoing requests try up to four checked addresses, and only before a connection exists | Nothing is sent twice; every address passes the same checks | A host that is down takes longer to fail |
+| 49 | Real services for tests run in containers in CI, not in the normal test run | Nobody needs Docker to develop | `tests/real_services.py` has to be started on purpose |
 
 ## Libraries
 

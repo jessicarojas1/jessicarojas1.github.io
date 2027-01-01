@@ -4,10 +4,11 @@ Everything is in *Administration*. You only see the parts your permissions allow
 
 ## First day
 
-1. Sign in with the account from `bootstrap` and choose a new password.
+1. Sign in with the account from `bootstrap`, choose a new password and set up two-step sign-in. You need an
+   authenticator app.
 2. **Settings and branding**: name, logo (address or upload), colour, time zone, date format.
 3. **Signing rules**: outside signing, public verification, consent text, reminders, how long links live, and
-   whether everybody who signs in with a password needs two-step sign-in.
+   whether everybody who signs in with a password needs two-step sign-in. New installations require it.
    Have your lawyers read the consent text.
 4. **Classifications**: what each one allows. CUI is off. Switch it on only if the environment is authorized.
 5. **Departments and groups**, then **People and permissions**.

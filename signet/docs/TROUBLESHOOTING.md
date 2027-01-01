@@ -23,7 +23,8 @@ Every error shows a reference. Search for it in the log (`correlation_id`).
 | `/metrics` answers 404 | No token is set, or a wrong one was sent | `SIGNET_METRICS_TOKEN` |
 | Single sign-on returns an error | Redirect address, issuer or clock | The sign-in page names the reason; compare the issuer exactly |
 | Integration "private address" | The target is inside your network | `SIGNET_ALLOW_PRIVATE_WEBHOOKS=true`, if you accept that |
-| Integration: certificate error | Internal authority | `SIGNET_CA_FILE` |
+| "… did not answer" | Name, port or firewall. On Kubernetes, the NetworkPolicy only lets the listed ports out | Look for `outbound request failed` in the log; add the port |
+| "The TLS certificate of … is not trusted" | Internal authority | `SIGNET_CA_FILE` |
 | Certificate refused | Other email address, expired, revoked, or not for signing | The message says which. [DIGITAL_SIGNATURES](DIGITAL_SIGNATURES.md) |
 | Certificate file refused | Old encryption (RC2, 3DES) | Export it again, same guide |
 | Acrobat: "identity is unknown" | Acrobat does not know the authority | [ACROBAT_COMPATIBILITY](ACROBAT_COMPATIBILITY.md) |

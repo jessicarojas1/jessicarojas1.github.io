@@ -11,7 +11,8 @@ From the development brief. **Done**: works from end to end and has automated te
 | 4 | Field editor | Done | 31 kinds |
 | 5 | Electronic signatures and evidence | Done | Typed, drawn, uploaded, saved |
 | 6 | Certificate signatures, incremental, several signers | Done | From a certificate file in the browser |
-| 6 | Timestamps, OCSP, CRL, long-term data | Untested outside | No B-LTA |
+| 6 | Timestamps | Done | Tested with a public service (DigiCert) |
+| 6 | OCSP, CRL, long-term data | Untested outside | No B-LTA |
 | 6 | Azure Key Vault seal | Untested outside | RSA keys |
 | 6 | Smart cards, CAC/PIV, Windows store, HSM (PKCS#11), remote signing | Missing | The interface for a local program exists |
 | 7 | Adobe Acrobat | **Pending** | Needs a manual test, [matrix](docs/ACROBAT_COMPATIBILITY.md) |
@@ -21,8 +22,8 @@ From the development brief. **Done**: works from end to end and has automated te
 | 12 | Templates, 14 samples, versions, approval | Done | Example texts, no legal advice |
 | 13 | Bulk sending, CSV, recurring | Done | |
 | 14 | Internal and external signing | Done | No connection to identity verification services |
-| 15 | OpenID Connect, roles, groups, attributes, sessions, service accounts | Untested outside | Against a simulated provider only |
-| 15 | Second factor for local accounts | Done | Authenticator app and recovery codes. Can be required. No passkeys |
+| 15 | OpenID Connect, roles, groups, attributes, sessions, service accounts | Done | Tested with Keycloak. Not with Entra ID |
+| 15 | Second factor for local accounts | Done | Authenticator app and recovery codes. Required on new installations. No passkeys |
 | 15 | Account life cycle from the directory (SCIM 2.0) | Untested outside | People and groups. Tested against the protocol, not a real provider |
 | 15 | SAML 2.0 | Missing | [Decision 26](DECISIONS.md) |
 | 16 | Life cycle, retention, holds, disposal, transfer | Done | |
@@ -32,12 +33,13 @@ From the development brief. **Done**: works from end to end and has automated te
 | 20 | Verification | Done | |
 | 21 | Security architecture | Done | [Threat model](docs/THREAT_MODEL.md) with residual risks |
 | 22 | Classification, governance | Done | [Responsibilities](docs/COMPLIANCE_MATRIX.md) |
-| 23 | SharePoint, Outlook, Teams, Sentinel, SIEM, S3, Azure | Untested outside | |
+| 23 | S3, Azure Blob Storage, SMTP | Done | Tested with SeaweedFS, the Azure emulator and Mailpit. Cloud identities not tested |
+| 23 | SharePoint, Outlook, Teams, Sentinel, SIEM | Untested outside | |
 | 24 | Reports, CSV, Excel, PDF, schedules | Done | Fixed set of 14 reports with filters, no free report designer |
 | 25 | Notifications, email texts | Done | |
 | 26 | Interface, light and dark, phone | Done | Automated WCAG 2.2 A and AA rules pass on the tested pages, light and dark, desktop and phone. No test with screen readers |
 | 27, 28 | Architecture, database | Done | Deviations in [DECISIONS](DECISIONS.md) |
 | 29 | API, webhooks, idempotency | Done | |
 | 30 | Backup, restore, monitoring | Partly | Drill passes. Health pages and Prometheus metrics. Failover not tested |
-| 31 | Tests | Partly | Backend, frontend, browser, accessibility rules and load. Not in Acrobat, other browsers or against real services, [TESTING](TESTING.md) |
+| 31 | Tests | Partly | Backend, frontend, browser, accessibility rules and load. Also against real storage, mail, sign-in and scanner programs and on a Kubernetes cluster. Not in Acrobat or with Microsoft 365, [TESTING](TESTING.md) |
 | 32 | Documentation | Done | |

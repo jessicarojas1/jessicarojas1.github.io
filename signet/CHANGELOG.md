@@ -8,11 +8,16 @@ First complete version. There is no earlier version to upgrade from.
 required; provisioning of people and groups with SCIM 2.0; Prometheus metrics; several background jobs at a
 time per worker (`SIGNET_WORKER_THREADS`); browser tests with accessibility rules; a load test.
 
-**Changed:** checking a file through the API needs `documents:read`. Revoking an API credential stops the
+**Changed:** new organizations require two-step sign-in for password accounts; existing ones keep their setting. A
+process runs two PDF operations at a time instead of four (`SIGNET_PDF_PARALLEL`). The Kubernetes manifest limits outgoing
+ports: **add yours if a service uses another one**. Web containers may use 8 GB. Checking a file through the API needs `documents:read`. Revoking an API credential stops the
 batches and schedules that it started. Migration `0002` adds columns only.
 
+**Fixed after tests with real services:** a host with an address that does not answer, such as IPv6, could not be reached;
+an unreachable sign-in service caused a server error; the signing page could scroll sideways on a phone.
+
 **Fixed after measuring and reviewing:** lists, the home page and search read the whole document table for
-everybody; uploads and sealing blocked the other people of an organization; on phones the button for a new
+everybody; uploads, sealing and bulk sending blocked the other people of an organization; on phones the button for a new
 document had no name for screen readers, and wide tables could not be scrolled with the keyboard.
 
 **Included:** document management and the field editor, electronic and certificate signatures,

@@ -41,7 +41,7 @@ stored there.
 Size: on one developer computer (10 cores) four web processes and one worker answered about 330 requests per second with
 100,000 documents, and completed a document in 3 to 8 seconds, [details](../TESTING.md#load). Uploading, sending, signing
 and sealing start PDF processes and need the most CPU. Start with 4 cores and 8 GB for a few hundred people, and measure; that
-recommendation is an estimate. Plan `SIGNET_PDF_MEMORY_MB` times `SIGNET_PDF_PARALLEL` per process as the worst case for memory.
+recommendation is an estimate. Plan `SIGNET_PDF_MEMORY_MB` times `SIGNET_PDF_PARALLEL` per process as the worst case for memory: 6 GB for two web processes and 3 GB for a worker, as delivered.
 
 ## Configuration and secrets
 
@@ -91,7 +91,7 @@ An environment variable wins over a file.
 | `SIGNET_S3_BUCKET`, `_REGION`, `_ENDPOINT`, `_KMS_KEY` | | S3 or compatible |
 | `SIGNET_AZURE_ACCOUNT_URL`, `_CONTAINER`, `_AUTHORITY_HOST` | `signet`, `login.microsoftonline.com` | Azure Blob Storage |
 | `SIGNET_SCRATCH_DIR` | system | Where files are decrypted while in use. Use memory or an encrypted disk |
-| `SIGNET_PDF_TIMEOUT_SECONDS`, `_MEMORY_MB`, `_PARALLEL` | `90`, `1536`, `4` | Limits of PDF processes |
+| `SIGNET_PDF_TIMEOUT_SECONDS`, `_MEMORY_MB`, `_PARALLEL` | `90`, `1536`, `2` | Limits of PDF processes |
 | `SIGNET_CLAMAV_HOST`, `_PORT` | off, `3310` | Malware scan. Uploads fail while it is set and unreachable |
 
 **Email**
