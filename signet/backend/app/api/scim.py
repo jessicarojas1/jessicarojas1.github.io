@@ -1,8 +1,8 @@
 """SCIM 2.0 (RFC 7643 and 7644): an identity provider creates, changes and disables accounts.
 
-It manages people and the groups it created itself. It never sets passwords and roles, and it
-cannot touch super administrators. Deleting disables the account, because documents and the
-audit log refer to it.
+It manages people and the groups it created itself. It never sets passwords and roles. It cannot
+touch super administrators, nor change the address of other administrators. Deleting disables the
+account, because documents and the audit log refer to it.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from app.core.config import settings
 from app.core.context import Actor
 from app.core.errors import AppError, conflict, forbidden, not_found
 from app.models import Department, Group, GroupMember, Role, User, UserPermission, UserRole
-from app.services import audit, mfa
+from app.services import access, audit, mfa
 
 from .admin import SUPER, _guard_super, change_status, check_manager
 from .deps import CurrentActor, Db, needs_scope
@@ -152,9 +152,12 @@ def _filter(text: str) -> tuple[str, Any]:
         raise bad("invalidFilter", 'Only filters such as userName eq "ana@example.com" work.')
     raw = found[2]
     try:
-        return found[1].lower(), json.loads(raw if raw.startswith('"') else raw.lower())
+        value = json.loads(raw if raw.startswith('"') else raw.lower())
     except ValueError as exc:
         raise bad("invalidFilter", "The value of the filter is not valid.") from exc
+    if "\x00" in str(value):
+        raise bad("invalidFilter", "The value of the filter is not valid.")
+    return found[1].lower(), value
 
 
 def _uuid(value: Any) -> uuid.UUID | None:
@@ -259,6 +262,7 @@ def user_resource(u: User) -> dict[str, Any]:
 def _apply(db: Session, actor: Actor, user: User, v: dict[str, Any]) -> None:
     """Set the given values. Keys that are missing keep what is stored."""
     if "email" in v:
+        _text(v["email"], "userName", 320)
         try:
             email = str(TypeAdapter(EmailStr).validate_python(v["email"])).lower()
         except ValidationError as exc:
@@ -266,6 +270,8 @@ def _apply(db: Session, actor: Actor, user: User, v: dict[str, Any]) -> None:
         taken = select(User.id).where(func.lower(User.email) == email, User.id != user.id)
         if db.scalar(taken):
             raise conflict("uniqueness", "An account with this userName already exists.")
+        if user.email and user.email.lower() != email:
+            _guard_address(db, actor, user)
         user.email = email
     for key, label, limit in (
         ("first_name", "name.givenName", 100), ("last_name", "name.familyName", 100),
@@ -288,6 +294,16 @@ def _apply(db: Session, actor: Actor, user: User, v: dict[str, Any]) -> None:
         manager = _find_user(db, actor, str(raw), lock=False) if raw else None
         check_manager(db, actor, manager.id if manager else None, user.id)
         user.manager_id = manager.id if manager else None
+
+
+def _guard_address(db: Session, actor: Actor, user: User) -> None:
+    """Whoever receives an account's email can take it over. So a provisioning credential must
+    not redirect an account that administers more than the credential itself."""
+    held = {p for p in access.effective(db, user)[0]
+            if p.partition(".")[0] in ("user", "security", "compliance", "system")}  # fmt: skip
+    if held - actor.permissions:
+        raise forbidden("This account has administrative permissions. A super administrator has "
+                        "to change its address.")  # fmt: skip
 
 
 def _department(db: Session, actor: Actor, name: str) -> Department:
@@ -342,7 +358,7 @@ def list_users(
                 where.append(User.status == ("active" if _bool(value) else "disabled"))
             case _:
                 raise bad("invalidFilter", "Filter by userName, externalId, id or active.")
-    start, count = max(1, start), min(PAGE, max(0, count))
+    start, count = min(max(1, start), 10**9), min(PAGE, max(0, count))
     total = db.scalar(select(func.count()).select_from(User).where(*where)) or 0
     rows = db.scalars(select(User).where(*where).options(selectinload(User.department))
                       .order_by(User.created_at, User.id).offset(start - 1).limit(count))  # fmt: skip
@@ -359,6 +375,7 @@ def create_user(body: Resource, actor: Provisioner, db: Db, response: Response) 
     values = _user_values(_flatten(body))
     if not values.get("email"):
         raise bad("invalidValue", "userName is missing.")
+    _text(values["email"], "userName", 320)
     back = db.scalars(select(User).where(
         User.org_id == actor.org_id, func.lower(User.email) == str(values["email"]).lower(),
         User.deprovisioned_at.is_not(None)).with_for_update()).first()  # fmt: skip
@@ -484,7 +501,7 @@ def list_groups(
                 where.append(Group.id == (_uuid(value) or uuid.UUID(int=0)))
             case _:
                 raise bad("invalidFilter", "Filter by displayName, externalId or id.")
-    start, count = max(1, start), min(PAGE, max(0, count))
+    start, count = min(max(1, start), 10**9), min(PAGE, max(0, count))
     total = db.scalar(select(func.count()).select_from(Group).where(*where)) or 0
     rows = list(db.scalars(select(Group).where(*where).order_by(Group.created_at, Group.id)
                            .offset(start - 1).limit(count)))  # fmt: skip

@@ -631,9 +631,10 @@ def finalize(db: Session, job: Job) -> None:
     sealed = trust.apply_seal(storage.load(last.blob), "Completed", now.isoformat())
     note = "Sealed by the organization" if trust.seal_signer() else "Completed without a seal"
     final = documents.add_version(db, doc, sealed, "final", actor, pages=last.pages, note=note,
-                                  signatures=last.signatures)  # fmt: skip
+                                  signatures=last.signatures, record=False)  # fmt: skip
     proof = trust.apply_seal(certificate.build(db, doc, final, now), "Evidence", now.isoformat())
     info, _ = sandbox.run("inspect", proof)
+    documents.record_version(db, actor, final)
     cert = documents.add_version(db, doc, proof, "certificate", actor, pages=info["pages"],
                                  note="Certificate of Completion", current=False)  # fmt: skip
     policy = db.get(RetentionPolicy, doc.retention_policy_id) if doc.retention_policy_id else None

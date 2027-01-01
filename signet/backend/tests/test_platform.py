@@ -494,3 +494,28 @@ def test_signature_margins_are_trimmed():
     Image.new("RGB", (100, 50), "white").save(white, "PNG")
     with pytest.raises(AppError):
         signature_image(white.getvalue())
+
+
+def test_pdf_work_does_not_hold_the_audit_chain(org, pdf, monkeypatch):
+    """Everybody in an organization waits for that lock, so slow work has to come first."""
+    from app.core.db import engine
+    from app.pdf import sandbox
+    from sqlalchemy import text
+
+    real, seen = sandbox.run, []
+
+    def run(op, *args, **kw):
+        with engine.connect() as other:
+            other.execute(text("SELECT set_config('app.system', 'on', true)"))
+            other.execute(text("SELECT seq FROM audit_heads FOR UPDATE NOWAIT"))
+        seen.append(op)
+        return real(op, *args, **kw)
+
+    monkeypatch.setattr(sandbox, "run", run)
+    owner = org.user()
+    draft = Draft(owner, pdf, [person(owner)])
+    draft.send()
+    Signer.internal(owner, draft).done()
+    work()
+    assert draft.get()["status"] == "completed"
+    assert {"inspect", "extract_text", "prepare", "fill"} <= set(seen)

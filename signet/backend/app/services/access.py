@@ -5,8 +5,8 @@ from __future__ import annotations
 import uuid
 from typing import Any, Literal
 
-from sqlalchemy import ColumnElement, and_, exists, false, or_, select, true
-from sqlalchemy.orm import Session
+from sqlalchemy import ColumnElement, and_, exists, false, or_, select, true, union
+from sqlalchemy.orm import Session, aliased
 
 from app.core.context import Actor
 from app.core.errors import forbidden, not_found
@@ -74,19 +74,33 @@ def _shared(actor: Actor, *levels: str) -> ColumnElement[bool]:
     )
 
 
-def _participant(actor: Actor) -> ColumnElement[bool]:
-    return exists().where(
-        Recipient.document_id == Document.id,
-        Recipient.user_id == actor.user_id,
-        Recipient.status.not_in(["waiting", *GONE]),
+def _own(actor: Actor) -> ColumnElement[bool]:
+    """Owned, shared or taking part. As a list of ids, which PostgreSQL finds through indexes;
+    the same rule written per document made every list read the whole table."""
+    doc = aliased(Document)
+    reader = or_(
+        DocumentShare.user_id == actor.user_id,
+        DocumentShare.group_id.in_(actor.group_ids) if actor.group_ids else false(),
+    )
+    return Document.id.in_(
+        union(
+            select(doc.id).where(doc.owner_id == actor.user_id),
+            select(DocumentShare.document_id).where(
+                reader, DocumentShare.level.in_(["view", "manage"])
+            ),
+            select(Recipient.document_id).where(
+                Recipient.user_id == actor.user_id, Recipient.status.not_in(["waiting", *GONE])
+            ),
+        )
     )
 
 
 def _open_class() -> ColumnElement[bool]:
     """Classifications can limit documents to owners, participants and explicit shares."""
-    return ~exists().where(
-        Classification.id == Document.classification_id,
-        Classification.policy["restrict_to_participants"].as_boolean(),
+    return Document.classification_id.not_in(
+        select(Classification.id).where(
+            Classification.policy["restrict_to_participants"].as_boolean()
+        )
     )
 
 
@@ -99,11 +113,7 @@ def visible(actor: Actor, *, contents: bool = False) -> ColumnElement[bool]:
         broad.append(true())
     if actor.can("document.view_department") and actor.department_id:
         broad.append(Document.department_id == actor.department_id)
-    options: list[ColumnElement[bool]] = [
-        Document.owner_id == actor.user_id,
-        _shared(actor, "view", "manage"),
-        _participant(actor),
-    ]
+    options = [_own(actor)]
     if broad:
         options.append(and_(_open_class(), or_(*broad)))
     if actor.can("document.view_metadata") and not contents:

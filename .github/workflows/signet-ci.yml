@@ -110,12 +110,14 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE signet_app LOGIN NOSUPERUSER NOBYPASSRLS" -c "CREATE DATABASE signet OWNER signet_app"
           for k in MASTER_KEY AUDIT_KEY JWT_SECRET; do echo "SIGNET_$k=$(openssl rand -base64 32)"; done > /tmp/env
-          { echo SIGNET_BASE_URL=https://signet.test; echo SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet; } >> /tmp/env
+          { echo SIGNET_BASE_URL=https://signet.test; echo SIGNET_METRICS_TOKEN=only-for-this-ci-run-0000; echo SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet; } >> /tmp/env
           mkdir /tmp/objects && chmod 777 /tmp/objects
           docker run -d --name signet --network host --env-file /tmp/env --read-only --tmpfs /tmp --cap-drop ALL \
             --security-opt no-new-privileges -v /tmp/objects:/data signet:ci all
           for _ in $(seq 60); do curl -fs http://127.0.0.1:8000/health/ready && break; sleep 1; done
           curl -fsS http://127.0.0.1:8000/ | grep -q '<div id="root">'
+          curl -fsS -H 'Authorization: Bearer only-for-this-ci-run-0000' http://127.0.0.1:8000/metrics > /tmp/metrics
+          grep -q '^signet_jobs{' /tmp/metrics
           docker exec -e SIGNET_BOOTSTRAP_PASSWORD="$(openssl rand -hex 12)" signet \
             python -m app.cli bootstrap --organization CI --email ci@example.com --name CI
           docker exec signet python -c "import os; assert os.getuid() == 10001"

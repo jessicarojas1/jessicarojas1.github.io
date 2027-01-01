@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     pdf_memory_mb: int = 1536
     pdf_parallel: int = Field(4, ge=1, description="PDF processes at a time, per web process")
 
+    worker_threads: int = Field(4, ge=1, le=32, description="Background jobs at a time, per worker")
+
     clamav_host: str = ""
     clamav_port: int = 3310
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import random
 import signal
+import threading
 import time
 import uuid
 from collections.abc import Callable
@@ -20,6 +21,7 @@ from sqlalchemy import and_, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.context import correlation_id
 from app.core.db import system_session
 from app.core.errors import AppError
@@ -114,11 +116,11 @@ def _execute(job_id: uuid.UUID) -> None:
                 job.run_at = datetime.now(UTC) + timedelta(seconds=delay)
 
 
-def run_pending(limit: int = 1000) -> int:
+def run_pending(limit: int = 1000, stop: threading.Event | None = None) -> int:
     """Run due jobs until none are left. Used by the worker loop, tests and the CLI."""
     load_handlers()
     count = 0
-    while count < limit and (job_id := _claim()) is not None:
+    while count < limit and not (stop and stop.is_set()) and (job_id := _claim()) is not None:
         _execute(job_id)
         count += 1
     return count
@@ -127,26 +129,32 @@ def run_pending(limit: int = 1000) -> int:
 def work_forever(poll_seconds: float = 1.0) -> None:
     from app.services import scheduler
 
-    stop = False
+    stop = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_: stop.set())
+    signal.signal(signal.SIGINT, lambda *_: stop.set())
+    load_handlers()
 
-    def _stop(*_: object) -> None:
-        nonlocal stop
-        stop = True
+    def loop(ticks: bool) -> None:
+        next_tick = 0.0
+        while not stop.is_set():
+            try:
+                if ticks and time.monotonic() >= next_tick:
+                    scheduler.tick()
+                    next_tick = time.monotonic() + 30
+                busy = run_pending(limit=20, stop=stop)
+            except Exception:
+                log.exception("worker loop error")
+                busy = 0
+                stop.wait(5)
+            if not busy:
+                stop.wait(poll_seconds)
 
-    signal.signal(signal.SIGTERM, _stop)
-    signal.signal(signal.SIGINT, _stop)
-    next_tick = 0.0
+    # Claims skip locked rows, so threads are as safe as more worker processes.
+    threads = [threading.Thread(target=loop, args=(i == 0,), name=f"jobs-{i}")
+               for i in range(settings.worker_threads)]  # fmt: skip
+    for t in threads:
+        t.start()
     log.info("worker started")
-    while not stop:
-        try:
-            if time.monotonic() >= next_tick:
-                scheduler.tick()
-                next_tick = time.monotonic() + 30
-            busy = run_pending(limit=20)
-        except Exception:
-            log.exception("worker loop error")
-            busy = 0
-            time.sleep(5)
-        if not busy:
-            time.sleep(poll_seconds)
+    for t in threads:
+        t.join()
     log.info("worker stopped")

@@ -275,6 +275,16 @@ def test_provisioning_cannot_touch_super_administrators_or_other_organizations(o
     scim("POST", "/Users", person(userName=other.admin.user.email), 409)
 
 
+def test_provisioning_cannot_redirect_an_administrators_account(org, scim):
+    rename = patch(("replace", "userName", f"{uuid.uuid4().hex}@example.com"))
+    for role in ("security_administrator", "system_administrator", "auditor"):
+        path = f"/Users/{org.user(role).user.id}"
+        assert scim("PATCH", path, patch(("replace", "title", "Lead")))["title"] == "Lead"
+        scim("PATCH", path, rename, 403)
+    colleague = org.user("standard_user").user.id
+    assert scim("PATCH", f"/Users/{colleague}", rename)["id"] == str(colleague)
+
+
 def test_groups_follow_the_directory(org, scim):
     a, b = (scim("POST", "/Users", person(), 201)["id"] for _ in range(2))
     made = scim("POST", "/Groups", {"displayName": "Buyers", "members": [{"value": a}]}, 201)
@@ -342,6 +352,13 @@ def test_bad_filters_and_operations_are_refused(scim):
         scim("PATCH", f"/Users/{who}", body, 400)
 
 
+def test_hostile_provisioning_input_is_refused_not_an_error(scim):
+    assert scim("GET", "/Users?startIndex=" + "9" * 30)["Resources"] == []
+    scim("GET", '/Users?filter=userName eq "a%5Cu0000"', expect=400)
+    scim("POST", "/Users", person(userName="a\x00@example.com"), 400)
+    scim("POST", "/Groups", {"displayName": "a\x00"}, 400)
+
+
 def test_discovery(scim):
     assert scim("GET", "/ServiceProviderConfig")["patch"]["supported"]
     assert scim("GET", "/ResourceTypes")["totalResults"] == 2
@@ -357,10 +374,12 @@ def test_metrics_need_the_token_and_name_nobody(org, monkeypatch):
     monkeypatch.setattr(settings, "metrics_token", "m" * 32)
     assert http.get("/metrics").status_code == 404
     org.admin.get(f"/admin/users/{org.admin.user.id}/access")
+    http.request("INVENTED", "/api/v1/me")
     got = http.get("/metrics", headers={"Authorization": "Bearer " + "m" * 32})
     assert got.status_code == 200
     assert 'signet_jobs{status="dead"}' in got.text and "signet_open_tasks" in got.text
     assert 'route="/api/v1/admin/users/{user_id}/access"' in got.text
+    assert "INVENTED" not in got.text and 'method="other"' in got.text
     assert str(org.admin.user.id) not in got.text and org.admin.user.email not in got.text
 
 

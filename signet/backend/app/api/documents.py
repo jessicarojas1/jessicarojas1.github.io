@@ -131,15 +131,13 @@ def list_documents(
         mine = select(Favorite.document_id).where(Favorite.user_id == actor.user_id)
         where.append(Document.id.in_(mine))
     if q:
-        # Content matches are limited to documents whose contents the caller may open.
         words = func.websearch_to_tsquery("simple", q)
         pattern = "%" + q.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
-        where.append(
-            or_(
-                Document.title.ilike(pattern),
-                Document.search_vector.op("@@")(words) & access.visible(actor, contents=True),
-            )
-        )
+        inside = Document.search_vector.op("@@")(words)
+        if actor.can("document.view_metadata"):
+            # They see that documents exist, but a match inside one would reveal its contents.
+            inside = inside & access.visible(actor, contents=True)
+        where.append(or_(Document.title.ilike(pattern), inside))
     if status:
         where.append(Document.status.in_(status))
     if department_id:

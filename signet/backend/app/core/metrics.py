@@ -30,7 +30,11 @@ SECONDS = Histogram(
 )  # fmt: skip
 
 
+METHODS = {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
+
+
 def observe(method: str, route: str, status: int, seconds: float) -> None:
+    method = method if method in METHODS else "other"  # callers can invent any number of them
     REQUESTS.labels(method, route, str(status)).inc()
     SECONDS.labels(method, route).observe(seconds)
 

@@ -74,14 +74,21 @@ def ingest(
     scanning.check_size(data)
     scanning.malware(data)
     info, changed = sandbox.run("inspect", data, password=password, remove_active=remove_active)
-    return info, changed if changed is not None else data
+    data = changed if changed is not None else data
+    return {**info, "text": _text(data)}, data
+
+
+def _text(data: bytes) -> str:
+    return sandbox.run("extract_text", data)[0]["text"][:200_000]
 
 
 def add_version(
     db: Session, doc: Document, data: bytes, kind: str, actor: Actor, *,
     pages: list[Any], signatures: list[Any] | None = None, note: str | None = None,
-    current: bool = True,
+    current: bool = True, record: bool = True,
 ) -> DocumentVersion:  # fmt: skip
+    """With ``record=False`` the caller calls ``record_version`` after its slow work, because the
+    audit chain of the organization stays locked from the first record to the commit."""
     blob = storage.save(db, doc.org_id, data, "application/pdf")
     number = (
         db.scalar(
@@ -100,15 +107,22 @@ def add_version(
         doc.current_version_id = version.id
         db.flush()
         db.expire(doc, ["current_version", "versions"])
-    audit.record(db, actor, "document.version_added", "document", doc.id, version=number,
-                 kind=kind, sha256=blob.sha256)  # fmt: skip
+    if record:
+        record_version(db, actor, version)
     return version
+
+
+def record_version(db: Session, actor: Actor, v: DocumentVersion) -> None:
+    audit.record(db, actor, "document.version_added", "document", v.document_id, version=v.number,
+                 kind=v.kind, sha256=v.sha256)  # fmt: skip
 
 
 def create(
     db: Session, actor: Actor, *, title: str, data: bytes, info: dict[str, Any],
     class_id: uuid.UUID | None = None, department_id: uuid.UUID | None = None, **extra: Any,
 ) -> Document:  # fmt: skip
+    # Before the first audit record: that one locks the organization's audit chain until the commit.
+    text = info["text"] if "text" in info else _text(data)
     user = db.get_one(User, actor.user_id)
     retention = db.scalar(
         select(RetentionPolicy.id).where(
@@ -119,7 +133,7 @@ def create(
         org_id=actor.org_id, title=title[:300], owner_id=user.id, created_by=user.id,
         department_id=department_id or user.department_id,
         classification_id=classification(db, actor, class_id).id,
-        retention_policy_id=retention, verification_code=verification_code(), **extra,
+        retention_policy_id=retention, verification_code=verification_code(), search_text=text, **extra,
     )  # fmt: skip
     db.add(doc)
     db.flush()
@@ -132,8 +146,6 @@ def create(
         note = "; ".join(names[c] for c in info["changes"])
     add_version(db, doc, data, "original", actor, pages=info["pages"],
                 signatures=info["signatures"], note=note)  # fmt: skip
-    doc.search_text = sandbox.run("extract_text", data)[0]["text"][:200_000]
-    db.flush()
     return doc
 
 
