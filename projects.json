@@ -35,6 +35,13 @@
     "link": "https://redoubt-program-portal.onrender.com"
   },
   {
+    "title": "Signet — PDF Signing, Approvals & Workflow Automation",
+    "description": "Self-hosted platform for signing and approving PDF documents: drag-and-drop field editor, electronic signatures, and certificate-based digital signatures (X.509, PAdES, RFC 3161 timestamps) added as incremental updates. Visual workflow builder with sequential, parallel and conditional approvals, deadlines, reminders and escalations. Templates, bulk sending, external signing links with one-time codes, hash-chained audit trail, Certificates of Completion and a verification portal. Python / FastAPI, React / TypeScript and PostgreSQL. Release candidate: not yet tested in Adobe Acrobat.",
+    "image": "assets/images/portfolio_site.png",
+    "tags": ["PDF", "Digital Signatures", "Workflow", "FastAPI", "React", "TypeScript", "PostgreSQL", "PAdES"],
+    "link": "https://github.com/jessicarojas1/jessicarojas1.github.io/tree/main/signet"
+  },
+  {
     "title": "Verity — Enterprise Identity & Access Governance",
     "description": "Identity Governance & Administration (IGA) platform — unified visibility into who has access to what, across every connected application. Canonical identity directory with a one-person-to-many-accounts rollup, a high-performance Enterprise Access Matrix (6 scoped views, server-side pagination, saved views, CSV export), manual/audited identity correlation, a structured Dynamic Fields engine, and a two-pane Admin IAM console with a true role-default / explicit-grant / explicit-deny permission model. Authorization is enforced server-side via a dual-scoping engine — recursive-CTE reporting-chain checks for supervisors and ownership checks for system owners. PHP 8.2 + PostgreSQL, strict CSP with per-request nonces and no inline styles.",
     "image": "assets/images/portfolio_site.png",
