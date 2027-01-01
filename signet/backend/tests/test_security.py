@@ -483,6 +483,18 @@ def sign_in(claims, then="/", **extra):
                        params={"state": query["state"][0], "code": "c"})  # fmt: skip
 
 
+def test_single_sign_on_without_an_answer_from_the_provider(org, provider, monkeypatch):
+    from app.main import app
+    from fastapi.testclient import TestClient
+
+    def down(*_, **__):
+        raise AppError(502, "outbound_failed", "No answer.")
+
+    monkeypatch.setattr(outbound, "request", down)
+    got = TestClient(app, follow_redirects=False).get("/api/v1/auth/sso/start")
+    assert got.status_code == 303 and got.headers["location"] == "/login?error=sso_unavailable"
+
+
 def test_single_sign_on_returns_to_the_page_and_explains_failures(org, provider):
     who = org.user("signer")
     email = who.user.email

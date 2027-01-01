@@ -122,6 +122,11 @@ jobs:
         run: |
           . tests/env.sh
           python -m pytest tests/real_services.py --tb=short -rA
+      - name: Another program (Poppler) accepts the signatures, and notices a change
+        run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null && pdfsig -v
+          . tests/env.sh
+          SIGNET_KIT_DIR=/tmp/kit python -m pytest tests/acrobat_kit.py --tb=short -s
 
   kubernetes:
     runs-on: ubuntu-latest

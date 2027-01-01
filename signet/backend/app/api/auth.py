@@ -199,7 +199,7 @@ def _discover() -> dict[str, Any]:
 def _sso_failed(exc: AppError) -> RedirectResponse:
     """People see these answers in the address bar's page, so show the sign-in page instead."""
     log.warning("single sign-on failed", extra={"code": exc.code})
-    code = exc.code if exc.code in SSO_ERRORS else "sso"
+    code = exc.code if exc.code in SSO_ERRORS else "sso_unavailable" if exc.status == 502 else "sso"
     return RedirectResponse(f"/login?error={code}", 303)
 
 

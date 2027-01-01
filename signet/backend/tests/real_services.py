@@ -29,6 +29,7 @@ from tests.conftest import Org
 from tests.flow import Draft, Signer, code, ok, person, work
 from tests.test_journey import seal  # noqa: F401 - a fixture
 
+storage_backend = storage.backend  # tests replace it
 SERVICES = os.environ["SIGNET_TEST_SERVICES"]  # the folder that test_services.sh prepared
 
 
@@ -76,9 +77,9 @@ def stored_as_ciphertext_and_swept(draft):
 
 @pytest.fixture
 def fresh_backend():
-    storage.backend.cache_clear()
+    storage_backend.cache_clear()
     yield
-    storage.backend.cache_clear()
+    storage_backend.cache_clear()
 
 
 def test_s3(org, pdf, monkeypatch, fresh_backend):

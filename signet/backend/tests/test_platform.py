@@ -51,7 +51,7 @@ class Remote:
 def remote(monkeypatch):
     fake = Remote()
     monkeypatch.setattr(outbound, "request", fake)
-    monkeypatch.setattr(outbound, "resolve", lambda url, **_: "203.0.113.1")
+    monkeypatch.setattr(outbound, "resolve", lambda url, **_: ["203.0.113.1"])
     return fake
 
 

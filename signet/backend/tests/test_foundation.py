@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import threading
 from datetime import UTC, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -340,6 +342,37 @@ def test_a_failed_request_leaves_no_job_or_row(org):
 
 
 # ------------------------------------------------------------------ outbound requests
+
+
+def test_outbound_requests_try_the_next_address_and_explain_failures(monkeypatch):
+    """A host can have addresses that do not answer, for example IPv6 behind an IPv4-only way."""
+    sent = []
+
+    class Hello(BaseHTTPRequestHandler):
+        def do_GET(self):
+            sent.append(self.headers["Host"])
+            self.send_response(200)
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Hello)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://service.test:{server.server_port}/"
+    addresses = ["127.0.0.9", "::1", "127.0.0.1"]
+    monkeypatch.setattr(outbound, "resolve", lambda *a, **k: addresses)
+    try:
+        got = outbound.request("GET", url, trusted=True, schemes=("http",), timeout=2)
+        assert got.text == "ok" and sent == [f"service.test:{server.server_port}"]
+    finally:
+        server.shutdown()
+        server.server_close()
+    with pytest.raises(AppError) as failed:
+        outbound.request("GET", url, trusted=True, schemes=("http",), timeout=2)
+    assert failed.value.code == "outbound_failed" and failed.value.status == 502
 
 
 @pytest.mark.parametrize("url", [
