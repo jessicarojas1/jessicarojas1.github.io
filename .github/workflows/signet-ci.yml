@@ -123,7 +123,7 @@ jobs:
           mkdir /tmp/backups && chmod 777 /tmp/backups && chmod 644 /tmp/backup.crt
           docker run --rm --network host --read-only --tmpfs /tmp --user 10001:70 -v /tmp/backups:/backups -v /tmp/backup.crt:/backup.crt:ro \
             -e BACKUP_CERT=/backup.crt -e SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet signet-backup:ci backup.sh /backups
-          sudo ls /tmp/backups/signet-*/database.dump.cms
+          sudo bash -c 'ls /tmp/backups/signet-*/database.dump.cms'
       - run: docker logs signet
         if: failure()
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
