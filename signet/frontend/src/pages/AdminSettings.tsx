@@ -74,7 +74,7 @@ export function Emails() {
 
 // ------------------------------------------------------------------ signing rules
 
-interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; require_mfa: boolean; certificate_email_must_match: boolean; link_days: number; consent_text: string; reminders: Record<string, number | null> }
+interface Rules { external_signing: boolean; public_verification: boolean; template_four_eyes: boolean; allow_bulk_send: boolean; require_mfa: boolean; certificate_email_must_match: boolean; link_days: number; reminders: Record<string, number | null> }
 export function Policy() {
   const got = useQuery({ queryKey: ["admin-policy"], queryFn: () => api.get<Rules>("/admin/policy"), ...FORM });
   const client = useQueryClient();
@@ -82,12 +82,12 @@ export function Policy() {
   const num = (x?: string | null) => (x ? Number(x) : null);
   const SWITCHES: [keyof Rules, string, string][] = [["require_mfa", "Two-step sign-in for everyone with a password", "People without it have to set it up before they can continue. Single sign-on is not affected: require the second factor at your identity provider"], ["external_signing", "People outside the organization can sign", "Classifications can restrict this further"], ["public_verification", "Public verification page", "Anybody with a code can check a completed document. Contents and names are never shown."], ["template_four_eyes", "Somebody else approves templates", "The author of a template cannot publish it"], ["allow_bulk_send", "Bulk sending", "People with the permission can send a template to many recipients"], ["certificate_email_must_match", "Certificates must belong to the invited person", "A certificate that names another email address is refused. Without an address in the certificate, the evidence says so."]];
   return <Load from={got}>{(p) => <form key={got.dataUpdatedAt} onSubmit={(e) => { const v = formValues(e); void run(async () => {
-    await api.patch("/admin/policy", { ...Object.fromEntries(SWITCHES.map(([k]) => [k, v[k] === "on"])), link_days: Number(v.link_days), consent_text: v.consent_text, reminders: { every_days: num(v.every_days), before_days: num(v.before_days), escalate_after_days: num(v.escalate_after_days) } });
+    await api.patch("/admin/policy", { ...Object.fromEntries(SWITCHES.map(([k]) => [k, v[k] === "on"])), link_days: Number(v.link_days), reminders: { every_days: num(v.every_days), before_days: num(v.before_days), escalate_after_days: num(v.escalate_after_days) } });
     await client.invalidateQueries({ queryKey: ["admin-policy"] });
   }, "Rules saved."); }}>
     <div className="card"><header><h2>What is allowed</h2></header>{SWITCHES.map(([k, label, hint]) => <label key={k} className="check"><input type="checkbox" name={k} defaultChecked={Boolean(p[k])} /><span>{label}<span className="hint">{hint}</span></span></label>)}<Labelled label="Signing links work for … days"><input name="link_days" type="number" min={1} max={90} required defaultValue={p.link_days} /></Labelled></div>
     <div className="card"><header><h2>Reminders</h2></header><p className="muted small">Used when a workflow or document has no own schedule. Leave a value empty to turn it off.</p><div className="form-grid"><Labelled label="Remind every … days"><input name="every_days" type="number" min={1} max={365} defaultValue={p.reminders.every_days ?? ""} /></Labelled><Labelled label="Remind … days before the deadline"><input name="before_days" type="number" min={0} max={365} defaultValue={p.reminders.before_days ?? ""} /></Labelled><Labelled label="Escalate … days after the deadline"><input name="escalate_after_days" type="number" min={0} max={365} defaultValue={p.reminders.escalate_after_days ?? ""} /></Labelled></div></div>
-    <div className="card"><header><h2>Consent to electronic signing</h2></header><Labelled label="Text that everybody accepts before signing" hint="The accepted text is kept as evidence. Have your legal department review changes."><textarea name="consent_text" rows={8} minLength={40} maxLength={10000} required defaultValue={p.consent_text} /></Labelled></div>
+    <p className="muted">The consent text is under Compliance, Legal and privacy.</p>
     <Actions><button className="btn primary" disabled={busy}>Save rules</button></Actions></form>}</Load>;
 }
 

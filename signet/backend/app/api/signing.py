@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import base64
 import binascii
-import hashlib
 import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -31,7 +30,7 @@ from app.models import (
     User,
     WorkflowTask,
 )
-from app.services import audit, notify, scanning, sessions, signing, storage, values
+from app.services import audit, legal, notify, scanning, sessions, signing, storage, values
 from app.workflow.lifecycle import move
 
 from .deps import Db, client_ip, current_actor, rate_limit, recorded_ip
@@ -60,14 +59,15 @@ def _by_token(db: Db, request: Request, token: str) -> Recipient:
     return r
 
 
-def _external(r: Recipient, request: Request, method: str) -> Actor:
+def _external(db: Db, r: Recipient, request: Request, method: str) -> Actor:
+    device = request.headers.get("user-agent", "")[:300]
+    ip, device_kept = legal.origin(db, r.org_id, recorded_ip(request), device)
     return Actor(org_id=r.org_id, type="external", id=str(r.id), label=r.email, auth=method,
-                 ip=recorded_ip(request),
-                 user_agent=request.headers.get("user-agent", "")[:300])  # fmt: skip
+                 ip=ip, user_agent=device_kept)  # fmt: skip
 
 
 def _session(db: Db, r: Recipient, request: Request, method: str) -> dict[str, Any]:
-    audit.record(db, _external(r, request, method), "signer.authenticated", "document",
+    audit.record(db, _external(db, r, request, method), "signer.authenticated", "document",
                  r.document_id, recipient=r.email, method=method)  # fmt: skip
     token = sessions.encode("signer", str(r.id), SESSION_MINUTES, epoch=r.session_epoch,
                             method=method)  # fmt: skip
@@ -84,11 +84,13 @@ def branding(org: Organization) -> dict[str, Any]:
 def open_link(body: TokenBody, request: Request, db: Db) -> dict[str, Any]:
     """Start from an emailed link. The link alone reveals nothing about the document."""
     r = _by_token(db, request, body.token)
-    brand = branding(db.get_one(Organization, r.org_id))
+    org = db.get_one(Organization, r.org_id)
+    brand, privacy = branding(org), legal.privacy_text(org)
     if r.auth_method == "link":
-        return _session(db, r, request, "link") | {"branding": brand}
+        return _session(db, r, request, "link") | {"branding": brand, "privacy": privacy}
     name, _, domain = r.email.partition("@")
     return {"recipient_id": r.id, "session": None, "requires": r.auth_method, "branding": brand,
+            "privacy": privacy,
             "email_hint": f"{name[:1]}***@{domain}"}  # fmt: skip
 
 
@@ -105,7 +107,7 @@ def send_code(body: TokenBody, request: Request, db: Db) -> None:
     org, doc = db.get_one(Organization, r.org_id), db.get_one(Document, r.document_id)
     subject, text = notify.render(org, "otp", {"title": doc.title, "comment": code})
     notify.email(db, org, r.email, subject, text, dedupe=f"otp:{uuid.uuid4()}")
-    audit.record(db, _external(r, request, "link"), "signer.code_sent", "document", doc.id,
+    audit.record(db, _external(db, r, request, "link"), "signer.code_sent", "document", doc.id,
                  recipient=r.email)  # fmt: skip
 
 
@@ -123,7 +125,7 @@ def verify_code(body: CodeBody, request: Request, db: Db) -> dict[str, Any]:
             r.access_code_hash or "", keyed_digest(f"access:{r.id}", body.code)
         )
     if not good:
-        audit.record(db, _external(r, request, "link"), "signer.code_rejected", "document",
+        audit.record(db, _external(db, r, request, "link"), "signer.code_rejected", "document",
                      r.document_id, recipient=r.email)  # fmt: skip
         db.commit()
         raise invalid("code_invalid", "This code is wrong or has expired.")
@@ -147,7 +149,7 @@ def current_signer(recipient_id: uuid.UUID, request: Request, db: Db) -> signing
             raise sessions.unauthorized("This signing session has ended. Open the link again.")
         scope_to_org(db, r.org_id)
         rate_limit(f"signer:{r.id}", 240)
-        actor, method = _external(r, request, claims["method"]), claims["method"]
+        actor, method = _external(db, r, request, claims["method"]), claims["method"]
     else:
         actor = current_actor(request, db)
         if actor.type != "user":
@@ -183,7 +185,7 @@ def state(s: CurrentSigner, db: Db) -> dict[str, Any]:
             move(db, doc, "viewed", s.actor)
         audit.record(db, s.actor, "document.viewed", "document", doc.id, recipient=r.email)
         notify.emit(db, doc.org_id, "recipient.viewed", doc, recipient=r.email)
-    text = signing.consent_text(org)
+    text = legal.consent_text(org)
     assert doc.current_version is not None
     mine = [f for f in doc.fields if f.recipient_id == r.id and f.filled_at is None]
     now = values.utcnow()
@@ -205,8 +207,9 @@ def state(s: CurrentSigner, db: Db) -> dict[str, Any]:
         "known_values": {f.key: f.value for f in doc.fields if f.value is not None
                          and f.recipient_id == r.id},
         "attachments": [{"field_id": a.field_id, "filename": a.filename} for a in files],
-        "consent": {"text": text, "hash": hashlib.sha256(text.encode()).hexdigest(),
+        "consent": {"text": text, "hash": legal.fingerprint(text),
                     "given": r.consent_at is not None},
+        "privacy": legal.privacy_text(org),
         "can_delegate": r.user_id is not None and s.actor.can("signing.delegate"),
         "auth_method": s.auth_method, "branding": branding(org),
         "max_upload_mb": settings.max_upload_mb,
@@ -239,12 +242,29 @@ class ConsentBody(BaseModel):
 def consent(body: ConsentBody, s: CurrentSigner, db: Db) -> None:
     """Record agreement to the exact disclosure text that was shown."""
     doc = signing.lock(db, s.recipient.document_id)
-    text = signing.consent_text(db.get_one(Organization, doc.org_id))
-    if body.hash != hashlib.sha256(text.encode()).hexdigest():
+    org = db.get_one(Organization, doc.org_id)
+    text, notice = legal.consent_text(org), legal.privacy_text(org)
+    if body.hash != legal.fingerprint(text):
         raise conflict("disclosure_changed", "The disclosure changed. Read it again.")
+    legal.keep(db, org, "consent", text)
+    privacy = legal.keep(db, org, "privacy", notice) if notice else None
     s.recipient.consent_at, s.recipient.consent_hash = datetime.now(UTC), body.hash
     audit.record(db, s.actor, "signer.consented", "document", doc.id, disclosure_sha256=body.hash,
-                 recipient=s.recipient.email)  # fmt: skip
+                 privacy_sha256=privacy, recipient=s.recipient.email)  # fmt: skip
+
+
+class LegalRequest(BaseModel):
+    kind: Literal["withdraw_consent", "paper_copy"]
+    note: str = Field("", max_length=1000)
+
+
+@router.post("/{recipient_id}/legal-request", status_code=204)
+def legal_request(body: LegalRequest, s: CurrentSigner, db: Db) -> None:
+    """Withdraw the agreement before signing, or ask the sender for a paper copy."""
+    rate_limit(f"legal:{s.recipient.id}", 5, 3600)
+    doc = (signing.lock(db, s.recipient.document_id) if body.kind == "withdraw_consent"
+           else db.get_one(Document, s.recipient.document_id))  # fmt: skip
+    signing.legal_request(db, doc, s, body.kind, body.note.strip())
 
 
 @router.post("/{recipient_id}/attachments", status_code=201)

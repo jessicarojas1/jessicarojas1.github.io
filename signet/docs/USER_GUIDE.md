@@ -28,6 +28,11 @@ People outside the organization do the same through the link in their email. The
 that Signet sends them, or one that the sender gave them another way. A forwarded link does not include
 that code.
 
+### Paper, or no consent
+
+You can ask for a paper copy or decline before you open the document. While signing, *Other options* also lets you withdraw
+your consent. The sender is told. You can agree again later.
+
 ### Certificate signature
 
 If the sender asks for a certificate signature, choose your `.p12` or `.pfx` file and enter its password.
@@ -50,6 +55,9 @@ and buttons to remind, recall, cancel or correct an address.
 
 After a recall or a request for changes, edit the document and send it again. Everybody signs again.
 A completed document never changes. Send a new one to correct something.
+
+Signet asks you to confirm when the title or type suggests a document that may need paper, such as a will. Your administrator
+can also block such documents.
 
 ### Kinds of fields
 

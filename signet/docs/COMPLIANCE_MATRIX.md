@@ -35,8 +35,8 @@ CMMC Level 2 uses the requirements of NIST SP 800-171.
 
 | Regulation | Signet | You |
 |---|---|---|
-| **ESIGN, UETA** | Consent before signing, recorded intent, link between signature and document, copies for everyone, records that can be reproduced | Consumer disclosures, paper option, documents that are excluded from electronic signing |
-| **GDPR** | Access limits, retention, disposal, optional recording of addresses, no transfers of its own | Legal basis, processor contracts, place of hosting, requests by individuals. History of disposed documents keeps names |
+| **ESIGN, UETA** | Consent before signing with the exact wording kept, withdrawal, requests for paper, warnings or blocks for excluded kinds of documents, recorded intent, link between signature and document, copies for everyone, records that can be reproduced | Approve the wording, send the paper copies, decide which documents are excluded |
+| **GDPR** | Access limits, retention, disposal, privacy notice, full, shortened or no addresses, export about a person, no transfers of its own | Legal basis, processor contracts, place of hosting, answering requests by individuals. Evidence and history keep names and cannot be erased for one person |
 | **DFARS 252.204-7012** | Logs for investigations. CUI is off by default | FedRAMP Moderate or equivalent hosting, 72-hour reporting, preserved images |
 | **Records retention** | Periods, legal holds, disposal by authorized people, evidence | The schedule |
 

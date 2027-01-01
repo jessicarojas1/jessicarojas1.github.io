@@ -281,12 +281,13 @@ GCC = {"cloud": "gcc_high", "tenant_id": "tenant-1", "client_id": "client-1"}
 
 
 def test_audit_events_reach_the_siem_in_order(org, remote):
-    enable(org, "siem", {"url": "https://siem.example/in"})
+    host = f"siem-{org.tag}.example"  # exports run for the organizations of other tests too
+    enable(org, "siem", {"url": f"https://{host}/in"})
     org.user().get("/me")
     ok(org.admin.patch("/admin/settings", json={"name": "Renamed"}))
     scheduler.tick()
     work()
-    calls = remote.to("siem.example")
+    calls = remote.to(host)
     events = [json.loads(line) for c in calls for line in c[2]["content"].splitlines()]
     seqs = [e["seq"] for e in events]
     assert seqs == list(range(seqs[0], seqs[0] + len(seqs))) and events[-1]["hash"]
@@ -298,7 +299,7 @@ def test_audit_events_reach_the_siem_in_order(org, remote):
     remote.status, before = 200, len(remote.calls)
     scheduler.tick(datetime.now(UTC) + timedelta(minutes=2))
     work()
-    again = [json.loads(line)["seq"] for c in remote.calls[before:]
+    again = [json.loads(line)["seq"] for c in remote.calls[before:] if host in c[1]
              for line in c[2]["content"].splitlines()]  # fmt: skip
     assert again[0] == seqs[-1] + 1, "events of the failed delivery are sent again"
 

@@ -32,6 +32,7 @@ from app.workflow.engine import day
 from .deps import CurrentActor, Db, requires, scoped
 from .documents import detail
 from .idempotency import IdempotentRoute
+from .sending import send_mode
 
 router = APIRouter(
     prefix="/api/v1", tags=["templates"], dependencies=[Depends(scoped("templates"))],
@@ -202,6 +203,7 @@ class UseBody(BaseModel):
     people: dict[str, templates.Person] = Field(default_factory=dict, max_length=100)
     values: dict[str, str] = Field(default_factory=dict, max_length=500)
     send: bool = False
+    confirm_legal: bool = Field(False, description="Electronic signing is allowed for this type")
 
 
 @router.post("/templates/{item_id}/use", status_code=201)
@@ -211,7 +213,7 @@ def use(item_id: uuid.UUID, body: UseBody, actor: can("template.view"), db: Db) 
         doc = templates.instantiate(db, actor, version, title=body.title, people=body.people,
                                     data=body.values, partial=not body.send)  # fmt: skip
         if body.send:
-            signing.send(db, doc, actor)
+            signing.send(db, doc, actor, send_mode(actor, body.confirm_legal))
     return detail(doc, "manage")
 
 

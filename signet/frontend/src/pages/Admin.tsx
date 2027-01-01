@@ -6,12 +6,13 @@ import { Page } from "../ui";
 import { Access } from "./Access";
 import { ApiAccess, Certificates, Integrations, Webhooks } from "./AdminConnections";
 import { AccessReview, Audit, Classifications, Disposition, Holds, Retention } from "./AdminCompliance";
+import { LegalPage } from "./AdminLegal";
 import { Emails, Health, Holidays, Policy, Settings, StructurePage } from "./AdminSettings";
 
 type Section = [path: string, label: string, permissions: string[], page: ReactNode];
 const GROUPS: [string, Section[]][] = [
   ["People", [["people", "People and permissions", ["user.view", "user.manage", "user.roles"], <Access />], ["structure", "Departments and groups", ["user.structure"], <StructurePage />], ["review", "Access review", ["user.review"], <AccessReview />]]],
-  ["Compliance", [["audit", "Audit log", ["compliance.audit_view"], <Audit />], ["classifications", "Classifications", ["compliance.classifications"], <Classifications />], ["retention", "Retention", ["compliance.retention"], <Retention />], ["holds", "Legal holds", ["compliance.holds"], <Holds />], ["disposition", "Disposition", ["compliance.dispose"], <Disposition />]]],
+  ["Compliance", [["audit", "Audit log", ["compliance.audit_view"], <Audit />], ["classifications", "Classifications", ["compliance.classifications"], <Classifications />], ["retention", "Retention", ["compliance.retention"], <Retention />], ["legal", "Legal and privacy", ["compliance.legal", "compliance.privacy"], <LegalPage />], ["holds", "Legal holds", ["compliance.holds"], <Holds />], ["disposition", "Disposition", ["compliance.dispose"], <Disposition />]]],
   ["Security", [["policy", "Signing rules", ["security.settings"], <Policy />], ["certificates", "Certificates", ["security.certificates"], <Certificates />], ["api", "API access", ["security.api"], <ApiAccess />], ["webhooks", "Webhooks", ["security.api"], <Webhooks />]]],
   ["System", [["settings", "Settings and branding", ["system.settings"], <Settings />], ["emails", "Email texts", ["system.settings"], <Emails />], ["holidays", "Holidays", ["system.settings"], <Holidays />], ["integrations", "Integrations", ["system.integrations"], <Integrations />], ["health", "Health and jobs", ["system.health", "system.jobs"], <Health />]]],
 ];

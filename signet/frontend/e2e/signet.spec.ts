@@ -148,6 +148,44 @@ test("every page passes the accessibility rules on a desktop and a phone", async
   }
 });
 
+test("legal texts, document rules and signer data are managed by an administrator", async ({ page }) => {
+  await second(page);
+  await page.goto("/admin/legal");
+  await expect(page.getByText("No legal review is recorded.")).toBeVisible();
+  await page.getByLabel("Contact for legal and privacy questions").fill("legal@signet.test");
+  await page.getByRole("button", { name: "Start from the draft" }).click();
+  await page.getByRole("button", { name: "Save texts" }).click();
+  await expect(page.getByText("Texts saved.")).toBeVisible();
+  await page.getByText("What signers see now: privacy").click();
+  await expect(page.getByRole("region", { name: "What signers see now: privacy" })).toContainText("Contact legal@signet.test");
+  await page.getByRole("button", { name: "Record a review" }).click();
+  await accessible(page, "record a review");
+  await page.getByLabel("Who reviewed it?").fill("Lee Lawyer");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText(/^Reviewed by/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Kinds of documents" }).click();
+  await accessible(page, "document rules");
+  await page.getByRole("button", { name: "Add rule" }).click();
+  await accessible(page, "add rule");
+  await page.getByLabel("Name", { exact: true }).fill("Board minutes");
+  await page.getByLabel(/^Words or phrases/).fill("board minutes");
+  await page.getByRole("button", { name: "Save rule" }).click();
+  await expect(page.getByRole("cell", { name: "board minutes", exact: true })).toBeVisible();
+  await expect(page.getByText("changed after the last review")).toBeVisible();
+  for (const name of ["Signer data", "Earlier texts", "Requests about a person"]) {
+    await page.getByRole("button", { name }).click();
+    await expect(page.locator(".skeleton")).toHaveCount(0);
+    await accessible(page, name);
+  }
+  await page.getByLabel("Email address").fill(SIGNER);
+  await page.getByLabel("Reason").fill("Request 1");
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Create file" }).click();
+  const got = JSON.parse(readFileSync(await (await file).path(), "utf8")) as { taken_part_in: unknown[] };
+  expect(got.taken_part_in).toHaveLength(1);
+});
+
 test("the metrics need their token", async ({ request }) => {
   expect((await request.get("/metrics")).status()).not.toBe(200);
   const got = await request.get("/metrics", { headers: { Authorization: "Bearer browser-tests-metrics-token" } });

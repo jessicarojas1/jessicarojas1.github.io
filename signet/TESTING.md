@@ -4,14 +4,14 @@
 
 | What | Where | When (UTC) | Result |
 |---|---|---|---|
-| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 221 passed, none skipped |
-| Backend tests | macOS | 2027-01-01 | 220 passed, 1 skipped (needs Linux) |
+| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 242 passed, none skipped |
+| Backend tests | macOS | 2027-01-01 | 241 passed, 1 skipped (needs Linux) |
 | Linter; migrations, models and `schema.sql` agree | GitHub Actions | 2027-01-01 | Passed |
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
 | Image build, start in production mode, metrics with two web processes, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
 | Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | 2027-01-01 | Passed: no high or critical vulnerability that has a fix. Those without a fix are not reported by this check |
-| Browser tests, 5 stories in Chromium, Firefox and WebKit | GitHub Actions; Chromium and WebKit also on macOS | 2027-01-01 | Passed |
+| Browser tests, 6 stories in Chromium, Firefox and WebKit | GitHub Actions; Chromium and WebKit also on macOS | 2027-01-01 | Passed |
 | Real services, 6 tests; signatures checked by Poppler, 5 tests | GitHub Actions | 2027-01-01 | Passed |
 | Kubernetes manifest on a kind cluster | GitHub Actions | 2027-01-01 | Passed |
 | Restore drill | macOS | 2027-01-01 | Passed, 51 tables |

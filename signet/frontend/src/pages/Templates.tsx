@@ -5,6 +5,7 @@ import { api, download } from "../api";
 import { TYPES } from "../fields";
 import { date, dateTime, localZone, words } from "../format";
 import { useMe, useSession } from "../session";
+import { useLegalSend } from "../legal";
 import type { Doc, Role, Template } from "../types";
 import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, useAction, useFeedback, Wide } from "../ui";
 import { Viewer } from "../Viewer";
@@ -98,12 +99,13 @@ function UseTemplate({ t, onClose }: { t: Template; onClose: () => void }) {
   const [busy, run] = useAction();
   const fields = t.published!.fields.filter((f) => (TYPES[f.type]?.input && !["attachment", "checkbox", "radio"].includes(f.type)) || f.type === "readonly");
   const key = useMemo(() => [crypto.randomUUID(), crypto.randomUUID()], []);
+  const legalSend = useLegalSend();
   return (
     <Modal title={`Use “${t.name}”`} onClose={onClose}><form onSubmit={(e) => {
       const send = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "send";
       const v = formValues(e);
       void run(async () => {
-        const d = await api.once<Doc>(`/templates/${t.id}/use`, key[send ? 1 : 0]!, { title: v.title, people: complete(people), values: Object.fromEntries(fields.filter((f) => v[`f:${f.key}`]).map((f) => [f.key, v[`f:${f.key}`]])), send });
+        const d = await legalSend((confirmed) => api.once<Doc>(`/templates/${t.id}/use`, key[send ? 1 : 0]! + (confirmed ? "-confirmed" : ""), { confirm_legal: confirmed, title: v.title, people: complete(people), values: Object.fromEntries(fields.filter((f) => v[`f:${f.key}`]).map((f) => [f.key, v[`f:${f.key}`]])), send }));
         await client.invalidateQueries();
         go(send ? `/documents/${d.id}` : `/documents/${d.id}/prepare`);
       }, send ? "Document sent." : undefined);

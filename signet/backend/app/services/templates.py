@@ -282,7 +282,7 @@ def _from_row(db: Session, actor: Actor, version: TemplateVersion, batch: SendBa
     given = {k[6:]: v for k, v in d.items() if k.startswith("field:") and v}
     doc = instantiate(db, actor, version, title=d.get("title") or f"{batch.name}: {first}",
                       people=people, data=given, batch_id=batch.id)  # fmt: skip
-    signing.send(db, doc, actor)
+    signing.send(db, doc, actor, "unattended")
     return doc
 
 
@@ -313,7 +313,7 @@ def run_recurrence(db: Session, job: Job) -> None:
             people = {k: Person.model_validate(v) for k, v in r.recipients.items()}
             doc = instantiate(db, actor, version, people=people,
                               title=f"{r.name} {datetime.now(UTC):%Y-%m-%d}")  # fmt: skip
-            signing.send(db, doc, actor)
+            signing.send(db, doc, actor, "unattended")
         r.last_error = None
     except AppError as exc:
         r.last_error = exc.message

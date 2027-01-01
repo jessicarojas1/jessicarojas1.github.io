@@ -514,6 +514,21 @@ class SignatureProfile(Tenant, Base):
     blob: Mapped[Blob] = relationship()
 
 
+class Disclosure(Id, Base):
+    """The exact wording of a consent or privacy text. Evidence names it by its hash."""
+
+    __tablename__ = "disclosures"
+    __table_args__ = (
+        UniqueConstraint("org_id", "kind", "sha256"),
+        one_of("kind", "consent", "privacy"),
+    )
+    org_id: Mapped[uuid.UUID] = fk("organizations.id")
+    kind: Mapped[str]
+    sha256: Mapped[str]
+    text: Mapped[str]
+    created_at: Mapped[datetime]
+
+
 class SignatureEvent(Id, Base):
     """Evidence of one completed signing or approval. Never updated (database trigger)."""
 
@@ -886,4 +901,4 @@ class IdempotencyKey(Base):
 # Recipients that no longer take part. They stay for the history of earlier rounds.
 GONE = ("delegated", "removed")
 NOT_TENANT = {"organizations", "login_states", "rate_counters", "jobs"}
-IMMUTABLE = ("audit_events", "signature_events")
+IMMUTABLE = ("audit_events", "signature_events", "disclosures")

@@ -8,6 +8,7 @@ import { UserError, ApiError, api } from "../api";
 import { words } from "../format";
 import { TYPES, freeKey, newField, place, snap, uid } from "../fields";
 import type { Draft } from "../fields";
+import { useLegalSend } from "../legal";
 import { PdfPage, usePdf, useWidth } from "../pdf";
 import { useSession } from "../session";
 import type { Doc, Field, Logic, PageSize, Recipient, Workflow } from "../types";
@@ -471,6 +472,7 @@ function Send({ doc, people, setPeople, fields, flush, onDirty }: { doc: Doc; pe
   const [busy, run] = useAction();
   const structure = useStructure();
   const key = useRef(crypto.randomUUID());
+  const legalSend = useLegalSend();
   const workflows = useQuery({ queryKey: ["workflows"], queryFn: () => api.get<Workflow[]>("/workflows"), enabled: can("workflow.view") });
   const [params] = useSearchParams();
   const [templating, setTemplating] = useState<Doc | null>(null);
@@ -494,7 +496,7 @@ function Send({ doc, people, setPeople, fields, flush, onDirty }: { doc: Doc; pe
   const loose = fields.filter((f) => !f.recipient_id && !["readonly", "stamp"].includes(f.type));
   return (
     <>
-    <form ref={form} className="split" onChange={() => onDirty(true)} onSubmit={(e) => { e.preventDefault(); void run(async () => { await save(form.current!); await api.once(`/documents/${doc.id}/send`, key.current); await client.invalidateQueries(); go(`/documents/${doc.id}`); }, "Document sent."); }}>
+    <form ref={form} className="split" onChange={() => onDirty(true)} onSubmit={(e) => { e.preventDefault(); void run(async () => { await save(form.current!); await legalSend((confirmed) => api.once(`/documents/${doc.id}/send`, confirmed ? `${key.current}-confirmed` : key.current, { confirm_legal: confirmed })); await client.invalidateQueries(); go(`/documents/${doc.id}`); }, "Document sent."); }}>
       <div className="card"><header><h2>Details</h2></header><div className="form-grid">
         <Labelled wide label="Title"><input name="title" defaultValue={doc.title} required maxLength={300} /></Labelled>
         <Labelled wide label="Message to recipients"><textarea name="message" rows={4} maxLength={4000} defaultValue={doc.message ?? ""} /></Labelled>

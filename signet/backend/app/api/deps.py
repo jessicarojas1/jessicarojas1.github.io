@@ -17,7 +17,7 @@ from app.core.crypto import digest
 from app.core.db import get_db, scope_to_org, system_session
 from app.core.errors import AppError, forbidden
 from app.models import ApiCredential, RateCounter, User
-from app.services import access, mfa, sessions
+from app.services import access, legal, mfa, sessions
 
 Db = Annotated[Session, Depends(get_db, scope="function")]
 
@@ -82,6 +82,7 @@ def current_actor(request: Request, db: Db) -> Actor:
         actor = access.actor_for(db, user, auth=row.auth_method, session_id=row.id, **info)
         rate_limit(f"user:{user.id}", settings.rate_limit_per_minute)
     scope_to_org(db, actor.org_id)
+    actor.ip, actor.user_agent = legal.origin(db, actor.org_id, actor.ip, actor.user_agent)
     return actor
 
 

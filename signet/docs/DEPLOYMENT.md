@@ -65,7 +65,7 @@ An environment variable wins over a file.
 | `SIGNET_ENVIRONMENT` | `production` | `development` and `test` relax the checks |
 | `SIGNET_PREVIOUS_MASTER_KEYS` | | Older keys, comma separated |
 | `SIGNET_TRUSTED_PROXIES` | `0` | Number of proxies that add to `X-Forwarded-For` |
-| `SIGNET_RECORD_IP` | `true` | Store addresses in evidence and audit log |
+| `SIGNET_RECORD_IP` | `true` | Store addresses in evidence and audit log. `false` overrides the setting of every organization |
 | `SIGNET_DB_POOL_SIZE` | `10` | Connections per process |
 | `WEB_WORKERS`, `PORT` | `2`, `8000` | Web processes and port of the container |
 | `SIGNET_WORKER_THREADS` | `4` | Background jobs at a time, per worker. Each needs a database connection, and a PDF process while it seals |
@@ -198,7 +198,8 @@ Not applicable, for the same reason. PDF processing uses the CPU only.
 - [ ] Containers run without root, with a read-only file system, as the files provide
 - [ ] Malware scanning is on, or its absence is accepted
 - [ ] Image scanned; packages without known critical vulnerabilities
-- [ ] Classifications, outside signing, consent text and retention match your policy
+- [ ] Classifications, outside signing and retention match your policy
+- [ ] A lawyer checked consent text, privacy notice and document rules, and the review is recorded
 
 ### Resilience & operations
 

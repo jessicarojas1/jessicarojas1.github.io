@@ -16,7 +16,7 @@ GROUPS = {
         "classifications", "attachments", "favorites", "saved_views",
     ],
     "Signing": [
-        "recipients", "signature_profiles", "signature_events", "digital_sign_sessions",
+        "recipients", "signature_profiles", "signature_events", "disclosures", "digital_sign_sessions",
         "trusted_certificates", "field_values",
     ],
 }  # fmt: skip

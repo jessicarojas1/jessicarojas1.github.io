@@ -45,6 +45,7 @@ from . import (
     documents,
     integrations,
     jobs,
+    legal,
     notify,
     storage,
     trust,
@@ -52,15 +53,7 @@ from . import (
 )
 from .branding import uploaded_logo
 
-DEFAULT_CONSENT = (
-    "I agree to use electronic records and signatures for this document. I can open and keep a "
-    "copy of it. I can decline and ask the sender for a paper copy instead."
-)
 DIGITAL_MINUTES = 15
-
-
-def consent_text(org: Organization) -> str:
-    return org.settings.get("consent_text") or DEFAULT_CONSENT
 
 
 def pdf_name(field: DocumentField) -> str:
@@ -172,10 +165,12 @@ def _match_workflow(doc: Document, graph: Graph) -> None:
                                                    "sign in this workflow.")  # fmt: skip
 
 
-def send(db: Session, doc: Document, actor: Actor) -> None:
+def send(db: Session, doc: Document, actor: Actor, mode: legal.Mode = "ask") -> None:
     """Freeze the prepared document and start its workflow. The caller holds the lock."""
     actor.require("document.send")
     documents.require_editable(doc)
+    org = db.get_one(Organization, doc.org_id)
+    warned = legal.check_type(org, doc, mode)
     now = values.utcnow()
     graph = graph_for(db, doc)
     engine.resolve_participants(db, doc, graph)
@@ -194,28 +189,29 @@ def send(db: Session, doc: Document, actor: Actor) -> None:
         raise invalid("workflow_invalid", problems[0]["message"], problems)
     version = doc.current_version
     assert version is not None
-    if doc.fields:
-        org = db.get_one(Organization, doc.org_id)
-        if not version.signatures:
-            items = [as_pdf_field(doc, f) for f in doc.fields]
-            _, data = sandbox.run("prepare", storage.load(version.blob), fields=items,
-                                  title=doc.title, want_output=True)  # fmt: skip
+    if doc.fields and not version.signatures:
+        items = [as_pdf_field(doc, f) for f in doc.fields]
+        _, data = sandbox.run("prepare", storage.load(version.blob), fields=items,
+                              title=doc.title, want_output=True)  # fmt: skip
+        assert data is not None
+        fixed = [f for f in doc.fields if f.recipient_id is None]
+        filled = []
+        for f in fixed:
+            f.value = f.config.get("default") or (
+                f"{org.name} {now:%Y-%m-%d}" if f.type == "stamp" else None
+            )
+            f.filled_at = now
+            filled.append(as_pdf_field(doc, f, value=f.value, image=_stamp(org, f)))
+        if filled:
+            _, data = sandbox.run("fill", data, fields=filled, want_output=True)
             assert data is not None
-            fixed = [f for f in doc.fields if f.recipient_id is None]
-            filled = []
-            for f in fixed:
-                f.value = f.config.get("default") or (
-                    f"{org.name} {now:%Y-%m-%d}" if f.type == "stamp" else None
-                )
-                f.filled_at = now
-                filled.append(as_pdf_field(doc, f, value=f.value, image=_stamp(org, f)))
-            if filled:
-                _, data = sandbox.run("fill", data, fields=filled, want_output=True)
-                assert data is not None
-            documents.add_version(db, doc, data, "prepared", actor, pages=version.pages,
-                                  note="Prepared for signing")  # fmt: skip
+        documents.add_version(db, doc, data, "prepared", actor, pages=version.pages,
+                              note="Prepared for signing")  # fmt: skip
     doc.sent_at = doc.sent_at or now
     move(db, doc, "sent", actor)
+    if warned:
+        audit.record(db, actor, "document.legal_warning", "document", doc.id,
+                     rules=[w["name"] for w in warned], confirmed=mode == "confirmed")  # fmt: skip
     for r in doc.recipients:
         if r.action in ("cc", "observe"):
             r.status = "active"
@@ -443,6 +439,29 @@ def refuse(db: Session, doc: Document, s: Signer, action: str, comment: str,
     _finish(db, doc, s, task, action, None, sub, sha, sha, now, outcome=DECISIONS[action])
 
 
+def legal_request(db: Session, doc: Document, s: Signer, kind: str, note: str) -> None:
+    """Withdraw consent, or ask for paper. The owner is told and decides how to go on."""
+    r = s.recipient
+    if kind == "withdraw_consent":
+        open_task(db, r)
+        if r.consent_at is None:
+            raise conflict("no_consent", "You have not agreed to sign electronically.")
+        r.consent_at = r.consent_hash = None
+        started = db.scalars(
+            select(DigitalSignSession).where(
+                DigitalSignSession.recipient_id == r.id, DigitalSignSession.used_at.is_(None)
+            )
+        )
+        for row in started:
+            row.expires_at = values.utcnow() - timedelta(seconds=1)
+        action, text = "signer.consent_withdrawn", "withdrew their consent to sign electronically."
+    else:
+        action, text = "signer.paper_requested", "asks for a paper copy."
+    audit.record(db, s.actor, action, "document", doc.id, recipient=r.email, comment=note)
+    notify.to_user(db, doc.owner, "attention", doc, dedupe=f"legal:{uuid.uuid4()}",
+                   comment=f"{r.name} ({r.email}) {text} {note}".strip())  # fmt: skip
+
+
 def is_mandated(db: Session, doc: Document, r: Recipient) -> bool:
     """True when the workflow, and not the sender, chose this person."""
     graph = Engine.load(db, doc, system_actor(doc.org_id)).graph
@@ -574,6 +593,8 @@ def digital_complete(
     now = values.utcnow()
     if row is None or row.recipient_id != s.recipient.id or row.used_at or row.expires_at < now:
         raise conflict("session_expired", "This signing session has ended. Start again.")
+    if s.recipient.consent_at is None:
+        raise conflict("consent_required", "Agree to sign electronically first.")
     base = doc.current_version
     assert base is not None
     if row.base_version_id != base.id:

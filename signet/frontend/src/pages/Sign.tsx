@@ -9,6 +9,7 @@ import { CertificateProblem, fromBase64, openIdentity } from "../certificate";
 import type { Identity } from "../certificate";
 import { TYPES } from "../fields";
 import { dateTime, due, localZone, words } from "../format";
+import { PrivacyNotice, useLegalRequest } from "../legal";
 import { PdfPage, usePdf, useWidth } from "../pdf";
 import { isRequired, isVisible } from "../rules";
 import { Logo, applyBranding, useSession } from "../session";
@@ -24,9 +25,9 @@ interface State {
   recipient: { id: string; name: string; email: string; action: string; status: string; external: boolean };
   document: { id: string; title: string; message: string | null; status: string; sender: string; pages: PageSize[]; sha256: string; completed: boolean; finalizing: boolean; can_download: boolean };
   task: { id: string; kind: string; due_at: string | null } | null; fields: SignField[]; attachments: { field_id: string; filename: string }[];
-  consent: { text: string; hash: string; given: boolean }; can_delegate: boolean; auth_method: string; max_upload_mb: number; branding: Branding;
+  consent: { text: string; hash: string; given: boolean }; privacy: string | null; can_delegate: boolean; auth_method: string; max_upload_mb: number; branding: Branding;
 }
-interface Opened { recipient_id: string; session: string | null; requires: string | null; branding: Branding; email_hint?: string }
+interface Opened { recipient_id: string; session: string | null; requires: string | null; branding: Branding; privacy?: string | null; email_hint?: string }
 const VERB: Record<string, string> = { signature: "Sign", approval: "Approve", review: "Mark as reviewed", acknowledge: "Acknowledge" };
 const DONE: Record<string, string> = { sign: "signed", approve: "approved", review: "reviewed", acknowledge: "acknowledged" };
 
@@ -74,6 +75,7 @@ export function OpenLink() {
           {otp && <button type="button" className="btn quiet" disabled={busy} onClick={() => void act(async () => { await api.post("/signing/code", { token }); setCode(""); setSent((n) => n + 1); })}>Send a new code</button>}{sent > 1 && !error && <p role="status" className="muted">We sent a new code. Older codes no longer work.</p>}
         </form>
       )}
+      {opened && <PrivacyNotice text={opened.privacy} />}
     </div></main>
   );
 }
@@ -105,6 +107,13 @@ function Signing({ id, auth, onExpired }: { id: string; auth: Auth; onExpired: (
 }
 
 function Consent({ s, auth, onDone }: { s: State; auth: Auth; onDone: () => Promise<unknown> }) {
+  const { ask } = useFeedback();
+  const request = useLegalRequest(s.recipient.id, auth);
+  const no = ["signature", "acknowledge"].includes(s.task!.kind) ? "decline" : "reject";
+  const refuse = async () => {
+    const done = await ask({ title: no === "decline" ? "Decline this document?" : "Reject this document?", text: `${s.document.sender} and the history of the document show your reason.`, reason: "Reason", action: no === "decline" ? "Decline" : "Reject", danger: true, work: (comment) => api.post(`/signing/${s.recipient.id}/refuse`, { action: no, comment, timezone: localZone() }, auth) });
+    if (done !== null) void run(onDone);
+  };
   const [agreed, setAgreed] = useState(false);
   const [busy, run] = useAction();
   return (
@@ -114,7 +123,9 @@ function Consent({ s, auth, onDone }: { s: State; auth: Auth; onDone: () => Prom
       {s.document.message && <blockquote className="prose">{s.document.message}</blockquote>}
       <div className="stack"><h2>Electronic signature disclosure</h2><div className="disclosure prose" tabIndex={0}>{s.consent.text}</div>
         <Check label="I have read this and agree" checked={agreed} onChange={setAgreed} />
-        <button className="btn primary" disabled={!agreed || busy} onClick={() => void run(async () => { await api.post(`/signing/${s.recipient.id}/consent`, { hash: s.consent.hash }, auth); await onDone(); })}>Open the document</button></div>
+        <button className="btn primary" disabled={!agreed || busy} onClick={() => void run(async () => { await api.post(`/signing/${s.recipient.id}/consent`, { hash: s.consent.hash }, auth); await onDone(); })}>Open the document</button>
+        <div className="row"><button className="btn quiet" disabled={busy} onClick={() => void request("paper_copy")}>Ask for a paper copy</button><button className="btn quiet" disabled={busy} onClick={() => void refuse()}>{no === "decline" ? "Decline" : "Reject"}</button></div>
+        <PrivacyNotice text={s.privacy} /></div>
     </div></main>
   );
 }
@@ -199,13 +210,14 @@ function Act({ s, auth, reload }: { s: State; auth: Auth; reload: () => Promise<
   const submit = (comment: string | null) => run(async () => { try { await api.post(`/signing/${id}/complete`, body(comment), auth); } catch (e) { return void (await failed(e)); } ok(`You ${DONE[s.recipient.action] ?? "completed"} the document.`); await finished(); });
   const refusals = ({ signature: ["decline", "request_changes", "return"], approval: ["reject", "request_changes", "return"], review: ["reject", "request_changes", "return"], acknowledge: ["decline"] } as Record<string, string[]>)[kind] ?? [];
   const NAMES: Record<string, string> = { decline: "Decline", reject: "Reject", request_changes: "Request changes", return: "Return to the previous step" };
+  const request = useLegalRequest(id, auth);
   const next = missing[0];
   const done = needed.length - missing.length;
   return (
     <div className="signing">
       <header className="topbar"><HomeLogo s={s} auth={auth} /><strong className="doc-title hide-sm">{doc.title}</strong>
         <div className="row right"><Popover className="btn" button={<>Other options<ChevronDown size={16} aria-hidden /></>}>
-          {(close) => <div onClick={close}>{refusals.map((r) => <button key={r} className="item" onClick={() => setRefusing(r)}>{NAMES[r]}</button>)}{s.can_delegate && <button className="item" onClick={() => setDialog("delegate")}>Delegate to a colleague</button>}{doc.can_download && <button className="item" onClick={() => void run(() => download(`/signing/${id}/content?download=true`, auth))}>Download a copy</button>}</div>}</Popover></div></header>
+          {(close) => <div onClick={close}>{refusals.map((r) => <button key={r} className="item" onClick={() => setRefusing(r)}>{NAMES[r]}</button>)}{s.can_delegate && <button className="item" onClick={() => setDialog("delegate")}>Delegate to a colleague</button>}{doc.can_download && <button className="item" onClick={() => void run(() => download(`/signing/${id}/content?download=true`, auth))}>Download a copy</button>}<button className="item" onClick={() => void request("paper_copy")}>Ask for a paper copy</button><button className="item" onClick={() => void request("withdraw_consent").then((done) => { if (done) void reload(); })}>Withdraw consent</button></div>}</Popover></div></header>
       <main className="signing-body" ref={area}>
         <h1 className="sr-only">{doc.title}</h1>
         {error ? <p className="notice bad" role="alert">{message(error)}</p> : room > 0 && doc.pages.map((p, i) => {

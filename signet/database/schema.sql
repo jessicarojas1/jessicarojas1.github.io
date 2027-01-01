@@ -109,6 +109,19 @@ CREATE TABLE IF NOT EXISTS classifications (
 	CONSTRAINT fk_classifications_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
 );
 
+CREATE TABLE IF NOT EXISTS disclosures (
+	org_id UUID NOT NULL,
+	kind TEXT NOT NULL,
+	sha256 TEXT NOT NULL,
+	text TEXT NOT NULL,
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+	id UUID DEFAULT gen_random_uuid() NOT NULL,
+	CONSTRAINT pk_disclosures PRIMARY KEY (id),
+	CONSTRAINT uq_disclosures_org_id_kind_sha256 UNIQUE (org_id, kind, sha256),
+	CONSTRAINT ck_disclosures_kind CHECK (kind IN ('consent', 'privacy')),
+	CONSTRAINT fk_disclosures_org_id FOREIGN KEY(org_id) REFERENCES organizations (id) ON DELETE RESTRICT
+);
+
 CREATE TABLE IF NOT EXISTS holidays (
 	day DATE NOT NULL,
 	name TEXT NOT NULL,
@@ -958,6 +971,7 @@ CREATE INDEX IF NOT EXISTS ix_audit_events_target ON audit_events (org_id, targe
 CREATE INDEX IF NOT EXISTS ix_blobs_org_id ON blobs (org_id);
 CREATE INDEX IF NOT EXISTS ix_business_units_org_id ON business_units (org_id);
 CREATE INDEX IF NOT EXISTS ix_classifications_org_id ON classifications (org_id);
+CREATE INDEX IF NOT EXISTS ix_disclosures_org_id ON disclosures (org_id);
 CREATE INDEX IF NOT EXISTS ix_holidays_org_id ON holidays (org_id);
 CREATE INDEX IF NOT EXISTS ix_integrations_org_id ON integrations (org_id);
 CREATE INDEX IF NOT EXISTS ix_jobs_org_id ON jobs (org_id);
@@ -1138,6 +1152,10 @@ DROP TRIGGER IF EXISTS append_only ON signature_events;
 CREATE TRIGGER append_only BEFORE UPDATE OR DELETE ON signature_events FOR EACH ROW EXECUTE FUNCTION signet_append_only();
 DROP TRIGGER IF EXISTS no_truncate ON signature_events;
 CREATE TRIGGER no_truncate BEFORE TRUNCATE ON signature_events FOR EACH STATEMENT EXECUTE FUNCTION signet_append_only();
+DROP TRIGGER IF EXISTS append_only ON disclosures;
+CREATE TRIGGER append_only BEFORE UPDATE OR DELETE ON disclosures FOR EACH ROW EXECUTE FUNCTION signet_append_only();
+DROP TRIGGER IF EXISTS no_truncate ON disclosures;
+CREATE TRIGGER no_truncate BEFORE TRUNCATE ON disclosures FOR EACH STATEMENT EXECUTE FUNCTION signet_append_only();
 DROP TRIGGER IF EXISTS immutable ON document_versions;
 CREATE TRIGGER immutable BEFORE UPDATE OR DELETE ON document_versions FOR EACH ROW EXECUTE FUNCTION signet_version_immutable();
 DROP TRIGGER IF EXISTS completed ON documents;
@@ -1196,6 +1214,12 @@ ALTER TABLE digital_sign_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE digital_sign_sessions FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant ON digital_sign_sessions;
 CREATE POLICY tenant ON digital_sign_sessions USING (
+  current_setting('app.system', true) = 'on'
+  OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
+ALTER TABLE disclosures ENABLE ROW LEVEL SECURITY;
+ALTER TABLE disclosures FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant ON disclosures;
+CREATE POLICY tenant ON disclosures USING (
   current_setting('app.system', true) = 'on'
   OR org_id = nullif(current_setting('app.org_id', true), '')::uuid);
 ALTER TABLE document_attachments ENABLE ROW LEVEL SECURITY;

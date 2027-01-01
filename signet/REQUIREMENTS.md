@@ -32,7 +32,7 @@ From the development brief. **Done**: works from end to end and has automated te
 | 19 | Audit log, certificate of completion | Done | |
 | 20 | Verification | Done | |
 | 21 | Security architecture | Done | [Threat model](docs/THREAT_MODEL.md) with residual risks |
-| 22 | Classification, governance | Done | [Responsibilities](docs/COMPLIANCE_MATRIX.md) |
+| 22 | Classification, governance, consent and disclosure texts | Done | [Responsibilities](docs/COMPLIANCE_MATRIX.md) |
 | 23 | S3, Azure Blob Storage, SMTP | Done | Tested with SeaweedFS, the Azure emulator and Mailpit. Cloud identities not tested |
 | 23 | SharePoint, Outlook, Teams, Sentinel, SIEM | Untested outside | |
 | 24 | Reports, CSV, Excel, PDF, schedules | Done | Fixed set of 14 reports with filters, no free report designer |

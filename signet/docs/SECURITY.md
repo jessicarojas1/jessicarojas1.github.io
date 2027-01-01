@@ -45,6 +45,10 @@ security in PostgreSQL is a second barrier between organizations.
 - Signet contacts nobody that is not configured. There is no telemetry and no AI service.
   `SIGNET_OUTBOUND_ALLOWLIST` limits outgoing HTTP to named hosts.
 
+Personal data: administrators decide whether addresses and browsers are stored, before they enter evidence or the audit log.
+`SIGNET_RECORD_IP=false` turns addresses off for the whole installation. Shortened or missing addresses make attacks harder to
+investigate. Exports about a person need their own permission, are limited to 30 an hour and are recorded.
+
 ## Auditability
 
 Events are written in the transaction of the change. Triggers forbid changes, and every event carries a

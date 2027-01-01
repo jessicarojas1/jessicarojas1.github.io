@@ -43,8 +43,8 @@ from app.models import (
     UserRole,
 )
 from app.services import access, audit, documents, mfa, notify, sessions
+from app.services.legal import DEFAULT_CONSENT
 from app.services.notify import TEMPLATES
-from app.services.signing import DEFAULT_CONSENT
 
 from .auth import PASSWORD_MIN, check_password_strength
 from .deps import CurrentActor, Db, people_only, rate_limit, requires

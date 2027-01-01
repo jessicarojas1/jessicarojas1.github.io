@@ -31,7 +31,13 @@ def create_organization(
     if db.scalar(select(User.id).where(User.email == admin_email.lower())):
         raise conflict("email_taken", "A user with this email already exists.")
     org = Organization(
-        name=name, settings={"timezone": "UTC", "external_signing": True, "require_mfa": True}
+        name=name,
+        settings={
+            "timezone": "UTC",
+            "external_signing": True,
+            "require_mfa": True,
+            "legal": {"session_days": 180},
+        },
     )
     db.add(org)
     db.flush()

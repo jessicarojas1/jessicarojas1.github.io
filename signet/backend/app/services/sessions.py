@@ -16,7 +16,7 @@ from app.core.crypto import digest, new_token
 from app.core.errors import AppError
 from app.models import AuthSession, User
 
-from . import audit
+from . import audit, legal
 
 ALGORITHM = "HS256"
 ROTATION_GRACE = timedelta(seconds=10)
@@ -55,9 +55,10 @@ def open_session(
 ) -> tuple[str, str]:
     """Return (access token, refresh token)."""
     refresh, now = new_token("rt_"), datetime.now(UTC)
+    ip, user_agent = legal.origin(db, user.org_id, ip, (user_agent or "")[:300])
     row = AuthSession(
         org_id=user.org_id, user_id=user.id, refresh_hash=digest(refresh), auth_method=method,
-        ip=ip, user_agent=(user_agent or "")[:300], last_seen_at=now,
+        ip=ip, user_agent=user_agent, last_seen_at=now,
         expires_at=now + timedelta(hours=settings.session_hours),
     )  # fmt: skip
     db.add(row)

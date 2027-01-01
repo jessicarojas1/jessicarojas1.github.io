@@ -131,6 +131,7 @@ erDiagram
 | `classifications` | key, name, rank, enabled, policy, org_id, created_at, updated_at, id | organizations |
 | `departments` | name, business_unit_id, head_user_id, org_id, created_at, updated_at, id | business_units, organizations, users |
 | `digital_sign_sessions` | document_id, recipient_id, base_version_id, blob_id, state, expires_at, used_at, org_id, created_at, updated_at, id | blobs, document_versions, documents, organizations, recipients |
+| `disclosures` | org_id, kind, sha256, text, created_at, id | organizations |
 | `document_attachments` | document_id, recipient_id, field_id, blob_id, filename, uploaded_by, org_id, created_at, updated_at, id | blobs, document_fields, documents, organizations, recipients, users |
 | `document_fields` | document_id, recipient_id, key, label, type, page, x, y, w, h, required, config, source_name, value, filled_at, org_id, created_at, updated_at, id | documents, organizations, recipients |
 | `document_shares` | document_id, user_id, group_id, level, org_id, created_at, updated_at, id | documents, groups, organizations, users |

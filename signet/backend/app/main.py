@@ -22,6 +22,7 @@ from app.api import (
     admin,
     auth,
     documents,
+    legal,
     platform,
     reports,
     scim,
@@ -230,6 +231,7 @@ for module in (
     verify,
     platform,
     admin,
+    legal,
     scim,
 ):
     app.include_router(module.router)

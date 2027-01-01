@@ -35,7 +35,7 @@ from app.models import (
     User,
     UserRole,
 )
-from app.services import audit, mfa, notify, sessions
+from app.services import audit, legal, mfa, notify, sessions
 
 from .deps import CurrentActor, Db, client_ip, people_only, rate_limit, recorded_ip
 
@@ -53,9 +53,10 @@ def _set_cookie(response: Response, token: str) -> None:
     )  # fmt: skip
 
 
-def _attempt_actor(user: User, request: Request, method: str) -> Actor:
+def _attempt_actor(db: Session, user: User, request: Request, method: str) -> Actor:
+    ip, _ = legal.origin(db, user.org_id, recorded_ip(request), None)
     return Actor(org_id=user.org_id, type="user", id=str(user.id), label=user.email,
-                 user_id=user.id, ip=recorded_ip(request), auth=method)  # fmt: skip
+                 user_id=user.id, ip=ip, auth=method)  # fmt: skip
 
 
 class Login(BaseModel):
@@ -93,7 +94,7 @@ def login(body: Login, request: Request, response: Response, db: Db) -> Token:
             reason = "locked" if locked else "disabled" if user.status != "active" else "password"
             if not good and not locked:
                 _count_failure(user, now)
-            audit.record(db, _attempt_actor(user, request, "password"), "auth.failed", "user",
+            audit.record(db, _attempt_actor(db, user, request, "password"), "auth.failed", "user",
                          user.id, reason=reason)  # fmt: skip
             db.commit()  # the failure has to be kept although the request is refused
         raise sessions.unauthorized("The email or password is not correct.")
@@ -112,7 +113,7 @@ def _signed_in(
     token, refresh = sessions.open_session(
         db, user, method, recorded_ip(request), request.headers.get("user-agent")
     )
-    audit.record(db, _attempt_actor(user, request, method), "auth.signed_in", "user", user.id,
+    audit.record(db, _attempt_actor(db, user, request, method), "auth.signed_in", "user", user.id,
                  **data)  # fmt: skip
     _set_cookie(response, refresh)
     return Token(access_token=token, must_change_password=user.must_change_password)
@@ -141,7 +142,7 @@ def second_step(body: SecondStep, request: Request, response: Response, db: Db) 
     if used is None:
         if not locked:
             _count_failure(user, now)
-        audit.record(db, _attempt_actor(user, request, method), "auth.failed", "user", user.id,
+        audit.record(db, _attempt_actor(db, user, request, method), "auth.failed", "user", user.id,
                      reason="locked" if locked else "code")  # fmt: skip
         db.commit()  # kept although the request is refused
         raise sessions.unauthorized("The code is not correct, or it was used before.")
@@ -286,7 +287,7 @@ def _finish_sso(
         db, user, "sso", recorded_ip(request), request.headers.get("user-agent")
     )
     del token  # the page exchanges the refresh cookie, so no token is placed in a URL
-    audit.record(db, _attempt_actor(user, request, "sso"), "auth.signed_in", "user", user.id,
+    audit.record(db, _attempt_actor(db, user, request, "sso"), "auth.signed_in", "user", user.id,
                  amr=claims.get("amr"))  # fmt: skip
     response = RedirectResponse(_inside(saved.get("then", "/")), 303)
     _set_cookie(response, refresh_token)
@@ -330,7 +331,7 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
                 )  # fmt: skip
             user.external_subject = subject
             audit.record(
-                db, _attempt_actor(user, request, "sso"), "user.sso_linked", "user", user.id
+                db, _attempt_actor(db, user, request, "sso"), "user.sso_linked", "user", user.id
             )
     if user is None:
         orgs = db.scalars(select(Organization).limit(2)).all()
@@ -347,11 +348,13 @@ def _sso_user(db: Session, claims: dict[str, Any], request: Request) -> User:
         role = db.scalar(select(Role.id).where(Role.org_id == user.org_id, Role.key == "signer"))
         if role:
             db.add(UserRole(org_id=user.org_id, user_id=user.id, role_id=role))
-        audit.record(db, _attempt_actor(user, request, "sso"), "user.provisioned", "user", user.id)
+        audit.record(
+            db, _attempt_actor(db, user, request, "sso"), "user.provisioned", "user", user.id
+        )
     if user.status != "active":
         raise AppError(403, "sso_disabled", "This account is disabled.")
     if changed := _sync_groups(db, user, claims.get(settings.oidc_groups_claim)):
-        audit.record(db, _attempt_actor(user, request, "sso"), "user.groups_synced", "user",
+        audit.record(db, _attempt_actor(db, user, request, "sso"), "user.groups_synced", "user",
                      user.id, **changed)  # fmt: skip
     return user
 
@@ -468,7 +471,7 @@ def choose_password(body: PasswordLink, request: Request, db: Db) -> None:
     user.password_hash, user.must_change_password = hash_password(body.new), False
     user.failed_logins, user.locked_until = 0, None
     sessions.revoke_all(db, user.id)
-    audit.record(db, _attempt_actor(user, request, "password_link"), "user.password_changed",
+    audit.record(db, _attempt_actor(db, user, request, "password_link"), "user.password_changed",
                  "user", user.id)  # fmt: skip
 
 

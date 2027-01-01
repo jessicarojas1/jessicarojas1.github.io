@@ -196,7 +196,7 @@ function ProgressTab({ id }: { id: string }) {
 const LABELS: Record<string, string> = {
   "document.sign": "Signed", "document.approve": "Approved", "document.review": "Reviewed", "document.acknowledge": "Acknowledged", "document.viewed": "Opened",
   "document.fields_saved": "Fields saved", "signer.code_sent": "One-time code sent", "signer.code_rejected": "Wrong code entered", "signer.authenticated": "Identity confirmed",
-  "signer.consented": "Agreed to sign electronically", "document.version_created": "New file version", "signer.certificate_presented": "Certificate presented",
+  "signer.consented": "Agreed to sign electronically", "signer.consent_withdrawn": "Withdrew consent", "signer.paper_requested": "Asked for a paper copy", "document.legal_warning": "Sent despite a legal warning", "document.version_created": "New file version", "signer.certificate_presented": "Certificate presented",
 };
 const label = (e: Event) => e.action === "document.status" ? `Status changed to ${words(String(e.data.after)).toLowerCase()}` : (LABELS[e.action] ?? words(e.action.replace(/^document\./, "").replaceAll(".", " ")));
 

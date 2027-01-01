@@ -63,6 +63,8 @@ CATALOG: dict[str, dict] = {
         "actions": {
             "classifications": "Manage classifications", "retention": "Manage retention policies",
             "holds": "Place and release legal holds",
+            "legal": "Manage consent and privacy texts, document rules and signer data",
+            "privacy": "Export what is stored about a person",
             "dispose": "Dispose of documents past retention",
             "audit_view": "View the audit log", "audit_export": "Export and verify the audit log",
         },

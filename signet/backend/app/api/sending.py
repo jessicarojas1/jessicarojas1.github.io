@@ -34,7 +34,7 @@ from app.models import (
     WorkflowTask,
     WorkflowVersion,
 )
-from app.services import access, audit, documents, notify, signing, storage, trust
+from app.services import access, audit, documents, legal, notify, signing, storage, trust
 from app.workflow.engine import day
 from app.workflow.lifecycle import IN_PROGRESS, move
 
@@ -145,6 +145,14 @@ def set_recipients(db: Db, doc: Document, body: list[RecipientBody]) -> None:
 
 class SendBody(BaseModel):
     workflow_version_id: uuid.UUID | None = None
+    confirm_legal: bool = Field(False, description="Electronic signing is allowed for this type")
+
+
+def send_mode(actor: Actor, confirmed: bool) -> legal.Mode:
+    """Nobody can answer a question on behalf of an API credential, so the warning is recorded."""
+    if confirmed:
+        return "confirmed"
+    return "unattended" if actor.type == "api" else "ask"
 
 
 @router.post("/documents/{doc_id}/send")
@@ -156,7 +164,7 @@ def send(
     doc = access.document(db, actor, doc_id, "manage", lock=True)
     if body and body.workflow_version_id:
         _set_workflow(db, doc, actor, body.workflow_version_id)
-    signing.send(db, doc, actor)
+    signing.send(db, doc, actor, send_mode(actor, bool(body and body.confirm_legal)))
     return detail(doc, "manage")
 
 

@@ -10,7 +10,7 @@ Honest state before production. Sorted by importance.
 | No seal and no timestamp service chosen | Without a seal, completed files carry no signature of the organization | Get a document signing certificate; choose a service |
 | Entra ID, AWS S3 and KMS, Azure identities, Key Vault, SharePoint, Outlook, Teams, Sentinel never used against the real service | Errors may only appear then. Keycloak, an S3-compatible store, the Azure storage emulator, ClamAV, a mail server and a public timestamp service were used and work | Try each one you need in a test environment |
 | No independent penetration test | Reviews were done by the developing side only | Commission one, above all for PDF handling and outside signing |
-| No legal review | Consent, sample texts or retention could be insufficient where you and your signers are | Let a lawyer check the consent text, the 14 samples, retention periods, signer data such as IP addresses, and which documents may not be signed electronically |
+| No legal review. Consent text, privacy draft and document rules are examples by the developers | They could be insufficient where you and your signers are | Let a lawyer check them, the 14 samples, retention periods, signer data such as IP addresses, and which documents may not be signed electronically |
 | Render, AWS and Azure never deployed | May need corrections. The Kubernetes manifest runs on a local cluster in CI, without an ingress controller | Trial deployment |
 
 ## Security
@@ -24,6 +24,15 @@ Honest state before production. Sorted by importance.
 | Base images in Compose use tags, except the application's own | An update can change them unnoticed | Pin digests, sign images |
 | Kubernetes: the manifest limits outgoing traffic by port, not by address | Any host can be reached on ports such as 443 | Add your addresses to the policy, set `SIGNET_OUTBOUND_ALLOWLIST` |
 | Pillow CVE-2026-137940 has no fixed version | Not reachable from Signet's code as far as reviewed | Remove the exception in CI when there is a fix |
+
+## Legal and privacy
+
+| Item | Impact | Action |
+|---|---|---|
+| Names and addresses in evidence and the audit log cannot be erased for one person | A request for deletion can be met only in part | Decide with your lawyer; limit what is recorded |
+| Document rules look for words in title and type, in the languages you enter | A document with another title is not noticed | Add your own words; train senders |
+| Legal texts exist once per organization, not per language or country | Signers abroad see the same text | Put both languages into one text |
+| Requests for paper are messages only | Nobody checks that the copy was sent | Agree on who sends it |
 
 ## Operation and quality
 

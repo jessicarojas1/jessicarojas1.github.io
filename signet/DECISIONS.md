@@ -68,6 +68,11 @@
 | 47 | Two PDF processes at a time per process | Four could need more memory than a container has. Measured: no difference in speed | `SIGNET_PDF_PARALLEL` |
 | 48 | Outgoing requests try up to four checked addresses, and only before a connection exists | Nothing is sent twice; every address passes the same checks | A host that is down takes longer to fail |
 | 49 | Real services for tests run in containers in CI, not in the normal test run | Nobody needs Docker to develop | `tests/real_services.py` has to be started on purpose |
+| 50 | The exact legal wording is stored once per text, append-only | A hash alone proves nothing when the text is gone | Migration `0003` also stores the earlier default and each present custom text |
+| 51 | Signer data is limited before it is stored, not deleted afterwards | Evidence and audit log are a chain that cannot be changed | Erasing one person is not possible |
+| 52 | A legal warning stops people, and is only recorded for bulk, recurring and API sending | Nobody is there to answer; existing API clients keep working | Use a block where sending must stop |
+| 53 | The privacy notice is off until published | Signet must not make statements for an organization that has not read them | Administrators have to act |
+| 54 | Legal texts belong to compliance, not to security administrators | Separation of duties. `PATCH /admin/policy` still accepts `consent_text` | Security administrators lose the field on their page |
 
 ## Libraries
 

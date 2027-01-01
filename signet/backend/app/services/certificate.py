@@ -50,6 +50,8 @@ LABELS = {
     "document.recipient_corrected": "Recipient corrected",
     "signer.code_sent": "One-time code sent", "signer.code_rejected": "Wrong code entered",
     "signer.authenticated": "Identity confirmed", "signer.consented": "Agreed to sign electronically",
+    "signer.consent_withdrawn": "Withdrew consent to sign electronically",
+    "signer.paper_requested": "Asked for a paper copy",
     "signer.certificate_presented": "Certificate presented", "sign.requested": "Signature requested",
     "approve.requested": "Approval requested", "review.requested": "Review requested",
     "acknowledge.requested": "Acknowledgement requested", "workflow.escalated": "Escalated",

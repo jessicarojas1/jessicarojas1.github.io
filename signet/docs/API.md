@@ -68,6 +68,10 @@ Shorter, from a template: `POST /templates/{id}/use`
 Other useful calls: `/documents/{id}/progress`, `/timeline`, `/evidence`, `/validate`; `/batches` for bulk
 sending; `GET /verify/{code}?sha256=…`, which needs no credential.
 
+When a title or type matches a legal rule with a warning, sending with an API credential goes ahead and the audit log records
+`document.legal_warning`. Send `{"confirm_legal": true}` to record that electronic signing is allowed. A blocked kind returns
+`422 legal_blocked`.
+
 ## Webhooks
 
 Create them in Administration or with `POST /webhooks`. The secret is shown once. Signet sends `POST` with JSON

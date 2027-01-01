@@ -8,6 +8,12 @@ First complete version. There is no earlier version to upgrade from.
 required; provisioning of people and groups with SCIM 2.0; Prometheus metrics; several background jobs at a
 time per worker (`SIGNET_WORKER_THREADS`); browser tests with accessibility rules; a load test.
 
+**Legal and privacy:** a page for administrators with consent text, privacy notice, record of the legal review, rules for
+kinds of documents, limits on signer data and export about a person. Signers can withdraw consent and ask for paper. The
+default consent text is longer. **Sending can now ask for a confirmation** (`409 legal_warning`) when the title or type
+matches a rule. Migration `0003` adds a table and gives the two new permissions to the built-in super and compliance
+administrators. Sign-in sessions of existing organizations are kept until a period is set; new ones use 180 days.
+
 **Changed:** new organizations require two-step sign-in for password accounts; existing ones keep their setting. A
 process runs two PDF operations at a time instead of four (`SIGNET_PDF_PARALLEL`). The Kubernetes manifest limits outgoing
 ports: **add yours if a service uses another one**. Web containers may use 8 GB. Checking a file through the API needs `documents:read`. Revoking an API credential stops the
