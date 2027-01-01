@@ -152,7 +152,9 @@ def test_6_document_that_arrives_signed(org, root):
 def test_7_turned_and_mixed_pages(org):
     merged, out = pikepdf.new(), io.BytesIO()
     for size, turn in (((595, 842), 0), ((612, 792), 90), ((842, 1191), 270), ((612, 792), 180)):
-        merged.pages.extend(pikepdf.open(io.BytesIO(make_pdf(1, size=size, rotate=turn))).pages)
+        page = pikepdf.open(io.BytesIO(make_pdf(1, f"Turned by {turn} degrees,", size=size)))
+        page.pages[0].rotate(turn, relative=False)
+        merged.pages.extend(page.pages)
     merged.save(out)
     (KIT / "7-original.pdf").write_bytes(out.getvalue())
     result(electronic(org, out.getvalue(), title="Mixed pages"), "7-mixed-pages.pdf", 1)
