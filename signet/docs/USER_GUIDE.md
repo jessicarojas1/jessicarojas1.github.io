@@ -6,6 +6,12 @@ Use *Continue with single sign-on* if it is offered. Otherwise use your email ad
 wrong passwords lock the account for 15 minutes. Under your picture, *Profile* holds your signatures,
 time zone, notifications and the devices that are signed in.
 
+### Two-step sign-in
+
+If you use a password, turn this on under *Profile*. Scan the picture with an authenticator app and type the code it shows.
+Keep the ten recovery codes somewhere safe, not on the same phone: each replaces the app once. Your organization may
+require this; then it is the first thing you see. If you lose both, ask your administrator.
+
 ## Sign or approve something
 
 1. Open the link in the email, or *My tasks*.

@@ -6,7 +6,8 @@ Everything is in *Administration*. You only see the parts your permissions allow
 
 1. Sign in with the account from `bootstrap` and choose a new password.
 2. **Settings and branding**: name, logo (address or upload), colour, time zone, date format.
-3. **Signing rules**: outside signing, public verification, consent text, reminders, how long links live.
+3. **Signing rules**: outside signing, public verification, consent text, reminders, how long links live, and
+   whether everybody who signs in with a password needs two-step sign-in.
    Have your lawyers read the consent text.
 4. **Classifications**: what each one allows. CUI is off. Switch it on only if the environment is authorized.
 5. **Departments and groups**, then **People and permissions**.
@@ -41,6 +42,31 @@ Administrator cannot be removed. With single sign-on, people have no password he
 **Somebody leaves:** disable the account. Their sessions end at once. Transfer their documents on the document's
 page, and reassign open tasks.
 
+**Lost phone:** open the person and choose *Reset two-step sign-in*, after you made sure who is asking. Their
+sessions end, and the password alone is enough until they set it up again. For people with more rights than you, a super
+administrator has to do it.
+
+## Provisioning
+
+Your identity provider can create, change and disable accounts with SCIM 2.0. It was tested against the protocol, not yet
+with a real provider, so start with a few people.
+
+1. Create an account of the kind *service*. Give it a role with `user.view`, `user.manage` and `user.structure`, for example
+   Security Administrator.
+2. Administration, API access: create a credential for it with only the scope `scim:manage`. It expires after at most a
+   year, so note the date.
+3. At the provider enter the address `https://<your Signet>/api/v1/scim/v2` and the credential as the secret token.
+   In Entra ID that is an enterprise application, *Provisioning*, *Automatic*.
+4. Map `userName` to the **email address** (`mail`), not to the login name. The address must match the one of single
+   sign-on. Map `department`, `title`, `employeeNumber` and `manager` if you need them.
+5. Assign a few people, start, and look at the audit log.
+
+New people get the role *Signer*. Give further rights with a role on a group that the directory manages; then the directory
+decides who has them. Departments that do not exist are created. Department administrators see the documents of
+their department, so check where that value comes from. Groups made in Signet, super administrators, and the address of people
+with administrative permissions are out of reach. Deleted people are disabled and lose all rights; their name stays on what
+they signed.
+
 ## Compliance
 
 - **Audit log**: search, check the chain, export. Nobody can change it.
@@ -52,7 +78,8 @@ page, and reassign open tasks.
 
 - **Certificates**: authorities whose certificate signatures Signet shows as trusted. This has no effect in
   Adobe Acrobat, see [ACROBAT_COMPATIBILITY](ACROBAT_COMPATIBILITY.md).
-- **API access**: credentials with scopes, tied to a person whose rights limit them. Shown once.
+- **API access**: credentials with scopes, tied to a person whose rights limit them. Shown once. Revoking one stops
+  the batches and schedules it started.
 - **Webhooks**: see [API](API.md#webhooks).
 
 ## System

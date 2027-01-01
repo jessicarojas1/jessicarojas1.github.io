@@ -20,6 +20,9 @@ Follow the repository `CLAUDE.md` and `SECURITY_BASELINE.md`. In addition:
   `docs/DEPENDENCIES.md` and `sbom/`. A new decision goes into `DECISIONS.md`.
 - No dialog inside another `<form>`: the browser would submit the page instead.
 - Use the linter version pinned in `pyproject.toml`; others sort imports differently.
+- Slow work (PDF processes, outgoing requests) comes before the first `audit.record` of a transaction: that locks the
+  organization's audit chain until the commit.
+- Put tables into `Wide`. A new page goes into the list in `frontend/e2e/signet.spec.ts`, which checks accessibility.
 - Compare dates in UTC. Deadlines end in the organization's time zone (`workflow/calendar.py`).
 
 Tests: [TESTING.md](TESTING.md). Run the backend and frontend suites before every commit.

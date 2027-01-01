@@ -102,7 +102,7 @@ Administration, Health and jobs.
 - Logs are JSON lines on standard output, with a correlation id, without contents or tokens.
 - `/health` answers while the process lives. `/health/ready` also needs the database and its schema.
 - Administration, Health and jobs shows the queue, its delay, failed jobs and what is configured.
-- There is no metrics endpoint yet, see [OPEN_ITEMS](../OPEN_ITEMS.md).
+- `/metrics` for Prometheus, with a token, [DEPLOYMENT](DEPLOYMENT.md#metrics).
 
 ## Deployment topology
 
@@ -111,7 +111,8 @@ that all of them share. Guides: [deployments/](../deployments).
 
 ## Known limits
 
-- Full-text search reads one organization's rows, because row-level security prevents index use.
+- For people who see all documents, lists and searches read all rows of their organization. Others use indexes.
+- All changes in one organization pass through its audit chain one after the other, for a moment each.
 - Uploads are held in memory while they are processed (default limit 100 MB).
 - The embedded font has no Chinese, Japanese or Korean glyphs. Such text is refused, not garbled.
 - The memory limit and file confinement of the PDF process work on Linux only.

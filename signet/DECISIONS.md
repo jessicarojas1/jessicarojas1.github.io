@@ -55,6 +55,15 @@
 | 34 | Backup tools must match the server's major version | A dump of a newer client does not restore into an older server. Found by CI | The scripts refuse other versions |
 | 35 | One bucket or container per deployment | A sweep removes objects that no row refers to | After restoring only the database, reconcile before starting the worker |
 | 36 | On Render, web and worker share a container | A disk attaches to one service | Scale out with S3 instead |
+| 37 | Authenticator app codes (TOTP) as the second factor for local accounts | Works offline and without a provider; the function comes from `cryptography` | Codes can be phished. Single sign-on stays the recommendation. Passkeys later |
+| 38 | Wrong codes and wrong passwords share one failure count, which only a complete sign-in resets | A known password must not allow unlimited guesses at codes | Somebody who knows the address can lock the account for a while, as before |
+| 39 | SCIM manages people and its own groups, never roles, super administrators or the address of other administrators | A leaked provisioning credential must not become an administrator | Administrators' addresses are changed by hand |
+| 40 | SCIM deletion disables the account and removes its access | Signatures and the audit log refer to the person | The name stays. The person comes back without old rights |
+| 41 | Metrics are off until a token is set, and contain no names or identifiers | They show how busy an organization is | The scraper needs the token |
+| 42 | Revoking an API credential stops what it started; expiry does not | Revocation means distrust, expiry is routine | Recreate the schedules after revoking |
+| 43 | Access rules are id lists, and every query is planned for its values | Measured: 5 times more requests with 100,000 documents | About 1 ms of planning per query |
+| 44 | Slow PDF work happens before the first audit record of a transaction | The audit chain of an organization is locked until the commit | `add_version(record=False)` where the order matters. A test watches it |
+| 45 | Browser tests with Playwright and axe-core, for development only | They found defects that people had missed | axe-core is MPL-2.0 and is not shipped |
 
 ## Libraries
 

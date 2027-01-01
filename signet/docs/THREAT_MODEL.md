@@ -18,6 +18,11 @@ Signet to outside services, operator to storage provider.
 | A forwarded signing link | One-time code or access code according to classification; links expire and end on recall | `test_external_link_protection`, `test_recall_ends_*` |
 | Stolen refresh token | Rotation; a replay ends the session and is recorded | `test_replaying_*`, `test_a_stolen_*` |
 | Password guessing | Argon2id, lockout, limit per address | `test_accounts_lock_*` |
+| Stolen password of a local account | Two-step sign-in; single-use codes that count towards the lockout | `test_password_alone_*`, `test_a_code_works_*`, `test_wrong_codes_*` |
+| Stolen session turns the second factor off | The password is needed again | `test_changing_the_second_*` |
+| Stolen provisioning credential | No roles, no super administrators, no change of administrators' addresses, own organization only | `test_provisioning_cannot_*` |
+| Revoked API credential whose schedules go on | Revoking stops them | `test_revoking_a_credential_*` |
+| Metrics used to spy or to exhaust memory | Token; route patterns and known methods only | `test_metrics_need_*` |
 | Cross-site scripting | React escaping, strict content security policy without inline code, access token in memory | `test_security_headers_*` |
 | Cross-site request forgery | Bearer token for everything except refresh, whose cookie is `SameSite=Strict` | Design |
 | Audit log edited or cut off | Triggers, a keyed hash chain and a keyed head; export to a SIEM | `test_audit_chain_*`, `test_cutting_the_end_*` |
@@ -36,6 +41,9 @@ Signet to outside services, operator to storage provider.
   a SIEM reveals that.
 - Row-level security guards against coding mistakes, not against SQL injection, because the application
   sets its own context. Queries are parameterized throughout.
-- Local accounts have no second factor. Use single sign-on with MFA, and turn off `SIGNET_LOCAL_LOGIN`.
+- Codes from an authenticator app can be phished. Use single sign-on with a phishing-resistant method, and turn off
+  `SIGNET_LOCAL_LOGIN`.
+- A provisioning credential can put people into groups it manages, and so give them the roles of those groups. It can
+  also disable people.
 - Whoever may view a document can copy what is on the screen. Blocking downloads is a hint, not a wall.
 - The electronic signature of an outsider proves control of an email address or a code, not identity.

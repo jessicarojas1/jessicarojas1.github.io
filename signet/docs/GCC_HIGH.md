@@ -29,6 +29,8 @@ GCC (without High) uses the commercial addresses.
 5. Demand MFA with Conditional Access. `SIGNET_OIDC_REQUIRED_AMR=mfa` also refuses sign-ins without it. Check first
    that your tokens contain `amr`; not all do.
 6. Keep one local emergency account.
+7. Entra ID can also create and disable the accounts, see [ADMIN_GUIDE](ADMIN_GUIDE.md#provisioning). Not tested with
+   Entra ID, in any cloud.
 
 ## SharePoint, Outlook, Teams, Sentinel
 

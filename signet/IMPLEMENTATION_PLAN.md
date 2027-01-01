@@ -1,6 +1,6 @@
 # Implementation plan
 
-Updated 2026-12-31. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
+Updated 2027-01-01. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 
 | Phase | State | What is left |
 |---|---|---|
@@ -11,13 +11,13 @@ Updated 2026-12-31. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 | 5 Digital signatures | Done for certificate files and the seal | Acrobat test; smart cards, PKCS#11, B-LTA |
 | 6 Administration | Done | |
 | 7 Integrations | Written | Trials against the real services; SAML |
-| 8 Production readiness | Partly | Load, accessibility audit, penetration test, trial deployments, metrics |
+| 8 Production readiness | Partly | Penetration test, trial deployments, accessibility test with people, load on real servers |
 
 ## Definition of done (brief, section 35)
 
 | # | An authorized user can | State |
 |---|---|---|
-| 1 | Sign in securely | Yes. Single sign-on only against a simulated provider |
+| 1 | Sign in securely | Yes, also in two steps. Single sign-on only against a simulated provider |
 | 2-8 | Upload, prepare, assign, choose a workflow, add people, set deadlines, send | Yes |
 | 9 | Route sequential and parallel approvals | Yes |
 | 10 | Collect electronic or certificate signatures | Yes |

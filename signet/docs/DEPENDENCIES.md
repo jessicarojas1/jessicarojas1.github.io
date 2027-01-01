@@ -6,6 +6,7 @@ creates an SBOM of the finished image, including its operating system packages.
 - No AGPL or GPL package is used.
 - MPL-2.0 (pikepdf, certifi) and LGPL-3.0 (psycopg) are used unmodified as libraries. Changes to
   their own files would have to be published.
+- For development only, not shipped: among others Playwright (Apache-2.0) and axe-core (MPL-2.0) for the browser tests.
 - Fonts: the signature fonts are OFL-1.1. DejaVu has its own free licence, in
   `backend/app/assets/fonts`.
 - Known vulnerability without a fixed release: CVE-2026-137940 in Pillow, a crash in `ImageMath`.
@@ -64,6 +65,7 @@ creates an SBOM of the finished image, including its operating system packages.
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pikepdf | 10.21.0 | MPL-2.0 |
 | pillow | 13.0.0 | MIT-CMU |
+| prometheus-client | 0.27.0 | Apache-2.0 AND BSD-2-Clause |
 | propcache | 0.5.4 | Apache-2.0 |
 | psycopg | 3.3.11 | LGPL-3.0-only |
 | psycopg-binary | 3.3.11 | LGPL-3.0-only |

@@ -87,6 +87,7 @@ erDiagram
   documents o|--o{ notifications : document_id
   users ||--o{ notifications : user_id
   users ||--o{ recurrences : created_by
+  api_credentials o|--o{ recurrences : credential_id
   templates ||--o{ recurrences : template_id
   blobs ||--o{ report_files : blob_id
   report_schedules o|--o{ report_files : schedule_id
@@ -95,6 +96,7 @@ erDiagram
   send_batches ||--o{ send_batch_rows : batch_id
   documents o|--o{ send_batch_rows : document_id
   users ||--o{ send_batches : created_by
+  api_credentials o|--o{ send_batches : credential_id
   template_versions ||--o{ send_batches : template_version_id
   blobs ||--o{ template_versions : blob_id
   users o|--o{ template_versions : created_by
@@ -136,7 +138,7 @@ erDiagram
 | `documents` | title, description, message, doc_type, status, routing, owner_id, created_by, department_id, classification_id, amount, currency, metadata, effective_date, expiration_date, due_at, round, workflow_version_id, template_version_id, batch_id, current_version_id, certificate_version_id, finalizing, sent_at, completed_at, archived_at, closed_reason, retention_policy_id, retain_until, verification_code, search_text, search_vector, org_id, created_at, updated_at, id | classifications, departments, document_versions, organizations, retention_policies, send_batches, template_versions, users, workflow_versions |
 | `favorites` | org_id, user_id, document_id | documents, organizations, users |
 | `group_members` | org_id, group_id, user_id | groups, organizations, users |
-| `groups` | name, external_id, role_id, org_id, created_at, updated_at, id | organizations, roles |
+| `groups` | name, external_id, provisioned, role_id, org_id, created_at, updated_at, id | organizations, roles |
 | `holidays` | day, name, org_id, created_at, updated_at, id | organizations |
 | `idempotency_keys` | org_id, user_id, key, request_hash, response, status_code, created_at | organizations, users |
 | `integrations` | kind, enabled, config, secret, cursor, last_ok_at, last_error, org_id, created_at, updated_at, id | organizations |
@@ -148,14 +150,14 @@ erDiagram
 | `organizations` | name, settings, created_at, updated_at, id |  |
 | `rate_counters` | key, window, hits |  |
 | `recipients` | document_id, role_key, name, email, user_id, position, action, status, auth_method, access_code_hash, token_hash, token_expires_at, session_epoch, otp_hash, otp_expires_at, due_days, viewed_at, completed_at, consent_at, consent_hash, delegated_from_id, org_id, created_at, updated_at, id | documents, organizations, recipients, users |
-| `recurrences` | name, template_id, created_by, cron, timezone, recipients, active, next_run_at, last_error, org_id, created_at, updated_at, id | organizations, templates, users |
+| `recurrences` | name, template_id, created_by, credential_id, cron, timezone, recipients, active, next_run_at, last_error, org_id, created_at, updated_at, id | api_credentials, organizations, templates, users |
 | `report_files` | user_id, schedule_id, filename, blob_id, org_id, created_at, updated_at, id | blobs, organizations, report_schedules, users |
 | `report_schedules` | user_id, name, report, format, filters, cron, timezone, active, next_run_at, org_id, created_at, updated_at, id | organizations, users |
 | `retention_policies` | name, retain_days, description, is_default, org_id, created_at, updated_at, id | organizations |
 | `roles` | key, name, description, system, permissions, org_id, created_at, updated_at, id | organizations |
 | `saved_views` | user_id, name, query, org_id, created_at, updated_at, id | organizations, users |
 | `send_batch_rows` | batch_id, row_number, data, status, error, document_id, org_id, created_at, updated_at, id | documents, organizations, send_batches |
-| `send_batches` | name, template_version_id, created_by, total, org_id, created_at, updated_at, id | organizations, template_versions, users |
+| `send_batches` | name, template_version_id, created_by, credential_id, total, org_id, created_at, updated_at, id | api_credentials, organizations, template_versions, users |
 | `signature_events` | org_id, document_id, recipient_id, task_id, user_id, occurred_at, round, action, comment, signer_name, signer_email, auth_method, method, ip, user_agent, timezone, consent_hash, sha256_before, sha256_after, certificate, id | documents, organizations, recipients, users, workflow_tasks |
 | `signature_profiles` | user_id, kind, method, style, blob_id, is_default, org_id, created_at, updated_at, id | blobs, organizations, users |
 | `template_versions` | template_id, number, status, blob_id, sha256, pages, roles, fields, defaults, created_by, submitted_by, published_by, published_at, org_id, created_at, updated_at, id | blobs, organizations, templates, users |
@@ -163,7 +165,7 @@ erDiagram
 | `trusted_certificates` | name, kind, fingerprint, pem, not_after, added_by, org_id, created_at, updated_at, id | organizations, users |
 | `user_permissions` | org_id, user_id, permission, effect | organizations, users |
 | `user_roles` | org_id, user_id, role_id | organizations, roles, users |
-| `users` | email, full_name, first_name, last_name, job_title, employee_number, department_id, manager_id, status, kind, timezone, password_hash, must_change_password, external_subject, failed_logins, locked_until, last_login_at, prefs, org_id, created_at, updated_at, id | departments, organizations, users |
+| `users` | email, full_name, first_name, last_name, job_title, employee_number, department_id, manager_id, status, kind, timezone, password_hash, must_change_password, external_subject, external_id, deprovisioned_at, totp_secret, totp_enabled_at, totp_step, recovery_codes, failed_logins, locked_until, last_login_at, prefs, org_id, created_at, updated_at, id | departments, organizations, users |
 | `webhook_deliveries` | webhook_id, event, payload, status_code, delivered_at, error, org_id, created_at, updated_at, id | organizations, webhooks |
 | `webhooks` | url, events, secret, active, created_by, org_id, created_at, updated_at, id | organizations, users |
 | `workflow_definitions` | name, description, category, active, created_by, org_id, created_at, updated_at, id | organizations, users |

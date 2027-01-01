@@ -63,6 +63,8 @@ They are in the ConfigMap `signet`.
 | `SIGNET_PDF_MEMORY_MB` | `1536` | Per PDF process. Keep the pod limit above this times the parallel work |
 | `WEB_WORKERS` | `2` | Processes per web pod |
 | `SIGNET_DB_POOL_SIZE` | `10` | Connections per process |
+| `SIGNET_WORKER_THREADS` | `4` | Jobs at a time per worker pod |
+| `SIGNET_METRICS_TOKEN` | secret | Turns on `/metrics`, see [DEPLOYMENT](../docs/DEPLOYMENT.md#metrics). Let Prometheus through the NetworkPolicy and scrape each web pod |
 
 ## 7. Verification
 
@@ -78,7 +80,7 @@ document, and check that the bucket has new objects.
 - Update: delete the finished Job, apply the manifest with the new tag, wait for the Job, then roll
   the Deployments.
 - Workers lock jobs in the database, so their number can change at any time.
-- Scale web pods on CPU. Watch the queue delay in Administration, System health.
+- Scale web pods on CPU. Watch the queue delay in Administration, Health and jobs, or `signet_job_delay_seconds`.
 - The NetworkPolicy limits incoming traffic to port 8000. Add egress rules that fit your network.
 
 ## 9. Troubleshooting

@@ -8,5 +8,7 @@
 | 2026-12-31 | Security review and interface review, findings fixed |
 | 2026-12-31 | First run on Linux: two defects found and fixed (linter version, backup tool version) |
 | 2026-12-31 | Documentation complete |
+| 2027-01-01 | Merged to `main`, CI passed |
+| 2027-01-01 | Two-step sign-in, provisioning, metrics, stricter API credentials, browser and load tests; findings fixed |
 
 Next: [OPEN_ITEMS](OPEN_ITEMS.md), starting with the Acrobat test.

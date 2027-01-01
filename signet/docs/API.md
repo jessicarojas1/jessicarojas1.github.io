@@ -10,7 +10,7 @@ person, and is limited by its scopes:
 
 | Scope | Allows |
 |---|---|
-| `documents:read` | Read documents, status, evidence |
+| `documents:read` | Read documents, status, evidence; check a file |
 | `documents:write` | Upload, prepare, share |
 | `documents:send` | Send, also in bulk |
 | `templates:read`, `templates:write` | Use; change |
@@ -18,11 +18,13 @@ person, and is limited by its scopes:
 | `webhooks:manage` | Webhooks |
 | `audit:read` | Audit log |
 | `reports:read` | Reports |
+| `scim:manage` | Provisioning, see [below](#provisioning-scim-20) |
 
     curl -H "Authorization: Bearer sgn_…" https://sign.example.com/api/v1/documents?size=20
 
-A credential can never sign, approve or administer people. It expires after at most a year. To rotate it,
-create a second one, switch over, and revoke the first.
+A credential can never sign or approve, and only `scim:manage` administers people. It expires after at most a year.
+To rotate it, create a second one, switch over, and revoke the first. **Revoking also stops the batches and schedules
+that the credential started**; expiry does not. `GET /me` needs no scope and tells whose credential it is.
 
 ## Conventions
 
@@ -85,6 +87,18 @@ Health and jobs. Only public `https://` addresses are called, unless the operato
 Events: `document.sent`, `.completed`, `.rejected`, `.declined`, `.changes_requested`, `.returned`, `.recalled`,
 `.cancelled`, `.voided`, `.expired`; `recipient.viewed`, `.sign`, `.approve`, `.review`, `.acknowledge`, `.reject`,
 `.decline`, `.request_changes`; `workflow.webhook`.
+
+## Provisioning (SCIM 2.0)
+
+Base address `https://<your Signet>/api/v1/scim/v2`, with `/Users`, `/Groups`, `/ServiceProviderConfig`,
+`/ResourceTypes` and `/Schemas` (RFC 7643 and 7644). Setup: [ADMIN_GUIDE](ADMIN_GUIDE.md#provisioning).
+
+- `userName` is the email address. Also kept: `displayName`, `name`, `title`, `externalId`, `active`, and of the
+  enterprise extension `employeeNumber`, `department` and `manager`. Other attributes are ignored.
+- Filters: `eq` on `userName`, `externalId`, `id` and `active`, and for groups on `displayName`, `externalId` and `id`.
+- `PATCH` with `add`, `replace` and `remove`. No bulk, sorting, ETags or passwords.
+- `DELETE` disables the person and removes roles, groups, grants and ways to sign in.
+- Errors have the SCIM format.
 
 ## Versions
 

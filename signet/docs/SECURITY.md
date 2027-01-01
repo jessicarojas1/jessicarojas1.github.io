@@ -5,14 +5,24 @@
 - **Single sign-on** with OpenID Connect: authorization code with PKCE, state and nonce. The issuer is
   configurable, so sovereign clouds work. `SIGNET_OIDC_REQUIRED_AMR=mfa` refuses sign-ins that the provider
   did not mark with a second factor.
-- **Local accounts** use Argon2id, at least 14 characters, and lock for 15 minutes after 5 failures. They
-  have no second factor. Keep one for emergencies, with its password in a safe, and review its use in the
-  audit log. `SIGNET_LOCAL_LOGIN=false` turns local sign-in off.
+- **Local accounts** use Argon2id, at least 14 characters, and lock for 15 minutes after 5 failures.
+  Keep one for emergencies, with its password in a safe, and review its use in the audit log.
+  `SIGNET_LOCAL_LOGIN=false` turns local sign-in off.
+- **Two-step sign-in** for local accounts uses an authenticator app (RFC 6238). Each code works once. Wrong
+  codes count towards the lockout. Ten recovery codes of 80 bits are stored as hashes, and using one
+  notifies the person. Setting it up or turning it off needs the password and ends the other sessions.
+  *Signing rules* can require it; until somebody has set it up, nothing else opens. Single sign-on is not
+  affected, because there the provider asks for the second factor. Codes can be phished.
+- **Provisioning** with SCIM 2.0 creates, changes and disables accounts from the directory. Its credential
+  cannot give roles, touch super administrators, or change the address of people with administrative
+  permissions. It **can** decide who is in the groups it manages, so a role on such a group is given by the
+  directory. Treat the credential like a directory administrator's password.
 - **Sessions**: access tokens last 10 minutes and are checked against the session on every request, so
   signing out and disabling an account take effect at once. Sessions end after 60 idle minutes or 12 hours.
 - **Outside signers** have no account. They use an expiring link plus, depending on the classification, a
   one-time code by email or an access code from the sender.
-- **Programs** use API credentials with scopes. Only a hash is stored.
+- **Programs** use API credentials with scopes. Only a hash is stored. Revoking one also stops the batches and
+  schedules that it started. Without any scope a credential can only read its own profile.
 - SAML is not implemented.
 
 ## Authorization
@@ -42,6 +52,11 @@ keyed hash of the one before. Check it in Administration, Audit log, or with
 `python -m app.cli verify-audit`. For proof that does not depend on Signet, send events to Sentinel or a
 SIEM, which should store them where Signet's operators cannot change them.
 
+## Metrics
+
+`/metrics` answers only with the token from `SIGNET_METRICS_TOKEN` and does not exist without one. It has counts per
+route and state, no names, titles or identifiers.
+
 ## Classification and DLP
 
 Each document has a classification. A classification can forbid outsiders, demand more than a link,
@@ -70,7 +85,8 @@ provider. The split by control is in [COMPLIANCE_MATRIX](COMPLIANCE_MATRIX.md).
 | `SIGNET_JWT_SECRET` | Replace, restart | Everybody signs in again; password links stop working |
 | `SIGNET_AUDIT_KEY` | Do not rotate | Earlier events could not be checked any more. If it leaked, export the log first and record the date |
 | Database, SMTP, OIDC | Change at the other side, then here, restart | Short interruption |
-| Integration and webhook secrets, API credentials | In Administration | At once |
+| `SIGNET_METRICS_TOKEN` | Replace here and in Prometheus, restart | Short gap in the metrics |
+| Integration and webhook secrets, API credentials | In Administration | At once. A new provisioning credential has to be entered at the provider |
 
 ## Reporting a vulnerability
 

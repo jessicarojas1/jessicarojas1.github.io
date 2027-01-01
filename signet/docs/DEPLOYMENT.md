@@ -5,9 +5,10 @@
 3. [Configuration and secrets](#configuration-and-secrets)
 4. [Database migrations](#database-migrations)
 5. [The worker](#the-worker)
-6. [Ollama configuration](#ollama-configuration)
-7. [GPU acceleration](#gpu-acceleration)
-8. [Production checklist](#production-checklist)
+6. [Metrics](#metrics)
+7. [Ollama configuration](#ollama-configuration)
+8. [GPU acceleration](#gpu-acceleration)
+9. [Production checklist](#production-checklist)
 
 ## Deployment models
 
@@ -32,13 +33,15 @@ stored there.
   Otherwise row-level security has no effect.
 - A DNS name and a TLS certificate. Production refuses an address without `https://`.
 - SMTP, or the Outlook integration. Without email, outside signers get no link and no code.
-- For sign-in with MFA: an OpenID Connect provider. Redirect address:
+- For single sign-on: an OpenID Connect provider. Redirect address:
   `https://<name>/api/v1/auth/sso/callback`.
 - Optional: a seal certificate, a timestamp service, ClamAV.
 - Linux 5.13 or later for the file confinement of the PDF process.
 
-Size: nothing has been measured under load. Plan `SIGNET_PDF_MEMORY_MB` times `SIGNET_PDF_PARALLEL` per
-process as the worst case for memory.
+Size: on one developer computer (10 cores) four web processes and one worker answered about 330 requests per second with
+100,000 documents, and completed a document in 3 to 8 seconds, [details](../TESTING.md#load). Uploading, sending, signing
+and sealing start PDF processes and need the most CPU. Start with 4 cores and 8 GB for a few hundred people, and measure; that
+recommendation is an estimate. Plan `SIGNET_PDF_MEMORY_MB` times `SIGNET_PDF_PARALLEL` per process as the worst case for memory.
 
 ## Configuration and secrets
 
@@ -65,6 +68,8 @@ An environment variable wins over a file.
 | `SIGNET_RECORD_IP` | `true` | Store addresses in evidence and audit log |
 | `SIGNET_DB_POOL_SIZE` | `10` | Connections per process |
 | `WEB_WORKERS`, `PORT` | `2`, `8000` | Web processes and port of the container |
+| `SIGNET_WORKER_THREADS` | `4` | Background jobs at a time, per worker. Each needs a database connection, and a PDF process while it seals |
+| `SIGNET_METRICS_TOKEN` | | At least 24 characters. Turns on `/metrics` |
 | `SIGNET_LOG_LEVEL` | `INFO` | |
 | `SIGNET_STATIC_DIR` | set in the image | Built frontend |
 
@@ -130,6 +135,7 @@ The migration has to finish before the new version starts. Compose and the Kuber
     python -m alembic current                           # show the state
 
 Then create the first administrator once: `python -m app.cli bootstrap --organization "…" --email … --name "…"`.
+If the last administrator loses phone and recovery codes: `python -m app.cli reset-mfa --email …`. It is recorded in the audit log.
 
 `database/schema.sql` creates the same schema by hand. Migrations are written to go forwards. To go back,
 restore the backup that you made before the update.
@@ -139,6 +145,27 @@ restore the backup that you made before the update.
 `worker` sends emails, seals documents, checks deadlines, delivers webhooks, and runs exports, schedules
 and clean-up. Without it documents are signed but never completed. Several workers can run; they lock jobs
 in the database. It has no port: watch "Queue delay" in Administration, Health and jobs.
+
+## Metrics
+
+Set `SIGNET_METRICS_TOKEN` (`openssl rand -hex 24`) and let Prometheus read `/metrics`:
+
+    scrape_configs:
+      - job_name: signet
+        scheme: https
+        authorization: { credentials_file: /etc/prometheus/signet-token }
+        static_configs: [{ targets: ["sign.example.com"] }]
+
+| Metric | Meaning | Suggested alert |
+|---|---|---|
+| `signet_http_requests_total` | Requests by route, method and status | Share of `5..` above 1 % |
+| `signet_http_request_seconds` | Time to answer, as a histogram | 95 % above 2 s |
+| `signet_job_delay_seconds` | Age of the oldest job that is due | Above 300: the worker is down or too slow |
+| `signet_jobs{status="dead"}` | Jobs that failed for good | Above 0 |
+| `signet_open_tasks`, `signet_overdue_tasks`, `signet_active_sessions` | Use | |
+
+Counters belong to one container; scrape each replica and add them up. The `signet_job…`, `…_tasks` and `…_sessions` values come
+from the database and are the same everywhere, so use `max`. The container adds up its web processes by itself.
 
 ## Ollama configuration
 
@@ -154,7 +181,7 @@ Not applicable, for the same reason. PDF processing uses the CPU only.
 ### Secrets & identity
 
 - [ ] Three different keys, created for this installation, stored outside the server as well
-- [ ] Single sign-on with MFA works; one emergency account has a sealed password
+- [ ] Single sign-on with MFA works, or two-step sign-in is required; one emergency account has a sealed password
 - [ ] Cloud access through roles or managed identities, no static keys
 - [ ] The database account is no superuser and has no `BYPASSRLS`
 
@@ -176,7 +203,7 @@ Not applicable, for the same reason. PDF processing uses the CPU only.
 ### Resilience & operations
 
 - [ ] Backups run, leave the server, and a restore drill passed
-- [ ] Alerts on `/health/ready`, failed backups, failed jobs and disk space
+- [ ] Alerts on `/health/ready`, failed backups, failed jobs, job delay and disk space
 - [ ] Audit events flow to a SIEM
 - [ ] A test document was completed, sealed and checked in Adobe Acrobat
 - [ ] Every item in [OPEN_ITEMS](../OPEN_ITEMS.md) was read and accepted

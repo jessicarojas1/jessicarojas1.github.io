@@ -12,7 +12,7 @@ legal opinion or an assessment.** Let your own specialists check it.
 | Limit access, least privilege | 3.1.1, 3.1.2, 3.1.5 | 5.15, 5.18, 8.3 | CC6.1, CC6.3 | S O | Roles, rights, classifications, checks on each request | Assign and review them |
 | Separation of duties | 3.1.4 | 5.3 | CC6.3 | S O | Separate administrator roles, no contents, second person for templates | Appoint different people |
 | Failed sign-ins, session end | 3.1.8, 3.1.10, 3.1.11 | 8.5 | CC6.1 | S O | Lockout, idle and absolute limits | Screen lock on devices |
-| Identification, MFA | 3.5.1, 3.5.2, 3.5.3 | 5.16, 5.17, 8.5 | CC6.1 | S O | Single sign-on, can demand MFA | MFA in the identity provider |
+| Identification, MFA | 3.5.1, 3.5.2, 3.5.3 | 5.16, 5.17, 8.5 | CC6.1 | S O | Single sign-on, can demand MFA; two-step sign-in for local accounts, can be required | MFA in the identity provider, switch on the requirement |
 | Audit records | 3.3.1, 3.3.2 | 8.15 | CC7.2 | S O | Events with person, time, object, state | Retention, review |
 | Protect audit records | 3.3.8 | 8.15, 5.33 | CC7.2 | S O | Triggers, hash chain, export | Independent storage |
 | Time source | 3.3.7 | 8.17 | | H | Uses the server's clock | NTP |

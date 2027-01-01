@@ -16,6 +16,11 @@ Every error shows a reference. Search for it in the log (`correlation_id`).
 | Upload: too large | Limits of Signet and of the proxy | `SIGNET_MAX_UPLOAD_MB`, `max_size` in the Caddyfile |
 | Text cannot be written | Characters without a glyph, for example Chinese | Put the text into the PDF before the upload |
 | "Too many requests" for everybody | All requests seem to come from the proxy | `SIGNET_TRUSTED_PROXIES` |
+| The code from the app is refused | The clock of the phone or server is wrong by more than 30 seconds, or the code was used | Correct the clock, wait for the next code |
+| Phone lost, no recovery codes | | An administrator resets two-step sign-in under People. For the last administrator: `python -m app.cli reset-mfa --email …` on the server |
+| Provisioning: 403 | The credential lacks `scim:manage`, its account lacks the rights, or the person is an administrator | [ADMIN_GUIDE](ADMIN_GUIDE.md#provisioning) |
+| Provisioning: "userName has to be the person's email address" | The provider sends a login name | Map `userName` to the mail attribute |
+| `/metrics` answers 404 | No token is set, or a wrong one was sent | `SIGNET_METRICS_TOKEN` |
 | Single sign-on returns an error | Redirect address, issuer or clock | The sign-in page names the reason; compare the issuer exactly |
 | Integration "private address" | The target is inside your network | `SIGNET_ALLOW_PRIVATE_WEBHOOKS=true`, if you accept that |
 | Integration: certificate error | Internal authority | `SIGNET_CA_FILE` |

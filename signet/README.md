@@ -19,7 +19,8 @@ Adobe Acrobat. [OPEN_ITEMS.md](OPEN_ITEMS.md) lists them. Read it before product
 - Templates with approval, 14 samples, bulk sending from CSV, recurring documents.
 - A seal, a Certificate of Completion, a tamper-evident audit log and a verification page.
 - Retention, legal holds, disposal, classifications, access reviews, reports, branding.
-- REST API, signed webhooks, and Microsoft 365, Sentinel and SIEM connections, including GCC High.
+- Two-step sign-in, single sign-on, and accounts managed by your directory (SCIM).
+- Prometheus metrics, REST API, signed webhooks, and Microsoft 365, Sentinel and SIEM connections, including GCC High.
 
 ## What it does not claim
 
@@ -82,6 +83,8 @@ Open http://localhost:8000. The first password is in `backend/var/dev.env`, and 
 |---|---|
 | `python -m pytest -n 4` in `backend` | Backend tests, see [TESTING](TESTING.md) |
 | `npx vitest run`, `npx tsc --noEmit` in `frontend` | Frontend tests and types |
+| `npx playwright test` in `frontend` | Browser tests, see [TESTING](TESTING.md#browser-tests) |
+| `python -m app.cli reset-mfa --email …` | Help somebody who lost their second factor |
 | `python -m app.cli gen-key` | Make a key for the settings |
 | `python -m app.cli bootstrap …` | Create the organization and its first administrator |
 | `python -m app.cli verify-audit` | Check the audit log |
@@ -90,7 +93,7 @@ Open http://localhost:8000. The first password is in `backend/var/dev.env`, and 
 
 ## Build status
 
-`.github/workflows/signet-ci.yml` runs the linter, migrations, all tests, the image build, a start in
+`.github/workflows/signet-ci.yml` runs the linter, migrations, all tests, also in a real browser, the image build, a start in
 production mode, a restore drill and vulnerability scans on every change. The last result that was
 looked at is in [TESTING.md](TESTING.md).
 

@@ -7,7 +7,7 @@ From the development brief. **Done**: works from end to end and has automated te
 |---|---|---|---|
 | 3 | PDF handling: upload, view, search, merge, split, reorder, rotate, versions, hashes | Done | Passwords of protected files are used once and not stored |
 | 3 | Existing form fields, flattening | Partly | Fields are detected and imported. Flattening is not offered, because it would break signatures |
-| 3 | Large files | Partly | Loaded in ranges by the browser, but the server holds a file in memory. Up to 100 MB by default, not load-tested |
+| 3 | Large files | Partly | Loaded in ranges by the browser, but the server holds a file in memory. Up to 100 MB by default, large files not load-tested |
 | 4 | Field editor | Done | 31 kinds |
 | 5 | Electronic signatures and evidence | Done | Typed, drawn, uploaded, saved |
 | 6 | Certificate signatures, incremental, several signers | Done | From a certificate file in the browser |
@@ -22,6 +22,8 @@ From the development brief. **Done**: works from end to end and has automated te
 | 13 | Bulk sending, CSV, recurring | Done | |
 | 14 | Internal and external signing | Done | No connection to identity verification services |
 | 15 | OpenID Connect, roles, groups, attributes, sessions, service accounts | Untested outside | Against a simulated provider only |
+| 15 | Second factor for local accounts | Done | Authenticator app and recovery codes. Can be required. No passkeys |
+| 15 | Account life cycle from the directory (SCIM 2.0) | Untested outside | People and groups. Tested against the protocol, not a real provider |
 | 15 | SAML 2.0 | Missing | [Decision 26](DECISIONS.md) |
 | 16 | Life cycle, retention, holds, disposal, transfer | Done | |
 | 17 | Dashboard, search, saved views, favourites | Done | |
@@ -33,9 +35,9 @@ From the development brief. **Done**: works from end to end and has automated te
 | 23 | SharePoint, Outlook, Teams, Sentinel, SIEM, S3, Azure | Untested outside | |
 | 24 | Reports, CSV, Excel, PDF, schedules | Done | Fixed set of 14 reports with filters, no free report designer |
 | 25 | Notifications, email texts | Done | |
-| 26 | Interface, light and dark, phone | Done | WCAG 2.2 AA was a goal and partly checked by hand; no audit |
+| 26 | Interface, light and dark, phone | Done | Automated WCAG 2.2 A and AA rules pass on the tested pages, light and dark, desktop and phone. No test with screen readers |
 | 27, 28 | Architecture, database | Done | Deviations in [DECISIONS](DECISIONS.md) |
 | 29 | API, webhooks, idempotency | Done | |
-| 30 | Backup, restore, monitoring | Partly | Drill passes. No metrics endpoint. Failover not tested |
-| 31 | Tests | Partly | No load, accessibility tool or browser end-to-end suite, [TESTING](TESTING.md) |
+| 30 | Backup, restore, monitoring | Partly | Drill passes. Health pages and Prometheus metrics. Failover not tested |
+| 31 | Tests | Partly | Backend, frontend, browser, accessibility rules and load. Not in Acrobat, other browsers or against real services, [TESTING](TESTING.md) |
 | 32 | Documentation | Done | |

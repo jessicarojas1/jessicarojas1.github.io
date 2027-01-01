@@ -4,13 +4,14 @@
 
 | What | Where | When (UTC) | Result |
 |---|---|---|---|
-| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 185 passed, none skipped |
-| Backend tests | macOS | 2027-01-01 | 184 passed, 1 skipped (needs Linux) |
+| Backend tests | GitHub Actions, Linux, PostgreSQL 16 | 2027-01-01 | 217 passed, none skipped |
+| Backend tests | macOS | 2027-01-01 | 216 passed, 1 skipped (needs Linux) |
 | Linter; migrations, models and `schema.sql` agree | GitHub Actions | 2027-01-01 | Passed |
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
-| Image build, start in production mode, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
+| Image build, start in production mode, metrics with two web processes, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
 | Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | 2027-01-01 | Passed: no high or critical vulnerability that has a fix. Those without a fix are not reported by this check |
+| Browser tests, 5 stories in Chromium | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Restore drill | macOS | 2027-01-01 | Passed, 51 tables |
 | API examples in `examples/` | Against a running Signet | 2027-01-01 | Passed |
 
@@ -30,6 +31,38 @@
 | Failed notifications and jobs, restarts | `test_jobs_retry_*`, `test_a_job_whose_worker_died_*`, `test_finalize_survives_a_crash` |
 | Independent check of signatures | `test_openssl_verifies_*` |
 
+## Browser tests
+
+`frontend/e2e` starts the real server, two web processes, a worker and an empty database, and plays: first password,
+setting up and using two-step sign-in, preparing and sending a document, signing it as an outsider on a phone-sized
+screen with an emailed code, downloading and verifying it. Every page of the main menu and the administration, and each step above,
+is checked in light and dark, most of them also at phone width, against the automated WCAG 2.2 A and AA rules and good practices of axe-core.
+Errors in scripts and blocked content fail the test. These rules find only a part of all accessibility problems.
+
+## Load
+
+`backend/tests/load.py`, 2027-01-01, Apple M1 Pro with 10 cores. Server, database and the simulated people share that
+computer. 4 web processes, 1 worker with 4 threads, 100,000 documents, 500 people, 3-page PDFs, seal without a
+timestamp service. The simulated people never pause, so each one stands for many real ones.
+
+| Case | Before the fixes, median | After, median | After, 95 % within |
+|---|---|---|---|
+| Document list, 8 people at a time | 154 ms | 21 ms | 31 ms |
+| Search, 8 | 359 ms | 21 ms | 31 ms |
+| Home page, 8 | 117 ms | 29 ms | 41 ms |
+| Document list, 32 | 645 ms | 79 ms | 158 ms |
+| Search, 32 | 1173 ms | 80 ms | 166 ms |
+| All reading, 32 | 69 requests/s | 334 requests/s | |
+| Upload to sealed document, 1 | 3.3 s | 3.4 s | 3.9 s |
+| Upload to sealed document, 8 | 11.4 s | 5.5 s | 7.6 s |
+| Document list for somebody who sees all documents, 4 | not measured | 88 ms | 116 ms |
+| Search for the same person, 4 | not measured | 252 ms | 290 ms |
+
+No request failed in either measurement. The people in the first measurement had a role that sees all documents, and
+those in the last one the normal role. So part of the gain in reading comes from that; with the new rules but before the
+planning change, normal people had 18 ms for the list and 293 ms for a search. Signing samples are small (3 to 16
+documents).
+
 ## Checked by hand in a browser
 
 Sign-in and password link, upload, editor, sending, workflows, recall, signing on a phone-sized screen as an
@@ -42,8 +75,9 @@ mode, the view of a workflow administrator, phone width of the main pages.
 - Real Entra ID, SharePoint, Outlook, Teams, Sentinel, SMTP, S3, Azure, Key Vault, ClamAV, timestamp, OCSP and CRL
   services
 - Smart cards and HSM (not available)
-- Load, large files, failover
-- Screen readers, accessibility tools, Firefox and Safari
+- Large files under load, load on servers, failover
+- Screen readers, Firefox and Safari
+- Provisioning from a real Entra ID or Okta; a real Prometheus
 - Kubernetes, Render, AWS and Azure deployments
 - Choosing a certificate file in the browser dialog
 
@@ -59,3 +93,13 @@ everything in them.
     export PYTHONPATH=. SIGNET_TEST_DATABASE_URL=postgresql+psycopg://signet_app@127.0.0.1:5432/signet_test
     python -m pytest -n 4 --dist worksteal
     cd ../frontend && npx tsc --noEmit && npx vitest run && npm run build
+
+Browser tests need an empty database and a browser that Playwright downloads once:
+
+    createdb -O signet_app signet_e2e
+    npx playwright install chromium-headless-shell
+    export SIGNET_E2E_DATABASE_URL=postgresql+psycopg://signet_app@127.0.0.1:5432/signet_e2e
+    npx playwright test        # PYTHON=… if the backend's Python is not "python"
+
+The load test writes 100,000 documents into a database. Its first lines explain how to run it. Never point it at an
+installation that people use.
