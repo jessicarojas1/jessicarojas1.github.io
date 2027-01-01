@@ -108,8 +108,13 @@ jobs:
           EOF
           chmod +x /tmp/py
           # The runner's own client is newer than the server; the scripts refuse that.
-          sudo apt-get update -q && sudo apt-get install -yq postgresql-client-16
-          export PATH=/usr/lib/postgresql/16/bin:$PATH
+          # Use the ones from the backup image.
+          mkdir /tmp/pg
+          for tool in psql pg_dump pg_restore; do
+            printf '#!/bin/bash\nexec docker run --rm --network host --user "$(id -u)" -v /tmp:/tmp -e PGOPTIONS signet-backup:ci %s "$@"\n' $tool > /tmp/pg/$tool
+          done
+          chmod +x /tmp/pg/*
+          export PATH=/tmp/pg:$PATH
           PYTHON=/tmp/py ADMIN_URL=postgresql://postgres@127.0.0.1:5432/postgres OBJECTS_DIR=/tmp/objects \
             SIGNET_DATABASE_URL=postgresql://signet_app@127.0.0.1:5432/signet scripts/restore_drill.sh
       - name: The backup container writes a backup

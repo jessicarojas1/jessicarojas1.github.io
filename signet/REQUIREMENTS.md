@@ -1,0 +1,41 @@
+# Requirements
+
+From the development brief. **Done**: works from end to end and has automated tests or was checked in the browser.
+**Untested outside**: written, tested only against a simulation. **Partly**, **Missing**: see the note.
+
+| § | Requirement | State | Note |
+|---|---|---|---|
+| 3 | PDF handling: upload, view, search, merge, split, reorder, rotate, versions, hashes | Done | Passwords of protected files are used once and not stored |
+| 3 | Existing form fields, flattening | Partly | Fields are detected and imported. Flattening is not offered, because it would break signatures |
+| 3 | Large files | Partly | Loaded in ranges by the browser, but the server holds a file in memory. Up to 100 MB by default, not load-tested |
+| 4 | Field editor | Done | 31 kinds |
+| 5 | Electronic signatures and evidence | Done | Typed, drawn, uploaded, saved |
+| 6 | Certificate signatures, incremental, several signers | Done | From a certificate file in the browser |
+| 6 | Timestamps, OCSP, CRL, long-term data | Untested outside | No B-LTA |
+| 6 | Azure Key Vault seal | Untested outside | RSA keys |
+| 6 | Smart cards, CAC/PIV, Windows store, HSM (PKCS#11), remote signing | Missing | The interface for a local program exists |
+| 7 | Adobe Acrobat | **Pending** | Needs a manual test, [matrix](docs/ACROBAT_COMPATIBILITY.md) |
+| 8 | Workflow engine, participant roles, actions | Done | |
+| 9 | Visual builder, conditions, simulation, versions | Done | No steps for upload, preparation and document generation; they happen before |
+| 10, 11 | Dates, business days, reminders, escalation | Done | |
+| 12 | Templates, 14 samples, versions, approval | Done | Example texts, no legal advice |
+| 13 | Bulk sending, CSV, recurring | Done | |
+| 14 | Internal and external signing | Done | No connection to identity verification services |
+| 15 | OpenID Connect, roles, groups, attributes, sessions, service accounts | Untested outside | Against a simulated provider only |
+| 15 | SAML 2.0 | Missing | [Decision 26](DECISIONS.md) |
+| 16 | Life cycle, retention, holds, disposal, transfer | Done | |
+| 17 | Dashboard, search, saved views, favourites | Done | |
+| 18 | Administration | Done | Storage, email and seal are set by the operator, not in the browser. No feature flags beyond the signing rules and integrations |
+| 19 | Audit log, certificate of completion | Done | |
+| 20 | Verification | Done | |
+| 21 | Security architecture | Done | [Threat model](docs/THREAT_MODEL.md) with residual risks |
+| 22 | Classification, governance | Done | [Responsibilities](docs/COMPLIANCE_MATRIX.md) |
+| 23 | SharePoint, Outlook, Teams, Sentinel, SIEM, S3, Azure | Untested outside | |
+| 24 | Reports, CSV, Excel, PDF, schedules | Done | Fixed set of 14 reports with filters, no free report designer |
+| 25 | Notifications, email texts | Done | |
+| 26 | Interface, light and dark, phone | Done | WCAG 2.2 AA was a goal and partly checked by hand; no audit |
+| 27, 28 | Architecture, database | Done | Deviations in [DECISIONS](DECISIONS.md) |
+| 29 | API, webhooks, idempotency | Done | |
+| 30 | Backup, restore, monitoring | Partly | Drill passes. No metrics endpoint. Failover not tested |
+| 31 | Tests | Partly | No load, accessibility tool or browser end-to-end suite, [TESTING](TESTING.md) |
+| 32 | Documentation | Done | |

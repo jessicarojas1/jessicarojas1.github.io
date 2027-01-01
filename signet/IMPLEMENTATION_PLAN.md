@@ -1,22 +1,32 @@
-# Implementation plan and progress
+# Implementation plan
 
-Updated 2026-12-31. A phase is done only when its function, tests and documentation exist.
+Updated 2026-12-31. Details per requirement: [REQUIREMENTS](REQUIREMENTS.md).
 
-| Phase | State | Done | Missing |
-|---|---|---|---|
-| 1 Foundation | Backend done | Schema, sign-in, OIDC, roles, access rules, audit, storage, jobs, admin API | Web interface, container and deployment files, CI |
-| 2 Documents | Backend mostly done | Upload, checks, page operations, versions, fields, sharing, search | Editor and viewer, conditional and calculated fields, attachments |
-| 3 Electronic signing | Started | Saved signatures, evidence tables | Recipients, signing pages, one-time codes, consent, evidence capture |
-| 4 Workflow | **Not started** | Tables only | Engine, rules, builder, deadlines, reminders, escalations |
-| 5 Digital signatures | Core proven | Multi-signer PAdES, external-key signing, validation | API, organization seal, timestamps, revocation, smart card agent |
-| 6 Administration | Backend started | Users, roles, groups, classifications, retention settings, holds, audit export | Templates, reports, disposition, verification portal, certificate of completion |
-| 7 Integrations | Not started | Outbound guard | Email, Entra and GCC High checks, SharePoint, Teams, SIEM, webhooks |
-| 8 Production readiness | Not started | | Security and UI audits, performance, accessibility, full documentation set |
+| Phase | State | What is left |
+|---|---|---|
+| 1 Foundation | Done | |
+| 2 Documents | Done | |
+| 3 Electronic signing | Done | |
+| 4 Workflow | Done | |
+| 5 Digital signatures | Done for certificate files and the seal | Acrobat test; smart cards, PKCS#11, B-LTA |
+| 6 Administration | Done | |
+| 7 Integrations | Written | Trials against the real services; SAML |
+| 8 Production readiness | Partly | Load, accessibility audit, penetration test, trial deployments, metrics |
 
-`jobs.work_forever` refers to `app/services/scheduler.py`, which belongs to phase 4, so the worker
-process cannot be started yet. Tests run jobs directly.
+## Definition of done (brief, section 35)
 
-## Definition of done (from the brief)
+| # | An authorized user can | State |
+|---|---|---|
+| 1 | Sign in securely | Yes. Single sign-on only against a simulated provider |
+| 2-8 | Upload, prepare, assign, choose a workflow, add people, set deadlines, send | Yes |
+| 9 | Route sequential and parallel approvals | Yes |
+| 10 | Collect electronic or certificate signatures | Yes |
+| 11, 12 | Follow progress, be notified, escalate | Yes. Pages refresh by themselves; email against a real server not tested |
+| 13, 14 | Complete and download | Yes |
+| 15 | Open it in Adobe Acrobat | **Pending** |
+| 16 | Validate signatures independently | Yes, with OpenSSL |
+| 17, 18 | Certificate of completion, audit history | Yes |
+| 19 | Archive according to retention | Yes |
+| 20 | Check integrity without Signet | Yes, with the seal set up, or by hash |
 
-Working through the API today: 1 sign in, 2 upload. Proven at library level only: 10 (certificate
-signatures), 16, 20. Partly: 3, 4, 18. Everything else is outstanding.
+The brief counts as fulfilled when number 15 has passed.

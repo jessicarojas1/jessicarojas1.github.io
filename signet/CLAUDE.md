@@ -14,4 +14,12 @@ Follow the repository `CLAUDE.md` and `SECURITY_BASELINE.md`. In addition:
 - After a model change: add a migration, run `python scripts/gen_schema.py > ../database/schema.sql`.
   Never edit `0001_initial.sql` once a deployment exists.
 - Do not claim Adobe Acrobat compatibility. It has not been tested there.
-- Keep `IMPLEMENTATION_PLAN.md` honest in the same change that alters its state.
+- Keep `REQUIREMENTS.md`, `IMPLEMENTATION_PLAN.md` and `OPEN_ITEMS.md` honest in the same change that alters
+  their state, and update the affected guides in `docs/` and `deployments/`. This set is part of "done".
+- A new setting goes into `core/config.py` and `docs/DEPLOYMENT.md`. A new package goes into both lock files,
+  `docs/DEPENDENCIES.md` and `sbom/`. A new decision goes into `DECISIONS.md`.
+- No dialog inside another `<form>`: the browser would submit the page instead.
+- Use the linter version pinned in `pyproject.toml`; others sort imports differently.
+- Compare dates in UTC. Deadlines end in the organization's time zone (`workflow/calendar.py`).
+
+Tests: [TESTING.md](TESTING.md). Run the backend and frontend suites before every commit.

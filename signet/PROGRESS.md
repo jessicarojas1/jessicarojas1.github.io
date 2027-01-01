@@ -1,0 +1,12 @@
+# Progress
+
+| Date | Step |
+|---|---|
+| 2026-12-31 | Foundation, document engine, signing core |
+| 2026-12-31 | Sending, signing pages, workflow engine and builder, templates, reports, integrations, administration |
+| 2026-12-31 | Container, Compose, Kubernetes, Render, CI, backups and restore drill |
+| 2026-12-31 | Security review and interface review, findings fixed |
+| 2026-12-31 | First run on Linux: two defects found and fixed (linter version, backup tool version) |
+| 2026-12-31 | Documentation complete |
+
+Next: [OPEN_ITEMS](OPEN_ITEMS.md), starting with the Acrobat test.

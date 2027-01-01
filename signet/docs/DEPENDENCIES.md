@@ -46,6 +46,7 @@ creates an SBOM of the finished image, including its operating system packages.
 | et_xmlfile | 2.0.0 | MIT; MIT License |
 | fastapi | 0.170.9 | MIT |
 | frozenlist | 1.8.0 | Apache-2.0 |
+| google-re2 | 1.1.20261208 | BSD-3-Clause |
 | h11 | 0.16.0 | MIT; MIT License |
 | httpcore | 1.0.9 | BSD-3-Clause |
 | httptools | 0.9.0 | MIT |

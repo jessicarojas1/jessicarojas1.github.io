@@ -2,7 +2,7 @@
 
 ## Sign in
 
-Use *Sign in with your organization* if it is offered. Otherwise use your email address and password. Five
+Use *Continue with single sign-on* if it is offered. Otherwise use your email address and password. Five
 wrong passwords lock the account for 15 minutes. Under your picture, *Profile* holds your signatures,
 time zone, notifications and the devices that are signed in.
 
@@ -13,10 +13,10 @@ time zone, notifications and the devices that are signed in.
 3. The first time, agree to sign electronically.
 4. Fill in your fields. *Next field* takes you to the one that is missing.
 5. Draw, type or upload your signature, or use a saved one. Confirm that you intend to sign.
-6. *Finish*. When everybody is done, you receive the completed document.
+6. *Sign*, *Approve* or *Mark as reviewed*. When everybody is done, you receive the completed document.
 
-You can also refuse, ask for changes or, if it is allowed, delegate the task to a colleague, who then signs
-with their own name. If somebody else signed while you were reading, Signet shows you the new version first.
+*Other options* lets you decline or reject, request changes, return to the previous step or, if it is
+allowed, delegate the task to a colleague, who then signs with their own name. If somebody else signed while you were reading, Signet shows you the new version first.
 
 People outside the organization do the same through the link in their email. They may have to enter a code
 that Signet sends them, or one that the sender gave them another way. A forwarded link does not include
@@ -36,7 +36,8 @@ the certificate normally has to be yours. Smart cards cannot be used yet.
    copy, observe.
 3. **Fields**: choose a person, then place fields. Fields of existing forms can be imported.
 4. **Pages**, if needed: turn, move, remove or add pages, before the first signature.
-5. **Review and send**: message, due dates, expiration, reminders, and a workflow if your organization has one.
+5. **Review and send**: message, deadline, expiration, effective date, and a workflow if your organization
+   has one.
 
 Changes are saved by themselves. What happens next is on the document's page: who is at work, the history,
 and buttons to remind, recall, cancel or correct an address.
