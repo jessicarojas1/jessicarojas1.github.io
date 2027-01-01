@@ -29,7 +29,7 @@ if [ "$(psql "$url" -Atc "SELECT count(*) > 0 FROM organizations")" != t ]; then
   echo "No organization is visible to this database account. Nothing was backed up." >&2; exit 1
 fi
 server=$(psql "$url" -Atc "SHOW server_version_num")
-client=$(pg_dump --version | grep -oE '[0-9]+' | head -1)
+client=$(pg_dump --version); client=${client#*) }; client=${client%%.*} # "pg_dump (PostgreSQL) 16.4"
 if [ "$client" != "$((server / 10000))" ]; then
   echo "pg_dump is version $client, the server $((server / 10000)). Use the same version." >&2; exit 1
 fi

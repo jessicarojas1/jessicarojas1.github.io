@@ -12,7 +12,7 @@ from=${1:?Usage: restore.sh <backup folder>}
 url=${SIGNET_DATABASE_URL/+psycopg/}
 (cd "$from" && openssl dgst -sha256 -r ./*.cms | diff - SHA256SUMS) || { echo "The backup is damaged." >&2; exit 1; }
 server=$(psql "$url" -Atc "SHOW server_version_num")
-client=$(pg_restore --version | grep -oE '[0-9]+' | head -1)
+client=$(pg_restore --version); client=${client#*) }; client=${client%%.*} # "pg_restore (PostgreSQL) 16.4"
 if [ "$client" != "$((server / 10000))" ]; then
   echo "pg_restore is version $client, the server $((server / 10000)). Use the same version." >&2; exit 1
 fi
