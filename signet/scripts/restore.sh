@@ -11,6 +11,11 @@ from=${1:?Usage: restore.sh <backup folder>}
 : "${SIGNET_DATABASE_URL:?}" "${BACKUP_CERT:?}" "${BACKUP_KEY:?}"
 url=${SIGNET_DATABASE_URL/+psycopg/}
 (cd "$from" && openssl dgst -sha256 -r ./*.cms | diff - SHA256SUMS) || { echo "The backup is damaged." >&2; exit 1; }
+server=$(psql "$url" -Atc "SHOW server_version_num")
+client=$(pg_restore --version | grep -oE '[0-9]+' | head -1)
+if [ "$client" != "$((server / 10000))" ]; then
+  echo "pg_restore is version $client, the server $((server / 10000)). Use the same version." >&2; exit 1
+fi
 tables=$(psql "$url" -Atc "SELECT count(*) FROM pg_tables WHERE schemaname = 'public'")
 if [ "$tables" != 0 ]; then
   echo "The target database is not empty." >&2; exit 1

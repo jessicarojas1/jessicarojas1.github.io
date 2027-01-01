@@ -58,7 +58,14 @@ def enqueue(
 
 def load_handlers() -> None:
     """Import every module that registers a handler."""
-    from app.services import delivery, integrations, reports, scheduler, signing, templates  # noqa: F401
+    from app.services import (  # noqa: F401
+        delivery,
+        integrations,
+        reports,
+        scheduler,
+        signing,
+        templates,
+    )
 
 
 def _claim() -> uuid.UUID | None:

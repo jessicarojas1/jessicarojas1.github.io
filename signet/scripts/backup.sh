@@ -6,7 +6,8 @@
 # Only the holder of the certificate's private key can read a backup, so this server cannot.
 # Create the pair on another computer:
 #   openssl req -x509 -newkey rsa:4096 -days 3650 -subj "/CN=signet-backup" -keyout backup.key -out backup.crt
-# Needs psql and pg_dump (same major version as the server or newer) and OpenSSL 3.
+# Needs psql and pg_dump of the same major version as the server, and OpenSSL 3. A newer pg_dump
+# writes settings that an older server refuses when the backup is restored.
 # OBJECTS_DIR is optional: S3 and Azure containers have their own versioning and replication.
 set -euo pipefail
 umask 077
@@ -26,6 +27,11 @@ seal() { openssl cms -encrypt -binary -stream -outform DER -aes-256-gcm -recip "
 export PGOPTIONS="-c app.system=on"
 if [ "$(psql "$url" -Atc "SELECT count(*) > 0 FROM organizations")" != t ]; then
   echo "No organization is visible to this database account. Nothing was backed up." >&2; exit 1
+fi
+server=$(psql "$url" -Atc "SHOW server_version_num")
+client=$(pg_dump --version | grep -oE '[0-9]+' | head -1)
+if [ "$client" != "$((server / 10000))" ]; then
+  echo "pg_dump is version $client, the server $((server / 10000)). Use the same version." >&2; exit 1
 fi
 pg_dump --format=custom --no-owner --enable-row-security --dbname="$url" | seal "$work/database.dump.cms"
 if [ -n "${OBJECTS_DIR:-}" ]; then
