@@ -298,15 +298,15 @@ function Editor({ doc, people, fields, change, undo, redo, canUndo, canRedo }: E
   return (
     <div className="editor" onKeyDown={keyboard}>
       <div className="side">
-      <aside className="card inspector">
+      <aside className="card inspector" aria-label="Field settings">
         {chosen.length === 0 ? <Empty title="No field selected">Choose a field to change its settings.</Empty> : <Inspector key={picked.join()} items={chosen} all={fields} people={people} pages={version.pages} patch={patch} />}
       </aside>
-      <aside className="card palette">
+      <aside className="card palette" aria-label="Add fields">
         <Labelled label="Fields for"><select value={who ?? ""} onChange={(e) => { setWho(e.target.value || null); }}>{people.length === 0 && <option value="">Add people first</option>}{people.filter((p) => !["cc", "observe"].includes(p.action)).map((p) => <option key={p.uid} value={p.id ?? ""}>{p.name}</option>)}</select></Labelled>
         <p className="muted small">Drag a field onto the page, or choose it and click the page. With the keyboard, press Enter to add it to the current page.</p>
         <p className="muted small">Arrow keys move a selected field, Alt and arrows change its size, and Shift makes bigger steps.</p>
         {groups.map((g) => (
-          <div key={g}><h3>{g}</h3><div className="tools">{Object.entries(TYPES).filter(([key, t]) => t.group === g && (!signed || key === "digital_signature")).map(([key, t]) => (
+          <div key={g}><h2>{g}</h2><div className="tools">{Object.entries(TYPES).filter(([key, t]) => t.group === g && (!signed || key === "digital_signature")).map(([key, t]) => (
             <button key={key} type="button" className={`tool c${color.get(who) ?? 0}`} aria-pressed={tool === key} draggable
               onDragStart={(e) => { e.dataTransfer.setData("text/x-signet-field", key); e.dataTransfer.effectAllowed = "copy"; }}
               onClick={(e) => { if (e.detail === 0) add(key, visiblePage(), { x: 0.5, y: 0.5 }); else setTool(tool === key ? null : key); }}>{t.label}</button>))}</div></div>))}

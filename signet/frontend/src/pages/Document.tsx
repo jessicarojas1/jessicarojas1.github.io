@@ -7,7 +7,7 @@ import { ApiError, api, download } from "../api";
 import { date, dateTime, due, size, words } from "../format";
 import { useMe, useSession } from "../session";
 import type { Doc, Recipient } from "../types";
-import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, message, useAction, useFeedback } from "../ui";
+import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, message, useAction, useFeedback, Wide } from "../ui";
 import { Viewer } from "../Viewer";
 import { useStructure } from "./Upload";
 
@@ -232,9 +232,9 @@ function Integrity({ doc }: { doc: Doc }) {
   return (
     <>
       <div className="card"><header><h2>Signatures in the file</h2></header><Load from={data}>{(d) => <><SignatureList items={d.signatures} note={doc.completed_at ? "No organization seal was set up when this document was completed. Compare its SHA-256 hash with the certificate of completion to check it." : "If an organization seal is set up, it is added once the document is completed."} /><p className="muted small">“Trusted” means that the certificate leads to an authority this organization trusts. Other programs, such as Adobe Acrobat, use their own list. Whether a certificate was revoked is checked when it signs, not again here.</p></>}</Load></div>
-      <div className="card flush"><header><h2>Versions</h2></header><div className="table-wrap"><table><thead><tr><th>Version</th><th>Created</th><th>SHA-256</th></tr></thead><tbody>
+      <div className="card flush"><header><h2>Versions</h2></header><Wide><table><thead><tr><th>Version</th><th>Created</th><th>SHA-256</th></tr></thead><tbody>
         {doc.versions.map((v) => <tr key={v.id}><td>{v.number}, {words(v.kind).toLowerCase()}{v.note && <span className="hint">{v.note}</span>}</td><td className="nowrap">{dateTime(v.created_at)}</td><td><code>{v.sha256}</code></td></tr>)}
-      </tbody></table></div></div>
+      </tbody></table></Wide></div>
     </>
   );
 }

@@ -5,5 +5,8 @@ __pycache__/
 node_modules/
 dist/
 var/
+frontend/e2e/.state/
+frontend/test-results/
+frontend/playwright-report/
 .env
 !.env.example

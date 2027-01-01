@@ -55,7 +55,7 @@ export function Viewer({ path, auth = null, version, pages, overlay, extra }: {
         <button className="icon-btn" aria-label="Zoom out" disabled={zoom <= 0.5} onClick={() => setZoom(zoom - 0.25)}><ZoomOut size={18} /></button>
         <span className="small" aria-live="polite">{Math.round(zoom * 100)}%</span>
         <button className="icon-btn" aria-label="Zoom in" disabled={zoom >= 4} onClick={() => setZoom(zoom + 0.25)}><ZoomIn size={18} /></button>
-        <form className="row hide-sm" role="search" onSubmit={(e) => { e.preventDefault(); const text = String(new FormData(e.currentTarget).get("find")); if (find && find.text === text.trim().toLowerCase()) step(); else void search(text); }}>
+        <form className="row hide-sm" role="search" aria-label="This document" onSubmit={(e) => { e.preventDefault(); const text = String(new FormData(e.currentTarget).get("find")); if (find && find.text === text.trim().toLowerCase()) step(); else void search(text); }}>
           <input name="find" type="search" aria-label="Find in this document" placeholder="Find text" /><button className="icon-btn" aria-label="Find next"><Search size={18} /></button>
           <span className="small muted" role="status">{find && (find.hits.length ? `On ${find.hits.length} ${find.hits.length === 1 ? "page" : "pages"}` : find.done ? "Not found" : "Searching…")}</span>
         </form>

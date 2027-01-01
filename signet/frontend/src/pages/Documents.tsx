@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, query } from "../api";
 import { date, dateTime, words } from "../format";
 import type { DocSummary, Paged } from "../types";
-import { Empty, Labelled, Load, Modal, Page, Pager, Status, formValues, useAction, useFeedback, Actions } from "../ui";
+import { Empty, Labelled, Load, Modal, Page, Pager, Status, formValues, useAction, useFeedback, Actions, Wide } from "../ui";
 import { useStructure } from "./Upload";
 
 const RUNNING = ["sent", "viewed", "pending_review", "pending_approval", "pending_signature", "partially_approved", "partially_signed"];
@@ -93,7 +93,7 @@ export function Documents() {
         <Load from={list} rows={8}>
           {(d) => (
             <>
-              <div className="table-wrap"><table>
+              <Wide><table>
                 <thead><tr>
                   <th><input type="checkbox" aria-label="Select all on this page" checked={d.items.length > 0 && picked.size === d.items.length} onChange={(e) => setPicked(new Set(e.target.checked ? d.items.map((x) => x.id) : []))} /></th>
                   <Head name="Title" by="title" /><Head name="Status" by="status" /><th className="hide-sm">Owner</th><Head name="Due" by="due" /><Head name="Updated" by="updated" /><th><span className="sr-only">Favorite</span></th>
@@ -110,7 +110,7 @@ export function Documents() {
                     </tr>
                   ))}
                 </tbody>
-              </table></div>
+              </table></Wide>
               <Pager page={d.page} size={d.size} total={d.total} onPage={(p) => set({ page: String(p) })} />
             </>
           )}

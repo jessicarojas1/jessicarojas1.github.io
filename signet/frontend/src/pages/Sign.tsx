@@ -31,7 +31,7 @@ const VERB: Record<string, string> = { signature: "Sign", approval: "Approve", r
 const DONE: Record<string, string> = { sign: "signed", approve: "approved", review: "reviewed", acknowledge: "acknowledged" };
 
 /** Colleagues get back to the app through the logo. Guests have no other page here. */
-const HomeLogo = ({ s, auth }: { s: State; auth: Auth }) => auth ? <Logo brand={s.branding} /> : <Link to="/" className="home" aria-label="Go to home"><Logo brand={s.branding} /></Link>;
+const HomeLogo = ({ s, auth }: { s: State; auth: Auth }) => auth ? <Logo brand={s.branding} /> : <Link to="/" className="home"><Logo brand={s.branding} /><span className="sr-only"> home page</span></Link>;
 
 // ------------------------------------------------------------------ personal link
 

@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { api, download, query } from "../api";
 import { dateTime, localZone, words } from "../format";
 import { useSession } from "../session";
-import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, formValues, useAction, useFeedback } from "../ui";
+import { Actions, Empty, Labelled, Load, Modal, Page, PersonPicker, formValues, useAction, useFeedback, Wide } from "../ui";
 import { When, every } from "./Templates";
 import { useStructure } from "./Upload";
 import { useWorkflows } from "./Workflows";
@@ -47,7 +47,7 @@ export function Reports() {
         <div className="field"><span className="label">Sender</span>{params.get("user_id") ? <div className="row"><span className="grow">{who ?? "One person"}</span><button className="btn btn-sm quiet" onClick={() => set("user_id", null)}>Clear</button></div> : <PersonPicker label="Sender" onPick={(p) => { setWho(p.name); set("user_id", p.id); }} />}</div>
         {spec && <fieldset className="wide plain"><legend className="label">Columns</legend><div className="row">{spec.columns.map((c) => <label key={c} className="check"><input type="checkbox" checked={!chosen.length || chosen.includes(c)} onChange={(e) => column(c, e.target.checked)} /><span>{c}</span></label>)}</div></fieldset>}
       </div>
-      <div className="card flush"><Load from={{ data: data.data, error: catalog.error ?? data.error, refetch: catalog.error ? catalog.refetch : data.refetch }}>{(t) => t.rows.length === 0 ? <Empty title="No data for these filters" /> : <div className="table-wrap"><table><thead><tr>{t.columns.map((c, i) => <th key={c} className={numeric?.[i] ? "num" : ""}>{c}</th>)}{bars > 0 && <th aria-hidden />}</tr></thead><tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={numeric?.[j] ? "num" : ""}>{show(c, t.columns[j]!)}</td>)}{bars > 0 && <td className="bar-cell" aria-hidden><span className="bar" style={{ width: `${(Number(r[1]) / bars) * 100}%` }} /></td>}</tr>)}</tbody></table></div>}</Load></div>
+      <div className="card flush"><Load from={{ data: data.data, error: catalog.error ?? data.error, refetch: catalog.error ? catalog.refetch : data.refetch }}>{(t) => t.rows.length === 0 ? <Empty title="No data for these filters" /> : <Wide><table><thead><tr>{t.columns.map((c, i) => <th key={c} className={numeric?.[i] ? "num" : ""}>{c}</th>)}{bars > 0 && <th aria-hidden />}</tr></thead><tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={numeric?.[j] ? "num" : ""}>{show(c, t.columns[j]!)}</td>)}{bars > 0 && <td className="bar-cell" aria-hidden><span className="bar" style={{ width: `${(Number(r[1]) / bars) * 100}%` }} /></td>}</tr>)}</tbody></table></Wide>}</Load></div>
       {can("report.export") && <Schedules names={Object.fromEntries((catalog.data ?? []).map((r) => [r.key, r.name]))} />}
       {planning && spec && <Plan spec={spec} columns={chosen} onClose={() => setPlanning(false)} />}
     </Page>

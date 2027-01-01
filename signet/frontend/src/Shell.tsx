@@ -79,12 +79,12 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className="topbar">
         <button type="button" className="icon-btn menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu size={20} /></button>
-        <Link to="/" className="home" aria-label="Go to home"><Logo brand={me.organization.branding} name={me.organization.name} /></Link>
-        <form role="search" onSubmit={find}>
+        <Link to="/" className="home"><Logo brand={me.organization.branding} name={me.organization.name} /><span className="sr-only"> home page</span></Link>
+        <form role="search" aria-label="All documents" onSubmit={find}>
           <input name="q" type="search" aria-label="Search documents" placeholder="Search titles and contents" />
         </form>
         <div className="row right">
-          {can("document.create") && <button type="button" className="btn primary" onClick={() => setUpload(true)}><Plus size={18} aria-hidden /><span className="new-label">New document</span></button>}
+          {can("document.create") && <button type="button" className="btn primary" aria-label="New document" onClick={() => setUpload(true)}><Plus size={18} aria-hidden /><span className="new-label">New document</span></button>}
           <Popover label={`Notifications, ${notes.data?.unread ?? 0} unread`} button={<><Bell size={20} />{!!notes.data?.unread && <span className="dot" />}</>}>
             {(close) => (
               <>
@@ -110,7 +110,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <nav className={`sidebar ${open ? "open" : ""}`} aria-label="Main">
-        <form className="menu-search" role="search" onSubmit={find}><input name="q" type="search" aria-label="Search documents" placeholder="Search documents" /></form>
+        <form className="menu-search" role="search" aria-label="All documents, menu" onSubmit={find}><input name="q" type="search" aria-label="Search documents" placeholder="Search documents" /></form>
         {main.map(([to, name, icon, n]) => <NavLink key={to} to={to} end>{icon}{name}{!!n && <span className="count">{n}</span>}</NavLink>)}
         <div className="group">Documents</div>
         {docs.map(([key, name, icon]) => {

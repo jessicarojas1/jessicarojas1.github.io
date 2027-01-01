@@ -237,6 +237,20 @@ export function Pager({ page, size, total, onPage }: { page: number; size: numbe
   );
 }
 
+/** A table that may be wider than the screen. It takes the keyboard focus only while it has to scroll. */
+export function Wide({ children, tall }: { children: ReactNode; tall?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const box = ref.current!;
+    const look = new ResizeObserver(() => setScrolls(box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight));
+    look.observe(box);
+    look.observe(box.firstElementChild!);
+    return () => look.disconnect();
+  }, []);
+  return <div ref={ref} className={`table-wrap ${tall ? "tall" : ""}`} {...(scrolls && { tabIndex: 0, role: "group", "aria-label": "Table, scroll to see all of it" })}>{children}</div>;
+}
+
 export function Tabs({ value, items, onChange, label }: { value: string; items: [string, string][]; onChange: (v: string) => void; label: string }) {
   return (
     <div className="tabs" role="group" aria-label={label}>

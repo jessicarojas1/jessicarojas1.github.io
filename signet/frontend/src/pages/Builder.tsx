@@ -13,7 +13,7 @@ import type { Branch } from "../graph";
 import { RulesEditor } from "../RulesEditor";
 import { useSession } from "../session";
 import type { Graph, GraphNode, Participant, Rule, Structure, Workflow } from "../types";
-import { Actions, Check, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, useAction, useFeedback, useUnsaved } from "../ui";
+import { Actions, Check, Empty, Labelled, Load, Modal, Page, PersonPicker, Status, Tabs, formValues, useAction, useFeedback, useUnsaved, Wide } from "../ui";
 import { useStructure } from "./Upload";
 
 interface Problem { node: string | null; message: string }
@@ -124,7 +124,7 @@ function Builder({ flow }: { flow: Workflow }) {
               <div className="row tool-row"><button type="button" className="icon-btn" aria-label="Undo" disabled={!past.current.length} onClick={() => swap(past, future)}><Undo2 size={18} /></button><button type="button" className="icon-btn" aria-label="Redo" disabled={!future.current.length} onClick={() => swap(future, past)}><Redo2 size={18} /></button><button type="button" className="btn btn-sm" onClick={() => { edit(tidy(graph)); setTimeout(() => void view.fitView({ maxZoom: 1, padding: 0.15 }), 50); }}><Wand2 size={16} aria-hidden />Arrange</button></div>
               <Labelled label="Selected step"><select value={picked ?? ""} onChange={(e) => setPicked(e.target.value || null)}><option value="">None</option>{graph.nodes.map((n) => <option key={n.id} value={n.id}>{n.label || n.id}</option>)}</select></Labelled>
               {step ? <StepPanel key={step.id} step={step} graph={graph} patch={patch} conf={conf} edit={edit} remove={() => remove([step.id])} toPeople={() => setTab("people")} /> : editable && <p className="muted small">Choose a step in the drawing, or add one below.</p>}
-              {editable && <div className="add-steps"><h3>Add a step</h3>{["People", "Route", "Time", "System"].map((g) => <div key={g} className="chips" role="group" aria-label={g}>{Object.entries(STEPS).filter(([, s]) => s.group === g).map(([k, s]) => <button key={k} type="button" className={`chip s-${g.toLowerCase()}`} title={s.about} draggable onDragStart={(e) => e.dataTransfer.setData("text/x-signet-step", k)} onClick={() => add(k)}>{s.label}</button>)}</div>)}</div>}
+              {editable && <div className="add-steps"><h2>Add a step</h2>{["People", "Route", "Time", "System"].map((g) => <div key={g} className="chips" role="group" aria-label={g}>{Object.entries(STEPS).filter(([, s]) => s.group === g).map(([k, s]) => <button key={k} type="button" className={`chip s-${g.toLowerCase()}`} title={s.about} draggable onDragStart={(e) => e.dataTransfer.setData("text/x-signet-step", k)} onClick={() => add(k)}>{s.label}</button>)}</div>)}</div>}
             </fieldset>)}
         </aside>
       </div>
@@ -229,6 +229,6 @@ function Runs({ id, onClose }: { id: string; onClose: () => void }) {
   const runs = useQuery({ queryKey: ["workflow", id, "runs"], queryFn: () => api.get<{ counts: Record<string, number>; items: { id: string; document_id: string; status: string; started_at: string; ended_at: string | null }[] }>(`/workflows/${id}/runs`) });
   return (
     <Modal title="Runs" wide onClose={onClose}><Load from={runs}>{(r) => r.items.length === 0 ? <Empty title="This workflow has not been used yet" /> : <>
-      <p>{Object.entries(r.counts).map(([k, n]) => `${words(k)}: ${n}`).join(" · ")}</p><div className="table-wrap"><table><thead><tr><th>Started</th><th>Ended</th><th>Status</th><th>Document</th></tr></thead><tbody>{r.items.map((i) => <tr key={i.id}><td className="nowrap">{dateTime(i.started_at)}</td><td className="nowrap">{dateTime(i.ended_at)}</td><td><Status value={i.status} /></td><td><Link to={`/documents/${i.document_id}`}>Open</Link></td></tr>)}</tbody></table></div></>}</Load></Modal>
+      <p>{Object.entries(r.counts).map(([k, n]) => `${words(k)}: ${n}`).join(" · ")}</p><Wide><table><thead><tr><th>Started</th><th>Ended</th><th>Status</th><th>Document</th></tr></thead><tbody>{r.items.map((i) => <tr key={i.id}><td className="nowrap">{dateTime(i.started_at)}</td><td className="nowrap">{dateTime(i.ended_at)}</td><td><Status value={i.status} /></td><td><Link to={`/documents/${i.document_id}`}>Open</Link></td></tr>)}</tbody></table></Wide></>}</Load></Modal>
   );
 }

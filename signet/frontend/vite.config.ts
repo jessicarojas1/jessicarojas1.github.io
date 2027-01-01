@@ -16,5 +16,5 @@ export default defineConfig({
   // The content security policy forbids data: scripts, so nothing is inlined.
   build: { target: "es2023", assetsInlineLimit: 0 },
   server: { proxy: { "/api": process.env.SIGNET_API ?? "http://127.0.0.1:8000" } },
-  test: { environment: "node" },
+  test: { environment: "node", include: ["src/**/*.test.{ts,tsx}", "tests/**/*.test.{ts,tsx}"] },
 });
