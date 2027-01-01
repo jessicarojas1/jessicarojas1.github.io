@@ -10,7 +10,7 @@
 | Frontend types, 63 tests, build | GitHub Actions and macOS | 2027-01-01 | Passed |
 | Known vulnerabilities, Python and npm | GitHub Actions | 2027-01-01 | None, except one documented exception |
 | Image build, start in production mode, restore drill, backup container writes a backup | GitHub Actions | 2027-01-01 | Passed |
-| Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | | **Not run yet**: an earlier check in the same job stopped it. See the newest run |
+| Scan of the finished image (Trivy), SBOM of the image | GitHub Actions | 2027-01-01 | Passed: no high or critical vulnerability that has a fix. Those without a fix are not reported by this check |
 | Restore drill | macOS | 2027-01-01 | Passed, 51 tables |
 | API examples in `examples/` | Against a running Signet | 2027-01-01 | Passed |
 
